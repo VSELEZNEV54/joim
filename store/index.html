@@ -21,12 +21,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
-<link rel="preload" as="image" href="https://joim.netlify.app/images/products/joim-es19-card.webp" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/img/deck/es19.jpg" fetchpriority="high">
 <link rel="stylesheet" href="/assets/css/main.css">
 <link rel="stylesheet" href="/assets/css/pages/home.css">
 <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
 </head>
-<body class="page-home has-dark-top" data-nav="">
+<body class="page-home" data-nav="">
 <a class="skip-link" href="#main">К содержимому</a>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
 <defs>
@@ -133,299 +133,108 @@
   </div>
 </header>
 <main id="main" class="main">
-<!-- 1. Первый экран: тёмная сцена с крупными мягкими волнами-лепестками (формы из знака JOIM) и тонкой сеткой, справа ES-19 стоит
-     в ракурсе три четверти, слева заголовок с печатающимся хвостом, внизу строка из четырёх показателей.
-     В разметке заголовок всегда полный: печать делает home.js, при prefers-reduced-motion текст стоит сразу -->
-<section class="hero" aria-labelledby="hero-title">
-  <div class="hero__scene" aria-hidden="true">
-    <svg class="hero__waves" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" focusable="false">
-      <path class="hero__wave hero__wave--a" d="M0 0H820C700 70 560 96 430 168C270 256 130 318 0 344Z"/>
-      <path class="hero__wave hero__wave--b" d="M0 344C150 430 262 540 272 676C280 780 190 862 70 900H0Z"/>
-      <path class="hero__wave hero__wave--c" d="M1600 0H1352C1300 118 1296 232 1366 318C1432 398 1530 410 1600 436Z"/>
-      <path class="hero__wave hero__wave--d" d="M0 900C250 880 520 760 800 700C1090 638 1380 664 1600 590V900Z"/>
-    </svg>
-    <span class="hero__grid"></span>
-    <span class="hero__glow"></span>
-  </div>
-  <div class="container hero__in">
-    <div class="hero__copy">
-      <h1 class="hero__title" id="hero-title">Пусковые устройства и&nbsp;автопылесосы JOIM <span class="hero__typed" data-type>для&nbsp;машины, мотоцикла, катера</span></h1>
-      <p class="hero__text">Заводят мотор с&nbsp;полностью севшим аккумулятором и&nbsp;держат салон в&nbsp;чистоте. Своё производство, гарантия 12&nbsp;месяцев и&nbsp;доставка по&nbsp;всей России.</p>
-      <ul class="hero__plaques">
-        <li class="plaque">Своё производство</li>
-        <li class="plaque">Заводят с&nbsp;севшим в&nbsp;ноль аккумулятором</li>
-      </ul>
-      <a class="btn btn--accent btn--lg hero__btn" href="/catalog/">Перейти в&nbsp;каталог</a>
-    </div>
-    <div class="hero__product">
-      <img src="https://joim.netlify.app/images/products/joim-es19-card.webp" alt="Пусковое устройство JOIM Easy Start ES-19: чёрный корпус с лаймовыми вставками" width="564" height="1200" fetchpriority="high" decoding="async">
-      <span class="hero__shadow" aria-hidden="true"></span>
-    </div>
-  </div>
-  <div class="container hero__bottom">
-    <ul class="stats hero__stats" aria-label="JOIM в цифрах">
-      <li class="stat"><b class="stat__value">2019</b><span class="stat__label">Год основания, своё производство</span></li>
-      <li class="stat"><b class="stat__value">8</b><span class="stat__label">Моделей в&nbsp;линейке: пусковые и&nbsp;автопылесосы</span></li>
-      <li class="stat"><b class="stat__value">5,0</b><span class="stat__label">Средняя оценка по&nbsp;отзывам владельцев</span></li>
-      <li class="stat"><b class="stat__value">12<span class="stat__unit">мес</span></b><span class="stat__label">Гарантии на&nbsp;каждое устройство</span></li>
-    </ul>
-  </div>
-</section>
-<!-- 2. Популярные товары: карточки «по две в ряд» -->
-<section class="section home-popular" aria-labelledby="popular-title">
-  <div class="container">
-    <div class="section-head">
-      <h2 class="section-title" id="popular-title">Популярные товары</h2>
-      <a class="btn btn--soft btn--sm" href="/catalog/">Все товары<svg class="icon icon--move" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
-    </div>
-    <ul class="product-pairs">
-      <li><article class="product-card product-card--duo" data-product="es19" data-price="5837">
-  <div class="product-card__media tile" style="--s:0.88">
-    <a class="tile__link" href="/product/joim-easy-start-es19/" tabindex="-1" aria-hidden="true">
-      <img class="tile__img tile__img--tall" src="/assets/img/deck/es19.jpg" alt="Пусковое устройство JOIM Easy Start ES-19: чёрный корпус с лаймовыми вставками" width="572" height="911" loading="lazy" decoding="async">
-    </a>
-    <span class="badge badge--accent product-card__badge">Хит продаж</span>
-    <button class="fav-btn" type="button" data-fav="es19" aria-pressed="false" aria-label="В избранное: Easy Start ES-19"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-heart"/></svg></button>
-  </div>
-  <div class="product-card__body">
-    <h3 class="product-card__title"><a href="/product/joim-easy-start-es19/">Пусковое устройство JOIM Easy Start <span class="nowrap">ES-19</span></a></h3>
-    <p class="product-card__for">Легковые автомобили&nbsp;· Грузовая техника&nbsp;· Мотоциклы</p>
-    <dl class="fields product-card__fields">
-      <div class="fields__item"><dt class="label">Ток</dt><dd class="fields__value">3&nbsp;300&nbsp;А</dd></div>
-      <div class="fields__item"><dt class="label">Двигатели</dt><dd class="fields__value">бензин до&nbsp;8&nbsp;л, дизель до&nbsp;7&nbsp;л</dd></div>
-      <div class="fields__item"><dt class="label">Запусков на заряде</dt><dd class="fields__value">более&nbsp;20</dd></div>
-      <div class="fields__item"><dt class="label">Фонарь</dt><dd class="fields__value">700&nbsp;лм, стробоскоп и&nbsp;SOS</dd></div>
-    </dl>
-    <div class="product-card__buy">
-      <div class="product-card__offer">
-        <p class="product-card__rating"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><span class="visually-hidden">Оценка </span>5,0 <span aria-hidden="true">·</span> 8&nbsp;отзывов</p>
-        <p class="product-card__price">5&nbsp;837&nbsp;₽</p>
+<!-- Главная в плитках (ориентир apple.com): широкие баннеры на всю ширину окна, ниже сетка 2 × N шахматкой
+     (тёмная и светлая плитки чередуются), затем отзывы, сервис, бренд, вопросы и опт тоже плитками.
+     Плитка .unit: сверху по центру надзаголовок, заголовок, подзаголовок, цена и кнопки, снизу товар.
+     Тёмные рендеры сливаются с чёрной плиткой (растворены по краям), на светлых плитках стоят вырезки на прозрачном фоне. -->
+<div class="units">
+  <!-- 1. Первый экран: пусковые и автопылесосы вместе, кнопки в обе категории -->
+  <section class="unit unit--banner unit--dark unit--hero" aria-labelledby="hero-title">
+    <div class="unit__copy">
+      <p class="unit__eyebrow">Электроника для&nbsp;автомобиля</p>
+      <h1 class="unit__title" id="hero-title">Пусковые устройства и&nbsp;автопылесосы JOIM</h1>
+      <p class="unit__sub">Заведут мотор с&nbsp;севшим в&nbsp;ноль аккумулятором и&nbsp;уберут салон без&nbsp;мойки.</p>
+      <div class="unit__cta">
+        <a class="btn btn--accent" href="/catalog/puskovye-ustroystva/">Пусковые устройства</a>
+        <a class="btn btn--outline" href="/catalog/avtopylesosy/">Автопылесосы</a>
       </div>
-      <div class="product-card__actions">
-        <button class="btn btn--accent product-card__btn" type="button" data-add-to-cart="es19" aria-label="В корзину: Easy Start ES-19">В&nbsp;корзину</button>
-        <div class="product-card__mp">
-          <a class="btn btn--outline btn--xs" href="https://www.ozon.ru/seller/gruppa-brendov-joim-gfy-goods-for-you/" target="_blank" rel="nofollow noopener" aria-label="Ozon: Easy Start ES-19, откроется в новой вкладке">Ozon<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
-          <a class="btn btn--outline btn--xs" href="https://www.wildberries.ru/brands/19841883-joim" target="_blank" rel="nofollow noopener" aria-label="Wildberries: Easy Start ES-19, откроется в новой вкладке">Wildberries<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
+    </div>
+    <div class="unit__art lineup">
+      <span class="lineup__item lineup__item--side lineup__item--far"><img src="/assets/img/deck/es29.jpg" alt="Пусковое устройство JOIM Easy Start ES-29" width="614" height="881" fetchpriority="high" decoding="async"></span>
+      <span class="lineup__item lineup__item--main"><img src="/assets/img/deck/es19.jpg" alt="Пусковое устройство JOIM Easy Start ES-19" width="572" height="911" fetchpriority="high" decoding="async"></span>
+      <span class="lineup__item lineup__item--pvc"><img src="/assets/img/deck/pvc1.jpg" alt="Автопылесосы JOIM PVC-1 в&nbsp;оранжевом и&nbsp;чёрном корпусе" width="624" height="921" fetchpriority="high" decoding="async"></span>
+      <span class="lineup__item lineup__item--side lineup__item--far"><img src="/assets/img/deck/es99.jpg" alt="Пусковое устройство с&nbsp;компрессором JOIM Easy Start ES-99" width="740" height="921" decoding="async"></span>
+    </div>
+  </section>
+  <!-- 2. ES-19: светлый баннер, комплект в кейсе на прозрачном фоне -->
+  <section class="unit unit--banner paper" aria-labelledby="es19-title">
+    <a class="unit__hit" href="/product/joim-easy-start-es19/" tabindex="-1" aria-hidden="true"></a>
+    <div class="unit__copy">
+      <p class="unit__eyebrow">Хит продаж</p>
+      <h2 class="unit__title" id="es19-title">Easy Start <span class="nowrap">ES-19</span></h2>
+      <p class="unit__sub">3&nbsp;300&nbsp;А заводят бензин до&nbsp;8&nbsp;л и&nbsp;дизель до&nbsp;7&nbsp;л. Больше 20&nbsp;запусков на&nbsp;одном заряде.</p>
+      <p class="unit__price"><b>5&nbsp;837&nbsp;₽</b><span aria-hidden="true">·</span><span>в&nbsp;наличии</span></p>
+      <div class="unit__cta">
+        <button class="btn btn--accent" type="button" data-add-to-cart="es19" aria-label="Купить Easy Start ES-19: в корзину">Купить</button>
+        <a class="btn btn--outline" href="/product/joim-easy-start-es19/">Подробнее<span class="visually-hidden"> о&nbsp;Easy Start ES-19</span></a>
+      </div>
+    </div>
+    <div class="unit__art">
+      <img class="unit__cut" src="/assets/img/deck/es19-kit.png.webp" alt="Комплект ES-19 в&nbsp;жёстком кейсе: устройство, клеммы, адаптер и&nbsp;кабель" width="1200" height="800" loading="lazy" decoding="async" style="--h: 100%">
+    </div>
+  </section>
+  <!-- 3. PVC-1: тёмный баннер, два цвета корпуса -->
+  <section class="unit unit--banner unit--dark" aria-labelledby="pvc1-title">
+    <a class="unit__hit" href="/product/joim-pvc1/" tabindex="-1" aria-hidden="true"></a>
+    <div class="unit__copy">
+      <p class="unit__eyebrow">Беспроводной автопылесос</p>
+      <h2 class="unit__title" id="pvc1-title">Автопылесос <span class="nowrap">PVC-1</span></h2>
+      <p class="unit__sub">Алюминиевый корпус, бесщёточный мотор и&nbsp;до&nbsp;40&nbsp;минут работы. Чёрный или оранжевый.</p>
+      <p class="unit__price"><b>7&nbsp;281&nbsp;₽</b><span aria-hidden="true">·</span><span>в&nbsp;наличии</span></p>
+      <div class="unit__cta">
+        <button class="btn btn--accent" type="button" data-add-to-cart="pvc1" aria-label="Купить Автопылесос PVC-1: в корзину">Купить</button>
+        <a class="btn btn--outline" href="/product/joim-pvc1/">Подробнее<span class="visually-hidden"> о&nbsp;Автопылесос PVC-1</span></a>
+      </div>
+    </div>
+    <div class="unit__art">
+      <img class="unit__render" src="/assets/img/deck/pvc1-stage.jpg" alt="Автопылесосы JOIM PVC-1 в&nbsp;оранжевом и&nbsp;чёрном корпусе на&nbsp;тёмной сцене" width="1672" height="941" loading="lazy" decoding="async" style="--cx: 71%; --h: 110%; --b: 0%">
+    </div>
+  </section>
+  <!-- 4. Сетка 2 × 4 шахматкой: ряд 1 тёмная + цветная, ряд 2 светлая + тёмная и так далее -->
+  <div class="units__grid">
+    <section class="unit unit--dark" aria-labelledby="es29-title">
+      <a class="unit__hit" href="/product/joim-easy-start-es29/" tabindex="-1" aria-hidden="true"></a>
+      <div class="unit__copy">
+        <p class="unit__eyebrow">Для больших моторов</p>
+        <h2 class="unit__title" id="es29-title">Easy Start <span class="nowrap">ES-29</span></h2>
+        <p class="unit__sub">5&nbsp;000&nbsp;А пикового тока и&nbsp;больше 40&nbsp;запусков на&nbsp;одном заряде.</p>
+        <p class="unit__price"><b>7&nbsp;604&nbsp;₽</b><span aria-hidden="true">·</span><span>в&nbsp;наличии</span></p>
+        <div class="unit__cta">
+          <button class="btn btn--accent" type="button" data-add-to-cart="es29" aria-label="Купить Easy Start ES-29: в корзину">Купить</button>
+          <a class="btn btn--outline" href="/product/joim-easy-start-es29/">Подробнее<span class="visually-hidden"> о&nbsp;Easy Start ES-29</span></a>
         </div>
       </div>
-    </div>
-    <a class="more-link product-card__more" href="/product/joim-easy-start-es19/">Подробнее о&nbsp;модели<span class="visually-hidden">: Easy Start ES-19</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a>
-  </div>
-</article></li>
-      <li><article class="product-card product-card--duo" data-product="es29" data-price="7604">
-  <div class="product-card__media tile" style="--s:0.96;--y:3.5%;--dw:150%">
-    <a class="tile__link" href="/product/joim-easy-start-es29/" tabindex="-1" aria-hidden="true">
-      <img class="tile__img tile__img--tall" src="/assets/img/deck/es29.jpg" alt="Пусковое устройство JOIM Easy Start ES-29: чёрный корпус с лаймовой кнопкой питания" width="614" height="881" loading="lazy" decoding="async">
-    </a>
-    <button class="fav-btn" type="button" data-fav="es29" aria-pressed="false" aria-label="В избранное: Easy Start ES-29"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-heart"/></svg></button>
-  </div>
-  <div class="product-card__body">
-    <h3 class="product-card__title"><a href="/product/joim-easy-start-es29/">Пусковое устройство JOIM Easy Start <span class="nowrap">ES-29</span></a></h3>
-    <p class="product-card__for">Дизель от&nbsp;7&nbsp;л и&nbsp;бензин от&nbsp;8&nbsp;л&nbsp;· Грузовая техника&nbsp;· Внедорожники</p>
-    <dl class="fields product-card__fields">
-      <div class="fields__item"><dt class="label">Ток</dt><dd class="fields__value">5&nbsp;000&nbsp;А</dd></div>
-      <div class="fields__item"><dt class="label">Двигатели</dt><dd class="fields__value">дизель от&nbsp;7&nbsp;л, бензин от&nbsp;8&nbsp;л</dd></div>
-      <div class="fields__item"><dt class="label">Запусков на заряде</dt><dd class="fields__value">более&nbsp;40</dd></div>
-      <div class="fields__item"><dt class="label">Фонарь</dt><dd class="fields__value">1&nbsp;000&nbsp;лм, стробоскоп и&nbsp;SOS</dd></div>
-    </dl>
-    <div class="product-card__buy">
-      <div class="product-card__offer">
-        <p class="product-card__rating"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><span class="visually-hidden">Оценка </span>5,0 <span aria-hidden="true">·</span> 8&nbsp;отзывов</p>
-        <p class="product-card__price">7&nbsp;604&nbsp;₽</p>
+      <div class="unit__art">
+        <img class="unit__render" src="/assets/img/deck/es29-stage.jpg" alt="Пусковое устройство JOIM Easy Start ES-29 на&nbsp;тёмной сцене" width="1258" height="941" loading="lazy" decoding="async" style="--cx: 74%; --h: 142%; --b: -14%; --fr: 14%">
       </div>
-      <div class="product-card__actions">
-        <button class="btn btn--accent product-card__btn" type="button" data-add-to-cart="es29" aria-label="В корзину: Easy Start ES-29">В&nbsp;корзину</button>
-        <div class="product-card__mp">
-          <a class="btn btn--outline btn--xs" href="https://www.ozon.ru/seller/gruppa-brendov-joim-gfy-goods-for-you/" target="_blank" rel="nofollow noopener" aria-label="Ozon: Easy Start ES-29, откроется в новой вкладке">Ozon<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
-          <a class="btn btn--outline btn--xs" href="https://www.wildberries.ru/brands/19841883-joim" target="_blank" rel="nofollow noopener" aria-label="Wildberries: Easy Start ES-29, откроется в новой вкладке">Wildberries<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
+    </section>
+    <section class="unit unit--sun paper" aria-labelledby="gift-title">
+      <a class="unit__hit" href="/gifts/" tabindex="-1" aria-hidden="true"></a>
+      <div class="unit__copy">
+        <p class="unit__eyebrow">К&nbsp;Новому году и&nbsp;23&nbsp;Февраля</p>
+        <h2 class="unit__title" id="gift-title">Подарок автомобилисту</h2>
+        <p class="unit__sub">Пригодится в&nbsp;первое морозное утро. Приезжает в&nbsp;жёстком кейсе.</p>
+        <div class="unit__cta">
+          <a class="btn btn--solid" href="/gifts/">Выбрать подарок</a>
         </div>
       </div>
-    </div>
-    <a class="more-link product-card__more" href="/product/joim-easy-start-es29/">Подробнее о&nbsp;модели<span class="visually-hidden">: Easy Start ES-29</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a>
-  </div>
-</article></li>
-      <li><article class="product-card product-card--duo" data-product="pvc1" data-price="7281">
-  <div class="product-card__media tile" style="--s:0.9;--tone:0.84;--dw:145%">
-    <a class="tile__link" href="/product/joim-pvc1/" tabindex="-1" aria-hidden="true">
-      <img class="tile__img tile__img--tall" src="/assets/img/deck/pvc1.jpg" alt="Беспроводной автопылесос JOIM PVC-1 в двух цветах: оранжевом и чёрном" width="624" height="921" loading="lazy" decoding="async">
-    </a>
-    <button class="fav-btn" type="button" data-fav="pvc1" aria-pressed="false" aria-label="В избранное: Автопылесос PVC-1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-heart"/></svg></button>
-  </div>
-  <div class="product-card__body">
-    <h3 class="product-card__title"><a href="/product/joim-pvc1/">Беспроводной автопылесос JOIM <span class="nowrap">PVC-1</span></a></h3>
-    <p class="product-card__for">Салон и&nbsp;багажник&nbsp;· Коврики и&nbsp;обивка&nbsp;· Дефлекторы и&nbsp;щели между сиденьями</p>
-    <dl class="fields product-card__fields">
-      <div class="fields__item"><dt class="label">Работа</dt><dd class="fields__value">до&nbsp;40&nbsp;минут</dd></div>
-      <div class="fields__item"><dt class="label">Зарядка</dt><dd class="fields__value">2,5&nbsp;часа по&nbsp;USB Type-C</dd></div>
-      <div class="fields__item"><dt class="label">Фильтры</dt><dd class="fields__value">циклон, фильтр грубой очистки и&nbsp;HEPA</dd></div>
-      <div class="fields__item"><dt class="label">Режимы</dt><dd class="fields__value">всасывание и&nbsp;обдув</dd></div>
-    </dl>
-    <div class="product-card__buy">
-      <div class="product-card__offer">
-        <p class="product-card__rating"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><span class="visually-hidden">Оценка </span>5,0 <span aria-hidden="true">·</span> 9&nbsp;отзывов</p>
-        <p class="product-card__price">7&nbsp;281&nbsp;₽</p>
+      <div class="unit__art">
+        <img class="unit__photo" src="/assets/img/deck/photo-yellow.jpg" alt="Пусковые устройства JOIM и&nbsp;кейс на&nbsp;жёлтом фоне" width="1364" height="2046" loading="lazy" decoding="async">
       </div>
-      <div class="product-card__actions">
-        <button class="btn btn--accent product-card__btn" type="button" data-add-to-cart="pvc1" aria-label="В корзину: Автопылесос PVC-1">В&nbsp;корзину</button>
-        <div class="product-card__mp">
-          <a class="btn btn--outline btn--xs" href="https://www.ozon.ru/seller/gruppa-brendov-joim-gfy-goods-for-you/" target="_blank" rel="nofollow noopener" aria-label="Ozon: Автопылесос PVC-1, откроется в новой вкладке">Ozon<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
-          <a class="btn btn--outline btn--xs" href="https://www.wildberries.ru/brands/19841883-joim" target="_blank" rel="nofollow noopener" aria-label="Wildberries: Автопылесос PVC-1, откроется в новой вкладке">Wildberries<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
+    </section>
+    <section class="unit paper" aria-labelledby="podbor-title">
+      <a class="unit__hit" href="/podbor/" tabindex="-1" aria-hidden="true"></a>
+      <div class="unit__copy">
+        <p class="unit__eyebrow">Подбор по&nbsp;машине</p>
+        <h2 class="unit__title" id="podbor-title">Какое пусковое нужно вашей машине?</h2>
+        <p class="unit__sub">Ответьте на&nbsp;три вопроса про&nbsp;мотор, и&nbsp;мы покажем подходящую модель.</p>
+        <div class="unit__cta">
+          <a class="btn btn--solid" href="/podbor/">Подобрать модель</a>
+          <a class="btn btn--outline" href="/compare/es19-vs-es29/">Сравнить модели</a>
         </div>
       </div>
-    </div>
-    <a class="more-link product-card__more" href="/product/joim-pvc1/">Подробнее о&nbsp;модели<span class="visually-hidden">: Автопылесос PVC-1</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a>
-  </div>
-</article></li>
-      <li><article class="product-card product-card--duo is-soon" data-product="es99" data-price="">
-  <div class="product-card__media tile" style="--s:0.96;--y:1%;--tone:0.94;--ft:6%;--dw:128%">
-    <a class="tile__link" href="/product/joim-easy-start-es99/" tabindex="-1" aria-hidden="true">
-      <img class="tile__img tile__img--tall" src="/assets/img/deck/es99.jpg" alt="Пусковое устройство с компрессором JOIM Easy Start ES-99 со шлангом" width="740" height="921" loading="lazy" decoding="async">
-    </a>
-    <span class="badge badge--soft product-card__badge">Скоро</span>
-    <button class="fav-btn" type="button" data-fav="es99" aria-pressed="false" aria-label="В избранное: Easy Start ES-99"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-heart"/></svg></button>
-  </div>
-  <div class="product-card__body">
-    <h3 class="product-card__title"><a href="/product/joim-easy-start-es99/">Пусковое устройство с&nbsp;компрессором JOIM Easy Start <span class="nowrap">ES-99</span></a></h3>
-    <p class="product-card__for">Бензиновые моторы до&nbsp;8&nbsp;л&nbsp;· Дизель до&nbsp;7&nbsp;л&nbsp;· Подкачка колёс</p>
-    <dl class="fields product-card__fields">
-      <div class="fields__item"><dt class="label">Ток</dt><dd class="fields__value">до&nbsp;5&nbsp;000&nbsp;А</dd></div>
-      <div class="fields__item"><dt class="label">Двигатели</dt><dd class="fields__value">бензин до&nbsp;8&nbsp;л, дизель до&nbsp;7&nbsp;л</dd></div>
-      <div class="fields__item"><dt class="label">Запусков на заряде</dt><dd class="fields__value">более&nbsp;20</dd></div>
-      <div class="fields__item"><dt class="label">Фонарь</dt><dd class="fields__value">1&nbsp;000&nbsp;лм</dd></div>
-    </dl>
-    <div class="product-card__buy">
-      <div class="product-card__offer">
-        <p class="product-card__price product-card__price--soon">Скоро в&nbsp;продаже</p>
-      </div>
-      <div class="product-card__actions">
-        <button class="btn btn--outline product-card__btn" type="button" data-notify="es99" aria-haspopup="dialog" aria-label="Сообщить о поступлении: Easy Start ES-99"><span>Сообщить<span class="product-card__btn-more"> о&nbsp;поступлении</span></span></button>
-        <div class="product-card__mp">
-          <a class="btn btn--outline btn--xs" href="https://www.ozon.ru/seller/gruppa-brendov-joim-gfy-goods-for-you/" target="_blank" rel="nofollow noopener" aria-label="Ozon: Easy Start ES-99, откроется в новой вкладке">Ozon<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
-          <a class="btn btn--outline btn--xs" href="https://www.wildberries.ru/brands/19841883-joim" target="_blank" rel="nofollow noopener" aria-label="Wildberries: Easy Start ES-99, откроется в новой вкладке">Wildberries<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
-        </div>
-      </div>
-    </div>
-    <a class="more-link product-card__more" href="/product/joim-easy-start-es99/">Подробнее о&nbsp;модели<span class="visually-hidden">: Easy Start ES-99</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a>
-  </div>
-</article></li>
-    </ul>
-  </div>
-</section>
-<!-- 3. Каталог: мозаика 3 + 2 + 3, все плитки из одной тёмной серии: рендеры слиты со страницей, плитки делят тонкие линии -->
-<section class="section section--alt home-catalog" aria-labelledby="catalog-title">
-  <div class="container">
-    <div class="section-head">
-      <h2 class="section-title" id="catalog-title">Каталог</h2>
-      <a class="home-catalog__all" href="/catalog/" aria-label="Весь каталог"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-grid"/></svg></a>
-    </div>
-    <ul class="mosaic">
-      <li class="mosaic__cell mosaic__cell--3">
-        <a class="cat-tile" href="/catalog/puskovye-ustroystva/" style="--pos: 100% 50%">
-          <img class="cat-tile__img" src="/assets/img/deck/es19-stage.jpg" alt="Пусковое устройство JOIM Easy Start ES-19 на&nbsp;тёмной сцене" width="1258" height="941" loading="lazy" decoding="async">
-          <span class="cat-tile__title">Пусковые устройства<span class="cat-tile__note">5&nbsp;моделей, от&nbsp;5&nbsp;837&nbsp;₽</span></span>
-          <span class="round-btn round-btn--glass cat-tile__arrow" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></span>
-        </a>
-      </li>
-      <li class="mosaic__cell mosaic__cell--3">
-        <a class="cat-tile" href="/catalog/puskovye-ustroystva/s-kompressorom/" style="--pos: 88% 50%">
-          <img class="cat-tile__img" src="/assets/img/deck/es99-stage.jpg" alt="Пусковое устройство с&nbsp;компрессором JOIM Easy Start ES-99" width="1258" height="941" loading="lazy" decoding="async">
-          <span class="cat-tile__title">С&nbsp;компрессором<span class="cat-tile__note">Заводят и&nbsp;подкачивают колёса</span></span>
-          <span class="round-btn round-btn--glass cat-tile__arrow" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></span>
-        </a>
-      </li>
-      <li class="mosaic__cell mosaic__cell--3 mosaic__cell--m-wide">
-        <a class="cat-tile" href="/catalog/puskovye-ustroystva/dlya-dizelya/" style="--pos: 100% 50%">
-          <img class="cat-tile__img" src="/assets/img/deck/es29-stage.jpg" alt="Пусковое устройство JOIM Easy Start ES-29 для&nbsp;больших моторов" width="1258" height="941" loading="lazy" decoding="async">
-          <span class="cat-tile__title">Для&nbsp;дизеля и&nbsp;больших моторов<span class="cat-tile__note home-cap">дизель от&nbsp;7&nbsp;л, бензин от&nbsp;8&nbsp;л</span></span>
-          <span class="round-btn round-btn--glass cat-tile__arrow" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></span>
-        </a>
-      </li>
-      <li class="mosaic__cell mosaic__cell--2 mosaic__cell--m-wide">
-        <a class="cat-tile" href="/catalog/avtopylesosy/" style="--pos: 70% 50%; --fl: 10%">
-          <img class="cat-tile__img" src="/assets/img/deck/pvc8-stage.jpg" alt="Автомобильный пылесос JOIM PVC-8 с&nbsp;кейсом и&nbsp;насадками" width="1619" height="971" loading="lazy" decoding="async">
-          <span class="cat-tile__title">Автомобильные пылесосы<span class="cat-tile__note">3&nbsp;модели, от&nbsp;7&nbsp;281&nbsp;₽</span></span>
-          <span class="round-btn round-btn--glass cat-tile__arrow" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></span>
-        </a>
-      </li>
-      <li class="mosaic__cell mosaic__cell--2 mosaic__cell--m-wide">
-        <a class="cat-tile cat-tile--kit" href="/gifts/">
-          <img class="cat-tile__img" src="/assets/img/deck/gift-es19-kit.jpg" alt="Комплект ES-19 в&nbsp;кейсе: устройство, клеммы, адаптер и&nbsp;кабель" width="1000" height="700" loading="lazy" decoding="async">
-          <span class="cat-tile__title">Подарки автомобилисту<span class="cat-tile__note">Приезжает в&nbsp;жёстком кейсе, заряжено с&nbsp;завода</span></span>
-          <span class="round-btn round-btn--glass cat-tile__arrow" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></span>
-        </a>
-      </li>
-      <li class="mosaic__cell mosaic__cell--3">
-        <a class="cat-tile" href="/podbor/" style="--pos: 80% 50%">
-          <img class="cat-tile__img" src="/assets/img/deck/es2-stage.jpg" alt="Пусковое устройство JOIM Easy Start ES-2 с&nbsp;дисплеем заряда" width="1258" height="941" loading="lazy" decoding="async">
-          <span class="cat-tile__title">Подбор по&nbsp;машине<span class="cat-tile__note">Три вопроса про&nbsp;мотор</span></span>
-          <span class="round-btn round-btn--glass cat-tile__arrow" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></span>
-        </a>
-      </li>
-      <li class="mosaic__cell mosaic__cell--3">
-        <a class="cat-tile cat-tile--duo" href="/compare/es19-vs-es29/">
-          <span class="cat-tile__duo" aria-hidden="true">
-            <img src="/assets/img/deck/es19.jpg" alt="" width="572" height="911" loading="lazy" decoding="async">
-            <img src="/assets/img/deck/es29.jpg" alt="" width="614" height="881" loading="lazy" decoding="async">
-          </span>
-          <span class="cat-tile__title">Сравнение <span class="nowrap">ES-19</span> и&nbsp;<span class="nowrap">ES-29</span><span class="cat-tile__note">Что выбрать под&nbsp;свой мотор</span></span>
-          <span class="round-btn round-btn--glass cat-tile__arrow" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></span>
-        </a>
-      </li>
-      <li class="mosaic__cell mosaic__cell--3 mosaic__cell--m-wide">
-        <a class="cat-tile" href="/catalog/" style="--pos: 92% 50%">
-          <img class="cat-tile__img" src="/assets/img/deck/pvc7-stage.jpg" alt="Автомобильный пылесос JOIM PVC-7 с&nbsp;кейсом" width="1672" height="941" loading="lazy" decoding="async">
-          <span class="cat-tile__title">Все товары<span class="cat-tile__note">8&nbsp;моделей JOIM</span></span>
-          <span class="round-btn round-btn--glass cat-tile__arrow" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></span>
-        </a>
-      </li>
-    </ul>
-  </div>
-</section>
-<!-- 4. О бренде: фото во всю ширину, белая карточка с уголками, слева внизу документы (открываются крупно) -->
-<section class="home-about" aria-labelledby="about-title">
-  <img class="home-about__bg" src="/assets/img/deck/photo-hood.jpg" alt="Пусковое устройство JOIM ES-19 с&nbsp;клеммами под&nbsp;капотом автомобиля ночью" width="1672" height="940" loading="lazy" decoding="async">
-  <div class="gridlines" aria-hidden="true"></div>
-  <div class="container home-about__in">
-    <ul class="home-docs" aria-label="Документы JOIM">
-      <li>
-        <a class="home-doc" href="/assets/img/deck/doc-eaes-puskovye.jpg" data-lightbox data-caption="Декларация ЕАЭС: пусковые устройства">
-          <img src="/assets/img/deck/doc-eaes-puskovye.jpg" alt="Декларация о&nbsp;соответствии ЕАЭС на&nbsp;пусковые устройства JOIM" width="756" height="1069" loading="lazy" decoding="async">
-          <span>Декларация ЕАЭС: пусковые устройства</span>
-        </a>
-      </li>
-      <li>
-        <a class="home-doc" href="/assets/img/deck/doc-trademark-967852.jpg" data-lightbox data-caption="Свидетельство на товарный знак JOIM № 967852">
-          <img src="/assets/img/deck/doc-trademark-967852.jpg" alt="Свидетельство на&nbsp;товарный знак JOIM №&nbsp;967852" width="746" height="1056" loading="lazy" decoding="async">
-          <span>Товарный знак №&nbsp;967852</span>
-        </a>
-      </li>
-      <li>
-        <a class="home-doc" href="/assets/img/deck/doc-eaes-pylesosy.jpg" data-lightbox data-caption="Декларация ЕАЭС: пылесосы">
-          <img src="/assets/img/deck/doc-eaes-pylesosy.jpg" alt="Декларация о&nbsp;соответствии ЕАЭС на&nbsp;пылесосы JOIM" width="747" height="1056" loading="lazy" decoding="async">
-          <span>Декларация ЕАЭС: пылесосы</span>
-        </a>
-      </li>
-    </ul>
-    <div class="bracket-card home-about__card">
-      <h2 class="section-title" id="about-title">JOIM — бренд автомобильной электроники</h2>
-      <div class="home-about__text">
-        <p>Своё сертифицированное производство с&nbsp;2019&nbsp;года. Разработка, плата, сборка, тесты и&nbsp;упаковка свои: не&nbsp;переклеиваем шильдик на&nbsp;чужой корпус.</p>
-        <p>Пусковое устройство достают раз в&nbsp;год и&nbsp;всегда не&nbsp;вовремя. Значит, оно обязано сработать с&nbsp;первого раза: после года в&nbsp;бардачке, на&nbsp;морозе, без&nbsp;подготовки.</p>
-        <p>Поддержка на&nbsp;русском, без&nbsp;колл-центра подрядчика.</p>
-      </div>
-      <a class="btn btn--soft btn--sm" href="/about/">О&nbsp;бренде<svg class="icon icon--move" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
-    </div>
-  </div>
-</section>
-<!-- 5. Преимущества: четыре карточки с чертежами -->
-<section class="section home-why" aria-labelledby="why-title">
-  <div class="container">
-    <h2 class="visually-hidden" id="why-title">Почему JOIM</h2>
-    <ul class="home-why__grid">
-      <li class="bp-card">
-        <h3 class="bp-card__title">Своё производство</h3>
-        <p class="bp-card__text">Выбор ячеек, плата, сборка и&nbsp;тесты свои. На&nbsp;одной плате шесть защит: от&nbsp;короткого замыкания до&nbsp;перепутанных клемм.</p>
-        <svg class="bp bp-card__art" viewBox="0 0 330 400" width="330" height="400" aria-hidden="true" focusable="false">
+      <div class="unit__art unit__art--bp">
+        <svg class="bp unit__bp" viewBox="0 0 330 400" width="330" height="400" aria-hidden="true" focusable="false">
 <defs><pattern id="bp-h-dev" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path class="bp-3" d="M0 0V6"/></pattern>
 <clipPath id="bp-c-dev"><rect x="96" y="34" width="168" height="336" rx="26"/></clipPath></defs>
 <path class="bp-axis" d="M180 6V396M56 202H300"/>
@@ -455,38 +264,66 @@
 <text class="bp-txt" x="60" y="194" transform="rotate(-90 60 194)">190</text>
 <path class="bp-3" d="M122 55v10M117 60h10M238 55v10M233 60h10"/>
 </svg>
-      </li>
-      <li class="bp-card">
-        <h3 class="bp-card__title">Гарантия 12&nbsp;месяцев</h3>
-        <p class="bp-card__text">Брак меняем без&nbsp;экспертизы, обратную отправку оплачиваем сами. Чек искать не&nbsp;нужно: заказ находим по&nbsp;телефону.</p>
-        <svg class="bp bp-card__art" viewBox="0 0 340 340" width="340" height="340" aria-hidden="true" focusable="false">
-<defs><pattern id="bp-h-seal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><path class="bp-3" d="M0 0V6"/></pattern></defs>
-<path class="bp-axis" d="M170 4V336M4 170H336"/>
-<path class="bp-3" d="M60 60L280 280M280 60L60 280"/>
-<path class="bp-2" d="M311 170A16.1 16.1 0 0 1 307.5 201.4A16.1 16.1 0 0 1 297 231.2A16.1 16.1 0 0 1 280.2 257.9A16.1 16.1 0 0 1 257.9 280.2A16.1 16.1 0 0 1 231.2 297A16.1 16.1 0 0 1 201.4 307.5A16.1 16.1 0 0 1 170 311A16.1 16.1 0 0 1 138.6 307.5A16.1 16.1 0 0 1 108.8 297A16.1 16.1 0 0 1 82.1 280.2A16.1 16.1 0 0 1 59.8 257.9A16.1 16.1 0 0 1 43 231.2A16.1 16.1 0 0 1 32.5 201.4A16.1 16.1 0 0 1 29 170A16.1 16.1 0 0 1 32.5 138.6A16.1 16.1 0 0 1 43 108.8A16.1 16.1 0 0 1 59.8 82.1A16.1 16.1 0 0 1 82.1 59.8A16.1 16.1 0 0 1 108.8 43A16.1 16.1 0 0 1 138.6 32.5A16.1 16.1 0 0 1 170 29A16.1 16.1 0 0 1 201.4 32.5A16.1 16.1 0 0 1 231.2 43A16.1 16.1 0 0 1 257.9 59.8A16.1 16.1 0 0 1 280.2 82.1A16.1 16.1 0 0 1 297 108.8A16.1 16.1 0 0 1 307.5 138.6A16.1 16.1 0 0 1 311 170Z"/>
-<circle cx="170" cy="170" r="132"/>
-<circle class="bp-2" cx="170" cy="170" r="126"/>
-<path class="bp-3" d="M285 170L296 170M288.5 180.4L295.5 181M287.2 190.7L294.1 191.9M284.9 200.8L291.7 202.6M281.8 210.7L288.4 213.1M277.9 220.3L284.2 223.2M269.6 227.5L279.1 233M267.5 238.3L273.2 242.3M261.2 246.5L266.5 251M254.1 254.1L259.1 259.1M246.5 261.2L251 266.5M238.3 267.5L242.3 273.2M227.5 269.6L233 279.1M220.3 277.9L223.2 284.2M210.7 281.8L213.1 288.4M200.8 284.9L202.6 291.7M190.7 287.2L191.9 294.1M180.4 288.5L181 295.5M170 285L170 296M159.6 288.5L159 295.5M149.3 287.2L148.1 294.1M139.2 284.9L137.4 291.7M129.3 281.8L126.9 288.4M119.7 277.9L116.8 284.2M112.5 269.6L107 279.1M101.7 267.5L97.7 273.2M93.5 261.2L89 266.5M85.9 254.1L80.9 259.1M78.8 246.5L73.5 251M72.5 238.3L66.8 242.3M70.4 227.5L60.9 233M62.1 220.3L55.8 223.2M58.2 210.7L51.6 213.1M55.1 200.8L48.3 202.6M52.8 190.7L45.9 191.9M51.5 180.4L44.5 181M55 170L44 170M51.5 159.6L44.5 159M52.8 149.3L45.9 148.1M55.1 139.2L48.3 137.4M58.2 129.3L51.6 126.9M62.1 119.7L55.8 116.8M70.4 112.5L60.9 107M72.5 101.7L66.8 97.7M78.8 93.5L73.5 89M85.9 85.9L80.9 80.9M93.5 78.8L89 73.5M101.7 72.5L97.7 66.8M112.5 70.4L107 60.9M119.7 62.1L116.8 55.8M129.3 58.2L126.9 51.6M139.2 55.1L137.4 48.3M149.3 52.8L148.1 45.9M159.6 51.5L159 44.5M170 55L170 44M180.4 51.5L181 44.5M190.7 52.8L191.9 45.9M200.8 55.1L202.6 48.3M210.7 58.2L213.1 51.6M220.3 62.1L223.2 55.8M227.5 70.4L233 60.9M238.3 72.5L242.3 66.8M246.5 78.8L251 73.5M254.1 85.9L259.1 80.9M261.2 93.5L266.5 89M267.5 101.7L273.2 97.7M269.6 112.5L279.1 107M277.9 119.7L284.2 116.8M281.8 129.3L288.4 126.9M284.9 139.2L291.7 137.4M287.2 149.3L294.1 148.1M288.5 159.6L295.5 159"/>
-<circle class="bp-2" cx="170" cy="170" r="112"/>
-<circle cx="170" cy="170" r="88"/>
-<circle class="bp-3 bp-dash" cx="170" cy="170" r="66"/>
-<path d="M97.9 178.4L114.4 161.8L147.5 194.9L215.9 126.4L232.4 143L147.5 227.9Z" fill="url(#bp-h-seal)"/>
-<circle class="bp-node" cx="97.9" cy="178.4" r="3.2"/><circle class="bp-node" cx="114.4" cy="161.8" r="3.2"/><circle class="bp-node" cx="147.5" cy="194.9" r="3.2"/><circle class="bp-node" cx="215.9" cy="126.4" r="3.2"/><circle class="bp-node" cx="232.4" cy="143" r="3.2"/><circle class="bp-node" cx="147.5" cy="227.9" r="3.2"/>
-<circle class="bp-node" cx="170" cy="38" r="3.2"/><circle class="bp-node" cx="38" cy="170" r="3.2"/><circle class="bp-node" cx="302" cy="170" r="3.2"/>
-<text class="bp-txt" x="178" y="32">12 мес.</text>
-</svg>
-      </li>
-      <li class="bp-card">
-        <h3 class="bp-card__title">Не&nbsp;только автомобиль</h3>
-        <p class="bp-card__text">Пусковые устройства JOIM подходят не&nbsp;только машине:</p>
-        <ul class="chips">
-          <li class="chip chip--outline">легковые</li>
-          <li class="chip chip--outline">грузовые</li>
-          <li class="chip chip--outline">мотоциклы</li>
-          <li class="chip chip--outline">лодки и&nbsp;катера</li>
-          <li class="chip chip--outline">снегоходы</li>
-        </ul>
-        <svg class="bp bp-card__art" viewBox="0 0 360 330" width="360" height="330" aria-hidden="true" focusable="false">
+      </div>
+    </section>
+    <section class="unit unit--dark" aria-labelledby="compressor-title">
+      <a class="unit__hit" href="/catalog/puskovye-ustroystva/s-kompressorom/" tabindex="-1" aria-hidden="true"></a>
+      <div class="unit__copy">
+        <p class="unit__eyebrow">Скоро в&nbsp;продаже</p>
+        <h2 class="unit__title" id="compressor-title"><span class="nowrap">ES-55</span> и&nbsp;<span class="nowrap">ES-99</span> с&nbsp;компрессором</h2>
+        <p class="unit__sub">Заводят мотор и&nbsp;подкачивают колёса. Сообщим, когда появятся в&nbsp;продаже.</p>
+        <div class="unit__cta">
+          <a class="btn btn--solid" href="/catalog/puskovye-ustroystva/s-kompressorom/">Смотреть модели</a>
+          <button class="btn btn--outline" type="button" data-notify="es99" aria-haspopup="dialog">Сообщить о&nbsp;поступлении</button>
+        </div>
+      </div>
+      <div class="unit__art">
+        <img class="unit__render" src="/assets/img/deck/es99-stage.jpg" alt="Пусковое устройство с&nbsp;компрессором JOIM Easy Start ES-99 и&nbsp;шланг подкачки" width="1258" height="941" loading="lazy" decoding="async" style="--cx: 64%; --h: 128%; --b: -10%; --fr: 12%">
+      </div>
+    </section>
+    <section class="unit unit--dark" aria-labelledby="compare-title">
+      <a class="unit__hit" href="/compare/es19-vs-es29/" tabindex="-1" aria-hidden="true"></a>
+      <div class="unit__copy">
+        <p class="unit__eyebrow">Сравнение</p>
+        <h2 class="unit__title" id="compare-title"><span class="nowrap">ES-19</span> или <span class="nowrap">ES-29</span>?</h2>
+        <p class="unit__sub">Ток, запуски, моторы и&nbsp;комплект: что взять под&nbsp;свою машину.</p>
+        <div class="unit__cta">
+          <a class="btn btn--solid" href="/compare/es19-vs-es29/">Сравнить</a>
+        </div>
+      </div>
+      <div class="unit__art unit__duo">
+        <img src="/assets/img/deck/es19.jpg" alt="Пусковое устройство JOIM Easy Start ES-19" width="572" height="911" loading="lazy" decoding="async">
+        <img src="/assets/img/deck/es29.jpg" alt="Пусковое устройство JOIM Easy Start ES-29" width="614" height="881" loading="lazy" decoding="async">
+      </div>
+    </section>
+    <section class="unit paper" aria-labelledby="es2-title">
+      <a class="unit__hit" href="/product/joim-easy-start-es2/" tabindex="-1" aria-hidden="true"></a>
+      <div class="unit__copy">
+        <p class="unit__eyebrow">Скоро в&nbsp;продаже</p>
+        <h2 class="unit__title" id="es2-title">Easy Start <span class="nowrap">ES-2</span></h2>
+        <p class="unit__sub">Базовая модель с&nbsp;дисплеем заряда: до&nbsp;3&nbsp;000&nbsp;А для&nbsp;бензина до&nbsp;7&nbsp;л.</p>
+        <div class="unit__cta">
+          <button class="btn btn--solid" type="button" data-notify="es2" aria-haspopup="dialog">Сообщить о&nbsp;поступлении</button>
+          <a class="btn btn--outline" href="/product/joim-easy-start-es2/">Подробнее<span class="visually-hidden"> о&nbsp;Easy Start ES-2</span></a>
+        </div>
+      </div>
+      <div class="unit__art">
+        <img class="unit__cut" src="/assets/img/deck/es2-kit.png.webp" alt="Комплект ES-2 в&nbsp;кейсе: устройство, клеммы и&nbsp;кабели" width="1036" height="863" loading="lazy" decoding="async" style="--h: 104%; --b: -4%">
+      </div>
+    </section>
+    <section class="unit paper" aria-labelledby="battery-title">
+      <a class="unit__hit" href="/blog/akkumulyator/" tabindex="-1" aria-hidden="true"></a>
+      <div class="unit__copy">
+        <p class="unit__eyebrow">Решения и&nbsp;советы</p>
+        <h2 class="unit__title" id="battery-title">Сел аккумулятор?</h2>
+        <p class="unit__sub">Как завести машину без&nbsp;второй машины и&nbsp;эвакуатора.</p>
+        <div class="unit__cta">
+          <a class="btn btn--solid" href="/blog/akkumulyator/">Читать</a>
+          <a class="btn btn--outline" href="/blog/">Все советы</a>
+        </div>
+      </div>
+      <div class="unit__art unit__art--bp">
+        <svg class="bp unit__bp" viewBox="0 0 360 330" width="360" height="330" aria-hidden="true" focusable="false">
 <defs><pattern id="bp-h-bat" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path class="bp-3" d="M0 0V6"/></pattern></defs>
 <path class="bp-axis" d="M185 0V340M20 198H350"/>
 <rect x="60" y="150" width="250" height="170" rx="10"/>
@@ -514,40 +351,32 @@
 <text class="bp-txt" x="148" y="100">+</text><text class="bp-txt" x="274" y="100">−</text>
 <text class="bp-txt" x="72" y="174">12 В</text>
 </svg>
-      </li>
-      <li class="bp-card">
-        <h3 class="bp-card__title">Поддержка производителя</h3>
-        <p class="bp-card__text">Отвечаем сами, без&nbsp;колл-центра подрядчика. Интерфейс, маркировка и&nbsp;инструкция на&nbsp;русском, поддержка в&nbsp;Telegram.</p>
-        <svg class="bp bp-card__art" viewBox="0 0 340 340" width="340" height="340" aria-hidden="true" focusable="false">
-<defs><pattern id="bp-h-gear" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path class="bp-3" d="M0 0V6"/></pattern></defs>
-<path class="bp-axis" d="M170 2V338M2 170H338"/>
-<circle class="bp-2" cx="170" cy="170" r="146"/>
-<path class="bp-3" d="M316 170L324 170M314.8 189.1L318.7 189.6M311 207.8L314.9 208.8M304.9 225.9L308.6 227.4M296.4 243L303.4 247M285.8 258.9L289 261.3M273.2 273.2L276.1 276.1M258.9 285.8L261.3 289M243 296.4L247 303.4M225.9 304.9L227.4 308.6M207.8 311L208.8 314.9M189.1 314.8L189.6 318.7M170 316L170 324M150.9 314.8L150.4 318.7M132.2 311L131.2 314.9M114.1 304.9L112.6 308.6M97 296.4L93 303.4M81.1 285.8L78.7 289M66.8 273.2L63.9 276.1M54.2 258.9L51 261.3M43.6 243L36.6 247M35.1 225.9L31.4 227.4M29 207.8L25.1 208.8M25.2 189.1L21.3 189.6M24 170L16 170M25.2 150.9L21.3 150.4M29 132.2L25.1 131.2M35.1 114.1L31.4 112.6M43.6 97L36.6 93M54.2 81.1L51 78.7M66.8 66.8L63.9 63.9M81.1 54.2L78.7 51M97 43.6L93 36.6M114.1 35.1L112.6 31.4M132.2 29L131.2 25.1M150.9 25.2L150.4 21.3M170 24L170 16M189.1 25.2L189.6 21.3M207.8 29L208.8 25.1M225.9 35.1L227.4 31.4M243 43.6L247 36.6M258.9 54.2L261.3 51M273.2 66.8L276.1 63.9M285.8 81.1L289 78.7M296.4 97L303.4 93M304.9 114.1L308.6 112.6M311 132.2L314.9 131.2M314.8 150.9L318.7 150.4"/>
-<circle class="bp-3 bp-dash" cx="170" cy="170" r="114"/>
-<path d="M271.1 156.2L295.6 160.1A126 126 0 0 1 295.6 179.9L271.1 183.8A102 102 0 0 1 264.4 208.5L264.4 208.5L283.7 224.2A126 126 0 0 1 273.8 241.4L250.6 232.5A102 102 0 0 1 232.5 250.6L232.5 250.6L241.4 273.8A126 126 0 0 1 224.2 283.7L208.5 264.4A102 102 0 0 1 183.8 271.1L183.8 271.1L179.9 295.6A126 126 0 0 1 160.1 295.6L156.2 271.1A102 102 0 0 1 131.5 264.4L131.5 264.4L115.8 283.7A126 126 0 0 1 98.6 273.8L107.5 250.6A102 102 0 0 1 89.4 232.5L89.4 232.5L66.2 241.4A126 126 0 0 1 56.3 224.2L75.6 208.5A102 102 0 0 1 68.9 183.8L68.9 183.8L44.4 179.9A126 126 0 0 1 44.4 160.1L68.9 156.2A102 102 0 0 1 75.6 131.5L75.6 131.5L56.3 115.8A126 126 0 0 1 66.2 98.6L89.4 107.5A102 102 0 0 1 107.5 89.4L107.5 89.4L98.6 66.2A126 126 0 0 1 115.8 56.3L131.5 75.6A102 102 0 0 1 156.2 68.9L156.2 68.9L160.1 44.4A126 126 0 0 1 179.9 44.4L183.8 68.9A102 102 0 0 1 208.5 75.6L208.5 75.6L224.2 56.3A126 126 0 0 1 241.4 66.2L232.5 89.4A102 102 0 0 1 250.6 107.5L250.6 107.5L273.8 98.6A126 126 0 0 1 283.7 115.8L264.4 131.5A102 102 0 0 1 271.1 156.2Z"/>
-<circle class="bp-2" cx="170" cy="170" r="90"/>
-<path d="M246.4 185.5A78 78 0 0 1 221.6 228.5L199.9 196.6A40 40 0 0 0 208 182.6ZM194.8 244A78 78 0 0 1 145.2 244L161.9 209.2A40 40 0 0 0 178.1 209.2ZM118.4 228.5A78 78 0 0 1 93.6 185.5L132 182.6A40 40 0 0 0 140.1 196.6ZM93.6 154.5A78 78 0 0 1 118.4 111.5L140.1 143.4A40 40 0 0 0 132 157.4ZM145.2 96A78 78 0 0 1 194.8 96L178.1 130.8A40 40 0 0 0 161.9 130.8ZM221.6 111.5A78 78 0 0 1 246.4 154.5L208 157.4A40 40 0 0 0 199.9 143.4Z" fill="url(#bp-h-gear)"/>
-<circle cx="170" cy="170" r="26"/>
-<circle class="bp-2" cx="170" cy="170" r="14"/>
-<path class="bp-2" d="M166 156v-6h8v6"/>
-<circle class="bp-node" cx="230" cy="170" r="3"/><circle class="bp-node" cx="200" cy="222" r="3"/><circle class="bp-node" cx="140" cy="222" r="3"/><circle class="bp-node" cx="110" cy="170" r="3"/><circle class="bp-node" cx="140" cy="118" r="3"/><circle class="bp-node" cx="200" cy="118" r="3"/>
-<circle class="bp-node" cx="170" cy="170" r="3"/>
-</svg>
-      </li>
-    </ul>
-  </div>
-</section>
-<!-- 6. Отзывы: заголовок-цитата, лента светлых карточек (отзывы дословно), ряд кадров «JOIM в деле» -->
-<section class="section--alt home-reviews" aria-labelledby="reviews-title" data-slider>
-  <div class="container">
-    <div class="home-reviews__head">
-      <div>
-        <h2 class="section-title home-reviews__quote" id="reviews-title">«Это просто выручалка!!!»</h2>
-        <p class="home-reviews__author">Константин о&nbsp;пусковом устройстве ES-19</p>
       </div>
+    </section>
+    <section class="unit unit--dark" aria-labelledby="pvc78-title">
+      <a class="unit__hit" href="/catalog/avtopylesosy/" tabindex="-1" aria-hidden="true"></a>
+      <div class="unit__copy">
+        <p class="unit__eyebrow">Скоро в&nbsp;продаже</p>
+        <h2 class="unit__title" id="pvc78-title"><span class="nowrap">PVC-7</span> и&nbsp;<span class="nowrap">PVC-8</span></h2>
+        <p class="unit__sub">Компактные автопылесосы с&nbsp;кейсом и&nbsp;полным набором насадок.</p>
+        <div class="unit__cta">
+          <a class="btn btn--solid" href="/catalog/avtopylesosy/">Все автопылесосы</a>
+          <button class="btn btn--outline" type="button" data-notify="pvc7" aria-haspopup="dialog">Сообщить о&nbsp;поступлении</button>
+        </div>
+      </div>
+      <div class="unit__art">
+        <img class="unit__render" src="/assets/img/deck/pvc7-stage.jpg" alt="Автомобильный пылесос JOIM PVC-7 и&nbsp;кейс с&nbsp;насадками" width="1672" height="941" loading="lazy" decoding="async" style="--cx: 50%; --h: 118%; --b: -8%; --fl: 6%; --fr: 6%">
+      </div>
+    </section>
+  </div>
+  <!-- 5. Отзывы и «JOIM в деле»: тёмная плитка, светлые карточки отзывов (дословно), кадры из обзоров -->
+  <section class="unit unit--dark unit--wide home-reviews" aria-labelledby="reviews-title" data-slider>
+    <div class="home-reviews__head">
+      <p class="unit__eyebrow">Отзывы владельцев</p>
+      <h2 class="unit__title home-reviews__quote" id="reviews-title">«Это просто выручалка!!!»</h2>
+      <p class="home-reviews__author">Константин о&nbsp;пусковом устройстве <span class="nowrap">ES-19</span></p>
     </div>
     <div class="home-reviews__bar">
-      <p class="home-reviews__sub">Отзывы тех, кто уже возит JOIM в&nbsp;машине.</p>
       <p class="home-reviews__rating"><span class="stars" role="img" aria-label="Оценка 5 из 5"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></span><span><b>5,0</b> по&nbsp;25&nbsp;отзывам</span></p>
       <div class="home-reviews__nav">
         <a class="btn btn--outline btn--sm" href="/reviews/">Все отзывы</a>
@@ -555,7 +384,6 @@
         <button class="round-btn" type="button" data-slider-next aria-label="Следующие отзывы"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></button>
       </div>
     </div>
-  </div>
   <div class="home-reviews__rail">
     <ul class="slider__track home-reviews__track" data-slider-track tabindex="0" aria-label="Отзывы покупателей">
       <li>
@@ -632,34 +460,30 @@
       </li>
     </ul>
   </div>
-  <div class="container home-action">
-    <div class="home-action__head">
-      <h3 class="home-action__title">JOIM в&nbsp;деле</h3>
-      <p class="home-action__text">Кадры из&nbsp;обзоров блогеров: внедорожник, трактор, мотоцикл и&nbsp;мотор V12.</p>
+    <div class="home-action">
+      <div class="home-action__head">
+        <h3 class="home-action__title">JOIM в&nbsp;деле</h3>
+        <p class="home-action__text">Кадры из&nbsp;обзоров блогеров: внедорожник, трактор, мотоцикл и&nbsp;мотор V12.</p>
+      </div>
+      <ul class="home-action__list">
+        <li><figure class="home-shot home-shot--review"><span class="home-shot__media"><img src="/assets/img/deck/blogger-neverstop.jpg" alt="Пусковое устройство JOIM в&nbsp;руке на&nbsp;фоне спортивного автомобиля" width="1280" height="960" loading="lazy" decoding="async"></span><figcaption>Обзор Andrey Never Stop</figcaption></figure></li>
+        <li><figure class="home-shot"><span class="home-shot__media"><img src="/assets/img/deck/action-2-vnedorozhnik.jpg" alt="Пусковое устройство JOIM под&nbsp;капотом внедорожника" width="518" height="1016" loading="lazy" decoding="async"></span><figcaption>Внедорожник</figcaption></figure></li>
+        <li><figure class="home-shot"><span class="home-shot__media"><img src="/assets/img/deck/action-3-traktor.jpg" alt="Пусковое устройство JOIM подключено к&nbsp;аккумулятору трактора" width="519" height="925" loading="lazy" decoding="async"></span><figcaption>Подключение к&nbsp;трактору</figcaption></figure></li>
+        <li><figure class="home-shot"><span class="home-shot__media"><img src="/assets/img/deck/action-4-podkachka.jpg" alt="Подкачка колеса устройством JOIM с&nbsp;компрессором" width="506" height="922" loading="lazy" decoding="async"></span><figcaption>Подкачка колеса</figcaption></figure></li>
+        <li><figure class="home-shot"><span class="home-shot__media"><img src="/assets/img/deck/action-5-motocikl.jpg" alt="Пусковое устройство JOIM подключают к&nbsp;мотоциклу" width="519" height="915" loading="lazy" decoding="async"></span><figcaption>Подключение к&nbsp;мотоциклу</figcaption></figure></li>
+        <li><figure class="home-shot home-shot--hood"><span class="home-shot__media"><img src="/assets/img/deck/action-6-pod-kapotom.jpg" alt="Пусковое устройство JOIM под&nbsp;капотом на&nbsp;моторе V12" width="464" height="848" loading="lazy" decoding="async"></span><figcaption>Под капотом</figcaption></figure></li>
+      </ul>
     </div>
-    <ul class="home-action__list">
-      <li><figure class="home-shot home-shot--review"><span class="home-shot__media"><img src="/assets/img/deck/blogger-neverstop.jpg" alt="Пусковое устройство JOIM в&nbsp;руке на&nbsp;фоне спортивного автомобиля" width="1280" height="960" loading="lazy" decoding="async"></span><figcaption>Обзор Andrey Never Stop</figcaption></figure></li>
-      <li><figure class="home-shot"><span class="home-shot__media"><img src="/assets/img/deck/action-2-vnedorozhnik.jpg" alt="Пусковое устройство JOIM под&nbsp;капотом внедорожника" width="518" height="1016" loading="lazy" decoding="async"></span><figcaption>Внедорожник</figcaption></figure></li>
-      <li><figure class="home-shot"><span class="home-shot__media"><img src="/assets/img/deck/action-3-traktor.jpg" alt="Пусковое устройство JOIM подключено к&nbsp;аккумулятору трактора" width="519" height="925" loading="lazy" decoding="async"></span><figcaption>Подключение к&nbsp;трактору</figcaption></figure></li>
-      <li><figure class="home-shot"><span class="home-shot__media"><img src="/assets/img/deck/action-4-podkachka.jpg" alt="Подкачка колеса устройством JOIM с&nbsp;компрессором" width="506" height="922" loading="lazy" decoding="async"></span><figcaption>Подкачка колеса</figcaption></figure></li>
-      <li><figure class="home-shot"><span class="home-shot__media"><img src="/assets/img/deck/action-5-motocikl.jpg" alt="Пусковое устройство JOIM подключают к&nbsp;мотоциклу" width="519" height="915" loading="lazy" decoding="async"></span><figcaption>Подключение к&nbsp;мотоциклу</figcaption></figure></li>
-      <li><figure class="home-shot home-shot--hood"><span class="home-shot__media"><img src="/assets/img/deck/action-6-pod-kapotom.jpg" alt="Пусковое устройство JOIM под&nbsp;капотом на&nbsp;моторе V12" width="464" height="848" loading="lazy" decoding="async"></span><figcaption>Под капотом</figcaption></figure></li>
-    </ul>
-  </div>
-</section>
-<!-- 7. Оплата, доставка и гарантия: три карточки с чертежами -->
-<section class="section home-service" aria-labelledby="service-title">
-  <div class="container">
-    <div class="section-head">
-      <h2 class="section-title" id="service-title">Оплата, доставка и&nbsp;гарантия</h2>
-    </div>
-    <ul class="home-service__grid">
-      <li class="bp-card bp-card--tall">
-        <h3 class="bp-card__title">Оплата</h3>
-        <p class="bp-card__text">Картой на&nbsp;сайте, наличными или картой при&nbsp;получении в&nbsp;Москве, по&nbsp;счёту для&nbsp;юрлиц.</p>
-        <p class="bp-card__text">Рассрочка на&nbsp;6&nbsp;месяцев без&nbsp;переплаты при&nbsp;заказе от&nbsp;20&nbsp;000&nbsp;₽.</p>
-        <a class="btn btn--sm bp-card__more" href="/delivery/">Подробнее<span class="visually-hidden"> об&nbsp;оплате</span><svg class="icon icon--move" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
-        <svg class="bp bp-card__art" viewBox="0 0 350 400" width="350" height="400" aria-hidden="true" focusable="false">
+  </section>
+  <!-- 6. Оплата, доставка и гарантия: три плитки с чертежами, средняя тёмная (шахматка) -->
+  <section class="units__grid units__grid--3" aria-labelledby="service-title">
+    <h2 class="visually-hidden" id="service-title">Оплата, доставка и&nbsp;гарантия</h2>
+    <div class="bp-card unit-bp">
+      <h3 class="bp-card__title">Оплата</h3>
+      <p class="bp-card__text">Картой на&nbsp;сайте, наличными или картой при&nbsp;получении в&nbsp;Москве, по&nbsp;счёту для&nbsp;юрлиц.</p>
+      <p class="bp-card__text">Рассрочка на&nbsp;6&nbsp;месяцев без&nbsp;переплаты при&nbsp;заказе от&nbsp;20&nbsp;000&nbsp;₽.</p>
+      <a class="btn btn--sm bp-card__more" href="/delivery/">Подробнее<span class="visually-hidden"> об&nbsp;оплате</span><svg class="icon icon--move" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
+      <svg class="bp bp-card__art" viewBox="0 0 350 400" width="350" height="400" aria-hidden="true" focusable="false">
 <defs><pattern id="bp-h-card" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(90)"><path class="bp-3" d="M0 0V5"/></pattern>
 <clipPath id="bp-c-card"><rect x="70" y="26" width="236" height="380" rx="18"/></clipPath></defs>
 <path class="bp-axis" d="M188 0V400M30 108H340"/>
@@ -679,17 +503,17 @@
 <text class="bp-txt" x="194" y="10">53,98</text>
 <circle class="bp-node" cx="100" cy="108" r="3"/><circle class="bp-node" cx="164" cy="108" r="3"/>
 </svg>
-      </li>
-      <li class="bp-card bp-card--tall bp-card--map">
-        <h3 class="bp-card__title">Доставка по&nbsp;всей России</h3>
-        <ul class="bp-card__list">
-          <li><span>СДЭК по&nbsp;России, 2–7&nbsp;дней</span><b>от&nbsp;390&nbsp;₽</b></li>
-          <li><span>Курьер по&nbsp;Москве в&nbsp;день заказа</span><b>490&nbsp;₽</b></li>
-          <li><span>Самовывоз в&nbsp;Москве</span><b>бесплатно</b></li>
-        </ul>
-        <p class="bp-card__text bp-card__text--note">От&nbsp;15&nbsp;000&nbsp;₽ курьер и&nbsp;СДЭК бесплатно.</p>
-        <a class="btn btn--sm bp-card__more" href="/delivery/">Подробнее<span class="visually-hidden"> о&nbsp;доставке</span><svg class="icon icon--move" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
-        <svg class="bp bp-card__art" viewBox="-46 0 566 262" width="566" height="262" aria-hidden="true" focusable="false">
+    </div>
+    <div class="bp-card bp-card--dark bp-card--map unit-bp">
+      <h3 class="bp-card__title">Доставка по&nbsp;всей России</h3>
+      <ul class="bp-card__list">
+        <li><span>СДЭК по&nbsp;России, 2–7&nbsp;дней</span><b>от&nbsp;390&nbsp;₽</b></li>
+        <li><span>Курьер по&nbsp;Москве в&nbsp;день заказа</span><b>490&nbsp;₽</b></li>
+        <li><span>Самовывоз в&nbsp;Москве</span><b>бесплатно</b></li>
+      </ul>
+      <p class="bp-card__text bp-card__text--note">От&nbsp;15&nbsp;000&nbsp;₽ курьер и&nbsp;СДЭК бесплатно.</p>
+      <a class="btn btn--sm bp-card__more" href="/delivery/">Подробнее<span class="visually-hidden"> о&nbsp;доставке</span><svg class="icon icon--move" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
+      <svg class="bp bp-card__art" viewBox="-46 0 566 262" width="566" height="262" aria-hidden="true" focusable="false">
 <path class="bp-dots" d="M465.5 17.5h0M269.5 24.5h0M262.5 31.5h0M269.5 31.5h0M276.5 31.5h0M465.5 31.5h0M472.5 31.5h0M479.5 31.5h0M486.5 31.5h0M493.5 31.5h0M500.5 31.5h0M171.5 38.5h0M178.5 38.5h0M185.5 38.5h0M192.5 38.5h0M367.5 38.5h0M374.5 38.5h0M451.5 38.5h0M458.5 38.5h0M465.5 38.5h0M472.5 38.5h0M479.5 38.5h0M486.5 38.5h0M493.5 38.5h0M500.5 38.5h0M87.5 45.5h0M94.5 45.5h0M164.5 45.5h0M171.5 45.5h0M276.5 45.5h0M283.5 45.5h0M290.5 45.5h0M444.5 45.5h0M451.5 45.5h0M458.5 45.5h0M465.5 45.5h0M472.5 45.5h0M479.5 45.5h0M493.5 45.5h0M87.5 52.5h0M94.5 52.5h0M101.5 52.5h0M157.5 52.5h0M248.5 52.5h0M255.5 52.5h0M262.5 52.5h0M269.5 52.5h0M276.5 52.5h0M283.5 52.5h0M290.5 52.5h0M297.5 52.5h0M409.5 52.5h0M416.5 52.5h0M423.5 52.5h0M430.5 52.5h0M437.5 52.5h0M444.5 52.5h0M451.5 52.5h0M458.5 52.5h0M465.5 52.5h0M472.5 52.5h0M479.5 52.5h0M87.5 59.5h0M94.5 59.5h0M101.5 59.5h0M108.5 59.5h0M150.5 59.5h0M157.5 59.5h0M241.5 59.5h0M248.5 59.5h0M255.5 59.5h0M262.5 59.5h0M269.5 59.5h0M276.5 59.5h0M283.5 59.5h0M290.5 59.5h0M297.5 59.5h0M332.5 59.5h0M374.5 59.5h0M381.5 59.5h0M388.5 59.5h0M395.5 59.5h0M402.5 59.5h0M409.5 59.5h0M416.5 59.5h0M423.5 59.5h0M430.5 59.5h0M437.5 59.5h0M444.5 59.5h0M451.5 59.5h0M458.5 59.5h0M465.5 59.5h0M472.5 59.5h0M479.5 59.5h0M486.5 59.5h0M80.5 66.5h0M87.5 66.5h0M101.5 66.5h0M108.5 66.5h0M122.5 66.5h0M192.5 66.5h0M199.5 66.5h0M227.5 66.5h0M234.5 66.5h0M241.5 66.5h0M248.5 66.5h0M255.5 66.5h0M262.5 66.5h0M269.5 66.5h0M276.5 66.5h0M283.5 66.5h0M290.5 66.5h0M297.5 66.5h0M304.5 66.5h0M311.5 66.5h0M318.5 66.5h0M325.5 66.5h0M332.5 66.5h0M339.5 66.5h0M360.5 66.5h0M367.5 66.5h0M374.5 66.5h0M381.5 66.5h0M388.5 66.5h0M395.5 66.5h0M402.5 66.5h0M409.5 66.5h0M416.5 66.5h0M423.5 66.5h0M430.5 66.5h0M437.5 66.5h0M444.5 66.5h0M451.5 66.5h0M458.5 66.5h0M465.5 66.5h0M472.5 66.5h0M479.5 66.5h0M486.5 66.5h0M80.5 73.5h0M87.5 73.5h0M122.5 73.5h0M143.5 73.5h0M185.5 73.5h0M192.5 73.5h0M199.5 73.5h0M206.5 73.5h0M213.5 73.5h0M220.5 73.5h0M227.5 73.5h0M234.5 73.5h0M241.5 73.5h0M248.5 73.5h0M255.5 73.5h0M262.5 73.5h0M269.5 73.5h0M276.5 73.5h0M283.5 73.5h0M290.5 73.5h0M297.5 73.5h0M304.5 73.5h0M311.5 73.5h0M318.5 73.5h0M325.5 73.5h0M332.5 73.5h0M339.5 73.5h0M346.5 73.5h0M353.5 73.5h0M360.5 73.5h0M367.5 73.5h0M374.5 73.5h0M381.5 73.5h0M388.5 73.5h0M395.5 73.5h0M402.5 73.5h0M409.5 73.5h0M416.5 73.5h0M423.5 73.5h0M430.5 73.5h0M437.5 73.5h0M444.5 73.5h0M451.5 73.5h0M458.5 73.5h0M465.5 73.5h0M472.5 73.5h0M479.5 73.5h0M486.5 73.5h0M73.5 80.5h0M80.5 80.5h0M87.5 80.5h0M101.5 80.5h0M108.5 80.5h0M115.5 80.5h0M122.5 80.5h0M129.5 80.5h0M136.5 80.5h0M143.5 80.5h0M150.5 80.5h0M157.5 80.5h0M164.5 80.5h0M171.5 80.5h0M185.5 80.5h0M192.5 80.5h0M206.5 80.5h0M213.5 80.5h0M220.5 80.5h0M227.5 80.5h0M234.5 80.5h0M241.5 80.5h0M248.5 80.5h0M255.5 80.5h0M262.5 80.5h0M269.5 80.5h0M276.5 80.5h0M283.5 80.5h0M290.5 80.5h0M297.5 80.5h0M304.5 80.5h0M311.5 80.5h0M318.5 80.5h0M325.5 80.5h0M332.5 80.5h0M339.5 80.5h0M346.5 80.5h0M353.5 80.5h0M360.5 80.5h0M367.5 80.5h0M374.5 80.5h0M381.5 80.5h0M388.5 80.5h0M395.5 80.5h0M402.5 80.5h0M409.5 80.5h0M416.5 80.5h0M423.5 80.5h0M430.5 80.5h0M437.5 80.5h0M444.5 80.5h0M451.5 80.5h0M458.5 80.5h0M465.5 80.5h0M472.5 80.5h0M479.5 80.5h0M66.5 87.5h0M73.5 87.5h0M80.5 87.5h0M87.5 87.5h0M94.5 87.5h0M101.5 87.5h0M108.5 87.5h0M115.5 87.5h0M122.5 87.5h0M129.5 87.5h0M136.5 87.5h0M143.5 87.5h0M150.5 87.5h0M157.5 87.5h0M164.5 87.5h0M171.5 87.5h0M178.5 87.5h0M192.5 87.5h0M206.5 87.5h0M213.5 87.5h0M220.5 87.5h0M227.5 87.5h0M234.5 87.5h0M241.5 87.5h0M248.5 87.5h0M255.5 87.5h0M262.5 87.5h0M269.5 87.5h0M276.5 87.5h0M283.5 87.5h0M290.5 87.5h0M297.5 87.5h0M304.5 87.5h0M311.5 87.5h0M318.5 87.5h0M325.5 87.5h0M332.5 87.5h0M339.5 87.5h0M346.5 87.5h0M353.5 87.5h0M360.5 87.5h0M367.5 87.5h0M374.5 87.5h0M381.5 87.5h0M388.5 87.5h0M395.5 87.5h0M402.5 87.5h0M409.5 87.5h0M416.5 87.5h0M423.5 87.5h0M430.5 87.5h0M437.5 87.5h0M444.5 87.5h0M451.5 87.5h0M458.5 87.5h0M465.5 87.5h0M472.5 87.5h0M479.5 87.5h0M52.5 94.5h0M59.5 94.5h0M66.5 94.5h0M73.5 94.5h0M80.5 94.5h0M87.5 94.5h0M94.5 94.5h0M101.5 94.5h0M108.5 94.5h0M115.5 94.5h0M122.5 94.5h0M129.5 94.5h0M136.5 94.5h0M143.5 94.5h0M150.5 94.5h0M157.5 94.5h0M164.5 94.5h0M171.5 94.5h0M178.5 94.5h0M185.5 94.5h0M192.5 94.5h0M199.5 94.5h0M206.5 94.5h0M213.5 94.5h0M220.5 94.5h0M227.5 94.5h0M234.5 94.5h0M241.5 94.5h0M248.5 94.5h0M255.5 94.5h0M262.5 94.5h0M269.5 94.5h0M276.5 94.5h0M283.5 94.5h0M290.5 94.5h0M297.5 94.5h0M304.5 94.5h0M311.5 94.5h0M318.5 94.5h0M325.5 94.5h0M332.5 94.5h0M339.5 94.5h0M346.5 94.5h0M353.5 94.5h0M360.5 94.5h0M367.5 94.5h0M374.5 94.5h0M381.5 94.5h0M388.5 94.5h0M395.5 94.5h0M402.5 94.5h0M409.5 94.5h0M416.5 94.5h0M423.5 94.5h0M430.5 94.5h0M437.5 94.5h0M444.5 94.5h0M458.5 94.5h0M465.5 94.5h0M472.5 94.5h0M17.5 101.5h0M52.5 101.5h0M59.5 101.5h0M66.5 101.5h0M73.5 101.5h0M80.5 101.5h0M87.5 101.5h0M94.5 101.5h0M101.5 101.5h0M108.5 101.5h0M115.5 101.5h0M122.5 101.5h0M129.5 101.5h0M136.5 101.5h0M143.5 101.5h0M150.5 101.5h0M157.5 101.5h0M164.5 101.5h0M171.5 101.5h0M178.5 101.5h0M185.5 101.5h0M192.5 101.5h0M199.5 101.5h0M206.5 101.5h0M213.5 101.5h0M220.5 101.5h0M227.5 101.5h0M234.5 101.5h0M241.5 101.5h0M248.5 101.5h0M255.5 101.5h0M262.5 101.5h0M269.5 101.5h0M276.5 101.5h0M283.5 101.5h0M290.5 101.5h0M297.5 101.5h0M304.5 101.5h0M311.5 101.5h0M318.5 101.5h0M325.5 101.5h0M332.5 101.5h0M339.5 101.5h0M346.5 101.5h0M353.5 101.5h0M360.5 101.5h0M367.5 101.5h0M374.5 101.5h0M381.5 101.5h0M388.5 101.5h0M395.5 101.5h0M402.5 101.5h0M409.5 101.5h0M416.5 101.5h0M423.5 101.5h0M430.5 101.5h0M437.5 101.5h0M458.5 101.5h0M45.5 108.5h0M52.5 108.5h0M59.5 108.5h0M66.5 108.5h0M73.5 108.5h0M80.5 108.5h0M87.5 108.5h0M94.5 108.5h0M101.5 108.5h0M108.5 108.5h0M115.5 108.5h0M122.5 108.5h0M129.5 108.5h0M136.5 108.5h0M143.5 108.5h0M150.5 108.5h0M157.5 108.5h0M164.5 108.5h0M171.5 108.5h0M178.5 108.5h0M185.5 108.5h0M192.5 108.5h0M199.5 108.5h0M206.5 108.5h0M213.5 108.5h0M220.5 108.5h0M227.5 108.5h0M234.5 108.5h0M241.5 108.5h0M248.5 108.5h0M255.5 108.5h0M262.5 108.5h0M269.5 108.5h0M276.5 108.5h0M283.5 108.5h0M290.5 108.5h0M297.5 108.5h0M304.5 108.5h0M311.5 108.5h0M318.5 108.5h0M325.5 108.5h0M332.5 108.5h0M339.5 108.5h0M346.5 108.5h0M353.5 108.5h0M360.5 108.5h0M367.5 108.5h0M374.5 108.5h0M381.5 108.5h0M388.5 108.5h0M395.5 108.5h0M402.5 108.5h0M409.5 108.5h0M416.5 108.5h0M423.5 108.5h0M430.5 108.5h0M437.5 108.5h0M458.5 108.5h0M52.5 115.5h0M59.5 115.5h0M66.5 115.5h0M73.5 115.5h0M80.5 115.5h0M87.5 115.5h0M94.5 115.5h0M101.5 115.5h0M108.5 115.5h0M115.5 115.5h0M122.5 115.5h0M129.5 115.5h0M136.5 115.5h0M143.5 115.5h0M150.5 115.5h0M157.5 115.5h0M164.5 115.5h0M171.5 115.5h0M178.5 115.5h0M185.5 115.5h0M192.5 115.5h0M199.5 115.5h0M206.5 115.5h0M213.5 115.5h0M220.5 115.5h0M227.5 115.5h0M234.5 115.5h0M241.5 115.5h0M248.5 115.5h0M255.5 115.5h0M262.5 115.5h0M269.5 115.5h0M276.5 115.5h0M283.5 115.5h0M290.5 115.5h0M297.5 115.5h0M304.5 115.5h0M311.5 115.5h0M318.5 115.5h0M325.5 115.5h0M332.5 115.5h0M339.5 115.5h0M346.5 115.5h0M353.5 115.5h0M360.5 115.5h0M367.5 115.5h0M374.5 115.5h0M381.5 115.5h0M388.5 115.5h0M395.5 115.5h0M402.5 115.5h0M409.5 115.5h0M416.5 115.5h0M423.5 115.5h0M430.5 115.5h0M437.5 115.5h0M458.5 115.5h0M52.5 122.5h0M59.5 122.5h0M66.5 122.5h0M73.5 122.5h0M80.5 122.5h0M87.5 122.5h0M94.5 122.5h0M101.5 122.5h0M108.5 122.5h0M115.5 122.5h0M122.5 122.5h0M129.5 122.5h0M136.5 122.5h0M143.5 122.5h0M150.5 122.5h0M157.5 122.5h0M164.5 122.5h0M171.5 122.5h0M178.5 122.5h0M185.5 122.5h0M192.5 122.5h0M199.5 122.5h0M206.5 122.5h0M213.5 122.5h0M220.5 122.5h0M227.5 122.5h0M234.5 122.5h0M241.5 122.5h0M248.5 122.5h0M255.5 122.5h0M262.5 122.5h0M269.5 122.5h0M276.5 122.5h0M283.5 122.5h0M290.5 122.5h0M297.5 122.5h0M304.5 122.5h0M311.5 122.5h0M318.5 122.5h0M325.5 122.5h0M332.5 122.5h0M339.5 122.5h0M346.5 122.5h0M353.5 122.5h0M360.5 122.5h0M367.5 122.5h0M374.5 122.5h0M381.5 122.5h0M388.5 122.5h0M395.5 122.5h0M402.5 122.5h0M409.5 122.5h0M416.5 122.5h0M423.5 122.5h0M430.5 122.5h0M451.5 122.5h0M458.5 122.5h0M465.5 122.5h0M52.5 129.5h0M59.5 129.5h0M66.5 129.5h0M73.5 129.5h0M80.5 129.5h0M87.5 129.5h0M94.5 129.5h0M101.5 129.5h0M108.5 129.5h0M115.5 129.5h0M122.5 129.5h0M129.5 129.5h0M136.5 129.5h0M143.5 129.5h0M150.5 129.5h0M157.5 129.5h0M164.5 129.5h0M171.5 129.5h0M178.5 129.5h0M185.5 129.5h0M192.5 129.5h0M199.5 129.5h0M206.5 129.5h0M213.5 129.5h0M220.5 129.5h0M227.5 129.5h0M234.5 129.5h0M241.5 129.5h0M248.5 129.5h0M255.5 129.5h0M262.5 129.5h0M269.5 129.5h0M276.5 129.5h0M283.5 129.5h0M290.5 129.5h0M297.5 129.5h0M304.5 129.5h0M311.5 129.5h0M318.5 129.5h0M325.5 129.5h0M332.5 129.5h0M339.5 129.5h0M346.5 129.5h0M353.5 129.5h0M360.5 129.5h0M367.5 129.5h0M374.5 129.5h0M381.5 129.5h0M388.5 129.5h0M395.5 129.5h0M402.5 129.5h0M409.5 129.5h0M451.5 129.5h0M458.5 129.5h0M465.5 129.5h0M45.5 136.5h0M52.5 136.5h0M59.5 136.5h0M66.5 136.5h0M73.5 136.5h0M80.5 136.5h0M87.5 136.5h0M94.5 136.5h0M101.5 136.5h0M108.5 136.5h0M115.5 136.5h0M122.5 136.5h0M129.5 136.5h0M136.5 136.5h0M143.5 136.5h0M150.5 136.5h0M157.5 136.5h0M164.5 136.5h0M171.5 136.5h0M178.5 136.5h0M185.5 136.5h0M192.5 136.5h0M199.5 136.5h0M206.5 136.5h0M213.5 136.5h0M220.5 136.5h0M227.5 136.5h0M234.5 136.5h0M241.5 136.5h0M248.5 136.5h0M255.5 136.5h0M262.5 136.5h0M269.5 136.5h0M276.5 136.5h0M283.5 136.5h0M290.5 136.5h0M297.5 136.5h0M304.5 136.5h0M311.5 136.5h0M318.5 136.5h0M325.5 136.5h0M332.5 136.5h0M339.5 136.5h0M346.5 136.5h0M353.5 136.5h0M360.5 136.5h0M367.5 136.5h0M374.5 136.5h0M381.5 136.5h0M388.5 136.5h0M395.5 136.5h0M451.5 136.5h0M458.5 136.5h0M465.5 136.5h0M52.5 143.5h0M59.5 143.5h0M66.5 143.5h0M73.5 143.5h0M80.5 143.5h0M87.5 143.5h0M94.5 143.5h0M101.5 143.5h0M108.5 143.5h0M115.5 143.5h0M122.5 143.5h0M129.5 143.5h0M136.5 143.5h0M143.5 143.5h0M150.5 143.5h0M157.5 143.5h0M164.5 143.5h0M171.5 143.5h0M178.5 143.5h0M185.5 143.5h0M192.5 143.5h0M199.5 143.5h0M206.5 143.5h0M213.5 143.5h0M220.5 143.5h0M227.5 143.5h0M234.5 143.5h0M241.5 143.5h0M248.5 143.5h0M255.5 143.5h0M262.5 143.5h0M269.5 143.5h0M276.5 143.5h0M283.5 143.5h0M290.5 143.5h0M297.5 143.5h0M304.5 143.5h0M311.5 143.5h0M318.5 143.5h0M325.5 143.5h0M332.5 143.5h0M339.5 143.5h0M346.5 143.5h0M353.5 143.5h0M360.5 143.5h0M367.5 143.5h0M374.5 143.5h0M381.5 143.5h0M388.5 143.5h0M395.5 143.5h0M458.5 143.5h0M465.5 143.5h0M52.5 150.5h0M59.5 150.5h0M66.5 150.5h0M73.5 150.5h0M80.5 150.5h0M87.5 150.5h0M94.5 150.5h0M101.5 150.5h0M108.5 150.5h0M115.5 150.5h0M122.5 150.5h0M129.5 150.5h0M136.5 150.5h0M143.5 150.5h0M150.5 150.5h0M157.5 150.5h0M164.5 150.5h0M171.5 150.5h0M178.5 150.5h0M185.5 150.5h0M192.5 150.5h0M199.5 150.5h0M206.5 150.5h0M213.5 150.5h0M220.5 150.5h0M227.5 150.5h0M234.5 150.5h0M241.5 150.5h0M248.5 150.5h0M255.5 150.5h0M262.5 150.5h0M269.5 150.5h0M276.5 150.5h0M283.5 150.5h0M290.5 150.5h0M297.5 150.5h0M304.5 150.5h0M311.5 150.5h0M318.5 150.5h0M325.5 150.5h0M332.5 150.5h0M339.5 150.5h0M346.5 150.5h0M353.5 150.5h0M360.5 150.5h0M367.5 150.5h0M374.5 150.5h0M381.5 150.5h0M388.5 150.5h0M395.5 150.5h0M458.5 150.5h0M465.5 150.5h0M52.5 157.5h0M59.5 157.5h0M66.5 157.5h0M73.5 157.5h0M80.5 157.5h0M87.5 157.5h0M94.5 157.5h0M101.5 157.5h0M108.5 157.5h0M115.5 157.5h0M122.5 157.5h0M129.5 157.5h0M136.5 157.5h0M143.5 157.5h0M150.5 157.5h0M157.5 157.5h0M164.5 157.5h0M171.5 157.5h0M178.5 157.5h0M185.5 157.5h0M192.5 157.5h0M199.5 157.5h0M206.5 157.5h0M213.5 157.5h0M220.5 157.5h0M227.5 157.5h0M234.5 157.5h0M241.5 157.5h0M248.5 157.5h0M255.5 157.5h0M262.5 157.5h0M269.5 157.5h0M276.5 157.5h0M283.5 157.5h0M290.5 157.5h0M297.5 157.5h0M304.5 157.5h0M311.5 157.5h0M318.5 157.5h0M325.5 157.5h0M332.5 157.5h0M339.5 157.5h0M346.5 157.5h0M353.5 157.5h0M360.5 157.5h0M367.5 157.5h0M374.5 157.5h0M381.5 157.5h0M388.5 157.5h0M465.5 157.5h0M59.5 164.5h0M66.5 164.5h0M73.5 164.5h0M80.5 164.5h0M87.5 164.5h0M94.5 164.5h0M101.5 164.5h0M108.5 164.5h0M115.5 164.5h0M122.5 164.5h0M129.5 164.5h0M136.5 164.5h0M143.5 164.5h0M150.5 164.5h0M157.5 164.5h0M164.5 164.5h0M171.5 164.5h0M178.5 164.5h0M185.5 164.5h0M192.5 164.5h0M199.5 164.5h0M206.5 164.5h0M213.5 164.5h0M220.5 164.5h0M227.5 164.5h0M234.5 164.5h0M241.5 164.5h0M248.5 164.5h0M255.5 164.5h0M262.5 164.5h0M269.5 164.5h0M276.5 164.5h0M283.5 164.5h0M290.5 164.5h0M297.5 164.5h0M304.5 164.5h0M311.5 164.5h0M318.5 164.5h0M325.5 164.5h0M332.5 164.5h0M339.5 164.5h0M346.5 164.5h0M353.5 164.5h0M360.5 164.5h0M367.5 164.5h0M374.5 164.5h0M381.5 164.5h0M388.5 164.5h0M59.5 171.5h0M66.5 171.5h0M73.5 171.5h0M80.5 171.5h0M87.5 171.5h0M94.5 171.5h0M108.5 171.5h0M115.5 171.5h0M122.5 171.5h0M129.5 171.5h0M136.5 171.5h0M178.5 171.5h0M185.5 171.5h0M192.5 171.5h0M199.5 171.5h0M206.5 171.5h0M213.5 171.5h0M220.5 171.5h0M227.5 171.5h0M234.5 171.5h0M241.5 171.5h0M248.5 171.5h0M255.5 171.5h0M262.5 171.5h0M269.5 171.5h0M276.5 171.5h0M283.5 171.5h0M290.5 171.5h0M297.5 171.5h0M304.5 171.5h0M311.5 171.5h0M318.5 171.5h0M325.5 171.5h0M332.5 171.5h0M339.5 171.5h0M346.5 171.5h0M353.5 171.5h0M360.5 171.5h0M367.5 171.5h0M374.5 171.5h0M381.5 171.5h0M388.5 171.5h0M395.5 171.5h0M402.5 171.5h0M409.5 171.5h0M416.5 171.5h0M24.5 178.5h0M31.5 178.5h0M52.5 178.5h0M59.5 178.5h0M66.5 178.5h0M73.5 178.5h0M80.5 178.5h0M115.5 178.5h0M122.5 178.5h0M129.5 178.5h0M136.5 178.5h0M178.5 178.5h0M185.5 178.5h0M192.5 178.5h0M199.5 178.5h0M206.5 178.5h0M213.5 178.5h0M220.5 178.5h0M227.5 178.5h0M234.5 178.5h0M241.5 178.5h0M248.5 178.5h0M255.5 178.5h0M262.5 178.5h0M269.5 178.5h0M276.5 178.5h0M283.5 178.5h0M290.5 178.5h0M297.5 178.5h0M304.5 178.5h0M311.5 178.5h0M318.5 178.5h0M325.5 178.5h0M332.5 178.5h0M339.5 178.5h0M346.5 178.5h0M353.5 178.5h0M360.5 178.5h0M367.5 178.5h0M374.5 178.5h0M381.5 178.5h0M388.5 178.5h0M395.5 178.5h0M402.5 178.5h0M409.5 178.5h0M416.5 178.5h0M38.5 185.5h0M45.5 185.5h0M52.5 185.5h0M59.5 185.5h0M66.5 185.5h0M73.5 185.5h0M199.5 185.5h0M206.5 185.5h0M213.5 185.5h0M220.5 185.5h0M227.5 185.5h0M234.5 185.5h0M241.5 185.5h0M248.5 185.5h0M255.5 185.5h0M262.5 185.5h0M269.5 185.5h0M276.5 185.5h0M283.5 185.5h0M290.5 185.5h0M297.5 185.5h0M304.5 185.5h0M311.5 185.5h0M318.5 185.5h0M325.5 185.5h0M332.5 185.5h0M339.5 185.5h0M346.5 185.5h0M360.5 185.5h0M367.5 185.5h0M374.5 185.5h0M381.5 185.5h0M388.5 185.5h0M395.5 185.5h0M402.5 185.5h0M409.5 185.5h0M423.5 185.5h0M45.5 192.5h0M52.5 192.5h0M59.5 192.5h0M66.5 192.5h0M73.5 192.5h0M199.5 192.5h0M206.5 192.5h0M213.5 192.5h0M220.5 192.5h0M227.5 192.5h0M234.5 192.5h0M241.5 192.5h0M248.5 192.5h0M255.5 192.5h0M262.5 192.5h0M269.5 192.5h0M276.5 192.5h0M283.5 192.5h0M290.5 192.5h0M297.5 192.5h0M304.5 192.5h0M311.5 192.5h0M318.5 192.5h0M325.5 192.5h0M332.5 192.5h0M339.5 192.5h0M367.5 192.5h0M374.5 192.5h0M381.5 192.5h0M388.5 192.5h0M395.5 192.5h0M402.5 192.5h0M409.5 192.5h0M423.5 192.5h0M45.5 199.5h0M52.5 199.5h0M59.5 199.5h0M66.5 199.5h0M73.5 199.5h0M199.5 199.5h0M206.5 199.5h0M213.5 199.5h0M220.5 199.5h0M227.5 199.5h0M234.5 199.5h0M241.5 199.5h0M248.5 199.5h0M255.5 199.5h0M262.5 199.5h0M269.5 199.5h0M276.5 199.5h0M283.5 199.5h0M290.5 199.5h0M297.5 199.5h0M304.5 199.5h0M311.5 199.5h0M318.5 199.5h0M325.5 199.5h0M332.5 199.5h0M339.5 199.5h0M374.5 199.5h0M381.5 199.5h0M388.5 199.5h0M395.5 199.5h0M402.5 199.5h0M409.5 199.5h0M416.5 199.5h0M52.5 206.5h0M59.5 206.5h0M66.5 206.5h0M213.5 206.5h0M220.5 206.5h0M227.5 206.5h0M234.5 206.5h0M241.5 206.5h0M248.5 206.5h0M255.5 206.5h0M262.5 206.5h0M283.5 206.5h0M290.5 206.5h0M297.5 206.5h0M304.5 206.5h0M311.5 206.5h0M318.5 206.5h0M325.5 206.5h0M332.5 206.5h0M339.5 206.5h0M381.5 206.5h0M388.5 206.5h0M395.5 206.5h0M402.5 206.5h0M409.5 206.5h0M430.5 206.5h0M59.5 213.5h0M66.5 213.5h0M220.5 213.5h0M227.5 213.5h0M255.5 213.5h0M297.5 213.5h0M304.5 213.5h0M311.5 213.5h0M402.5 213.5h0M409.5 213.5h0M66.5 220.5h0M402.5 220.5h0M409.5 220.5h0M402.5 227.5h0M395.5 234.5h0M402.5 234.5h0M395.5 241.5h0"/>
 <path class="bp-axis" d="M-46 127.7H520M69.8 0V262"/>
 <path class="bp-2" d="M69.8 127.7Q48.6 104.7 17.4 102.6M69.8 127.7Q59.1 111.9 62.2 93M69.8 127.7Q49.5 149.1 51.6 178.5M69.8 127.7Q110.5 126.3 142.8 151.1M69.8 127.7Q149.5 130.2 213 178.5M69.8 127.7Q170.6 185.1 285.8 199.3M69.8 127.7Q215.1 69.7 360.3 127.9M69.8 127.7Q250 135.6 396.1 241.4"/>
@@ -703,13 +527,13 @@
 <text class="bp-txt" style="font-size:13px" x="28.8" y="157.2" text-anchor="end">Москва</text>
 <text class="bp-txt" style="font-size:13px" x="275.8" y="223.3" text-anchor="end">2–7 дней</text>
 </svg>
-      </li>
-      <li class="bp-card bp-card--tall">
-        <h3 class="bp-card__title">Гарантия и&nbsp;возврат</h3>
-        <p class="bp-card__text">12&nbsp;месяцев гарантии от&nbsp;производителя. Брак меняем без&nbsp;экспертизы, обратную отправку оплачиваем сами.</p>
-        <p class="bp-card__text">Передумали? Вернуть товар можно в&nbsp;течение 14&nbsp;дней.</p>
-        <a class="btn btn--sm bp-card__more" href="/warranty/">Подробнее<span class="visually-hidden"> о&nbsp;гарантии и&nbsp;возврате</span><svg class="icon icon--move" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
-        <svg class="bp bp-card__art" viewBox="0 0 360 400" width="360" height="400" aria-hidden="true" focusable="false">
+    </div>
+    <div class="bp-card unit-bp">
+      <h3 class="bp-card__title">Гарантия и&nbsp;возврат</h3>
+      <p class="bp-card__text">12&nbsp;месяцев гарантии от&nbsp;производителя. Брак меняем без&nbsp;экспертизы, обратную отправку оплачиваем сами.</p>
+      <p class="bp-card__text">Передумали? Вернуть товар можно в&nbsp;течение 14&nbsp;дней.</p>
+      <a class="btn btn--sm bp-card__more" href="/warranty/">Подробнее<span class="visually-hidden"> о&nbsp;гарантии и&nbsp;возврате</span><svg class="icon icon--move" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
+      <svg class="bp bp-card__art" viewBox="0 0 360 400" width="360" height="400" aria-hidden="true" focusable="false">
 <defs><pattern id="bp-h-box" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path class="bp-3" d="M0 0V6"/></pattern></defs>
 <path class="bp-axis" d="M180 102V400M10 74H350"/>
 <circle class="bp-3 bp-dash" cx="252" cy="74" r="80"/>
@@ -730,54 +554,102 @@
 <circle class="bp-node" cx="150" cy="12" r="3.2"/><circle class="bp-node" cx="150" cy="34" r="3.2"/><circle class="bp-node" cx="252" cy="12" r="3.2"/><circle class="bp-node" cx="252" cy="136" r="3.2"/><circle class="bp-node" cx="144" cy="125" r="3.2"/><circle class="bp-node" cx="314" cy="74" r="3.2"/>
 <text class="bp-txt" x="320" y="66">14 дней</text>
 </svg>
-      </li>
-    </ul>
-  </div>
-</section>
-<!-- 8. Вопросы и ответы: слева заголовок и кнопка «Задать вопрос», справа аккордеон -->
-<section class="section section--alt home-faq" aria-labelledby="faq-title">
-  <div class="container home-faq__in">
-    <h2 class="section-title home-faq__title" id="faq-title">Ответы на&nbsp;популярные вопросы</h2>
-    <div class="accordion home-faq__list">
-      <div class="accordion__item is-open">
-        <h3 class="accordion__head"><button class="accordion__btn" type="button">Заведёт, если аккумулятор сел полностью?</button></h3>
-        <div class="accordion__panel"><div class="accordion__body"><p>Да. Устройство не&nbsp;подзаряжает аккумулятор, а&nbsp;отдаёт ток прямо на&nbsp;стартер.</p></div></div>
+    </div>
+  </section>
+  <!-- 7. Бренд: знак JOIM крупно справа, слева текст и документы, внизу строка показателей -->
+  <section class="unit unit--dark unit--wide unit--brand" aria-labelledby="about-title">
+    <img class="unit-brand__bg" src="/assets/img/deck/mark-render-2.jpg" alt="" width="1672" height="941" loading="lazy" decoding="async">
+    <div class="unit-brand__in">
+      <div class="unit-brand__copy">
+        <p class="unit__eyebrow">О&nbsp;бренде</p>
+        <h2 class="unit__title" id="about-title">JOIM делает электронику только для&nbsp;автомобиля</h2>
+        <p class="unit__sub">Пусковые устройства и&nbsp;автопылесосы, рассчитанные на&nbsp;наши морозы и&nbsp;дороги. Поддержка на&nbsp;русском, без&nbsp;колл-центра подрядчика.</p>
+        <div class="unit__cta">
+          <a class="btn btn--outline" href="/about/">О&nbsp;бренде</a>
+        </div>
       </div>
-      <div class="accordion__item">
-        <h3 class="accordion__head"><button class="accordion__btn" type="button">Что будет, если перепутать клеммы?</button></h3>
-        <div class="accordion__panel"><div class="accordion__body"><p>Ничего. MCU-чип проверяет полярность до&nbsp;подачи тока и&nbsp;не&nbsp;запустит процесс, индикатор покажет ошибку.</p></div></div>
+      <ul class="home-docs" aria-label="Документы JOIM">
+        <li>
+          <a class="home-doc" href="/assets/img/deck/doc-eaes-puskovye.jpg" data-lightbox data-caption="Декларация ЕАЭС: пусковые устройства">
+            <img src="/assets/img/deck/doc-eaes-puskovye.jpg" alt="Декларация о&nbsp;соответствии ЕАЭС на&nbsp;пусковые устройства JOIM" width="756" height="1069" loading="lazy" decoding="async">
+            <span>Декларация ЕАЭС: пусковые устройства</span>
+          </a>
+        </li>
+        <li>
+          <a class="home-doc" href="/assets/img/deck/doc-trademark-967852.jpg" data-lightbox data-caption="Свидетельство на товарный знак JOIM № 967852">
+            <img src="/assets/img/deck/doc-trademark-967852.jpg" alt="Свидетельство на&nbsp;товарный знак JOIM №&nbsp;967852" width="746" height="1056" loading="lazy" decoding="async">
+            <span>Товарный знак №&nbsp;967852</span>
+          </a>
+        </li>
+        <li>
+          <a class="home-doc" href="/assets/img/deck/doc-eaes-pylesosy.jpg" data-lightbox data-caption="Декларация ЕАЭС: пылесосы">
+            <img src="/assets/img/deck/doc-eaes-pylesosy.jpg" alt="Декларация о&nbsp;соответствии ЕАЭС на&nbsp;пылесосы JOIM" width="747" height="1056" loading="lazy" decoding="async">
+            <span>Декларация ЕАЭС: пылесосы</span>
+          </a>
+        </li>
+      </ul>
+      <ul class="stats unit-brand__stats" aria-label="JOIM в цифрах">
+        <li class="stat"><b class="stat__value">2019</b><span class="stat__label">На&nbsp;рынке автомобильной электроники</span></li>
+        <li class="stat"><b class="stat__value">300&nbsp;000+</b><span class="stat__label">Устройств продано на&nbsp;Wildberries</span></li>
+        <li class="stat"><b class="stat__value">5,0</b><span class="stat__label">Средняя оценка по&nbsp;отзывам владельцев</span></li>
+        <li class="stat"><b class="stat__value">12<span class="stat__unit">мес</span></b><span class="stat__label">Гарантии на&nbsp;каждое устройство</span></li>
+      </ul>
+    </div>
+  </section>
+  <!-- 8. Вопросы и ответы: светлая плитка, слева заголовок и кнопка, справа аккордеон -->
+  <section class="unit unit--wide paper home-faq" aria-labelledby="faq-title">
+    <div class="home-faq__in">
+      <h2 class="unit__title home-faq__title" id="faq-title">Ответы на&nbsp;популярные вопросы</h2>
+      <div class="accordion home-faq__list">
+        <div class="accordion__item is-open">
+          <h3 class="accordion__head"><button class="accordion__btn" type="button">Заведёт, если аккумулятор сел полностью?</button></h3>
+          <div class="accordion__panel"><div class="accordion__body"><p>Да. Устройство не&nbsp;подзаряжает аккумулятор, а&nbsp;отдаёт ток прямо на&nbsp;стартер.</p></div></div>
+        </div>
+        <div class="accordion__item">
+          <h3 class="accordion__head"><button class="accordion__btn" type="button">Что будет, если перепутать клеммы?</button></h3>
+          <div class="accordion__panel"><div class="accordion__body"><p>Ничего. MCU-чип проверяет полярность до&nbsp;подачи тока и&nbsp;не&nbsp;запустит процесс, индикатор покажет ошибку.</p></div></div>
+        </div>
+        <div class="accordion__item">
+          <h3 class="accordion__head"><button class="accordion__btn" type="button">Сколько держит заряд без&nbsp;использования?</button></h3>
+          <div class="accordion__panel"><div class="accordion__body"><p>Несколько месяцев в&nbsp;режиме ожидания. Подзаряжать стоит раз в&nbsp;3–4&nbsp;месяца, индикатор 0–100&nbsp;% покажет остаток.</p></div></div>
+        </div>
+        <div class="accordion__item">
+          <h3 class="accordion__head"><button class="accordion__btn" type="button">Работает на&nbsp;морозе?</button></h3>
+          <div class="accordion__panel"><div class="accordion__body"><p>Да. Встроенный датчик температуры следит за&nbsp;нагревом батареи и&nbsp;корректирует отдачу. На&nbsp;сильном морозе устройство лучше держать в&nbsp;салоне, а&nbsp;не&nbsp;в&nbsp;багажнике: любой литий на&nbsp;холоде отдаёт меньше.</p></div></div>
+        </div>
+        <div class="accordion__item">
+          <h3 class="accordion__head"><button class="accordion__btn" type="button"><span>Чем <span class="nowrap">ES-19</span> отличается от&nbsp;<span class="nowrap">ES-29</span>?</span></button></h3>
+          <div class="accordion__panel"><div class="accordion__body"><p>Запасом и&nbsp;моторами. <span class="nowrap">ES-19</span>: пусковой ток 3&nbsp;300&nbsp;А, 29&nbsp;600&nbsp;мВт·ч, более&nbsp;20 запусков, бензин до&nbsp;8&nbsp;л, дизель до&nbsp;7&nbsp;л. <span class="nowrap">ES-29</span>: пиковый ток 5&nbsp;000&nbsp;А, 59&nbsp;000&nbsp;мВт·ч, более&nbsp;40 запусков, дизель от&nbsp;7&nbsp;л, бензин от&nbsp;8&nbsp;л. Ещё у&nbsp;<span class="nowrap">ES-29</span> ярче фонарь и&nbsp;в&nbsp;комплекте адаптер с&nbsp;Lightning. Подробнее в&nbsp;<a href="/compare/es19-vs-es29/">сравнении <span class="nowrap">ES-19</span> и&nbsp;<span class="nowrap">ES-29</span></a>.</p></div></div>
+        </div>
+        <div class="accordion__item">
+          <h3 class="accordion__head"><button class="accordion__btn" type="button">Пылесос справится с&nbsp;песком и&nbsp;шерстью?</button></h3>
+          <div class="accordion__panel"><div class="accordion__body"><p>Да. В&nbsp;циклонной схеме тяжёлая фракция уходит в&nbsp;контейнер, не&nbsp;забивая фильтр. Фильтры промываются под&nbsp;водой и&nbsp;ставятся обратно.</p></div></div>
+        </div>
+        <div class="accordion__item">
+          <h3 class="accordion__head"><button class="accordion__btn" type="button">Пусковое и&nbsp;пуско-зарядное устройство: в&nbsp;чём разница?</button></h3>
+          <div class="accordion__panel"><div class="accordion__body"><p>Пуско-зарядное работает от&nbsp;розетки и&nbsp;стоит в&nbsp;гараже. Пусковое (бустер) работает от&nbsp;своей батареи и&nbsp;лежит в&nbsp;машине: заводит мотор там, где сел аккумулятор.</p></div></div>
+        </div>
       </div>
-      <div class="accordion__item">
-        <h3 class="accordion__head"><button class="accordion__btn" type="button">Сколько держит заряд без&nbsp;использования?</button></h3>
-        <div class="accordion__panel"><div class="accordion__body"><p>Несколько месяцев в&nbsp;режиме ожидания. Подзаряжать стоит раз в&nbsp;3–4&nbsp;месяца, индикатор 0–100&nbsp;% покажет остаток.</p></div></div>
-      </div>
-      <div class="accordion__item">
-        <h3 class="accordion__head"><button class="accordion__btn" type="button">Работает на&nbsp;морозе?</button></h3>
-        <div class="accordion__panel"><div class="accordion__body"><p>Да. Встроенный датчик температуры следит за&nbsp;нагревом батареи и&nbsp;корректирует отдачу. На&nbsp;сильном морозе устройство лучше держать в&nbsp;салоне, а&nbsp;не&nbsp;в&nbsp;багажнике: любой литий на&nbsp;холоде отдаёт меньше.</p></div></div>
-      </div>
-      <div class="accordion__item">
-        <h3 class="accordion__head"><button class="accordion__btn" type="button"><span>Чем <span class="nowrap">ES-19</span> отличается от&nbsp;<span class="nowrap">ES-29</span>?</span></button></h3>
-        <div class="accordion__panel"><div class="accordion__body"><p>Запасом и&nbsp;моторами. <span class="nowrap">ES-19</span>: пусковой ток 3&nbsp;300&nbsp;А, 29&nbsp;600&nbsp;мВт·ч, более&nbsp;20 запусков, бензин до&nbsp;8&nbsp;л, дизель до&nbsp;7&nbsp;л. <span class="nowrap">ES-29</span>: пиковый ток 5&nbsp;000&nbsp;А, 59&nbsp;000&nbsp;мВт·ч, более&nbsp;40 запусков, дизель от&nbsp;7&nbsp;л, бензин от&nbsp;8&nbsp;л. Ещё у&nbsp;<span class="nowrap">ES-29</span> ярче фонарь и&nbsp;в&nbsp;комплекте адаптер с&nbsp;Lightning. Подробнее в&nbsp;<a href="/compare/es19-vs-es29/">сравнении <span class="nowrap">ES-19</span> и&nbsp;<span class="nowrap">ES-29</span></a>.</p></div></div>
-      </div>
-      <div class="accordion__item">
-        <h3 class="accordion__head"><button class="accordion__btn" type="button">Пылесос справится с&nbsp;песком и&nbsp;шерстью?</button></h3>
-        <div class="accordion__panel"><div class="accordion__body"><p>Да. В&nbsp;циклонной схеме тяжёлая фракция уходит в&nbsp;контейнер, не&nbsp;забивая фильтр. Фильтры промываются под&nbsp;водой и&nbsp;ставятся обратно.</p></div></div>
-      </div>
-      <div class="accordion__item">
-        <h3 class="accordion__head"><button class="accordion__btn" type="button">Пусковое и&nbsp;пуско-зарядное устройство: в&nbsp;чём разница?</button></h3>
-        <div class="accordion__panel"><div class="accordion__body"><p>Пуско-зарядное работает от&nbsp;розетки и&nbsp;стоит в&nbsp;гараже. Пусковое (бустер) работает от&nbsp;своей батареи и&nbsp;лежит в&nbsp;машине: заводит мотор там, где сел аккумулятор.</p></div></div>
+      <div class="home-faq__more">
+        <p>Не&nbsp;нашли ответа на&nbsp;свой вопрос?</p>
+        <button class="btn btn--solid" type="button" data-dialog-open="ask" aria-haspopup="dialog">Задать вопрос</button>
+        <a class="link home-faq__all" href="/faq/">Все вопросы и&nbsp;ответы</a>
       </div>
     </div>
-    <div class="home-faq__more">
-      <p>Не&nbsp;нашли ответа на&nbsp;свой вопрос?</p>
-      <button class="btn btn--solid" type="button" data-dialog-open="ask" aria-haspopup="dialog">Задать вопрос</button>
-      <a class="link home-faq__all" href="/faq/">Все вопросы и&nbsp;ответы</a>
-    </div>
-  </div>
-</section>
-<!-- 9. Опт: тёмная сцена с чертежом партии на поддоне, слева светлая карточка-форма с уголками -->
-<section class="home-opt" aria-labelledby="opt-title">
-  <svg class="bp home-opt__art" viewBox="0 0 520 570" width="520" height="570" aria-hidden="true" focusable="false">
+  </section>
+  <!-- 9. Опт: тёмная плитка с чертежом партии на поддоне и светлая плитка с формой -->
+  <section class="units__grid home-opt" aria-labelledby="opt-title">
+    <div class="unit unit--dark home-opt__intro">
+      <div class="home-opt__copy">
+        <p class="unit__eyebrow">Компаниям</p>
+        <h2 class="unit__title" id="opt-title">Нужны устройства оптом?</h2>
+        <p class="unit__sub">Оптовые поставки и&nbsp;корпоративные подарки от&nbsp;производителя.</p>
+        <p class="home-opt__tel">Или позвоните: <a href="tel:+74951201140">+7&nbsp;495&nbsp;120-11-40</a></p>
+        <div class="unit__cta">
+          <a class="btn btn--outline" href="/corporate/">Условия для&nbsp;компаний</a>
+        </div>
+      </div>
+      <svg class="bp home-opt__art" viewBox="0 0 520 570" width="520" height="570" aria-hidden="true" focusable="false">
 <defs><pattern id="bp-h-crate" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path class="bp-3" d="M0 0V6"/></pattern></defs>
 <path class="bp-axis" d="M262 6V570M0 175H520"/>
 <circle class="bp-3 bp-dash" cx="262" cy="175" r="118"/>
@@ -823,14 +695,11 @@
 <circle class="bp-node" cx="262" cy="184" r="3.2"/><circle class="bp-node" cx="341.7" cy="138" r="3.2"/><circle class="bp-node" cx="182.3" cy="138" r="3.2"/><circle class="bp-node" cx="262" cy="258" r="3.2"/>
 <path class="bp-2" d="M262 525L421.3 433M262 525L102.7 433M257 530L267 520M416.3 438L426.3 428M97.7 438L107.7 428M421.3 411L421.3 441M102.7 411L102.7 441"/>
 </svg>
-  <div class="gridlines" aria-hidden="true"></div>
-  <div class="container home-opt__in">
-    <div class="bracket-card home-opt__card">
+    </div>
+    <div class="unit paper home-opt__form">
       <form class="form" data-form novalidate>
         <div class="form__main">
-          <h2 class="section-title" id="opt-title">Нужны устройства оптом?</h2>
-          <p class="home-opt__lead">Оптовые поставки и&nbsp;корпоративные подарки от&nbsp;производителя. <a class="link" href="/corporate/">Условия для&nbsp;компаний</a></p>
-          <p class="home-opt__tel">Или позвоните: <a href="tel:+74951201140">+7&nbsp;495&nbsp;120-11-40</a></p>
+          <p class="home-opt__lead">Оставьте заявку: подберём модели и&nbsp;пришлём условия.</p>
           <div class="field">
             <label class="visually-hidden" for="opt-name">Ваше имя</label>
             <input class="input" id="opt-name" type="text" name="name" placeholder="Ваше имя" autocomplete="name" required data-error="Напишите, как к вам обращаться">
@@ -857,14 +726,14 @@
           <button class="btn btn--accent btn--lg btn--block" type="submit">Оставить заявку</button>
         </div>
         <div class="form__success" data-form-success hidden>
-          <h2 class="section-title">Заявка принята</h2>
+          <h2 class="unit__title">Заявка принята</h2>
           <p class="home-opt__lead">Перезвоним по&nbsp;указанному номеру.</p>
           <a class="btn btn--soft" href="/corporate/">Условия для&nbsp;компаний<svg class="icon icon--move" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
         </div>
       </form>
     </div>
-  </div>
-</section>
+  </section>
+</div>
 <!-- Окно «Задать вопрос» -->
 <dialog class="modal" id="ask" aria-labelledby="ask-title">
   <button class="round-btn modal__close" type="button" data-dialog-close aria-label="Закрыть окно"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
@@ -1133,6 +1002,5 @@
 <div class="visually-hidden" aria-live="polite" data-live></div>
 <script src="/assets/js/data.js" defer></script>
 <script src="/assets/js/main.js" defer></script>
-<script src="/assets/js/pages/home.js" defer></script>
 </body>
 </html>
