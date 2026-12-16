@@ -1,0 +1,110 @@
+<!--page
+{
+  "path": "/oplata-chastyami/",
+  "title": "Оплата частями в магазине JOIM: рассрочка на 6 месяцев",
+  "description": "Рассрочка в магазине JOIM: при заказе от 20 000 ₽ платите частями 6 месяцев без переплаты. Как оформить, кто одобряет, доставка, возврат и гарантия 12 месяцев.",
+  "h1": "Оплата частями",
+  "parents": [{ "name": "Доставка и&nbsp;оплата", "path": "/delivery/" }],
+  "css": ["pages/content.css"],
+  "js": ["pages/content.js"]
+}
+-->
+
+<!-- Оплата частями: сервисная страница (structure-pages.json, payments). Условия как на /delivery/, /faq/ и главной: при заказе от 20 000 ₽
+     рассрочка на 6 месяцев без переплаты. Сервис рассрочки не назван: [название сервиса] в span.doc__fill.
+     Выбора способа оплаты в корзине пока нет: просим написать в комментарии, менеджер подтверждает заказ по телефону (cart.html).
+     Первый экран · шаги в ряд · условия плитками · вопросы · связь. -->
+
+<header class="c-hero">
+  <div class="container c-hero__in">
+    <p class="c-hero__kicker"><a href="/delivery/">Доставка и&nbsp;оплата</a><span aria-hidden="true">·</span><span>Рассрочка</span></p>
+    <h1 class="c-hero__title">Оплата частями</h1>
+    <p class="c-hero__lead">При&nbsp;заказе от&nbsp;20&nbsp;000&nbsp;₽ доступна рассрочка на&nbsp;6&nbsp;месяцев без&nbsp;переплаты через сервис <span class="doc__fill">[название сервиса]</span>.</p>
+    <div class="c-hero__actions">
+      <a class="btn btn--accent btn--lg" href="/cart/">Перейти в&nbsp;корзину{{icon arrow-up-right icon--move}}</a>
+      <a class="btn btn--soft btn--lg" href="/delivery/">Доставка и&nbsp;оплата</a>
+    </div>
+  </div>
+</header>
+
+<section class="c-section" aria-labelledby="pay-steps-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title" id="pay-steps-title">Как это работает</h2>
+    </div>
+    <ol class="c-row-steps">
+      <li><b>Соберите заказ</b><p>Добавьте товары в&nbsp;корзину. Рассрочка доступна, если сумма заказа от&nbsp;20&nbsp;000&nbsp;₽.</p></li>
+      <li><b>Оформите заказ</b><p>Укажите имя и&nbsp;телефон, а&nbsp;в&nbsp;комментарии к&nbsp;заказу напишите, что хотите оплатить частями.</p></li>
+      <li><b>Оформите рассрочку</b><p>Менеджер перезвонит и&nbsp;подтвердит заказ. Рассрочка оформляется в&nbsp;сервисе <span class="doc__fill">[название сервиса]</span>, решение принимает сервис.</p></li>
+      <li><b>Получите заказ</b><p>После одобрения отправим заказ курьером, СДЭК или&nbsp;Почтой России либо подготовим к&nbsp;самовывозу.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="c-section c-section--line" aria-labelledby="pay-terms-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title" id="pay-terms-title">Условия</h2>
+    </div>
+    <ul class="c-terms">
+      <li class="c-term">
+        <span class="c-term__icon" aria-hidden="true">{{icon cart}}</span>
+        <b class="c-term__big">от&nbsp;20&nbsp;000&nbsp;₽</b>
+        <h3 class="c-term__title">Сумма заказа</h3>
+        <p class="c-term__text">Рассрочка доступна для&nbsp;заказа на&nbsp;сайте, если его сумма от&nbsp;20&nbsp;000&nbsp;₽.</p>
+      </li>
+      <li class="c-term">
+        <span class="c-term__icon" aria-hidden="true">{{icon clock}}</span>
+        <b class="c-term__big">6&nbsp;месяцев</b>
+        <h3 class="c-term__title">Срок рассрочки</h3>
+        <p class="c-term__text">Сумма делится на&nbsp;платежи по&nbsp;графику сервиса. График и&nbsp;сумму каждого платежа вы видите до&nbsp;подтверждения.</p>
+      </li>
+      <li class="c-term">
+        <span class="c-term__icon" aria-hidden="true">{{icon shield}}</span>
+        <b class="c-term__big">0&nbsp;₽</b>
+        <h3 class="c-term__title">Без&nbsp;переплаты</h3>
+        <p class="c-term__text">Вы платите ту же сумму, что и&nbsp;при&nbsp;оплате сразу, если вносите платежи по&nbsp;графику.</p>
+      </li>
+      <li class="c-term">
+        <span class="c-term__icon" aria-hidden="true">{{icon return}}</span>
+        <h3 class="c-term__title">Гарантия и&nbsp;возврат как обычно</h3>
+        <p class="c-term__text">Гарантия 12&nbsp;месяцев, брак меняем без&nbsp;экспертизы и&nbsp;оплачиваем обратную отправку. Вернуть товар можно в&nbsp;течение 14&nbsp;дней.</p>
+      </li>
+    </ul>
+    <div class="c-note">
+      <b>Важно</b>
+      <p>Договор рассрочки вы заключаете с&nbsp;сервисом <span class="doc__fill">[название сервиса]</span>. Он сам решает, одобрить ли рассрочку, и&nbsp;показывает условия до&nbsp;подтверждения. Порядок оплаты, доставки и&nbsp;возврата описан в&nbsp;<a href="/offer/">публичной оферте</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="c-section c-section--alt" aria-labelledby="pay-faq-title">
+  <div class="container c-faq">
+    <div class="c-faq__head">
+      <h2 class="section-title" id="pay-faq-title">Частые вопросы</h2>
+      <p>Еще больше ответов в&nbsp;разделе <a href="/faq/">вопросов и&nbsp;ответов</a>.</p>
+    </div>
+    <div class="accordion">
+      <div class="accordion__item is-open">
+        <h3 class="accordion__head"><button class="accordion__btn" type="button">Сколько я переплачу?</button></h3>
+        <div class="accordion__panel"><div class="accordion__body"><p>Нисколько, если вносить платежи по&nbsp;графику: рассрочка на&nbsp;6&nbsp;месяцев без&nbsp;переплаты. Точный график покажет сервис <span class="doc__fill">[название сервиса]</span> до&nbsp;подтверждения.</p></div></div>
+      </div>
+      <div class="accordion__item">
+        <h3 class="accordion__head"><button class="accordion__btn" type="button">Кто одобряет рассрочку?</button></h3>
+        <div class="accordion__panel"><div class="accordion__body"><p>Сервис <span class="doc__fill">[название сервиса]</span> по&nbsp;своим правилам. Договор рассрочки вы заключаете с&nbsp;ним, а&nbsp;договор купли-продажи с&nbsp;магазином.</p></div></div>
+      </div>
+      <div class="accordion__item">
+        <h3 class="accordion__head"><button class="accordion__btn" type="button">Можно ли вернуть товар, купленный в&nbsp;рассрочку?</button></h3>
+        <div class="accordion__panel"><div class="accordion__body"><p>Да, на&nbsp;тех же условиях: товар надлежащего качества можно вернуть в&nbsp;течение 14&nbsp;дней, брак меняем без&nbsp;экспертизы. Как вернутся внесенные платежи, зависит от&nbsp;договора с&nbsp;сервисом. Подробнее в&nbsp;<a href="/offer/">публичной оферте</a>.</p></div></div>
+      </div>
+      <div class="accordion__item">
+        <h3 class="accordion__head"><button class="accordion__btn" type="button">Когда доставят заказ?</button></h3>
+        <div class="accordion__panel"><div class="accordion__body"><p>После одобрения рассрочки сроки обычные. По&nbsp;Москве курьер привозит в&nbsp;день заказа при&nbsp;оформлении до&nbsp;15:00, по&nbsp;России СДЭК доставляет за&nbsp;2–7&nbsp;дней. Все способы на&nbsp;странице <a href="/delivery/">«Доставка и&nbsp;оплата»</a>.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="c-section" aria-label="Связаться с JOIM">
+  <div class="container">{{> c-ask}}</div>
+</section>

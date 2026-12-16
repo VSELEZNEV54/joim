@@ -1,8 +1,8 @@
 /* Подбор по машине (/podbor/).
-   Формула из справочника товаров (JOIM.catalog.es19): нужно = объём × (улица ? 1,5 : 1).
+   Формула из справочника товаров (JOIM.catalog.es19): нужно = объем × (улица ? 1,5 : 1).
    Если нужно больше предела ES-19 (бензин: limitPetrol, дизель: limitDiesel), подходит ES-29, иначе ES-19.
    По этой же функции пересчитывается таблица-шпаргалка. Цифр моделей в скрипте нет: цены и пределы из JOIM.catalog,
-   названия и характеристики уже стоят в разметке (у ES-19 предел объёма в двух вариантах, показан вариант выбранного топлива). */
+   названия и характеристики уже стоят в разметке (у ES-19 предел объема в двух вариантах, показан вариант выбранного топлива). */
 (() => {
   'use strict';
 
@@ -21,7 +21,7 @@
   const MIN = Math.round(parseFloat(range.min) * 10);
   const MAX = Math.round(parseFloat(range.max) * 10);
 
-  /* Расчёт в сотых долях литра целыми числами: 5,7 × 1,5 даёт ровно 855, а не 8,549999. */
+  /* Расчет в сотых долях литра целыми числами: 5,7 × 1,5 дает ровно 855, а не 8,549999. */
   function calc(fuel, tenths, street) {
     const limit = Math.round(LIMIT[fuel] * 100);
     const need = Math.round(tenths * 10 * (street ? STREET_FACTOR : 1));
@@ -29,7 +29,7 @@
       need,
       limit,
       id: need > limit ? 'es29' : 'es19',
-      // «с запасом»: до предела ES-19 остаётся ещё полуторный запас сверх расчётного объёма
+      // «с запасом»: до предела ES-19 остается еще полуторный запас сверх расчетного объема
       spare: Math.round(need * STREET_FACTOR) <= limit,
     };
   }
@@ -48,10 +48,10 @@
   const M19 = '<span class="nowrap">ES-19</span>';
   const M29 = '<span class="nowrap">ES-29</span>';
 
-  // строка объяснения: только заранее заданные фразы и числа из расчёта, поэтому её можно вставлять как HTML
+  // строка объяснения: только заранее заданные фразы и числа из расчета, поэтому ее можно вставлять как HTML
   function explain(s, r) {
     const head = `${FUEL_NAME[s.fuel]} ${litres(s.tenths * 10)}, ` + (s.street
-      ? `зимует на${NB}улице: берём запас в${NB}полтора раза.`
+      ? `зимует на${NB}улице: берем запас в${NB}полтора раза.`
       : `гараж или паркинг: считаем как есть.`);
     if (r.id === 'es29') return `${head} Это больше предела ${M19}, нужна ${M29}.`;
     if (r.spare) return `${head} ${M19} хватит с${NB}запасом.`;
@@ -105,6 +105,22 @@
     all('[data-pick-add]').forEach((btn) => btn.setAttribute('data-add-to-cart', id));
   }
 
+  /* «Тоже подойдут»: модель видна, если нужный объем не больше ее предела для выбранного топлива (пустой предел: без предела) */
+  const also = document.querySelector('[data-pick-also]');
+  const alts = all('[data-pick-alt]');
+  function showAlso(s, r) {
+    if (!also) return;
+    let count = 0;
+    alts.forEach((li) => {
+      const raw = li.getAttribute(s.fuel === 'diesel' ? 'data-diesel' : 'data-petrol');
+      const limit = raw ? Math.round(parseFloat(raw) * 100) : Infinity;
+      const on = li.getAttribute('data-pick-alt') !== r.id && r.need <= limit;
+      li.hidden = !on;
+      if (on) count += 1;
+    });
+    also.hidden = count === 0;
+  }
+
   let announceTimer = 0;
   function update(opts) {
     const silent = opts && opts.silent;
@@ -126,10 +142,11 @@
     all('[data-pick-fuel]').forEach((el) => { el.hidden = el.getAttribute('data-pick-fuel') !== s.fuel; });
 
     if (r.id !== shown) showModel(r.id, !silent);
+    showAlso(s, r);
 
     if (!silent) {
       clearTimeout(announceTimer);
-      announceTimer = setTimeout(() => J.announce(`Подойдёт ${cat[r.id].short}, ${J.formatPrice(cat[r.id].price)}. ${els.why.textContent}`), 600);
+      announceTimer = setTimeout(() => J.announce(`Подойдет ${cat[r.id].short}, ${J.formatPrice(cat[r.id].price)}. ${els.why.textContent}`), 600);
     }
   }
 

@@ -1,0 +1,136 @@
+<!--page
+{
+  "path": "/contacts/",
+  "title": "Контакты JOIM: телефон, Telegram, MAX, WhatsApp и самовывоз",
+  "description": "Как связаться с JOIM: телефон +7 495 120-11-40, чат на сайте, Telegram, MAX и WhatsApp, почта. Самовывоз в Москве на Автозаводской ежедневно с 9 до 21.",
+  "h1": "Контакты и&nbsp;помощь",
+  "nav": "contacts",
+  "css": ["pages/content.css"],
+  "js": ["pages/content.js"]
+}
+-->
+
+<!-- Контакты (по образцу no.co: крупно и цветом). 1) черный первый экран с четырьмя плитками каналов в фирменных цветах
+     мессенджеров, чат на сайте кислотным; 2) белый блок: телефон очень крупно, почта, адрес, соцсети и форма вопроса;
+     3) самовывоз на глубоком зеленом градиенте; 4) ответы без ожидания; 5) реквизиты. Каналы те же, что в шапке, подвале
+     и чате (src/partials/connect.html), [data-msg] переписывает connect.js. Реквизиты продавца клиент еще не прислал:
+     стоят квадратные скобки, как в документах. -->
+
+<header class="c-hero ct-hero">
+  <div class="container">
+    <h1 class="c-hero__title ct-hero__title">Контакты и&nbsp;помощь</h1>
+    <p class="c-hero__lead ct-hero__lead">Поможем выбрать модель, оформить заказ или решить вопрос по&nbsp;гарантии. Пишите, где вам удобнее, отвечаем ежедневно с&nbsp;9 до&nbsp;21.</p>
+    <ul class="ct-ways" aria-label="Написать нам">
+      <li><button class="ct-way ct-way--chat" type="button" data-chat-open><span class="ct-way__ico">{{icon chat}}</span><span class="ct-way__name">Чат на&nbsp;сайте</span><span class="ct-way__sub">Ответим за&nbsp;пару минут</span><span class="ct-way__go" aria-hidden="true">{{icon arrow-up-right}}</span></button></li>
+      <li><a class="ct-way ct-way--tg" data-msg="tg" href="https://t.me/joim_support_bot" target="_blank" rel="noopener"><span class="ct-way__ico">{{icon telegram}}</span><span class="ct-way__name">Telegram</span><span class="ct-way__sub">Поддержка JOIM</span><span class="ct-way__go" aria-hidden="true">{{icon arrow-up-right}}</span></a></li>
+      <li><a class="ct-way ct-way--wa" data-msg="wa" href="https://wa.me/74951201140" target="_blank" rel="noopener"><span class="ct-way__ico">{{icon whatsapp}}</span><span class="ct-way__name">WhatsApp</span><span class="ct-way__sub">+7&nbsp;495&nbsp;120-11-40</span><span class="ct-way__go" aria-hidden="true">{{icon arrow-up-right}}</span></a></li>
+      <li><a class="ct-way ct-way--max" data-msg="max" href="https://max.ru/" target="_blank" rel="noopener"><span class="ct-way__ico">{{icon max}}</span><span class="ct-way__name">MAX</span><span class="ct-way__sub">JOIM в&nbsp;мессенджере MAX</span><span class="ct-way__go" aria-hidden="true">{{icon arrow-up-right}}</span></a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="section paper ct-main" aria-labelledby="ct-call-title">
+  <div class="container ct-main__grid">
+    <div class="ct-call">
+      <h2 class="ct-call__label" id="ct-call-title">Позвоните</h2>
+      <a class="ct-call__phone" href="tel:+74951201140">+7&nbsp;495 120-11-40</a>
+      <p class="ct-call__hours">Ежедневно 9:00–21:00 по&nbsp;Москве, звонок по&nbsp;России</p>
+      <dl class="ct-facts">
+        <div><dt>Почта</dt><dd><a href="mailto:hello@joim-store.ru">hello@joim-store.ru</a><small>Вопросы, документы и&nbsp;заявки</small></dd></div>
+        <div><dt>Самовывоз</dt><dd><a href="#samovyvoz">Москва, ул.&nbsp;Автозаводская, 23к2</a><small>Ежедневно 9:00–21:00, бесплатно</small></dd></div>
+        <div><dt>Мы в&nbsp;соцсетях</dt><dd>{{> social-row}}</dd></div>
+        <div><dt>Маркетплейсы</dt><dd class="ct-facts__mp"><a class="btn btn--outline btn--sm" href="{{site.marketplaces.wb}}" target="_blank" rel="nofollow noopener">Wildberries{{icon arrow-up-right}}</a><a class="btn btn--outline btn--sm" href="{{site.marketplaces.ozon}}" target="_blank" rel="nofollow noopener">Ozon{{icon arrow-up-right}}</a></dd></div>
+      </dl>
+    </div>
+
+    <div class="ct-form">
+      <form class="form" data-form novalidate>
+        <div class="form__main">
+          <h3 class="ct-form__title">Задайте вопрос</h3>
+          <p class="ct-form__text">Ответим по&nbsp;телефону или в&nbsp;мессенджере в&nbsp;рабочее время.</p>
+          <div class="field">
+            <label class="field__label" for="ct-name">Имя</label>
+            <input class="input" id="ct-name" type="text" name="name" placeholder="Как к&nbsp;вам обращаться" autocomplete="name" required data-error="Напишите, как к вам обращаться">
+          </div>
+          <div class="field">
+            <label class="field__label" for="ct-tel">Телефон</label>
+            <input class="input" id="ct-tel" type="tel" name="phone" placeholder="+7 000 000-00-00" autocomplete="tel" inputmode="tel" required data-error="Оставьте телефон для связи">
+          </div>
+          <div class="field">
+            <label class="field__label" for="ct-topic">Тема</label>
+            <select class="input" id="ct-topic" name="topic">
+              <option>Выбор модели</option>
+              <option>Заказ и&nbsp;доставка</option>
+              <option>Гарантия и&nbsp;возврат</option>
+              <option>Опт и&nbsp;корпоративные подарки</option>
+              <option>Другое</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field__label" for="ct-msg">Вопрос</label>
+            <textarea class="textarea" id="ct-msg" name="message" placeholder="Модель, номер заказа или ваша машина" required data-error="Напишите вопрос"></textarea>
+          </div>
+          <label class="check">
+            <input class="check__input" type="checkbox" name="agree" required data-error="Нужно согласие на обработку данных">
+            <span class="check__box" aria-hidden="true">{{icon check}}</span>
+            <span class="check__text">Согласен с&nbsp;<a href="/privacy/">политикой конфиденциальности</a> и&nbsp;<a href="/personal-data-consent/">обработкой персональных данных</a></span>
+          </label>
+          <button class="btn btn--accent btn--lg btn--block" type="submit">Отправить вопрос</button>
+          {{> msg-alt}}
+        </div>
+        <div class="form__success" data-form-success hidden>
+          <h3 class="ct-form__title">Вопрос получили</h3>
+          <p class="ct-form__text">Ответим по&nbsp;указанному номеру в&nbsp;рабочее время.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="section ct-pickup" id="samovyvoz" aria-labelledby="ct-pickup-title">
+  <div class="container">
+    <div class="ct-pickup__card">
+      <div class="ct-pickup__text">
+        <h2 class="ct-pickup__title" id="ct-pickup-title">Самовывоз в&nbsp;Москве</h2>
+        <p class="ct-pickup__addr">ул.&nbsp;Автозаводская, 23к2</p>
+        <ul class="ct-pickup__list">
+          <li>Ежедневно с&nbsp;9:00 до&nbsp;21:00, бесплатно</li>
+          <li>Метро Автозаводская</li>
+          <li>Оформите заказ с&nbsp;самовывозом, мы напишем, когда он готов. Проверить устройство можно на&nbsp;месте.</li>
+        </ul>
+        <div class="ct-pickup__actions">
+          <a class="btn btn--accent btn--lg" href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB.%20%D0%90%D0%B2%D1%82%D0%BE%D0%B7%D0%B0%D0%B2%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D1%8F%2C%2023%D0%BA2" target="_blank" rel="noopener">Построить маршрут{{icon arrow-up-right}}</a>
+          <a class="btn btn--outline btn--lg ct-pickup__more" href="/delivery/">Доставка по&nbsp;России</a>
+        </div>
+      </div>
+      <span class="ct-pickup__pin" aria-hidden="true">{{icon pin}}</span>
+    </div>
+  </div>
+</section>
+
+<section class="c-section c-section--line" aria-labelledby="ct-topics-title">
+  <div class="container">
+    <div class="section-head"><h2 class="section-title" id="ct-topics-title">Ответы без ожидания</h2></div>
+    <ul class="c-cards">
+      <li><a class="c-card" href="/podbor/"><span class="c-card__art" aria-hidden="true">{{> bp-device}}</span><p class="c-card__kicker">Выбор</p><h3 class="c-card__title">Подбор по&nbsp;машине</h3><p class="c-card__text">Модель под&nbsp;объем и&nbsp;тип мотора за&nbsp;минуту.</p><span class="c-card__foot">Подобрать<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/delivery/"><span class="c-card__art" aria-hidden="true">{{> bp-map}}</span><p class="c-card__kicker">Заказ</p><h3 class="c-card__title">Доставка и&nbsp;оплата</h3><p class="c-card__text">Курьер по&nbsp;Москве в&nbsp;день заказа, СДЭК по&nbsp;России.</p><span class="c-card__foot">Условия<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/warranty/"><span class="c-card__art" aria-hidden="true">{{> bp-box}}</span><p class="c-card__kicker">Поддержка</p><h3 class="c-card__title">Гарантия и&nbsp;возврат</h3><p class="c-card__text">12&nbsp;месяцев, брак меняем без экспертизы.</p><span class="c-card__foot">Условия<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/corporate/"><span class="c-card__art" aria-hidden="true">{{> bp-crate}}</span><p class="c-card__kicker">Компаниям</p><h3 class="c-card__title">Опт и&nbsp;подарки</h3><p class="c-card__text">Поставки для&nbsp;автопарков, магазинов и&nbsp;подарки сотрудникам.</p><span class="c-card__foot">Узнать<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="c-section c-section--line" aria-labelledby="ct-req-title">
+  <div class="container ct-req">
+    <h2 class="ct-req__title" id="ct-req-title">Реквизиты</h2>
+    <div class="doc__card">
+      <dl>
+        <dt>Продавец</dt><dd><span class="doc__fill">[Полное наименование продавца]</span></dd>
+        <dt>ИНН</dt><dd><span class="doc__fill">[ИНН]</span></dd>
+        <dt>ОГРН</dt><dd><span class="doc__fill">[ОГРН или ОГРНИП]</span></dd>
+        <dt>Юридический адрес</dt><dd><span class="doc__fill">[Юридический адрес]</span></dd>
+        <dt>Документы</dt><dd><a href="/offer/">Оферта</a>, <a href="/personal-data/">обработка данных</a></dd>
+      </dl>
+    </div>
+  </div>
+</section>

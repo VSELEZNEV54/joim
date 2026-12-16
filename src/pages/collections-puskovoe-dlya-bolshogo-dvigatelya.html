@@ -1,0 +1,239 @@
+<!--page
+{
+  "path": "/collections/puskovoe-dlya-bolshogo-dvigatelya/",
+  "title": "Пусковое устройство для большого двигателя и дизеля",
+  "description": "Пусковое устройство JOIM для большого мотора: как выбрать по топливу и объему, когда хватит ES-19, а когда нужен ES-29. Для сети 24 В есть своя модель.",
+  "h1": "Пусковое устройство для&nbsp;большого двигателя",
+  "crumb": "Для большого двигателя",
+  "parents": [{ "name": "Каталог", "path": "/catalog/" }],
+  "nav": "catalog",
+  "css": ["pages/content.css", "pages/collection.css"],
+  "js": ["pages/collection.js"],
+  "ogImage": "/assets/img/deck/es29-stage.jpg"
+}
+-->
+
+<!-- Подборка: отдельный тип страницы (collection.css, content-kit.md, раздел 5), не статья.
+     Блоки: первый экран с рендером и цифрами · наш выбор · бензин или дизель · правило полутора объемов · чем отличаются ·
+     ES-29 в деле (ролики) · сеть 24 В · советы · подбор · вопросы · еще по теме. Темные и светлые блоки чередуются.
+     Факты о моделях из src/data/products.json. Для 24 В только «отдельная модель JOIM», без цифр. -->
+
+<header class="col-hero" aria-labelledby="col-title">
+  <div class="container col-hero__in">
+    <div class="col-hero__media stage" aria-hidden="true">
+      <img class="stage__img" style="{{products.es29.stageStyle}}" src="{{products.es29.stage.src}}" alt="" width="{{products.es29.stage.w}}" height="{{products.es29.stage.h}}" fetchpriority="high" decoding="async">
+    </div>
+    <div class="col-hero__text">
+      <p class="col-hero__kicker"><a href="/catalog/puskovye-ustroystva/">Пусковые устройства</a><span aria-hidden="true">·</span><span>Подборка</span></p>
+      <h1 class="col-hero__title" id="col-title">Пусковое устройство для&nbsp;большого двигателя</h1>
+      <p class="col-hero__lead">Большой мотор стартеру крутить тяжелее, а&nbsp;дизель с&nbsp;его высоким сжатием еще тяжелее. Показываем, где проходит граница между <span class="nowrap">ES-19</span> и&nbsp;<span class="nowrap">ES-29</span>.</p>
+      <div class="col-hero__actions">
+        <a class="btn btn--accent btn--lg" href="/podbor/">Подобрать по&nbsp;машине</a>
+        <a class="btn btn--glass btn--lg" href="/catalog/puskovye-ustroystva/dlya-dizelya/">Модели для&nbsp;дизеля</a>
+      </div>
+    </div>
+    <ul class="col-hero__facts">
+      <li class="col-hero__fact"><b>5&nbsp;000&nbsp;А</b><span>пиковый ток <span class="nowrap">ES-29</span></span></li>
+      <li class="col-hero__fact"><b>40+</b><span>запусков на&nbsp;одном заряде</span></li>
+      <li class="col-hero__fact"><b>от&nbsp;7&nbsp;л</b><span>дизельные моторы, бензин от&nbsp;8&nbsp;л</span></li>
+    </ul>
+  </div>
+</header>
+
+<section class="section paper col-pick" aria-labelledby="pick-title">
+  <div class="container col-pick__in">
+    <div class="col-pick__text">
+      <p class="col-pick__kicker">{{icon mark}}Наш выбор</p>
+      <h2 class="section-title" id="pick-title">Где граница между <span class="nowrap">ES-19</span> и&nbsp;<span class="nowrap">ES-29</span></h2>
+      <p>По&nbsp;паспорту <span class="nowrap">ES-19</span> заводит бензин до&nbsp;8&nbsp;л и&nbsp;дизель до&nbsp;7&nbsp;л. В&nbsp;этот диапазон укладывается большинство легковых машин, даже с&nbsp;мотором 3–4&nbsp;л.</p>
+      <p><span class="nowrap">ES-29</span> рассчитан на&nbsp;дизель от&nbsp;7&nbsp;л и&nbsp;бензин от&nbsp;8&nbsp;л, внедорожники и&nbsp;грузовую технику на&nbsp;12&nbsp;В. Его выбирают и&nbsp;тогда, когда в&nbsp;семье несколько машин и&nbsp;запусков нужно много.</p>
+      <a class="more-link" href="/compare/es19-vs-es29/">Сравнить <span class="nowrap">ES-19</span> и&nbsp;<span class="nowrap">ES-29</span>{{icon arrow-right}}</a>
+    </div>
+    {{> col-best es29}}
+  </div>
+</section>
+
+<section class="section" aria-labelledby="fuel-title">
+  <div class="container">
+    <div class="section-head"><h2 class="section-title" id="fuel-title">Бензин или&nbsp;дизель</h2></div>
+    <ul class="c-terms">
+      <li class="c-term"><b class="c-term__big">8&nbsp;л</b><h3 class="c-term__title">Бензин</h3><p class="c-term__text">До&nbsp;8&nbsp;л по&nbsp;паспорту заводит <span class="nowrap">ES-19</span>. Если объем больше или&nbsp;с&nbsp;зимним запасом выходит за&nbsp;8&nbsp;л, берите <span class="nowrap">ES-29</span>.</p></li>
+      <li class="c-term"><b class="c-term__big">7&nbsp;л</b><h3 class="c-term__title">Дизель</h3><p class="c-term__text">До&nbsp;7&nbsp;л подходит <span class="nowrap">ES-19</span>. Для&nbsp;дизеля от&nbsp;7&nbsp;л и&nbsp;грузовой техники на&nbsp;12&nbsp;В&nbsp;берите <span class="nowrap">ES-29</span>.</p></li>
+      <li class="c-term"><b class="c-term__big">24&nbsp;В</b><h3 class="c-term__title">Грузовик и&nbsp;спецтехника</h3><p class="c-term__text">Для&nbsp;сети 24&nbsp;В&nbsp;есть отдельная модель JOIM. <a href="#volt-title">Как подобрать</a></p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section paper" aria-labelledby="rule-title">
+  <div class="container col-rule__in">
+    <div class="col-rule__head">
+      <p class="col-rule__big" aria-hidden="true">×1,5</p>
+      <h2 class="section-title" id="rule-title">Правило полутора объемов</h2>
+      <p>Если машина зимует на&nbsp;улице, умножьте объем мотора на&nbsp;1,5. Литий на&nbsp;холоде отдает меньше, и&nbsp;такой запас это компенсирует.</p>
+      <p>Получилось больше 7&nbsp;л для&nbsp;дизеля или&nbsp;8&nbsp;л для&nbsp;бензина, значит, нужен <span class="nowrap">ES-29</span>.</p>
+    </div>
+    <table class="col-rule__table">
+      <caption class="visually-hidden">Примеры выбора модели с&nbsp;зимним запасом</caption>
+      <thead><tr><th scope="col">Мотор</th><th scope="col">С&nbsp;запасом на&nbsp;зиму</th><th scope="col"><span class="visually-hidden">Модель</span></th></tr></thead>
+      <tbody>
+        <tr><td>Бензин 4,0&nbsp;л</td><td>6,0&nbsp;л</td><td><span class="col-rule__model col-rule__model--soft">ES-19</span></td></tr>
+        <tr><td>Дизель 3,0&nbsp;л</td><td>4,5&nbsp;л</td><td><span class="col-rule__model col-rule__model--soft">ES-19</span></td></tr>
+        <tr><td>Дизель 5,0&nbsp;л</td><td>7,5&nbsp;л</td><td><span class="col-rule__model">ES-29</span></td></tr>
+        <tr><td>Бензин 6,0&nbsp;л</td><td>9,0&nbsp;л</td><td><span class="col-rule__model">ES-29</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="diff-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title" id="diff-title">Модели для&nbsp;большого мотора</h2>
+      <a class="btn btn--soft btn--sm" href="/compare/puskovye-ustroystva/">Подробное сравнение{{icon arrow-up-right icon--move}}</a>
+    </div>
+    <ul class="col-diff__list" style="--n:3;--rows:8">
+      <li class="col-diff__model is-pick">
+        <a class="col-diff__media stage" href="{{products.es29.url}}" tabindex="-1" aria-hidden="true"><img class="stage__img" style="{{products.es29.stageStyle}}" src="{{products.es29.stage.src}}" alt="" width="{{products.es29.stage.w}}" height="{{products.es29.stage.h}}" loading="lazy" decoding="async"></a>
+        <span class="badge badge--accent col-diff__tag">Наш выбор</span>
+        <div class="col-diff__head"><h3 class="col-diff__name"><a href="{{products.es29.url}}">ES-29</a></h3><p class="col-diff__price">В&nbsp;продаже, <b>{{price es29}}</b></p></div>
+        <dl class="col-diff__rows">
+          <div><dt>Ток</dt><dd>5&nbsp;000&nbsp;А, пиковый</dd></div>
+          <div><dt>Моторы</dt><dd>дизель от&nbsp;7&nbsp;л, бензин от&nbsp;8&nbsp;л</dd></div>
+          <div><dt>Запусков на&nbsp;заряде</dt><dd>более 40</dd></div>
+          <div><dt>Еще</dt><dd>фонарь 1&nbsp;000&nbsp;лм, клеммы с&nbsp;индикатором, два DC-разъема</dd></div>
+          <div><dt>Кому</dt><dd>Дизель, внедорожник и&nbsp;грузовая техника на&nbsp;12&nbsp;В</dd></div>
+        </dl>
+        <div class="col-diff__foot"><button class="btn btn--accent" type="button" data-add-to-cart="es29" aria-label="В корзину: Easy Start ES-29">В&nbsp;корзину</button><a class="btn btn--soft" href="{{products.es29.url}}">О&nbsp;модели<span class="visually-hidden">: ES-29</span></a></div>
+      </li>
+      <li class="col-diff__model">
+        <a class="col-diff__media stage" href="{{products.es19.url}}" tabindex="-1" aria-hidden="true"><img class="stage__img" style="{{products.es19.stageStyle}}" src="{{products.es19.stage.src}}" alt="" width="{{products.es19.stage.w}}" height="{{products.es19.stage.h}}" loading="lazy" decoding="async"></a>
+        <div class="col-diff__head"><h3 class="col-diff__name"><a href="{{products.es19.url}}">ES-19</a></h3><p class="col-diff__price">В&nbsp;продаже, <b>{{price es19}}</b></p></div>
+        <dl class="col-diff__rows">
+          <div><dt>Ток</dt><dd>3&nbsp;300&nbsp;А, пусковой</dd></div>
+          <div><dt>Моторы</dt><dd>бензин до&nbsp;8&nbsp;л, дизель до&nbsp;7&nbsp;л</dd></div>
+          <div><dt>Запусков на&nbsp;заряде</dt><dd>более 20</dd></div>
+          <div><dt>Еще</dt><dd>фонарь 700&nbsp;лм, два USB и&nbsp;Type-C</dd></div>
+          <div><dt>Кому</dt><dd>Если мотор в&nbsp;пределах 8&nbsp;л бензин и&nbsp;7&nbsp;л дизель</dd></div>
+        </dl>
+        <div class="col-diff__foot"><button class="btn btn--accent" type="button" data-add-to-cart="es19" aria-label="В корзину: Easy Start ES-19">В&nbsp;корзину</button><a class="btn btn--soft" href="{{products.es19.url}}">О&nbsp;модели<span class="visually-hidden">: ES-19</span></a></div>
+      </li>
+      <li class="col-diff__model">
+        <a class="col-diff__media stage" href="{{products.es55.url}}" tabindex="-1" aria-hidden="true"><img class="stage__img" style="{{products.es55.stageStyle}}" src="{{products.es55.stage.src}}" alt="" width="{{products.es55.stage.w}}" height="{{products.es55.stage.h}}" loading="lazy" decoding="async"></a>
+        <div class="col-diff__head"><h3 class="col-diff__name"><a href="{{products.es55.url}}">ES-55</a></h3><p class="col-diff__price">Скоро в&nbsp;продаже</p></div>
+        <dl class="col-diff__rows">
+          <div><dt>Ток</dt><dd>до&nbsp;8&nbsp;000&nbsp;А</dd></div>
+          <div><dt>Моторы</dt><dd>любой бензиновый и&nbsp;дизельный</dd></div>
+          <div><dt>Запусков на&nbsp;заряде</dt><dd>около 25</dd></div>
+          <div><dt>Еще</dt><dd>встроенный компрессор для&nbsp;колес</dd></div>
+          <div><dt>Кому</dt><dd>Любой мотор и&nbsp;подкачка колес в&nbsp;одном корпусе</dd></div>
+        </dl>
+        <div class="col-diff__foot"><button class="btn btn--outline" type="button" data-notify="es55" aria-haspopup="dialog" aria-label="Сообщить о поступлении: Easy Start ES-55">Сообщить о&nbsp;поступлении</button><a class="btn btn--soft" href="{{products.es55.url}}">О&nbsp;модели<span class="visually-hidden">: ES-55</span></a></div>
+      </li>
+    </ul>
+    <p class="col-diff__note">У&nbsp;<span class="nowrap">ES-19</span> в&nbsp;паспорте указан пусковой ток, у&nbsp;<span class="nowrap">ES-29</span> пиковый. Пиковый показывает максимум в&nbsp;первое мгновение, пусковой описывает отдачу во&nbsp;время прокрутки стартера. Поэтому сравнивайте не&nbsp;цифры тока, а&nbsp;объем мотора, под&nbsp;который рассчитана модель, и&nbsp;емкость. У&nbsp;<span class="nowrap">ES-29</span> она 59&nbsp;000&nbsp;мВт·ч, у&nbsp;<span class="nowrap">ES-19</span> 29&nbsp;600&nbsp;мВт·ч.</p>
+  </div>
+</section>
+
+<section class="section paper col-story" aria-labelledby="story-title">
+  <div class="container col-story__in">
+    <ul class="col-story__media col-story__media--reels" aria-label="Ролики с ES-29">
+      <li class="col-reel" data-col-reel data-full="/assets/video/reels/es29-ferrari-812.mp4">
+        <video muted loop playsinline preload="none" poster="/assets/img/reels/es29-ferrari-812.jpg" data-src="/assets/video/reels/es29-ferrari-812-loop.mp4" aria-label="Ferrari 812 и мотор V12"></video>
+        <button class="col-reel__btn" type="button" aria-label="Смотреть со звуком: Ferrari 812 и мотор V12"><span class="col-reel__play" aria-hidden="true">{{icon play}}</span></button>
+        <p class="col-story__cap">Ferrari 812 и&nbsp;мотор V12</p>
+      </li>
+      <li class="col-reel" data-col-reel data-full="/assets/video/reels/es29-mercedes-g-sarkhan.mp4">
+        <video muted loop playsinline preload="none" poster="/assets/img/reels/es29-mercedes-g-sarkhan.jpg" data-src="/assets/video/reels/es29-mercedes-g-sarkhan-loop.mp4" aria-label="Mercedes G завелся сразу"></video>
+        <button class="col-reel__btn" type="button" aria-label="Смотреть со звуком: Mercedes G завелся сразу"><span class="col-reel__play" aria-hidden="true">{{icon play}}</span></button>
+        <p class="col-story__cap">Mercedes G завелся сразу</p>
+      </li>
+    </ul>
+    <div class="col-story__text">
+      <p class="col-story__kicker"><span class="nowrap">ES-29</span> в&nbsp;деле</p>
+      <h2 class="section-title" id="story-title">Что еще есть у&nbsp;<span class="nowrap">ES-29</span></h2>
+      <p>Ролики владельцев без постановки. Нажмите на&nbsp;карточку, чтобы смотреть со&nbsp;звуком.</p>
+      <ul class="col-story__list">
+        <li>{{icon check}}<span>Клеммы со&nbsp;световым индикатором подключения</span></li>
+        <li>{{icon check}}<span>Фонарь 1&nbsp;000&nbsp;лм со&nbsp;стробоскопом и&nbsp;SOS</span></li>
+        <li>{{icon check}}<span>Два USB, Type-C и&nbsp;два DC-разъема, адаптер с&nbsp;Type-C, Lightning и&nbsp;Micro-USB</span></li>
+        <li>{{icon check}}<span>Работает на&nbsp;морозе до&nbsp;−30&nbsp;°C</span></li>
+        <li>{{icon check}}<span>Приезжает в&nbsp;кейсе вместе с&nbsp;клеммами и&nbsp;проводами</span></li>
+      </ul>
+      <a class="btn btn--solid btn--lg" href="{{products.es29.url}}">Смотреть <span class="nowrap">ES-29</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section col-volt" aria-labelledby="volt-title">
+  <div class="container col-volt__in">
+    <p class="col-volt__big" aria-hidden="true">24&nbsp;В</p>
+    <div class="col-volt__text">
+      <h2 class="section-title" id="volt-title">Если у&nbsp;техники сеть 24&nbsp;В</h2>
+      <p>Модели Easy Start рассчитаны на&nbsp;бортовую сеть 12&nbsp;В. Для&nbsp;сети 24&nbsp;В&nbsp;есть отдельная модель JOIM. Она работает только с&nbsp;24&nbsp;В&nbsp;и&nbsp;легковые машины на&nbsp;12&nbsp;В&nbsp;не&nbsp;заводит.</p>
+      <p>Напишите нам марку техники, и&nbsp;мы подберем устройство под&nbsp;ваш парк.</p>
+      <div class="col-volt__actions">
+        <button class="btn btn--accent btn--lg" type="button" data-chat-open="пусковое на 24 В">{{icon chat}}Написать в&nbsp;чат</button>
+        <a class="btn btn--soft btn--lg" href="/corporate/">Заявка для&nbsp;парка</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section paper" aria-labelledby="tips-title">
+  <div class="container">
+    <div class="section-head"><h2 class="section-title" id="tips-title">Советы для&nbsp;тяжелого запуска</h2></div>
+    <ol class="col-tips__list">
+      <li>На&nbsp;дизеле дождитесь, пока погаснет индикатор свечей накала, и&nbsp;только потом крутите стартер.</li>
+      <li>Перед запуском выключите фары, печку и&nbsp;обогрев стекол.</li>
+      <li>Попытка не&nbsp;дольше 5&nbsp;секунд, между попытками пауза 30&nbsp;секунд.</li>
+      <li>В&nbsp;мороз держите бустер в&nbsp;тепле до&nbsp;запуска, а&nbsp;не&nbsp;в&nbsp;багажнике.</li>
+      <li>Если мотор заводится от&nbsp;бустера каждое утро, проверьте аккумулятор на&nbsp;СТО. Возможно, он выработал ресурс.</li>
+    </ol>
+    <p class="col-tips__more">Подробнее о&nbsp;выборе по&nbsp;току и&nbsp;емкости читайте в&nbsp;статье <a href="/blog/vybor/">о&nbsp;выборе пускового устройства</a>, а&nbsp;модели рядом удобно сравнить в&nbsp;<a href="/compare/puskovye-ustroystva/">таблице пусковых устройств</a>.</p>
+  </div>
+</section>
+
+<section class="c-section" aria-label="Подбор модели">
+  <div class="container">{{> c-cta}}</div>
+</section>
+
+<section class="c-section c-section--alt" aria-labelledby="col-faq-title">
+  <div class="container c-faq">
+    <div class="c-faq__head">
+      <h2 class="section-title" id="col-faq-title">Частые вопросы</h2>
+      <p>Еще больше ответов в&nbsp;разделе <a href="/faq/">вопросов и&nbsp;ответов</a>.</p>
+    </div>
+    <div class="accordion">
+      <div class="accordion__item is-open">
+        <h3 class="accordion__head"><button class="accordion__btn" type="button">Хватит ли <span class="nowrap">ES-19</span> на&nbsp;дизель 3&nbsp;литра?</button></h3>
+        <div class="accordion__panel"><div class="accordion__body"><p>Да. По&nbsp;паспорту <span class="nowrap">ES-19</span> заводит дизель до&nbsp;7&nbsp;л. Даже с&nbsp;запасом в&nbsp;полтора раза на&nbsp;зиму получается 4,5&nbsp;л, это в&nbsp;пределах модели.</p></div></div>
+      </div>
+      <div class="accordion__item">
+        <h3 class="accordion__head"><button class="accordion__btn" type="button">Заведет ли <span class="nowrap">ES-29</span> грузовик?</button></h3>
+        <div class="accordion__panel"><div class="accordion__body"><p>Если у&nbsp;грузовика сеть 12&nbsp;В, да: <span class="nowrap">ES-29</span> рассчитан на&nbsp;грузовую технику. Для&nbsp;сети 24&nbsp;В&nbsp;есть отдельная модель JOIM, напишите нам, и&nbsp;мы подскажем.</p></div></div>
+      </div>
+      <div class="accordion__item">
+        <h3 class="accordion__head"><button class="accordion__btn" type="button">Почему у&nbsp;моделей разный тип тока в&nbsp;паспорте?</button></h3>
+        <div class="accordion__panel"><div class="accordion__body"><p>У&nbsp;<span class="nowrap">ES-19</span> указан пусковой ток, у&nbsp;<span class="nowrap">ES-29</span> пиковый. Это разные измерения, поэтому выбирайте по&nbsp;объему мотора, под&nbsp;который рассчитана модель. Таблица в&nbsp;<a href="/compare/es19-vs-es29/">сравнении <span class="nowrap">ES-19</span> и&nbsp;<span class="nowrap">ES-29</span></a>.</p></div></div>
+      </div>
+      <div class="accordion__item">
+        <h3 class="accordion__head"><button class="accordion__btn" type="button">Когда появится <span class="nowrap">ES-55</span>?</button></h3>
+        <div class="accordion__panel"><div class="accordion__body"><p>Точной даты пока нет. Нажмите «Сообщить о&nbsp;поступлении» на&nbsp;карточке модели, и&nbsp;мы напишем, когда она появится в&nbsp;продаже.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="c-section" aria-labelledby="col-more-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title" id="col-more-title">Еще по&nbsp;теме</h2>
+      <a class="btn btn--soft btn--sm" href="/catalog/puskovye-ustroystva/">Все пусковые{{icon arrow-up-right icon--move}}</a>
+    </div>
+    <ul class="c-cards">
+      <li><a class="c-card" href="/catalog/puskovye-ustroystva/dlya-dizelya/"><span class="c-card__art" aria-hidden="true">{{> bp-battery}}</span><p class="c-card__kicker">Каталог</p><h3 class="c-card__title">Для&nbsp;дизеля и&nbsp;больших моторов</h3><p class="c-card__text"><span class="nowrap">ES-29</span> в&nbsp;продаже, <span class="nowrap">ES-55</span> скоро.</p><span class="c-card__foot">Открыть<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/zapusk-v-moroz/"><span class="c-card__art" aria-hidden="true">{{> bp-gear}}</span><p class="c-card__kicker">Статья</p><h3 class="c-card__title">Как завести машину в&nbsp;сильный мороз</h3><p class="c-card__text">Подготовка вечером и&nbsp;порядок действий утром.</p><span class="c-card__foot">Читать<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/collections/puskovoe-dlya-malolitrazhki/"><span class="c-card__art" aria-hidden="true">{{> bp-device}}</span><p class="c-card__kicker">Подборка</p><h3 class="c-card__title">Пусковое для&nbsp;малолитражки</h3><p class="c-card__text">Что проверить по&nbsp;мотору и&nbsp;почему хватит <span class="nowrap">ES-19</span>.</p><span class="c-card__foot">Открыть<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+    </ul>
+  </div>
+</section>

@@ -14,7 +14,7 @@
 <meta property="og:description" content="{{description}}">
 {{#if canonical}}<meta property="og:url" content="{{canonical}}">{{/if}}
 <meta property="og:image" content="{{ogImage}}">
-<meta name="theme-color" content="#0A0C0B">
+<meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
 {{{preload}}}
 <link rel="stylesheet" href="/assets/css/main.css">
+<link rel="stylesheet" href="/assets/css/connect.css">
 {{{pageCss}}}
 <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
 {{{crumbsJsonLd}}}
@@ -39,9 +40,11 @@
 {{> footer}}
 {{> menu}}
 {{> dialogs}}
+{{> connect}}
 <div class="visually-hidden" aria-live="polite" data-live></div>
 <script src="/assets/js/data.js" defer></script>
 <script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/connect.js" defer></script>
 {{{pageJs}}}
 </body>
 </html>

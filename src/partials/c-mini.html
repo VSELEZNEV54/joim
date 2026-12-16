@@ -1,0 +1,12 @@
+<!-- Нативная строка товара внутри статьи: маленький кадр, модель, одна строка цифр, цена и стрелка. Вся строка ведет на карточку.
+     Ставится в .c-pick вместо большой карточки: в середине полезного текста она не должна занимать пол-экрана.
+     Вызов: partial c-mini с id товара. -->
+<a class="c-mini" href="{{url}}">
+  <span class="c-mini__img"><img src="{{img}}" alt="" width="{{w}}" height="{{h}}" loading="lazy" decoding="async"></span>
+  <span class="c-mini__body">
+    <b class="c-mini__name">{{{nameHtml}}}</b>
+    <span class="c-mini__specs">{{{specsHtml}}}</span>
+  </span>
+  <span class="c-mini__price">{{#if inStock}}{{{priceHtml}}}{{else}}Скоро в&nbsp;продаже{{/if}}</span>
+  <span class="c-mini__go" aria-hidden="true">{{icon arrow-up-right}}</span>
+</a>

@@ -1,0 +1,53 @@
+/* reels: лента «JOIM в деле» (partials/reels-list.html, скрипт reels.js) на главной и в карточках товаров.
+   Карточки 9:16 листаются сами, без звука; курсор над лентой останавливает ее, мышью ленту тянут, нажатие открывает
+   ролик со звуком в окне (partials/reel-dialog.html). Ширину карточки и отступы задают --ug и --gutter страницы. */
+.reels { position: relative; padding: clamp(72px, 6.5vw, 120px) 0 clamp(56px, 5vw, 96px); background: #000; overflow: hidden; }
+.reels__head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 14px 32px; margin-bottom: clamp(28px, 3vw, 48px); padding-inline: var(--gutter); }
+.reels__title { font: 700 clamp(40px, 4.6vw, 76px)/1 var(--font); letter-spacing: -.04em; }
+.reels__sub { grid-column: 1; max-width: 54ch; font-size: clamp(16px, 1.25vw, 20px); line-height: 1.45; color: var(--text-2); text-wrap: pretty; }
+.reels__toggle { grid-column: 2; grid-row: 1 / span 2; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px 0 14px; border-radius: var(--pill); background: var(--surface-2); font: 500 14.5px/1 var(--font); white-space: nowrap; transition: background-color .2s; }
+.reels__toggle:hover { background: var(--surface-3); }
+.reels__toggle .icon { width: 16px; height: 16px; }
+.reels__ico-play, .reels__toggle[aria-pressed="true"] .reels__ico-pause { display: none; }
+.reels__toggle[aria-pressed="true"] .reels__ico-play { display: inline-flex; }
+.reels.is-static .reels__toggle { display: none; }
+.reels__track { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; -ms-overflow-style: none; }
+.reels__track::-webkit-scrollbar { display: none; }
+.reels__list { display: flex; gap: var(--ug, 12px); width: max-content; padding-inline: var(--gutter); }
+.reels.is-static .reels__list > .is-clone { display: none; }
+.reel { position: relative; isolation: isolate; display: block; width: clamp(236px, 21vw, 380px); aspect-ratio: 9 / 16; overflow: hidden; border-radius: var(--r-lg); background: #111; color: #fff; text-align: left; }
+.reel img, .reel video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease); }
+.reel:hover img, .reel:hover video { transform: scale(1.035); }
+.reel__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, .82) 100%); }
+.reel__meta { position: absolute; left: 18px; right: 18px; bottom: 18px; display: grid; gap: 4px; }
+.reel__model { font-size: 13.5px; color: var(--accent); }
+.reel__name { font: 600 clamp(17px, 1.3vw, 20px)/1.2 var(--font); letter-spacing: -.01em; text-wrap: balance; }
+.reel__play { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: rgba(0, 0, 0, .45); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.reel__play .icon { width: 16px; height: 16px; margin-left: 2px; }
+.reel:focus-visible { outline-offset: -3px; }
+/* курсор «Смотреть полностью»: круг цвета бренда идет за мышью (home.js двигает его через translate) */
+.reels__cursor { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; }
+.reels__cursor span { display: grid; place-items: center; width: 124px; height: 124px; margin: -62px 0 0 -62px; padding: 16px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font: 600 14.5px/1.15 var(--font); text-align: center; opacity: 0; transform: scale(.4); transition: opacity .2s, transform .3s var(--ease); }
+.reels__cursor.is-on span { opacity: 1; transform: scale(1); }
+.reels__cursor.is-drag span { transform: scale(.78); }
+.reels.is-dragging .reels__track { cursor: grabbing; }
+.reels.is-dragging .reel { pointer-events: none; }
+.reel img, .reel video { -webkit-user-drag: none; user-select: none; }
+@media (hover: hover) and (pointer: fine) { .reel { cursor: none; } .reel__play { display: none; } }
+.reel-view { max-width: min(100% - 144px, 1100px); }
+.reel-view__media video, .reel-view__media img { display: block; width: auto; max-width: 100%; max-height: calc(100dvh - 140px); margin-inline: auto; border-radius: var(--r-lg); background: #000; }
+.reel-view__title { margin-top: 14px; text-align: center; font-size: 16px; font-weight: 500; color: #fff; }
+.reel-view__note { margin-top: 6px; text-align: center; font-size: 14px; color: #A8A8A8; }
+@media (max-width: 767px) {
+  .reels__head { grid-template-columns: minmax(0, 1fr); }
+  .reels__toggle { grid-column: 1; grid-row: auto; justify-self: start; }
+  .reels__list { gap: var(--ug, 8px); }
+  .reel { width: min(62vw, 260px); }
+  .reel-view { max-width: calc(100% - 32px); }
+}
+/* на карточке товара: тот же блок, заголовок чуть меньше */
+.reels--pdp { padding-top: clamp(56px, 5vw, 96px); }
+.reels--pdp .reels__title { font-size: clamp(34px, 3.6vw, 60px); }
+.reels__all { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--text-2); font-size: 15px; transition: color .2s; }
+.reels__all:hover { color: var(--accent); }
+.reels__all .icon { width: 16px; height: 16px; }

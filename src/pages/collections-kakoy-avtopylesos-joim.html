@@ -1,0 +1,206 @@
+<!--page
+{
+  "path": "/collections/kakoy-avtopylesos-joim/",
+  "title": "Какой автопылесос JOIM выбрать: PVC-1, PVC-7 или PVC-8",
+  "description": "Какой автопылесос JOIM выбрать: PVC-1 уже в продаже, PVC-7 и PVC-8 скоро. Сравнили по насадкам, фильтрам и хранению, разобрали шерсть, крошки, песок и щели.",
+  "h1": "Какой автопылесос JOIM выбрать",
+  "crumb": "Какой автопылесос выбрать",
+  "parents": [{ "name": "Каталог", "path": "/catalog/" }],
+  "nav": "catalog",
+  "css": ["pages/content.css", "pages/collection.css"],
+  "js": ["pages/collection.js"],
+  "ogImage": "/assets/img/deck/pvc1-stage.jpg"
+}
+-->
+
+<!-- Подборка: отдельный тип страницы (collection.css, content-kit.md, раздел 5), не статья.
+     Блоки: первый экран с рендером и цифрами · наш выбор · что будете убирать · чем отличаются · насадки в кадре · советы ·
+     связь · вопросы · еще по теме. Темные и светлые блоки чередуются.
+     По PVC-7 и PVC-8 только то, что есть в src/data/products.json: время работы, режимы и цены не известны. -->
+
+<header class="col-hero" aria-labelledby="col-title">
+  <div class="container col-hero__in">
+    <div class="col-hero__media stage" aria-hidden="true">
+      <img class="stage__img" style="{{products.pvc1.stageStyle}}" src="{{products.pvc1.stage.src}}" alt="" width="{{products.pvc1.stage.w}}" height="{{products.pvc1.stage.h}}" fetchpriority="high" decoding="async">
+    </div>
+    <div class="col-hero__text">
+      <p class="col-hero__kicker"><a href="/catalog/avtopylesosy/">Автомобильные пылесосы</a><span aria-hidden="true">·</span><span>Подборка</span></p>
+      <h1 class="col-hero__title" id="col-title">Какой автопылесос JOIM выбрать</h1>
+      <p class="col-hero__lead">Сейчас в&nbsp;продаже беспроводной <span class="nowrap">PVC-1</span>, а&nbsp;<span class="nowrap">PVC-7</span> и&nbsp;<span class="nowrap">PVC-8</span> скоро появятся. Рассказываем, что известно о&nbsp;каждой модели, и&nbsp;подсказываем, какую взять под&nbsp;вашу уборку.</p>
+      <div class="col-hero__actions">
+        <a class="btn btn--accent btn--lg" href="/product/joim-pvc1/">Смотреть <span class="nowrap">PVC-1</span></a>
+        <a class="btn btn--glass btn--lg" href="/compare/avtopylesosy/">Сравнение пылесосов</a>
+      </div>
+    </div>
+    <ul class="col-hero__facts">
+      <li class="col-hero__fact"><b>40&nbsp;мин</b><span>работы <span class="nowrap">PVC-1</span> на&nbsp;одном заряде</span></li>
+      <li class="col-hero__fact"><b>2,5&nbsp;ч</b><span>зарядка по&nbsp;USB Type-C</span></li>
+      <li class="col-hero__fact"><b>HEPA</b><span>циклон, фильтр грубой очистки и&nbsp;HEPA, моются водой</span></li>
+    </ul>
+  </div>
+</header>
+
+<section class="section paper col-pick" aria-labelledby="pick-title">
+  <div class="container col-pick__in">
+    <div class="col-pick__text">
+      <p class="col-pick__kicker">{{icon mark}}Наш выбор</p>
+      <h2 class="section-title" id="pick-title">Кому <span class="nowrap">PVC-1</span></h2>
+      <p>Если пылесос нужен сейчас и&nbsp;убирать вы будете в&nbsp;основном машину. Бесщеточный двигатель, до&nbsp;40&nbsp;минут работы и&nbsp;зарядка 2,5&nbsp;часа по&nbsp;USB Type-C.</p>
+      <p>Фильтры моются под&nbsp;краном, расходники покупать не&nbsp;нужно. Корпус из&nbsp;алюминия, на&nbsp;выбор черный или&nbsp;оранжевый. По&nbsp;Москве привезем в&nbsp;день заказа, если оформить до&nbsp;15:00.</p>
+      <a class="more-link" href="/compare/avtopylesosy/">Сравнение автопылесосов{{icon arrow-right}}</a>
+    </div>
+    {{> col-best pvc1}}
+  </div>
+</section>
+
+<section class="section" aria-labelledby="tasks-title">
+  <div class="container">
+    <div class="section-head"><h2 class="section-title" id="tasks-title">Что будете убирать</h2></div>
+    <ul class="c-terms">
+      <li class="c-term"><span class="c-term__icon">{{icon check}}</span><h3 class="c-term__title">Шерсть</h3><p class="c-term__text">Щетка для&nbsp;обивки собирает шерсть с&nbsp;сидений и&nbsp;ковриков. Как убрать ее быстрее, рассказываем в&nbsp;статье <a href="/blog/kak-ubrat-sherst-iz-salona/">о&nbsp;шерсти в&nbsp;салоне</a>.</p></li>
+      <li class="c-term"><span class="c-term__icon">{{icon search}}</span><h3 class="c-term__title">Крошки</h3><p class="c-term__text">Щелевая насадка со&nbsp;щеткой достает крошки из-под сидений, из&nbsp;карманов дверей и&nbsp;у&nbsp;рычага передач.</p></li>
+      <li class="c-term"><span class="c-term__icon">{{icon grid}}</span><h3 class="c-term__title">Песок</h3><p class="c-term__text">Циклон отделяет песок и&nbsp;крупный мусор, HEPA задерживает мелкую пыль. Подробнее в&nbsp;статье <a href="/blog/kak-ubrat-pesok-iz-salona/">о&nbsp;песке на&nbsp;ковриках</a>.</p></li>
+      <li class="c-term"><span class="c-term__icon">{{icon plus}}</span><h3 class="c-term__title">Щели и&nbsp;дефлекторы</h3><p class="c-term__text">Гибкий шланг 445&nbsp;мм заходит между сиденьями, а&nbsp;режим обдува выдувает пыль из&nbsp;дефлекторов. Разбор в&nbsp;статье <a href="/blog/uborka-shcheley-salona/">о&nbsp;щелях салона</a>.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section paper" aria-labelledby="diff-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title" id="diff-title">Автопылесосы JOIM</h2>
+      <a class="btn btn--soft btn--sm" href="/catalog/avtopylesosy/">Все пылесосы{{icon arrow-up-right icon--move}}</a>
+    </div>
+    <ul class="col-diff__list" style="--n:3;--rows:10">
+      <li class="col-diff__model is-pick">
+        <a class="col-diff__media stage" href="{{products.pvc1.url}}" tabindex="-1" aria-hidden="true"><img class="stage__img" style="{{products.pvc1.stageStyle}}" src="{{products.pvc1.stage.src}}" alt="" width="{{products.pvc1.stage.w}}" height="{{products.pvc1.stage.h}}" loading="lazy" decoding="async"></a>
+        <span class="badge badge--accent col-diff__tag">Наш выбор</span>
+        <div class="col-diff__head"><h3 class="col-diff__name"><a href="{{products.pvc1.url}}">PVC-1</a></h3><p class="col-diff__price">В&nbsp;продаже, <b>{{price pvc1}}</b></p></div>
+        <dl class="col-diff__rows">
+          <div><dt>Формат</dt><dd>беспроводной, длина 352&nbsp;мм</dd></div>
+          <div><dt>Время работы</dt><dd>до&nbsp;40&nbsp;минут</dd></div>
+          <div><dt>Фильтры</dt><dd>циклон, грубая очистка и&nbsp;HEPA, моются водой</dd></div>
+          <div><dt>Насадки</dt><dd>щетка, щелевая, три сопла, шланг 445&nbsp;мм</dd></div>
+          <div><dt>Режимы</dt><dd>всасывание и&nbsp;обдув</dd></div>
+          <div><dt>Хранение</dt><dd>кейс с&nbsp;ложементом</dd></div>
+          <div><dt>Кому</dt><dd>Нужен сейчас, убирать в&nbsp;основном машину</dd></div>
+        </dl>
+        <div class="col-diff__foot"><button class="btn btn--accent" type="button" data-add-to-cart="pvc1" aria-label="В корзину: PVC-1">В&nbsp;корзину</button><a class="btn btn--soft" href="{{products.pvc1.url}}">О&nbsp;модели<span class="visually-hidden">: PVC-1</span></a></div>
+      </li>
+      <li class="col-diff__model">
+        <a class="col-diff__media stage" href="{{products.pvc7.url}}" tabindex="-1" aria-hidden="true"><img class="stage__img" style="{{products.pvc7.stageStyle}}" src="{{products.pvc7.stage.src}}" alt="" width="{{products.pvc7.stage.w}}" height="{{products.pvc7.stage.h}}" loading="lazy" decoding="async"></a>
+        <div class="col-diff__head"><h3 class="col-diff__name"><a href="{{products.pvc7.url}}">PVC-7</a></h3><p class="col-diff__price">Скоро в&nbsp;продаже</p></div>
+        <dl class="col-diff__rows">
+          <div><dt>Формат</dt><dd>компактный</dd></div>
+          <div><dt>Время работы</dt><dd>уточним</dd></div>
+          <div><dt>Фильтры</dt><dd>уточним</dd></div>
+          <div><dt>Насадки</dt><dd>полный набор для&nbsp;машины и&nbsp;дома</dd></div>
+          <div><dt>Режимы</dt><dd>уточним</dd></div>
+          <div><dt>Хранение</dt><dd>эргономичный кейс</dd></div>
+          <div><dt>Кому</dt><dd>Один пылесос и&nbsp;для&nbsp;машины, и&nbsp;для&nbsp;дома</dd></div>
+        </dl>
+        <div class="col-diff__foot"><button class="btn btn--outline" type="button" data-notify="pvc7" aria-haspopup="dialog" aria-label="Сообщить о поступлении: PVC-7">Сообщить о&nbsp;поступлении</button><a class="btn btn--soft" href="{{products.pvc7.url}}">О&nbsp;модели<span class="visually-hidden">: PVC-7</span></a></div>
+      </li>
+      <li class="col-diff__model">
+        <a class="col-diff__media stage" href="{{products.pvc8.url}}" tabindex="-1" aria-hidden="true"><img class="stage__img" style="{{products.pvc8.stageStyle}}" src="{{products.pvc8.stage.src}}" alt="" width="{{products.pvc8.stage.w}}" height="{{products.pvc8.stage.h}}" loading="lazy" decoding="async"></a>
+        <div class="col-diff__head"><h3 class="col-diff__name"><a href="{{products.pvc8.url}}">PVC-8</a></h3><p class="col-diff__price">Скоро в&nbsp;продаже</p></div>
+        <dl class="col-diff__rows">
+          <div><dt>Формат</dt><dd>ручной, корпус с&nbsp;ручкой</dd></div>
+          <div><dt>Время работы</dt><dd>уточним</dd></div>
+          <div><dt>Фильтры</dt><dd>съемный контейнер, фильтры легко достать</dd></div>
+          <div><dt>Насадки</dt><dd>шланг и&nbsp;насадки</dd></div>
+          <div><dt>Режимы</dt><dd>уточним</dd></div>
+          <div><dt>Хранение</dt><dd>кейс</dd></div>
+          <div><dt>Кому</dt><dd>Если главное простой уход</dd></div>
+        </dl>
+        <div class="col-diff__foot"><button class="btn btn--outline" type="button" data-notify="pvc8" aria-haspopup="dialog" aria-label="Сообщить о поступлении: PVC-8">Сообщить о&nbsp;поступлении</button><a class="btn btn--soft" href="{{products.pvc8.url}}">О&nbsp;модели<span class="visually-hidden">: PVC-8</span></a></div>
+      </li>
+    </ul>
+    <p class="col-diff__note">По&nbsp;<span class="nowrap">PVC-7</span> и&nbsp;<span class="nowrap">PVC-8</span> пока известны не&nbsp;все характеристики. Время работы и&nbsp;цены назовем к&nbsp;старту продаж, а&nbsp;там, где цифр еще нет, стоит «уточним». Чтобы узнать о&nbsp;старте первым, нажмите «Сообщить о&nbsp;поступлении».</p>
+  </div>
+</section>
+
+<section class="section col-story" aria-labelledby="story-title">
+  <div class="container col-story__in">
+    <ul class="col-story__media">
+      <li><img src="/assets/img/deck/pvc1-detail-2.jpg" alt="Комплект PVC-1: пылесос, кейс, шланг, насадки и&nbsp;три сопла" width="656" height="875" loading="lazy" decoding="async"></li>
+      <li><img src="/assets/img/deck/pvc1-detail-4.jpg" alt="Гибкий шланг PVC-1 с&nbsp;щелевой насадкой" width="656" height="875" loading="lazy" decoding="async"></li>
+    </ul>
+    <div class="col-story__text">
+      <p class="col-story__kicker">Комплект <span class="nowrap">PVC-1</span></p>
+      <h2 class="section-title" id="story-title">Насадки на&nbsp;всю уборку салона</h2>
+      <p>Все лежит в&nbsp;кейсе с&nbsp;ложементом, у&nbsp;каждой насадки свое место. Три сопла из&nbsp;комплекта продувают дефлекторы и&nbsp;накачивают матрас, мяч или&nbsp;круг.</p>
+      <ul class="col-story__list">
+        <li>{{icon check}}<span>Щетка для&nbsp;обивки и&nbsp;ковриков</span></li>
+        <li>{{icon check}}<span>Щелевая насадка со&nbsp;щеткой</span></li>
+        <li>{{icon check}}<span>Гибкий шланг 445&nbsp;мм</span></li>
+        <li>{{icon check}}<span>Три сопла для&nbsp;обдува и&nbsp;накачки</span></li>
+        <li>{{icon check}}<span>Адаптер и&nbsp;кабель Type-C для&nbsp;зарядки</span></li>
+      </ul>
+      <a class="btn btn--white btn--lg" href="{{products.pvc1.url}}">Смотреть <span class="nowrap">PVC-1</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section paper" aria-labelledby="tips-title">
+  <div class="container">
+    <div class="section-head"><h2 class="section-title" id="tips-title">Советы по&nbsp;уборке салона</h2></div>
+    <ol class="col-tips__list">
+      <li>Начинайте сверху. Сначала панель и&nbsp;сиденья, потом коврики и&nbsp;пол.</li>
+      <li>Коврики сначала вытряхните, так контейнер заполнится медленнее.</li>
+      <li>Опустошайте контейнер после каждой уборки.</li>
+      <li>Фильтры мойте под&nbsp;краном и&nbsp;ставьте обратно только сухими.</li>
+      <li>Ставьте пылесос на&nbsp;зарядку сразу после уборки, чтобы в&nbsp;следующий раз он был готов.</li>
+    </ol>
+    <p class="col-tips__more">Как выбирать автопылесос по&nbsp;мощности, фильтрам и&nbsp;насадкам, разбираем в&nbsp;статье <a href="/blog/kak-vybrat-avtopylesos/">о&nbsp;выборе автопылесоса</a>. Порядок полной уборки есть в&nbsp;руководстве <a href="/blog/salon/">по&nbsp;уходу за&nbsp;салоном</a>.</p>
+  </div>
+</section>
+
+<section class="c-section" aria-label="Связаться с нами">
+  <div class="container">{{> c-ask}}</div>
+</section>
+
+<section class="c-section c-section--alt" aria-labelledby="col-faq-title">
+  <div class="container c-faq">
+    <div class="c-faq__head">
+      <h2 class="section-title" id="col-faq-title">Частые вопросы</h2>
+      <p>Еще больше ответов в&nbsp;разделе <a href="/faq/">вопросов и&nbsp;ответов</a>.</p>
+    </div>
+    <div class="accordion">
+      <div class="accordion__item is-open">
+        <h3 class="accordion__head"><button class="accordion__btn" type="button">Сколько <span class="nowrap">PVC-1</span> работает на&nbsp;одном заряде?</button></h3>
+        <div class="accordion__panel"><div class="accordion__body"><p>До&nbsp;40&nbsp;минут. Полная зарядка занимает 2,5&nbsp;часа по&nbsp;USB Type-C, адаптер и&nbsp;кабель лежат в&nbsp;комплекте.</p></div></div>
+      </div>
+      <div class="accordion__item">
+        <h3 class="accordion__head"><button class="accordion__btn" type="button">Нужно ли покупать сменные фильтры?</button></h3>
+        <div class="accordion__panel"><div class="accordion__body"><p>Нет. Циклон, фильтр грубой очистки и&nbsp;HEPA моются под&nbsp;краном. Расходников у&nbsp;<span class="nowrap">PVC-1</span> нет.</p></div></div>
+      </div>
+      <div class="accordion__item">
+        <h3 class="accordion__head"><button class="accordion__btn" type="button">Можно ли надуть матрас?</button></h3>
+        <div class="accordion__panel"><div class="accordion__body"><p>Да. В&nbsp;режиме обдува <span class="nowrap">PVC-1</span> с&nbsp;соплами из&nbsp;комплекта накачивает матрас, мяч или&nbsp;круг.</p></div></div>
+      </div>
+      <div class="accordion__item">
+        <h3 class="accordion__head"><button class="accordion__btn" type="button">Когда появятся <span class="nowrap">PVC-7</span> и&nbsp;<span class="nowrap">PVC-8</span> и&nbsp;сколько будут стоить?</button></h3>
+        <div class="accordion__panel"><div class="accordion__body"><p>Даты и&nbsp;цены объявим к&nbsp;старту продаж. Нажмите «Сообщить о&nbsp;поступлении» на&nbsp;карточке, и&nbsp;мы напишем первыми.</p></div></div>
+      </div>
+      <div class="accordion__item">
+        <h3 class="accordion__head"><button class="accordion__btn" type="button">Как быстро привезете?</button></h3>
+        <div class="accordion__panel"><div class="accordion__body"><p>По&nbsp;Москве курьер привозит в&nbsp;день заказа, если оформить его до&nbsp;15:00, самовывоз с&nbsp;Автозаводской бесплатный. По&nbsp;России отправляем СДЭК за&nbsp;2–7&nbsp;дней, от&nbsp;15&nbsp;000&nbsp;₽ доставка бесплатная. Подробнее на&nbsp;странице <a href="/delivery/">доставки и&nbsp;оплаты</a>.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="c-section" aria-labelledby="col-more-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title" id="col-more-title">Еще по&nbsp;теме</h2>
+      <a class="btn btn--soft btn--sm" href="/blog/">Все советы{{icon arrow-up-right icon--move}}</a>
+    </div>
+    <ul class="c-cards">
+      <li><a class="c-card" href="/compare/avtopylesosy/"><span class="c-card__art" aria-hidden="true">{{> bp-card}}</span><p class="c-card__kicker">Сравнение</p><h3 class="c-card__title">Сравнение автопылесосов JOIM</h3><p class="c-card__text">Полная таблица характеристик.</p><span class="c-card__foot">Сравнить<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/kak-ubrat-sherst-iz-salona/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/deck/pvc1-detail-1.jpg" alt="" width="656" height="875" loading="lazy" decoding="async"></span><p class="c-card__kicker">Статья</p><h3 class="c-card__title">Как убрать шерсть из&nbsp;салона</h3><p class="c-card__text">Сиденья, коврики и&nbsp;багажник после поездки с&nbsp;питомцем.</p><span class="c-card__foot">Читать<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/kak-vybrat-avtopylesos/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/deck/pvc1-detail-3.jpg" alt="" width="656" height="875" loading="lazy" decoding="async"></span><p class="c-card__kicker">Статья</p><h3 class="c-card__title">Как выбрать автомобильный пылесос</h3><p class="c-card__text">Мощность, фильтр, насадки и&nbsp;время работы.</p><span class="c-card__foot">Читать<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+    </ul>
+  </div>
+</section>

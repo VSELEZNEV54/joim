@@ -9,6 +9,7 @@
     </a>
 {{/if}}    {{#if badge}}<span class="badge badge--{{badgeTone}} product-card__badge">{{badge}}</span>{{/if}}
     <button class="fav-btn" type="button" data-fav="{{id}}" aria-pressed="false" aria-label="В избранное: {{short}}">{{icon heart}}</button>
+    <button class="fav-btn cmp-btn" type="button" data-compare="{{id}}" aria-pressed="false" aria-label="Добавить к сравнению: {{short}}">{{icon compare}}</button>
   </div>
   <div class="product-card__body">
     <h3 class="product-card__title"><a href="{{url}}">{{{nameHtml}}}</a></h3>

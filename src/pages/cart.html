@@ -47,45 +47,56 @@
           </div>
         </div>
 
-        <div class="cart-sum__block">
-          <div class="cart-sum__head cart-sum__head--ways">
-            <h3 class="label">Способы получения</h3>
-            <a class="cart-sum__more" href="/delivery/">Подробнее{{icon arrow-up-right}}</a>
-          </div>
-          <!-- у курьера и СДЭК цена меняется на «бесплатно», когда сумма дошла до порога -->
-          <ul class="cart-ways">
-            <li>
-              <span>Курьер по&nbsp;Москве в&nbsp;день заказа</span>
-              <b class="cart-ways__price"><span data-cart-way-paid>490&nbsp;₽</span><span data-cart-way-free hidden>бесплатно</span></b>
-            </li>
-            <li>
-              <span>СДЭК по&nbsp;России, 2–7&nbsp;дней</span>
-              <b class="cart-ways__price"><span data-cart-way-paid>от&nbsp;390&nbsp;₽</span><span data-cart-way-free hidden>бесплатно</span></b>
-            </li>
-            <li>
-              <span>Почта России, 5–14&nbsp;дней</span>
-              <b class="cart-ways__price">от&nbsp;320&nbsp;₽</b>
-            </li>
-            <li>
-              <span>Самовывоз в&nbsp;Москве</span>
-              <b class="cart-ways__price">бесплатно</b>
-            </li>
-          </ul>
-        </div>
-
+        <!-- Оформление: способ получения выбирается здесь же (радиокнопки), поля по одному в строку, под формой мессенджеры.
+             Адрес не нужен для самовывоза и «подскажите по звонку»: поле прячет cart.js. Цена курьера и СДЭК меняется
+             на «бесплатно», когда сумма дошла до порога (data-cart-way-paid / data-cart-way-free). -->
         <div class="cart-sum__block">
           <form class="form cart-form" id="cart-order" data-form data-cart-form novalidate aria-labelledby="cart-form-title">
             <div class="form__main">
               <h3 class="label cart-sum__label" id="cart-form-title">Оформление заказа</h3>
-              <div class="form__row cart-form__row">
-                <div class="field">
-                  <label class="visually-hidden" for="cart-name">Ваше имя</label>
-                  <input class="input" id="cart-name" type="text" name="name" placeholder="Ваше имя" autocomplete="name" required data-error="Напишите, как к вам обращаться">
-                </div>
-                <div class="field">
-                  <label class="visually-hidden" for="cart-phone">Телефон</label>
-                  <input class="input" id="cart-phone" type="tel" name="phone" placeholder="+7 000 000-00-00" autocomplete="tel" inputmode="tel" required data-error="Оставьте телефон для связи">
-                </div>
+              <fieldset class="cart-ship">
+                <legend class="cart-ship__title">Как получить заказ <a class="cart-sum__more" href="/delivery/">Условия{{icon arrow-up-right}}</a></legend>
+                <label class="cart-way">
+                  <input class="cart-way__input" type="radio" name="delivery" value="courier" checked data-cart-way>
+                  <span class="cart-way__dot" aria-hidden="true"></span>
+                  <span class="cart-way__name">Курьер по&nbsp;Москве<span class="cart-way__note">в&nbsp;день заказа</span></span>
+                  <b class="cart-ways__price"><span data-cart-way-paid>490&nbsp;₽</span><span data-cart-way-free hidden>бесплатно</span></b>
+                </label>
+                <label class="cart-way">
+                  <input class="cart-way__input" type="radio" name="delivery" value="cdek" data-cart-way>
+                  <span class="cart-way__dot" aria-hidden="true"></span>
+                  <span class="cart-way__name">СДЭК по&nbsp;России<span class="cart-way__note">пункт выдачи или курьер, 2–7&nbsp;дней</span></span>
+                  <b class="cart-ways__price"><span data-cart-way-paid>от&nbsp;390&nbsp;₽</span><span data-cart-way-free hidden>бесплатно</span></b>
+                </label>
+                <label class="cart-way">
+                  <input class="cart-way__input" type="radio" name="delivery" value="post" data-cart-way>
+                  <span class="cart-way__dot" aria-hidden="true"></span>
+                  <span class="cart-way__name">Почта России<span class="cart-way__note">5–14&nbsp;дней</span></span>
+                  <b class="cart-ways__price">от&nbsp;320&nbsp;₽</b>
+                </label>
+                <label class="cart-way">
+                  <input class="cart-way__input" type="radio" name="delivery" value="pickup" data-cart-way data-no-address>
+                  <span class="cart-way__dot" aria-hidden="true"></span>
+                  <span class="cart-way__name">Самовывоз в&nbsp;Москве<span class="cart-way__note">ул. Автозаводская, 23к2</span></span>
+                  <b class="cart-ways__price">бесплатно</b>
+                </label>
+                <label class="cart-way">
+                  <input class="cart-way__input" type="radio" name="delivery" value="manager" data-cart-way data-no-address>
+                  <span class="cart-way__dot" aria-hidden="true"></span>
+                  <span class="cart-way__name">Подскажите по&nbsp;телефону<span class="cart-way__note">менеджер подберет удобный способ</span></span>
+                </label>
+              </fieldset>
+              <div class="field">
+                <label class="visually-hidden" for="cart-name">Ваше имя</label>
+                <input class="input" id="cart-name" type="text" name="name" placeholder="Ваше имя" autocomplete="name" required data-error="Напишите, как к вам обращаться">
+              </div>
+              <div class="field">
+                <label class="visually-hidden" for="cart-phone">Телефон</label>
+                <input class="input" id="cart-phone" type="tel" name="phone" placeholder="+7 000 000-00-00" autocomplete="tel" inputmode="tel" required data-error="Оставьте телефон для связи">
+              </div>
+              <div class="field" data-cart-address>
+                <label class="visually-hidden" for="cart-address">Город и&nbsp;адрес</label>
+                <input class="input" id="cart-address" type="text" name="address" placeholder="Город и&nbsp;адрес или пункт СДЭК" autocomplete="street-address">
               </div>
               <div class="field">
                 <label class="visually-hidden" for="cart-comment">Комментарий к&nbsp;заказу</label>
@@ -94,10 +105,11 @@
               <label class="check">
                 <input class="check__input" type="checkbox" name="agree" required data-error="Нужно согласие на обработку данных">
                 <span class="check__box" aria-hidden="true">{{icon check}}</span>
-                <span class="check__text">Согласен с&nbsp;<a href="/privacy/">политикой конфиденциальности</a> и&nbsp;обработкой персональных данных</span>
+                <span class="check__text">Согласен с&nbsp;<a href="/privacy/">политикой конфиденциальности</a> и&nbsp;<a href="/personal-data-consent/">обработкой персональных данных</a></span>
               </label>
               <button class="btn btn--accent btn--lg btn--block cart-form__btn" type="submit" data-cart-submit>Оформить заказ</button>
-              <p class="cart-form__hint">Менеджер перезвонит и&nbsp;подтвердит заказ.</p>
+              <p class="cart-form__hint">Менеджер перезвонит, подтвердит заказ и&nbsp;срок доставки.</p>
+              {{> msg-alt}}
             </div>
           </form>
         </div>
@@ -123,7 +135,7 @@
       </div>
     </div>
 
-    <noscript><p class="cart-noscript">Корзина хранится в&nbsp;браузере: включите JavaScript, чтобы её увидеть. Товары можно посмотреть в&nbsp;<a class="link" href="/catalog/">каталоге</a>.</p></noscript>
+    <noscript><p class="cart-noscript">Корзина хранится в&nbsp;браузере: включите JavaScript, чтобы ее увидеть. Товары можно посмотреть в&nbsp;<a class="link" href="/catalog/">каталоге</a>.</p></noscript>
   </div>
 </section>
 

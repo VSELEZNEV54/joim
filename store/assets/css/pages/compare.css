@@ -6,7 +6,7 @@
   --cmp-inset: 20px;                            /* отступ текста от края плитки и строки */
   --cmp-bar-h: 68px;                            /* липкая панель под шапкой сайта */
   --cmp-tile-h: clamp(300px, 25vw, 430px);      /* высота трёх плиток в шапке таблицы: на 1920 и 2560 они не растут выше 430 px */
-  --cmp-win: rgba(184, 230, 46, .1);            /* подложка лучшего значения: лайм на тёмном */
+  --cmp-win: rgba(166, 255, 0, .1);            /* подложка лучшего значения: лайм на тёмном */
 }
 
 /* ---------- Заголовок ---------- */
@@ -30,7 +30,7 @@
 .no-js .cmp-tools__switch, .no-js .cmp-tools__count { display: none; }
 .cmp-tools__legend { display: flex; align-items: center; gap: 9px; margin-top: 8px; font-size: 13.5px; line-height: 1.4; color: var(--text-2); }
 /* та же отметка, что стоит перед лучшим значением в строке таблицы */
-.cmp-tools__mark { flex: none; width: 8px; height: 8px; border-radius: 1px; background: var(--accent); box-shadow: 0 0 0 1px rgba(20, 23, 22, .45); }
+.cmp-tools__mark { flex: none; width: 8px; height: 8px; border-radius: 1px; background: var(--accent); box-shadow: 0 0 0 1px rgba(0, 0, 0, .45); }
 .cmp-tools__switch { margin-top: auto; align-self: flex-start; }
 .cmp-tools .bp-card__art { width: 232px; right: -34px; bottom: -92px; }
 
@@ -81,7 +81,7 @@
 
 /* строки: название группы на плашке, параметр подписью Geist Mono, два значения */
 .cmp-table tbody th, .cmp-table tbody td { padding: 14px var(--cmp-inset); border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.45; text-align: left; vertical-align: top; }
-.cmp-table tbody th[scope="row"] { padding-top: 17px; font: 400 12px/1.5 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); }
+.cmp-table tbody th[scope="row"] { padding-top: 17px; font: 400 13px/1.5 var(--font); color: var(--text-3); }
 .cmp-table tbody td { padding-left: calc(var(--gap) + var(--cmp-inset)); font-size: 15.5px; font-weight: 500; }
 .cmp-table tbody tr:last-child th, .cmp-table tbody tr:last-child td { border-bottom: 0; }
 /* лучшее значение: лаймовая отметка перед числом и подложка шириной с плитку товара */

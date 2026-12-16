@@ -1,40 +1,193 @@
 <header class="header" data-header>
   <div class="container header__in">
     {{> logo}}
-    <button class="catalog-btn" type="button" data-catmenu-toggle aria-expanded="false" aria-controls="catmenu">
-      {{icon grid}}<span>Каталог</span>
-    </button>
-    <nav class="nav" aria-label="Разделы магазина">
-      <a class="nav__link" href="/podbor/" data-nav-key="podbor">Подбор по&nbsp;машине</a>
-      <a class="nav__link" href="/delivery/" data-nav-key="delivery">Доставка и&nbsp;оплата</a>
-      <a class="nav__link" href="/reviews/" data-nav-key="reviews">Отзывы</a>
-      <a class="nav__link" href="/faq/" data-nav-key="faq">Частые вопросы</a>
-      <a class="nav__link nav__link--extra" href="/about/" data-nav-key="about">О&nbsp;бренде</a>
-      <a class="nav__link" href="/contacts/" data-nav-key="contacts">Контакты</a>
+    <button class="nav-cat" type="button" data-mega="catalog" aria-expanded="false" aria-controls="mega-catalog" data-nav-key="catalog">{{icon catalog nav-cat__icon}}<span>Каталог</span>{{icon chevron-down nav__chev}}</button>
+    <nav class="nav" aria-label="Разделы сайта">
+      <ul class="nav__list">
+        <li><a class="nav__link" href="/podbor/" data-nav-key="podbor">Подбор по&nbsp;машине</a></li>
+        <li class="nav__item--wide"><button class="nav__link" type="button" data-mega="collections" aria-expanded="false" aria-controls="mega-collections" data-nav-key="gifts"><span>Подборки</span>{{icon chevron-down nav__chev}}</button></li>
+        <li><button class="nav__link" type="button" data-mega="solutions" aria-expanded="false" aria-controls="mega-solutions" data-nav-key="blog"><span>Решения и&nbsp;советы</span>{{icon chevron-down nav__chev}}</button></li>
+        <li><button class="nav__link" type="button" data-mega="help" aria-expanded="false" aria-controls="mega-help" data-nav-key="delivery"><span>Покупателям</span>{{icon chevron-down nav__chev}}</button></li>
+        <li class="nav__item--wide"><button class="nav__link" type="button" data-mega="brand" aria-expanded="false" aria-controls="mega-brand" data-nav-key="about"><span>О&nbsp;JOIM</span>{{icon chevron-down nav__chev}}</button></li>
+        <li><a class="nav__link" href="/reviews/" data-nav-key="reviews">Отзывы</a></li>
+      </ul>
     </nav>
     <div class="header__tools">
-      <button class="round-btn" type="button" data-dialog-open="search" aria-haspopup="dialog" aria-label="Поиск по товарам">{{icon search}}</button>
+      <button class="search-btn" type="button" data-dialog-open="search" aria-haspopup="dialog" aria-label="Поиск по товарам">{{icon search}}<span class="search-btn__text">Поиск</span></button>
+      <a class="round-btn header__cmp" href="/compare/" data-cmp-link hidden aria-label="Сравнение: пусто">{{icon compare}}<span class="round-btn__count" data-cmp-count>0</span></a>
       <a class="round-btn" href="/favorites/" data-fav-link aria-label="Избранное: пусто">{{icon heart}}<span class="round-btn__count" data-fav-count>0</span></a>
       <a class="round-btn" href="/cart/" data-cart-button aria-label="Корзина: пусто">{{icon cart}}<span class="round-btn__count" data-cart-count>0</span></a>
       <button class="round-btn round-btn--solid burger" type="button" data-dialog-open="menu" aria-haspopup="dialog" aria-expanded="false" aria-label="Открыть меню">{{icon menu}}</button>
     </div>
   </div>
-  <div class="catmenu" id="catmenu" data-catmenu hidden>
-    <div class="container">
-      <div class="catmenu__panel">
-        <ul class="catmenu__list">
-{{#each categories}}          <li>
-            <a class="catmenu__item" href="{{path}}">
-              <span class="catmenu__thumb"><img src="{{thumb}}" alt="" width="{{thumbW}}" height="{{thumbH}}" loading="lazy" decoding="async"></span>
-              <span class="catmenu__text"><span class="catmenu__name">{{#if isAll}}Все товары{{else}}{{{name}}}{{/if}}</span><span class="catmenu__count">{{countFmt}}</span></span>
-            </a>
-          </li>
-{{/each}}        </ul>
-        <ul class="catmenu__links">
-          <li><a class="catmenu__link" href="/podbor/"><span>Подбор по&nbsp;машине</span>{{icon arrow-up-right}}</a></li>
-          <li><a class="catmenu__link" href="/compare/es19-vs-es29/"><span>Сравнение <span class="nowrap">ES-19</span> и&nbsp;<span class="nowrap">ES-29</span></span>{{icon arrow-up-right}}</a></li>
+
+  <div class="mega" id="mega-catalog" data-mega-panel="catalog" hidden>
+    <div class="container mega__in">
+      <div class="mega__col">
+        <p class="mega__title"><a href="/catalog/puskovye-ustroystva/">Пусковые устройства</a></p>
+        <ul class="mega__list">
+          <li><a href="/catalog/puskovye-ustroystva/">Все пусковые устройства</a></li>
+          <li><a href="/catalog/puskovye-ustroystva/dlya-dizelya/">Для дизеля и&nbsp;больших моторов</a></li>
+          <li><a href="/catalog/puskovye-ustroystva/s-kompressorom/">С&nbsp;компрессором</a></li>
+          <li><a href="{{products.es19.url}}">Easy Start <span class="nowrap">ES-19</span></a></li>
+          <li><a href="{{products.es29.url}}">Easy Start <span class="nowrap">ES-29</span></a></li>
+          <li><a href="{{products.es2.url}}">Easy Start <span class="nowrap">ES-2</span></a></li>
+          <li><a href="{{products.es55.url}}">Easy Start <span class="nowrap">ES-55</span></a></li>
+          <li><a href="{{products.es99.url}}">Easy Start <span class="nowrap">ES-99</span></a></li>
         </ul>
       </div>
+      <div class="mega__col">
+        <p class="mega__title"><a href="/catalog/avtopylesosy/">Автопылесосы</a></p>
+        <ul class="mega__list">
+          <li><a href="/catalog/avtopylesosy/">Все автопылесосы</a></li>
+          <li><a href="{{products.pvc1.url}}">Автопылесос <span class="nowrap">PVC-1</span></a></li>
+          <li><a href="{{products.pvc7.url}}">Автопылесос <span class="nowrap">PVC-7</span></a></li>
+          <li><a href="{{products.pvc8.url}}">Автопылесос <span class="nowrap">PVC-8</span></a></li>
+        </ul>
+        <p class="mega__title mega__title--gap"><a href="/catalog/aksessuary/">Аксессуары</a></p>
+      </div>
+      <div class="mega__col">
+        <p class="mega__title">Выбрать модель</p>
+        <ul class="mega__list">
+          <li><a href="/podbor/">Подбор по&nbsp;двигателю</a></li>
+          <li><a href="/compare/">Сравнить модели</a></li>
+          <li><a href="/compare/es19-vs-es29/">Сравнение пусковых устройств</a></li>
+          <li><a href="/compare/avtopylesosy/">Сравнение автопылесосов</a></li>
+        </ul>
+        <a class="btn btn--solid btn--sm mega__more" href="/catalog/">Весь каталог{{icon arrow-right}}</a>
+      </div>
+      <a class="mega__card" href="/catalog/puskovye-ustroystva/">
+        <img src="/assets/img/deck/es19-stage.jpg.thumb.webp" alt="" width="640" height="479" loading="lazy" decoding="async">
+        <span class="mega__card-kicker">Хит продаж</span>
+        <span class="mega__card-name">Easy Start <span class="nowrap">ES-19</span></span>
+      </a>
+    </div>
+  </div>
+
+  <div class="mega" id="mega-collections" data-mega-panel="collections" hidden>
+    <div class="container mega__in">
+      <div class="mega__col">
+        <p class="mega__title">Пусковое под машину</p>
+        <ul class="mega__list">
+          <li><a href="/collections/puskovoe-dlya-malolitrazhki/">Для малолитражки</a></li>
+          <li><a href="/collections/puskovoe-dlya-bolshogo-dvigatelya/">Для большого двигателя</a></li>
+          <li><a href="/catalog/puskovye-ustroystva/dlya-dizelya/">Для дизеля</a></li>
+        </ul>
+        <a class="btn btn--outline btn--sm mega__more" href="/podbor/">Подобрать по&nbsp;машине{{icon arrow-right}}</a>
+      </div>
+      <div class="mega__col">
+        <p class="mega__title">Автопылесос под задачу</p>
+        <ul class="mega__list">
+          <li><a href="/collections/kakoy-avtopylesos-joim/">Какой автопылесос JOIM выбрать</a></li>
+        </ul>
+      </div>
+      <div class="mega__col">
+        <p class="mega__title"><a href="/gifts/">Подарок автомобилисту</a></p>
+        <ul class="mega__list">
+          <li><a href="/gifts/novyy-god/">На&nbsp;Новый год</a></li>
+          <li><a href="/gifts/23-fevralya/">К&nbsp;23&nbsp;Февраля</a></li>
+          <li><a href="/gifts/den-rozhdeniya/">На&nbsp;день рождения</a></li>
+        </ul>
+        <a class="btn btn--solid btn--sm mega__more" href="/gifts/">Все идеи подарков{{icon arrow-right}}</a>
+      </div>
+      <a class="mega__card" href="/gifts/">
+        <img src="/assets/img/deck/gift-es19-kit.jpg" alt="" width="1000" height="700" loading="lazy" decoding="async">
+        <span class="mega__card-kicker">К&nbsp;праздникам</span>
+        <span class="mega__card-name">Подарок автомобилисту</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="mega" id="mega-solutions" data-mega-panel="solutions" hidden>
+    <div class="container mega__in">
+      <div class="mega__col">
+        <p class="mega__title">Запуск двигателя</p>
+        <ul class="mega__list">
+          <li><a href="/blog/akkumulyator/">Как завести машину, если сел аккумулятор</a></li>
+          <li><a href="/blog/vybor/">Как выбрать пусковое устройство</a></li>
+          <li><a href="/blog/kak-zaryadit-puskovoe-ustroystvo/">Как зарядить пусковое устройство</a></li>
+          <li><a href="/blog/zapusk-v-moroz/">Как завести машину в&nbsp;мороз</a></li>
+        </ul>
+      </div>
+      <div class="mega__col">
+        <p class="mega__title">Чистый салон</p>
+        <ul class="mega__list">
+          <li><a href="/blog/salon/">Как почистить салон автомобиля</a></li>
+          <li><a href="/blog/kak-vybrat-avtopylesos/">Как выбрать автопылесос</a></li>
+        </ul>
+      </div>
+      <div class="mega__col">
+        <p class="mega__title">Советы автомобилистам</p>
+        <ul class="mega__list">
+          <li><a href="/zima/">Подготовка машины к&nbsp;зиме</a></li>
+          <li><a href="/blog/kak-podkachat-koleso/">Как подкачать колесо в&nbsp;дороге</a></li>
+          <li><a href="/blog/chto-vzyat-v-dalnyuyu-poezdku/">Что взять в&nbsp;дальнюю поездку</a></li>
+        </ul>
+        <a class="btn btn--solid btn--sm mega__more" href="/blog/">Все статьи{{icon arrow-right}}</a>
+      </div>
+      <a class="mega__card" href="/blog/akkumulyator/">
+        <img src="/assets/img/deck/photo-hood.jpg.thumb.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+        <span class="mega__card-kicker">Решения и&nbsp;советы</span>
+        <span class="mega__card-name">Сел аккумулятор? Что делать</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="mega" id="mega-help" data-mega-panel="help" hidden>
+    <div class="container mega__in">
+      <div class="mega__col">
+        <p class="mega__title">Покупка</p>
+        <ul class="mega__list">
+          <li><a href="/delivery/">Доставка и&nbsp;оплата</a></li>
+          <li><a href="/oplata-chastyami/">Оплата частями</a></li>
+          <li><a href="/warranty/">Гарантия и&nbsp;возврат</a></li>
+        </ul>
+      </div>
+      <div class="mega__col">
+        <p class="mega__title">Помощь</p>
+        <ul class="mega__list">
+          <li><a href="/faq/">Вопросы и&nbsp;ответы</a></li>
+          <li><a href="/instructions/">Инструкции по&nbsp;моделям</a></li>
+          <li><a href="/contacts/">Контакты и&nbsp;помощь</a></li>
+        </ul>
+      </div>
+      <div class="mega__col mega__col--contact">
+        <p class="mega__title">Связаться с&nbsp;JOIM</p>
+        <a class="mega__tel" href="tel:+74951201140">+7&nbsp;495&nbsp;120-11-40</a>
+        <a class="mega__mail" href="mailto:hello@joim-store.ru">hello@joim-store.ru</a>
+        {{> msg-row}}
+        <p class="mega__note">Ежедневно с&nbsp;9:00 до&nbsp;21:00. Поможем с&nbsp;подбором, заказом и&nbsp;гарантией.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="mega" id="mega-brand" data-mega-panel="brand" hidden>
+    <div class="container mega__in">
+      <div class="mega__col">
+        <p class="mega__title">О&nbsp;бренде</p>
+        <ul class="mega__list">
+          <li><a href="/about/">О&nbsp;JOIM</a></li>
+          <li><a href="/contacts/">Контакты</a></li>
+        </ul>
+      </div>
+      <div class="mega__col">
+        <p class="mega__title">Партнерам</p>
+        <ul class="mega__list">
+          <li><a href="/corporate/">Опт и&nbsp;корпоративные подарки</a></li>
+        </ul>
+      </div>
+      <div class="mega__col">
+        <p class="mega__title">Мы на&nbsp;маркетплейсах</p>
+        <ul class="mega__list">
+          <li><a href="{{site.marketplaces.wb}}" target="_blank" rel="nofollow noopener">Wildberries</a></li>
+          <li><a href="{{site.marketplaces.ozon}}" target="_blank" rel="nofollow noopener">Ozon</a></li>
+        </ul>
+      </div>
+      <a class="mega__card" href="/about/">
+        <img src="/assets/img/deck/mark-render-2.jpg" alt="" width="1672" height="941" loading="lazy" decoding="async">
+        <span class="mega__card-kicker">С&nbsp;2019 года</span>
+        <span class="mega__card-name">Электроника только для&nbsp;автомобиля</span>
+      </a>
     </div>
   </div>
 </header>

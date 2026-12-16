@@ -4,7 +4,7 @@
     <button class="round-btn round-btn--solid" type="button" data-dialog-close aria-label="Закрыть меню">{{icon close}}</button>
   </div>
   <div class="menu__body">
-    <p class="menu__label">Каталог</p>
+    <button class="menu__search" type="button" data-dialog-open="search" aria-haspopup="dialog">{{icon search}}<span>Поиск по&nbsp;товарам</span></button>
     <ul class="menu__cats">
 {{#each categories}}      <li>
         <a class="menu__cat" href="{{path}}">
@@ -14,25 +14,54 @@
         </a>
       </li>
 {{/each}}    </ul>
-    <nav aria-label="Разделы магазина">
-      <ul class="menu__list">
-        <li><a class="menu__link" href="/podbor/" data-nav-key="podbor">Подбор по&nbsp;машине</a></li>
-        <li><a class="menu__link" href="/compare/es19-vs-es29/" data-nav-key="compare"><span>Сравнение <span class="nowrap">ES-19</span> и&nbsp;<span class="nowrap">ES-29</span></span></a></li>
-        <li><a class="menu__link" href="/delivery/" data-nav-key="delivery">Доставка и&nbsp;оплата</a></li>
-        <li><a class="menu__link" href="/warranty/">Гарантия и&nbsp;возврат</a></li>
-        <li><a class="menu__link" href="/reviews/" data-nav-key="reviews">Отзывы</a></li>
-        <li><a class="menu__link" href="/faq/" data-nav-key="faq">Частые вопросы</a></li>
-        <li><a class="menu__link" href="/about/" data-nav-key="about">О&nbsp;бренде</a></li>
-        <li><a class="menu__link" href="/contacts/" data-nav-key="contacts">Контакты</a></li>
-      </ul>
+    <nav class="menu__nav" aria-label="Разделы сайта">
+      <a class="menu__link" href="/podbor/" data-nav-key="podbor">Подбор по&nbsp;машине</a>
+      <a class="menu__link" href="/compare/" data-nav-key="compare">Сравнение моделей</a>
+      <details class="menu__group">
+        <summary class="menu__link">Подборки{{icon chevron-down}}</summary>
+        <ul class="menu__sub">
+          <li><a href="/collections/puskovoe-dlya-malolitrazhki/">Пусковое для малолитражки</a></li>
+          <li><a href="/collections/puskovoe-dlya-bolshogo-dvigatelya/">Пусковое для большого двигателя</a></li>
+          <li><a href="/collections/kakoy-avtopylesos-joim/">Какой автопылесос JOIM выбрать</a></li>
+          <li><a class="menu__all" href="/gifts/">Все идеи подарков{{icon arrow-right}}</a></li>
+        </ul>
+      </details>
+      <details class="menu__group">
+        <summary class="menu__link">Решения и&nbsp;советы{{icon chevron-down}}</summary>
+        <ul class="menu__sub">
+          <li><a href="/blog/akkumulyator/">Сел аккумулятор: что делать</a></li>
+          <li><a href="/blog/vybor/">Как выбрать пусковое устройство</a></li>
+          <li><a href="/blog/kak-zaryadit-puskovoe-ustroystvo/">Как зарядить пусковое устройство</a></li>
+          <li><a href="/blog/salon/">Как почистить салон</a></li>
+          <li><a href="/zima/">Подготовка машины к&nbsp;зиме</a></li>
+          <li><a class="menu__all" href="/blog/">Все статьи{{icon arrow-right}}</a></li>
+        </ul>
+      </details>
+      <details class="menu__group">
+        <summary class="menu__link">Покупателям{{icon chevron-down}}</summary>
+        <ul class="menu__sub">
+          <li><a href="/delivery/">Доставка и&nbsp;оплата</a></li>
+          <li><a href="/warranty/">Гарантия и&nbsp;возврат</a></li>
+          <li><a href="/faq/">Вопросы и&nbsp;ответы</a></li>
+          <li><a href="/instructions/">Инструкции по&nbsp;моделям</a></li>
+          <li><a href="/contacts/">Контакты и&nbsp;помощь</a></li>
+        </ul>
+      </details>
+      <details class="menu__group">
+        <summary class="menu__link">О&nbsp;JOIM{{icon chevron-down}}</summary>
+        <ul class="menu__sub">
+          <li><a href="/about/">О&nbsp;бренде</a></li>
+          <li><a href="/corporate/">Опт и&nbsp;корпоративные подарки</a></li>
+        </ul>
+      </details>
+      <a class="menu__link" href="/reviews/" data-nav-key="reviews">Отзывы покупателей</a>
     </nav>
     <div class="menu__contact">
       <a class="menu__tel" href="tel:+74951201140">+7&nbsp;495&nbsp;120-11-40</a>
-      <p class="menu__hours">Самовывоз: Москва, ул.&nbsp;Автозаводская, 23к2, ежедневно 09:00–21:00</p>
-      <ul class="social">
-        <li><a class="round-btn" href="https://t.me/joim_ru" rel="noopener" aria-label="JOIM в Telegram">{{icon telegram}}</a></li>
-        <li><a class="round-btn" href="https://vk.com/joim_store" rel="noopener" aria-label="JOIM во ВКонтакте">{{icon vk}}</a></li>
-      </ul>
+      <a class="menu__mail" href="mailto:hello@joim-store.ru">hello@joim-store.ru</a>
+      <p class="menu__hours">Самовывоз: Москва, ул.&nbsp;Автозаводская, 23к2, ежедневно 9:00–21:00</p>
+      <div class="menu__msg">{{> msg-row}}</div>
+      <div class="menu__social">{{> social-row}}</div>
     </div>
   </div>
 </dialog>

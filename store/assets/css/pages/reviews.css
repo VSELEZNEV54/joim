@@ -48,7 +48,7 @@
 .rev-shot img { width: 100%; height: 100%; object-fit: cover; filter: brightness(1.08); }
 /* в кадре вшиты титры сверху и снизу: увеличиваем и сдвигаем, чтобы они ушли за край окна (как на главной) */
 .rev-shot--hood img { object-position: 50% 62%; transform: scale(1.16); }
-.rev-shot figcaption { margin-top: 12px; font: 400 12px/1.4 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); }
+.rev-shot figcaption { margin-top: 12px; font: 400 13px/1.4 var(--font); color: var(--text-3); }
 .rev-action__foot { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--line); }
 .rev-action__foot p { margin-right: auto; font-size: 20px; font-weight: 600; line-height: 1.25; letter-spacing: -.02em; }
 

@@ -1,0 +1,19 @@
+<!-- Подборка: карточка главной модели в блоке «Наш выбор» (collection.css, .col-best). Вызов: partial col-best с id товара.
+     Рендер серии *-stage.jpg на черной плитке, название, поля из fields справочника, цена и кнопки. Текст «почему» пишет страница рядом -->
+<article class="col-best" data-product="{{id}}">
+  <a class="col-best__media stage" href="{{url}}" tabindex="-1" aria-hidden="true">
+    <img class="stage__img" style="{{stageStyle}}" src="{{stage.src}}" alt="{{alt}}" width="{{stage.w}}" height="{{stage.h}}" loading="lazy" decoding="async">
+  </a>
+  {{#if badge}}<span class="badge badge--{{badgeTone}} col-best__badge">{{badge}}</span>{{/if}}
+  <div class="col-best__body">
+    <h3 class="col-best__name"><a href="{{url}}">{{{nameHtml}}}</a></h3>
+    <dl class="col-best__facts">
+{{#each fieldList}}      <div><dt>{{label}}</dt><dd>{{{valueHtml}}}</dd></div>
+{{/each}}    </dl>
+    <div class="col-best__buy">
+      <p class="col-best__price{{#if soon}} col-best__price--soon{{/if}}">{{{priceHtml}}}</p>
+      {{#if inStock}}<button class="btn btn--accent" type="button" data-add-to-cart="{{id}}" aria-label="В корзину: {{short}}">В&nbsp;корзину</button>{{else}}<button class="btn btn--outline" type="button" data-notify="{{id}}" aria-haspopup="dialog" aria-label="Сообщить о поступлении: {{short}}">Сообщить о&nbsp;поступлении</button>{{/if}}
+      <a class="btn btn--soft" href="{{url}}">О&nbsp;модели<span class="visually-hidden">: {{short}}</span></a>
+    </div>
+  </div>
+</article>

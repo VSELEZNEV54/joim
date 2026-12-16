@@ -1,0 +1,21 @@
+<!-- Плитка модели в стиле no.co: главная и каталог. Вызов: model-tile, первым аргументом id товара, дальше size (full или half),
+     tone (light или dark) и actions=1 для сердца и сравнения в правом верхнем углу (каталог).
+     Сверху тип устройства (modelTile.kicker в products.json), крупное название, круглые «Купить» (заливка) и «Подробнее» (обводка).
+     Вся плитка ведет в карточку товара, цены нет. У моделей «скоро в продаже» первая кнопка ведет к форме «Сообщить о поступлении».
+     Кадр: на темной плитке рендер на черной сцене (modelTile.dark), на светлой вырезка (modelTile.light); в разметке оба,
+     лишний скрыт стилем и не грузится. Модель без вырезки всегда стоит на темной плитке. -->
+<article class="model model--{{size}}{{#if tone == "light"}}{{#if modelTile.light}} paper{{/if}}{{/if}}" aria-labelledby="m-{{id}}" data-model="{{id}}"{{#if modelTile.light}} data-has-light{{/if}}>
+  <div class="model__copy">
+    <p class="model__kicker">{{{modelTile.kicker}}}</p>
+    <h3 class="model__title" id="m-{{id}}"><a class="model__hit" href="{{url}}">{{{shortHtml}}}</a></h3>
+    <p class="model__links">{{#if inStock}}<a class="btn btn--accent model__btn" href="{{url}}">Купить<span class="visually-hidden"> {{{shortHtml}}}</span></a>{{else}}<a class="btn btn--accent model__btn" href="{{url}}#ask-title">Сообщить о&nbsp;поступлении<span class="visually-hidden"> {{{shortHtml}}}</span></a>{{/if}}<a class="btn btn--outline model__btn" href="{{url}}">Подробнее<span class="visually-hidden"> о&nbsp;{{{shortHtml}}}</span></a></p>
+  </div>
+{{#if actions}}  <div class="model__acts">
+    <button class="round-btn model__act" type="button" data-fav="{{id}}" aria-pressed="false" aria-label="В избранное: {{short}}">{{icon heart}}</button>
+    <button class="round-btn model__act" type="button" data-compare="{{id}}" aria-pressed="false" aria-label="Добавить к сравнению: {{short}}">{{icon compare}}</button>
+  </div>
+{{/if}}  <div class="model__art" aria-hidden="true">
+    <img class="model__render model__img--dark" src="{{modelTile.dark.src}}" alt="" width="{{modelTile.dark.w}}" height="{{modelTile.dark.h}}" loading="lazy" decoding="async" style="{{modelTile.dark.style}}">
+{{#if modelTile.light}}    <img class="model__cut model__img--light" src="{{modelTile.light.src}}" alt="" width="{{modelTile.light.w}}" height="{{modelTile.light.h}}" loading="lazy" decoding="async" style="{{modelTile.light.style}}">
+{{/if}}  </div>
+</article>

@@ -2,10 +2,10 @@
 // Лёгкие копии кадров для галереи карточки товара (src/templates/product.html). Ничего не скачивает: читает исходники
 // с локального сервера и кодирует их в headless Chrome (WebP с альфа-каналом). Запускать после добавления кадров в store/assets/img/deck/:
 //   node .claude/serve.mjs store 4173   (в соседнем окне)
-//   node mkimg.mjs [origin]              по умолчанию http://localhost:4173
+//   node mkimg.mjs [origin] [папка] [регулярка]   по умолчанию http://localhost:4173, вся папка deck
 // Рядом с каждым исходником es*, pvc*, photo-* появляется:
 //   <файл>.thumb.webp  миниатюра для ленты галереи: короткая сторона 144 px (она же служит размытой подложкой тёмного кадра)
-//   <файл>.webp        лёгкая копия комплекта на прозрачном фоне (только *-kit.png): ширина до 1200 px, альфа сохранена
+//   <файл>.webp        лёгкая копия на прозрачном фоне (только *-kit.png и вырезки *-cut.png): ширина до 1200 px, альфа сохранена
 import { spawn } from 'node:child_process';
 import { mkdtempSync, writeFileSync, readFileSync, existsSync, rmSync, readdirSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -14,7 +14,8 @@ import { fileURLToPath } from 'node:url';
 
 const origin = process.argv[2] || 'http://localhost:4173';
 const deck = process.argv[3] || path.join(path.dirname(fileURLToPath(import.meta.url)), 'store/assets/img/deck');
-const files = readdirSync(deck).filter((f) => /^(es\d+|pvc\d+|photo-)[\w-]*\.(jpg|png)$/.test(f)).sort();
+const only = process.argv[4] ? new RegExp(process.argv[4]) : null; // третий аргумент: регулярка, чтобы перекодировать только часть файлов
+const files = readdirSync(deck).filter((f) => /^(es\d+|pvc\d+|photo-)[\w-]*\.(jpg|png)$/.test(f) && (!only || only.test(f))).sort();
 
 const profile = mkdtempSync(path.join(tmpdir(), 'mkimg-'));
 const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', '--no-default-browser-check', '--mute-audio', '--disable-gpu', '--window-size=800,600', 'about:blank'], { stdio: 'ignore' });
@@ -59,8 +60,9 @@ try {
   await ev(pageFn + '; window.__encode = encode; 1');
   let total = 0;
   for (const f of files) {
-    const jobs = [['thumb', `${f}.thumb.webp`]];
-    if (/-kit\.png$/.test(f)) jobs.push(['kit', `${f}.webp`]);
+    // вырезка для светлой плитки (*-cut.png, .claude/tools/cutout.swift) миниатюры не требует
+    const jobs = /-cut\.png$/.test(f) ? [] : [['thumb', `${f}.thumb.webp`]];
+    if (/-(kit|cut)\.png$/.test(f)) jobs.push(['kit', `${f}.webp`]);
     for (const [mode, name] of jobs) {
       const r = JSON.parse(await ev(`window.__encode(${JSON.stringify(`${origin}/assets/img/deck/${f}`)}, ${JSON.stringify(mode)})`));
       const buf = Buffer.from(r.data, 'base64');

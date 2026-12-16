@@ -1,0 +1,12 @@
+<!-- Карточка «Тоже подойдет» в подборе (/podbor/): partial с id товара и пределами petrol, diesel, comp. Пределы объема те же, что в таблице
+     отличий на главной; пустой предел значит «без предела». Видимость переключает podbor.js: карточка видна, если модель
+     тянет нужный объем и это не основная рекомендация. Вся карточка кликабельна, ведет на страницу товара. -->
+<li class="pick-alt" data-pick-alt="{{id}}" data-petrol="{{petrol}}" data-diesel="{{diesel}}" hidden>
+  <div class="pick-alt__media stage"><img class="stage__img is-active" style="{{stageStyle}}" src="{{stage.src}}" alt="" width="{{stage.w}}" height="{{stage.h}}" loading="lazy" decoding="async"></div>
+  <div class="pick-alt__body">
+    <p class="pick-alt__tags">{{#if inStock}}<span class="pick-alt__tag pick-alt__tag--on">В&nbsp;наличии</span>{{else}}<span class="pick-alt__tag">Скоро в&nbsp;продаже</span>{{/if}}{{#if comp == "1"}}<span class="pick-alt__tag">С&nbsp;компрессором</span>{{/if}}</p>
+    <h4 class="pick-alt__name"><a class="pick-alt__link" href="{{url}}">Easy&nbsp;Start <span class="nowrap">{{model}}</span></a></h4>
+    <p class="pick-alt__specs">{{{specs.current}}}&nbsp;· {{{specs.engines}}}</p>
+    <p class="pick-alt__price">{{#if inStock}}{{{priceHtml}}}{{else}}Сообщим о&nbsp;поступлении{{/if}}</p>
+  </div>
+</li>

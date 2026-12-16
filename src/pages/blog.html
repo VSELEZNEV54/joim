@@ -1,0 +1,99 @@
+<!--page
+{
+  "path": "/blog/",
+  "title": "Решения и советы JOIM: запуск мотора, уборка салона, дорога",
+  "description": "Руководства JOIM: как завести машину с севшим аккумулятором, выбрать и зарядить пусковое устройство, убрать салон и подготовить машину к зиме и поездкам.",
+  "h1": "Решения и&nbsp;советы",
+  "nav": "blog",
+  "css": ["pages/content.css"]
+}
+-->
+
+<!-- Хаб «Решения и советы» в духе раздела поддержки no.co: заголовок по центру, чипы-якоря тем, три главных руководства крупными
+     карточками, ниже темы карточками с чертежами, инструкции по моделям и подбор. Состав по структуре сайта (structure-pages.json). -->
+
+<header class="c-hero c-hero--center">
+  <div class="container c-hero__in">
+    <h1 class="c-hero__title">Решения и&nbsp;советы</h1>
+    <p class="c-hero__lead">Как завести машину с&nbsp;севшим аккумулятором, выбрать и&nbsp;зарядить пусковое устройство, убрать салон и&nbsp;собраться в&nbsp;дорогу.</p>
+    <ul class="c-chips" aria-label="Темы">
+      <li><a class="chip" href="#zapusk">Запуск и&nbsp;аккумулятор</a></li>
+      <li><a class="chip" href="#uborka">Уборка салона</a></li>
+      <li><a class="chip" href="#doroga">Советы автомобилистам</a></li>
+      <li><a class="chip" href="/instructions/">Инструкции</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="c-section c-section--flush" aria-labelledby="hub-main-title">
+  <div class="container">
+    <h2 class="visually-hidden" id="hub-main-title">Главные руководства</h2>
+    <ul class="c-cards">
+      <li><a class="c-card c-card--big" href="/blog/akkumulyator/">
+        <span class="c-card__art c-card__art--photo"><img src="/assets/img/deck/photo-hood.jpg" alt="" width="1672" height="940" decoding="async"></span>
+        <p class="c-card__kicker">Руководство</p>
+        <h3 class="c-card__title">Как завести машину, если сел аккумулятор</h3>
+        <p class="c-card__text">Признаки, три способа запуска, порядок подключения клемм и&nbsp;что делать после.</p>
+        <span class="c-card__foot">7&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span>
+      </a></li>
+      <li><a class="c-card c-card--big" href="/blog/vybor/">
+        <span class="c-card__art c-card__art--photo"><img src="/assets/img/deck/es29-stage.jpg" alt="" width="1258" height="941" loading="lazy" decoding="async"></span>
+        <p class="c-card__kicker">Руководство</p>
+        <h3 class="c-card__title">Как выбрать пусковое устройство</h3>
+        <p class="c-card__text">Ток, объем и&nbsp;тип мотора, емкость и&nbsp;мороз. Таблица совместимости моделей JOIM.</p>
+        <span class="c-card__foot">8&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span>
+      </a></li>
+      <li><a class="c-card c-card--big" href="/blog/salon/">
+        <span class="c-card__art c-card__art--photo"><img src="/assets/img/deck/pvc1-stage.jpg" alt="" width="1672" height="941" loading="lazy" decoding="async"></span>
+        <p class="c-card__kicker">Руководство</p>
+        <h3 class="c-card__title">Как почистить салон автомобиля</h3>
+        <p class="c-card__text">Сухая уборка по&nbsp;шагам: коврики, щели, сиденья и&nbsp;багажник.</p>
+        <span class="c-card__foot">6&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span>
+      </a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="c-section c-section--line" id="zapusk" aria-labelledby="hub-start-title">
+  <div class="container">
+    <div class="section-head"><h2 class="section-title" id="hub-start-title">Запуск и&nbsp;аккумулятор</h2></div>
+    <ul class="c-cards">
+      <li><a class="c-card" href="/blog/zavesti-mashinu-odnomu/"><span class="c-card__art" aria-hidden="true">{{> bp-device}}</span><p class="c-card__kicker">Статья</p><h3 class="c-card__title">Как завести машину одному</h3><p class="c-card__text">Если рядом нет второй машины и&nbsp;проводов.</p><span class="c-card__foot">Читать<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/akkumulyator-posle-prostoya/"><span class="c-card__art" aria-hidden="true">{{> bp-battery}}</span><p class="c-card__kicker">Статья</p><h3 class="c-card__title">Сел аккумулятор после простоя</h3><p class="c-card__text">Почему так бывает и&nbsp;как завести машину после стоянки.</p><span class="c-card__foot">Читать<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/zapusk-v-moroz/"><span class="c-card__art" aria-hidden="true">{{> bp-gear}}</span><p class="c-card__kicker">Статья</p><h3 class="c-card__title">Как завести машину в&nbsp;сильный мороз</h3><p class="c-card__text">Подготовка вечером и&nbsp;порядок действий утром.</p><span class="c-card__foot">Читать<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/puskovoe-ili-zaryadnoe/"><span class="c-card__art" aria-hidden="true">{{> bp-card}}</span><p class="c-card__kicker">Сравнение</p><h3 class="c-card__title">Пусковое или зарядное устройство</h3><p class="c-card__text">Чем отличаются и&nbsp;что взять в&nbsp;машину.</p><span class="c-card__foot">Читать<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/kak-zaryadit-puskovoe-ustroystvo/"><span class="c-card__art" aria-hidden="true">{{> bp-battery}}</span><p class="c-card__kicker">Уход</p><h3 class="c-card__title">Как зарядить пусковое устройство</h3><p class="c-card__text">Зарядка, хранение и&nbsp;проверка заряда.</p><span class="c-card__foot">Читать<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/zima/"><span class="c-card__art" aria-hidden="true">{{> bp-seal}}</span><p class="c-card__kicker">Сезон</p><h3 class="c-card__title">Подготовка машины к&nbsp;зиме</h3><p class="c-card__text">Чек-лист: аккумулятор, жидкости, шины и&nbsp;что держать в&nbsp;машине.</p><span class="c-card__foot">Читать<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="c-section c-section--alt" id="uborka" aria-labelledby="hub-clean-title">
+  <div class="container">
+    <div class="section-head"><h2 class="section-title" id="hub-clean-title">Уборка салона</h2></div>
+    <ul class="c-cards">
+      <li><a class="c-card" href="/blog/kak-vybrat-avtopylesos/"><span class="c-card__art" aria-hidden="true">{{> bp-box}}</span><p class="c-card__kicker">Выбор</p><h3 class="c-card__title">Как выбрать автомобильный пылесос</h3><p class="c-card__text">Мощность, фильтр, насадки и&nbsp;время работы.</p><span class="c-card__foot">Читать<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/kak-ubrat-sherst-iz-salona/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/deck/pvc1-detail-1.jpg" alt="" width="656" height="875" loading="lazy" decoding="async"></span><p class="c-card__kicker">Статья</p><h3 class="c-card__title">Как убрать шерсть из&nbsp;салона</h3><p class="c-card__text">Сиденья, коврики и&nbsp;багажник после поездки с&nbsp;питомцем.</p><span class="c-card__foot">Читать<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/kak-ubrat-pesok-iz-salona/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/deck/pvc1-detail-2.jpg" alt="" width="656" height="875" loading="lazy" decoding="async"></span><p class="c-card__kicker">Статья</p><h3 class="c-card__title">Как убрать песок с&nbsp;ковриков и&nbsp;ковролина</h3><p class="c-card__text">После пляжа, дачи и&nbsp;зимних реагентов.</p><span class="c-card__foot">Читать<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/uborka-shcheley-salona/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/deck/pvc1-detail-3.jpg" alt="" width="656" height="875" loading="lazy" decoding="async"></span><p class="c-card__kicker">Статья</p><h3 class="c-card__title">Крошки и&nbsp;пыль из&nbsp;щелей салона</h3><p class="c-card__text">Между сиденьями, у&nbsp;рычага и&nbsp;в&nbsp;дефлекторах.</p><span class="c-card__foot">Читать<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="c-section" id="doroga" aria-labelledby="hub-road-title">
+  <div class="container">
+    <div class="section-head"><h2 class="section-title" id="hub-road-title">Советы автомобилистам</h2></div>
+    <ul class="c-cards">
+      <li><a class="c-card" href="/blog/chto-vzyat-v-dalnyuyu-poezdku/"><span class="c-card__art" aria-hidden="true">{{> bp-map}}</span><p class="c-card__kicker">Чек-лист</p><h3 class="c-card__title">Что взять в&nbsp;дальнюю поездку</h3><p class="c-card__text">Документы, инструменты, электроника и&nbsp;аптечка.</p><span class="c-card__foot">Читать<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/kak-podkachat-koleso/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/deck/action-4-podkachka.jpg" alt="" width="506" height="922" loading="lazy" decoding="async"></span><p class="c-card__kicker">Статья</p><h3 class="c-card__title">Как подкачать колесо в&nbsp;дороге</h3><p class="c-card__text">Давление, компрессор и&nbsp;что делать с&nbsp;проколом.</p><span class="c-card__foot">Читать<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/chto-kupit-v-pervuyu-mashinu/"><span class="c-card__art" aria-hidden="true">{{> bp-crate}}</span><p class="c-card__kicker">Чек-лист</p><h3 class="c-card__title">Что купить в&nbsp;первую машину</h3><p class="c-card__text">Обязательное по&nbsp;ПДД и&nbsp;то, что выручает чаще всего.</p><span class="c-card__foot">Читать<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/poezdki-s-sobakoy/"><span class="c-card__art" aria-hidden="true">{{> bp-box}}</span><p class="c-card__kicker">Статья</p><h3 class="c-card__title">Поездки с&nbsp;собакой</h3><p class="c-card__text">Безопасность в&nbsp;салоне, остановки и&nbsp;уборка после.</p><span class="c-card__foot">Читать<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/sovety-na-leto/"><span class="c-card__art" aria-hidden="true">{{> bp-gear}}</span><p class="c-card__kicker">Сезон</p><h3 class="c-card__title">Советы автомобилистам на&nbsp;лето</h3><p class="c-card__text">Жара, кондиционер, аккумулятор и&nbsp;долгие поездки.</p><span class="c-card__foot">Читать<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/instructions/"><span class="c-card__art" aria-hidden="true">{{> bp-card}}</span><p class="c-card__kicker">Поддержка</p><h3 class="c-card__title">Инструкции по&nbsp;моделям</h3><p class="c-card__text">Как подключать, заряжать и&nbsp;хранить устройства JOIM.</p><span class="c-card__foot">Открыть<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="c-section c-section--line" aria-label="Подбор модели">
+  <div class="container">{{> c-cta}}</div>
+</section>

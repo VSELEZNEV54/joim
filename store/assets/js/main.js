@@ -1,7 +1,7 @@
 /* JOIM Store: общий скрипт.
    Справочник товаров (из data.js) · корзина и избранное на localStorage · уведомление «Товар в корзине» · поиск · панель каталога ·
    окна (<dialog>): меню, поиск, «Сообщить о поступлении», просмотр картинки · аккордеон · формы · шапка.
-   Корзина живёт на отдельной странице /cart/ (pages/cart.js): выезжающей панели больше нет, кнопка в шапке это ссылка.
+   Корзина живет на отдельной странице /cart/ (pages/cart.js): выезжающей панели больше нет, кнопка в шапке это ссылка.
    Страничные скрипты берут API из window.JOIM. */
 (() => {
   'use strict';
@@ -12,8 +12,8 @@
   const $$ = (sel, ctx = doc) => Array.from(ctx.querySelectorAll(sel));
 
   /* ---------- Справочник ----------
-     store/assets/js/data.js создаёт сборка из src/data/products.json: цены, статусы, адреса, картинки, готовая разметка карточек
-     товара в трёх вариантах (плитка, «по две в ряд», строка). */
+     store/assets/js/data.js создает сборка из src/data/products.json: цены, статусы, адреса, картинки, готовая разметка карточек
+     товара в трех вариантах (плитка, «по две в ряд», строка). */
   const DATA = window.JOIM_DATA || { products: {}, categories: [], cards: {}, cardsDuo: {}, cardsRow: {}, order: [], freeDeliveryFrom: 15000 };
   const CATALOG = DATA.products;
   const FREE_DELIVERY_FROM = DATA.freeDeliveryFrom;
@@ -30,7 +30,7 @@
     return forms[2];
   };
   const escapeHtml = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  // название товара для вставки в разметку: короткий предлог не повисает в конце строки, модель не рвётся по дефису
+  // название товара для вставки в разметку: короткий предлог не повисает в конце строки, модель не рвется по дефису
   const nameHtml = (p) => escapeHtml(p.name).replace(/ (с|в|к|о|у|и|со|для) /g, ` $1${NBSP}`).replace(p.model, `<span class="nowrap">${p.model}</span>`);
   const icon = (name, cls) => `<svg class="icon${cls ? ' ' + cls : ''}" aria-hidden="true" focusable="false"><use href="#i-${name}"/></svg>`;
   const announce = (text) => {
@@ -48,7 +48,7 @@
   // После вставки в страницу вызвать fav.sync(контейнер): расставит состояние сердец.
   const CARD_SETS = { tile: DATA.cards, duo: DATA.cardsDuo, row: DATA.cardsRow };
   const cardHtml = (id, view = 'tile') => (CARD_SETS[view] || CARD_SETS.tile || {})[id] || '';
-  // маленькая тёмная плитка с рендером: поиск, страница корзины
+  // маленькая темная плитка с рендером: поиск, страница корзины
   const thumbHtml = (p, cls) => `<span class="mini-tile${cls ? ' ' + cls : ''}"><img src="${p.img}" alt="" width="${p.w}" height="${p.h}" loading="lazy" decoding="async"></span>`;
 
   /* ---------- Корзина: данные ---------- */
@@ -79,7 +79,7 @@
     items() { return readCart().map((it) => Object.assign({}, CATALOG[it.id], { qty: it.qty, sum: CATALOG[it.id].price * it.qty })); },
     count() { return readCart().reduce((n, it) => n + it.qty, 0); },
     total() { return readCart().reduce((n, it) => n + CATALOG[it.id].price * it.qty, 0); },
-    // товары со статусом «скоро» в корзину не добавляются: add вернёт false
+    // товары со статусом «скоро» в корзину не добавляются: add вернет false
     add(id, qty = 1) {
       if (!canBuy(id)) return false;
       const n = Math.max(1, toQty(qty));
@@ -97,13 +97,13 @@
     },
     remove(id) { writeCart(readCart().filter((it) => it.id !== id)); },
     clear() { writeCart([]); },
-    // корзина теперь страница: open() ведёт на неё, close() оставлен пустым для старых вызовов
+    // корзина теперь страница: open() ведет на нее, close() оставлен пустым для старых вызовов
     open() { if (location.pathname !== CART_URL) location.assign(CART_URL); },
     close() {},
   };
 
-  /* ---------- Корзина: счётчики ----------
-     Общий скрипт обновляет счётчики [data-cart-count], суммы [data-cart-total] и подпись ссылки в шапке [data-cart-button].
+  /* ---------- Корзина: счетчики ----------
+     Общий скрипт обновляет счетчики [data-cart-count], суммы [data-cart-total] и подпись ссылки в шапке [data-cart-button].
      Список товаров рисует страница корзины (pages/cart.js) по событию cart:change. */
   function setCounter(el, n) {
     el.textContent = String(n);
@@ -177,7 +177,7 @@
 
   /* ---------- Уведомление в углу ----------
      toast({ text, linkText, href, timeout }): одно уведомление на экране, новое заменяет прежнее. Исчезает само через 4 с
-     (пока на нём курсор или фокус, не исчезает), закрывается крестиком. Читалке экрана то же самое сообщает announce(). */
+     (пока на нем курсор или фокус, не исчезает), закрывается крестиком. Читалке экрана то же самое сообщает announce(). */
   let toastEl = null;
   let toastTimer = null;
   function hideToast(now) {
@@ -209,7 +209,7 @@
     return el;
   }
 
-  /* ---------- Избранное: сердце с data-fav="id", счётчик data-fav-count ---------- */
+  /* ---------- Избранное: сердце с data-fav="id", счетчик data-fav-count ---------- */
   const FAV_KEY = 'joim.fav.v1';
   let favMemory = [];
   const readFav = () => {
@@ -231,7 +231,7 @@
     remove(id) { if (this.has(id)) writeFav(readFav().filter((x) => x !== id)); },
     toggle(id) { if (!CATALOG[id]) return false; const on = !this.has(id); if (on) this.add(id); else this.remove(id); return on; },
     clear() { writeFav([]); },
-    // расставляет состояние сердец и счётчик; scope: куда только что вставили плитки
+    // расставляет состояние сердец и счетчик; scope: куда только что вставили плитки
     sync(scope = doc) {
       const list = readFav();
       $$('[data-fav]', scope).forEach((btn) => {
@@ -243,6 +243,8 @@
         btn.setAttribute('aria-label', `${on ? 'Убрать из избранного' : 'В избранное'}: ${name}`);
       });
       $$('[data-fav-count]').forEach((el) => setCounter(el, list.length));
+      // карточки, которые скрипт страницы только что вставил, получают и состояние кнопки сравнения
+      if (scope !== doc) { try { cmp.sync(scope); } catch (e) { /* сравнение еще не готово */ } }
       $$('[data-fav-link]').forEach((el) => el.setAttribute('aria-label', list.length
         ? `Избранное: ${list.length} ${plural(list.length, ['товар', 'товара', 'товаров'])}` : 'Избранное: пусто'));
     },
@@ -257,12 +259,96 @@
     if (CATALOG[id]) announce(`${CATALOG[id].short}: ${on ? 'добавлено в избранное' : 'убрано из избранного'}`);
   });
 
+  /* ---------- Сравнение: кнопка data-compare="id", счетчик data-cmp-count, ссылка data-cmp-link ----------
+     До CMP_MAX моделей. Список в localStorage (joim.cmp.v1). Страница /compare/ показывает выбранные модели рядом.
+     Ссылка в шапке видна, только когда в сравнении что-то есть. */
+  const CMP_KEY = 'joim.cmp.v1';
+  const CMP_MAX = 4;
+  const CMP_URL = '/compare/';
+  let cmpMemory = [];
+  const readCmp = () => {
+    if (!storage) return cmpMemory;
+    try { const v = JSON.parse(storage.getItem(CMP_KEY) || '[]'); return (Array.isArray(v) ? v : []).filter((id, i, a) => CATALOG[id] && a.indexOf(id) === i).slice(0, CMP_MAX); }
+    catch (e) { return []; }
+  };
+  const emitCmp = () => doc.dispatchEvent(new CustomEvent('cmp:change', { detail: { items: cmp.items(), count: cmp.count() } }));
+  const writeCmp = (list) => {
+    cmpMemory = list.filter((id) => CATALOG[id]).slice(0, CMP_MAX);
+    if (storage) { try { storage.setItem(CMP_KEY, JSON.stringify(cmpMemory)); } catch (e) { /* хранилище закрыто */ } }
+    cmp.sync();
+    emitCmp();
+  };
+  const cmp = {
+    max: CMP_MAX,
+    url: CMP_URL,
+    items() { return readCmp(); },
+    count() { return readCmp().length; },
+    has(id) { return readCmp().includes(id); },
+    full() { return readCmp().length >= CMP_MAX; },
+    add(id) { if (CATALOG[id] && !this.has(id) && !this.full()) { writeCmp([...readCmp(), id]); return true; } return false; },
+    drop(id) { if (this.has(id)) writeCmp(readCmp().filter((x) => x !== id)); },
+    set(list) { writeCmp(list.filter((id, i, a) => CATALOG[id] && a.indexOf(id) === i)); },
+    clear() { writeCmp([]); },
+    sync(scope = doc) {
+      const list = readCmp();
+      $$('[data-compare]', scope).forEach((btn) => {
+        const id = btn.getAttribute('data-compare');
+        const on = list.includes(id);
+        const name = CATALOG[id] ? CATALOG[id].short : '';
+        btn.setAttribute('aria-pressed', String(on));
+        btn.classList.toggle('is-active', on);
+        if (!btn.hasAttribute('data-compare-keep-label')) btn.setAttribute('aria-label', `${on ? 'Убрать из сравнения' : 'Добавить к сравнению'}: ${name}`);
+      });
+      $$('[data-cmp-count]').forEach((el) => setCounter(el, list.length));
+      $$('[data-cmp-link]').forEach((el) => {
+        el.hidden = !list.length;
+        el.setAttribute('aria-label', list.length ? `Сравнение: ${list.length} ${plural(list.length, ['модель', 'модели', 'моделей'])}` : 'Сравнение: пусто');
+      });
+    },
+  };
+  doc.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-compare]');
+    if (!btn) return;
+    e.preventDefault();
+    const id = btn.getAttribute('data-compare');
+    if (!CATALOG[id]) return;
+    const name = CATALOG[id].short;
+    const onPage = location.pathname === CMP_URL;
+    if (cmp.has(id)) {
+      cmp.drop(id);
+      announce(`${name}: убрано из сравнения`);
+      return;
+    }
+    if (cmp.full()) {
+      announce(`В сравнении уже ${CMP_MAX} модели`);
+      toast({ text: `В${NBSP}сравнении уже ${CMP_MAX}${NBSP}модели. Уберите одну, чтобы добавить ${name}`, linkText: onPage ? '' : 'К сравнению', href: onPage ? '' : CMP_URL, timeout: 5000 });
+      return;
+    }
+    cmp.add(id);
+    bump('.round-btn__count[data-cmp-count]');
+    announce(`${name}: добавлено к сравнению`);
+    if (!onPage) {
+      const n = cmp.count();
+      toast({ text: n > 1 ? `${name} в${NBSP}сравнении` : `${name} в${NBSP}сравнении. Добавьте еще одну модель`, linkText: n > 1 ? `Сравнить ${n}${NBSP}${plural(n, ['модель', 'модели', 'моделей'])}` : 'Открыть сравнение', href: CMP_URL });
+    }
+  });
+
+  // «Сравнить три модели» в подборках: data-compare-set="es19,es2,es99" ставит эти модели в сравнение и открывает его
+  doc.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-compare-set]');
+    if (!btn) return;
+    e.preventDefault();
+    cmp.set(btn.getAttribute('data-compare-set').split(',').map((x) => x.trim()));
+    location.href = CMP_URL;
+  });
+
   // корзину или избранное изменили в другой вкладке; страница вернулась из bfcache
   window.addEventListener('storage', (e) => {
     if (e.key === CART_KEY || e.key === null) { renderCart(); emitChange(); }
     if (e.key === FAV_KEY || e.key === null) { fav.sync(); doc.dispatchEvent(new CustomEvent('fav:change', { detail: { items: fav.items(), count: fav.count() } })); }
+    if (e.key === CMP_KEY || e.key === null) { cmp.sync(); emitCmp(); }
   });
-  window.addEventListener('pageshow', (e) => { if (e.persisted) { renderCart(); emitChange(); fav.sync(); } });
+  window.addEventListener('pageshow', (e) => { if (e.persisted) { renderCart(); emitChange(); fav.sync(); cmp.sync(); } });
 
   /* ---------- Окна: меню, поиск, модальные (<dialog>) ----------
      Открыть: data-dialog-open="id". Закрыть: data-dialog-close внутри окна, Esc или клик по затемнению. */
@@ -282,7 +368,7 @@
     hideToast(true);
     $$('dialog[open]').forEach((other) => { if (other !== dlg) finishClose(other); });
     if (dlg.open) finishClose(dlg);
-    // ширина полосы прокрутки: чтобы страница не дёргалась, пока прокрутка заблокирована
+    // ширина полосы прокрутки: чтобы страница не дергалась, пока прокрутка заблокирована
     root.style.setProperty('--scrollbar', Math.max(0, window.innerWidth - root.clientWidth) + 'px');
     dlg.showModal();
     root.classList.add('is-locked');
@@ -311,7 +397,7 @@
     const r = e.target.getBoundingClientRect();
     return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
   };
-  // выделяли текст в поле и отпустили мышь за краем окна: окно остаётся открытым
+  // выделяли текст в поле и отпустили мышь за краем окна: окно остается открытым
   let pressedOnBackdrop = false;
   doc.addEventListener('pointerdown', (e) => { pressedOnBackdrop = onBackdrop(e); }, true);
   doc.addEventListener('click', (e) => {
@@ -337,26 +423,57 @@
   const desktopNav = window.matchMedia('(min-width: 960px)');
   desktopNav.addEventListener('change', (e) => { if (e.matches) { const m = $('#menu'); if (m && m.open) finishClose(m); } else closeCatmenu(); });
 
-  /* ---------- Панель каталога в шапке: кнопка data-catmenu-toggle, панель data-catmenu ---------- */
-  function setCatmenu(open) {
-    const panel = $('[data-catmenu]');
+  /* ---------- Панели разделов в шапке: кнопка [data-mega="имя"], панель [data-mega-panel="имя"] ----------
+     Открывается нажатием, а мышью и наведением (с задержкой, чтобы панель не мигала при проезде курсора).
+     Закрывается повторным нажатием, Esc, нажатием вне шапки и уходом курсора из шапки. */
+  let megaOpen = null;
+  let megaTimer = 0;
+  function setMega(name) {
+    clearTimeout(megaTimer);
+    if (name === megaOpen) return;
     const header = $('[data-header]');
-    if (!panel) return;
-    if (open === !panel.hidden) return;
-    panel.hidden = !open;
-    if (header) header.classList.toggle('is-menu-open', open);
-    $$('[data-catmenu-toggle]').forEach((b) => b.setAttribute('aria-expanded', String(open)));
+    $$('[data-mega-panel]').forEach((p) => { p.hidden = p.getAttribute('data-mega-panel') !== name; });
+    $$('[data-mega]').forEach((b) => b.setAttribute('aria-expanded', String(b.getAttribute('data-mega') === name)));
+    if (header) header.classList.toggle('is-menu-open', !!name);
+    megaOpen = name;
   }
-  function closeCatmenu() { setCatmenu(false); }
+  function closeCatmenu() { setMega(null); }
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
   doc.addEventListener('click', (e) => {
-    const toggle = e.target.closest('[data-catmenu-toggle]');
-    const panel = $('[data-catmenu]');
-    if (toggle && panel) { setCatmenu(panel.hidden); return; }
-    if (panel && !panel.hidden && !e.target.closest('.catmenu__panel')) closeCatmenu();
+    const btn = e.target.closest('[data-mega]');
+    if (btn) { const name = btn.getAttribute('data-mega'); setMega(megaOpen === name ? null : name); return; }
+    if (megaOpen && !e.target.closest('[data-mega-panel]')) closeCatmenu();
+    else if (megaOpen && e.target.closest('[data-mega-panel] a')) closeCatmenu();
+  });
+  doc.addEventListener('mouseover', (e) => {
+    if (!finePointer.matches) return;
+    const btn = e.target.closest('[data-mega]');
+    if (btn) {
+      const name = btn.getAttribute('data-mega');
+      clearTimeout(megaTimer);
+      megaTimer = setTimeout(() => setMega(name), megaOpen ? 0 : 120);
+      return;
+    }
+    if (e.target.closest('[data-mega-panel]')) { clearTimeout(megaTimer); return; }
+    // курсор на других ссылках шапки: панель закрывается
+    if (megaOpen && e.target.closest('.nav__link, .header__tools')) { clearTimeout(megaTimer); megaTimer = setTimeout(closeCatmenu, 120); }
+  });
+  doc.addEventListener('mouseout', (e) => {
+    if (!finePointer.matches || !megaOpen) return;
+    const header = $('[data-header]');
+    if (header && header.contains(e.target) && !header.contains(e.relatedTarget)) { clearTimeout(megaTimer); megaTimer = setTimeout(closeCatmenu, 220); }
   });
   doc.addEventListener('keydown', (e) => {
-    const panel = $('[data-catmenu]');
-    if (e.key === 'Escape' && panel && !panel.hidden) { closeCatmenu(); const b = $('[data-catmenu-toggle]'); if (b) b.focus(); }
+    if (e.key === 'Escape' && megaOpen) {
+      const b = $(`[data-mega="${megaOpen}"]`);
+      closeCatmenu();
+      if (b) b.focus();
+    }
+  });
+  // фокус ушел из шапки с клавиатуры: панель закрывается
+  doc.addEventListener('focusin', (e) => {
+    const header = $('[data-header]');
+    if (megaOpen && header && !header.contains(e.target)) closeCatmenu();
   });
 
   /* ---------- Поиск по товарам: окно #search ----------
@@ -365,7 +482,7 @@
   const norm = (s) => String(s).toLowerCase().replace(/ё/g, 'е').replace(/[\s\-–—.,:;!?«»"()]+/g, ' ')
     .replace(/(^| )(ес|еs|eс)(?= ?\d)/g, '$1es').replace(/(^| )(пвс|пвц|пвк)(?= ?\d)/g, '$1pvc').trim();
   const squash = (s) => norm(s).replace(/ /g, '');
-  // основа слова: у русских слов от четырёх букв срезается окончание (основа не короче трёх букв)
+  // основа слова: у русских слов от четырех букв срезается окончание (основа не короче трех букв)
   const ENDING = /(иями|ями|ами|ого|его|ому|ему|ыми|ими|ией|ия|ие|ию|ов|ев|ей|ам|ям|ах|ях|ом|ем|ой|ый|ий|ая|яя|ое|ее|ые|ых|их|ую|юю|ы|и|а|я|у|ю|е|о|ь)$/;
   const stem = (w) => {
     if (w.length < 4 || !/^[а-я]+$/.test(w)) return w;
@@ -520,15 +637,15 @@
 
   /* ---------- Формы: form[data-form] novalidate ----------
      Проверяет обязательные поля, телефон и почту, показывает ошибку в .field__error, после успеха
-     добавляет форме .is-sent, показывает [data-form-success] и шлёт событие form:sent. Ничего не отправляет.
+     добавляет форме .is-sent, показывает [data-form-success] и шлет событие form:sent. Ничего не отправляет.
      Поле с data-contact принимает телефон или e-mail. */
   const digits = (v) => v.replace(/\D/g, '');
   const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
   function formatPhone(value) {
     let d = digits(value);
     if (!d) return '';
-    // Код страны: «+7» или семёрка первой цифрой. Восьмёрка первой цифрой может быть и выходом на межгород («8 916 …»),
-    // и началом кода («800 …», «812 …»): срезаем её, только когда цифр набралось больше десяти.
+    // Код страны: «+7» или семерка первой цифрой. Восьмерка первой цифрой может быть и выходом на межгород («8 916 …»),
+    // и началом кода («800 …», «812 …»): срезаем ее, только когда цифр набралось больше десяти.
     if (/^\s*\+\s*7/.test(value) || d[0] === '7') d = d.slice(1);
     if (d.length > 10 && d[0] === '8') d = d.slice(1);
     d = d.slice(0, 10);
@@ -620,10 +737,9 @@
     links.forEach((a) => {
       if (a.getAttribute('data-nav-key') === key) a.setAttribute('aria-current', a.pathname === here ? 'page' : 'true');
     });
-    if (key === 'catalog') $$('[data-catmenu-toggle]').forEach((b) => b.classList.add('is-current'));
   }
 
-  /* ---------- Шапка: прозрачная над экраном-сценой, сплошная тёмная после прокрутки ----------
+  /* ---------- Шапка: прозрачная над экраном-сценой, сплошная темная после прокрутки ----------
      Работает на страницах с body.has-dark-top (класс ставит сборка по "darkTop": true в мете страницы). */
   function initHeader() {
     const header = $('[data-header]');
@@ -690,7 +806,7 @@
       if (el.closest('.rv, .rv-o')) return;                       // родитель уже анимируется целиком
       const cs = getComputedStyle(el);
       if (cs.display === 'none' || cs.position === 'fixed' || cs.position === 'sticky') return;
-      // внутри липких и закреплённых панелей (нижняя панель покупки, шапка сравнения) ничего не прячем
+      // внутри липких и закрепленных панелей (нижняя панель покупки, шапка сравнения) ничего не прячем
       for (let p = el.parentElement; p && p !== main; p = p.parentElement) {
         const pos = getComputedStyle(p).position;
         if (pos === 'fixed' || pos === 'sticky') return;
@@ -725,7 +841,7 @@
       Array.from(group.children).forEach((child, i) => pick(child, 'up', i % 6));
     });
     $$('.section-head', main).forEach((el) => pick(el, 'up'));
-    // всё остальное: крупные блоки секций целиком
+    // все остальное: крупные блоки секций целиком
     $$('.container > *', main).forEach((el) => {
       if (el.querySelector('.rv, .rv-o')) return;                 // внутри уже есть свои появления
       pick(el, 'up');
@@ -754,6 +870,7 @@
     initHeader();
     renderCart();
     fav.sync();
+    cmp.sync();
     initAccordions();
     initSliders();
     markActiveNav();
@@ -774,6 +891,7 @@
     cartUrl: CART_URL,
     freeDeliveryFrom: FREE_DELIVERY_FROM,
     fav,
+    cmp,
     search,
     openNotify,
     toast,

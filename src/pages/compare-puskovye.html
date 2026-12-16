@@ -1,0 +1,115 @@
+<!--page
+{
+  "path": "/compare/puskovye-ustroystva/",
+  "title": "Сравнение пусковых устройств JOIM: пять моделей Easy Start",
+  "description": "Все пусковые устройства JOIM в одной таблице: ток, объем бензина и дизеля, запуски на заряде, компрессор, фонарь и цена. Какая модель подойдет вашей машине.",
+  "h1": "Сравнение пусковых устройств JOIM",
+  "crumb": "Сравнение пусковых устройств",
+  "parents": [{ "name": "Каталог", "path": "/catalog/" }, { "name": "Пусковые устройства", "path": "/catalog/puskovye-ustroystva/" }],
+  "nav": "compare",
+  "css": ["pages/content.css"],
+  "js": ["pages/content.js"]
+}
+-->
+
+<!-- Сравнение всех пусковых устройств. Значения и цены из products.json. Модели «скоро в продаже» помечены.
+     Строки замеров запуска и компрессора и образец с маркетплейса (по структуре) появятся после испытаний: данных пока нет.
+     Подробное сравнение двух моделей в продаже: /compare/es19-vs-es29/. -->
+
+<header class="c-hero c-hero--center">
+  <div class="container c-hero__in">
+    <h1 class="c-hero__title">Сравнение пусковых устройств JOIM</h1>
+    <p class="c-hero__lead">Пять моделей Easy Start: от&nbsp;компактной для&nbsp;малолитражки до&nbsp;модели с&nbsp;компрессором для&nbsp;любого мотора. Выбирайте по&nbsp;объему и&nbsp;типу двигателя.</p>
+    <div class="c-hero__actions">
+      <a class="btn btn--accent btn--lg" href="/podbor/">Подобрать по&nbsp;машине</a>
+      <a class="btn btn--soft btn--lg" href="/compare/es19-vs-es29/"><span class="nowrap">ES-19</span> или <span class="nowrap">ES-29</span></a>
+    </div>
+  </div>
+</header>
+
+<section class="c-section c-section--flush" aria-labelledby="cp-table-title">
+  <div class="container">
+    <h2 class="section-title" id="cp-table-title">Характеристики</h2>
+    <div class="c-table-wrap c-table-wrap--wide prose">
+      <table class="c-cmp">
+        <caption class="visually-hidden">Характеристики пусковых устройств JOIM Easy Start</caption>
+        <thead>
+          <tr>
+            <th scope="col">Параметр</th>
+            <th scope="col"><a href="/product/joim-easy-start-es2/"><span class="nowrap">ES-2</span></a></th>
+            <th scope="col"><a href="/product/joim-easy-start-es19/"><span class="nowrap">ES-19</span></a></th>
+            <th scope="col"><a href="/product/joim-easy-start-es29/"><span class="nowrap">ES-29</span></a></th>
+            <th scope="col"><a href="/product/joim-easy-start-es99/"><span class="nowrap">ES-99</span></a></th>
+            <th scope="col"><a href="/product/joim-easy-start-es55/"><span class="nowrap">ES-55</span></a></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Наличие и&nbsp;цена</th><td class="c-cmp__soon">Скоро в&nbsp;продаже</td><td><b>{{price es19}}</b></td><td><b>{{price es29}}</b></td><td class="c-cmp__soon">Скоро в&nbsp;продаже</td><td class="c-cmp__soon">Скоро в&nbsp;продаже</td></tr>
+          <tr><th scope="row">Ток</th><td>до&nbsp;3&nbsp;000&nbsp;А</td><td>3&nbsp;300&nbsp;А пусковой</td><td>5&nbsp;000&nbsp;А пиковый</td><td>до&nbsp;5&nbsp;000&nbsp;А</td><td>до&nbsp;8&nbsp;000&nbsp;А</td></tr>
+          <tr><th scope="row">Бензин</th><td>до&nbsp;7&nbsp;л</td><td>до&nbsp;8&nbsp;л</td><td>от&nbsp;8&nbsp;л</td><td>до&nbsp;8&nbsp;л</td><td>любой</td></tr>
+          <tr><th scope="row">Дизель</th><td>до&nbsp;4&nbsp;л</td><td>до&nbsp;7&nbsp;л</td><td>от&nbsp;7&nbsp;л</td><td>до&nbsp;7&nbsp;л</td><td>любой</td></tr>
+          <tr><th scope="row">Запусков на&nbsp;заряде</th><td>около&nbsp;15</td><td>более&nbsp;20</td><td>более&nbsp;40</td><td>более&nbsp;20</td><td>около&nbsp;25</td></tr>
+          <tr><th scope="row">Компрессор</th><td>нет</td><td>нет</td><td>нет</td><td>встроенный</td><td>встроенный</td></tr>
+          <tr><th scope="row">Емкость</th><td class="c-cmp__soon">уточним</td><td>29&nbsp;600&nbsp;мВт·ч</td><td>59&nbsp;000&nbsp;мВт·ч</td><td class="c-cmp__soon">уточним</td><td class="c-cmp__soon">уточним</td></tr>
+          <tr><th scope="row">Фонарь</th><td>700&nbsp;лм</td><td>700&nbsp;лм, стробоскоп и&nbsp;SOS</td><td>1&nbsp;000&nbsp;лм, стробоскоп и&nbsp;SOS</td><td>1&nbsp;000&nbsp;лм</td><td>1&nbsp;000&nbsp;лм</td></tr>
+          <tr><th scope="row">Разъемы</th><td>USB и&nbsp;Type-C</td><td>2&nbsp;×&nbsp;USB, Type-C</td><td>2&nbsp;×&nbsp;USB, Type-C, 2&nbsp;×&nbsp;DC</td><td>USB и&nbsp;Type-C</td><td>USB и&nbsp;Type-C</td></tr>
+          <tr><th scope="row">Дисплей</th><td>заряд в&nbsp;процентах</td><td class="c-cmp__soon">уточним</td><td class="c-cmp__soon">уточним</td><td>есть</td><td>есть</td></tr>
+          <tr><th scope="row">Работа на&nbsp;морозе</th><td class="c-cmp__soon">уточним</td><td>до&nbsp;−30&nbsp;°C</td><td>до&nbsp;−30&nbsp;°C</td><td class="c-cmp__soon">уточним</td><td class="c-cmp__soon">уточним</td></tr>
+          <tr><th scope="row">Напряжение</th><td>12&nbsp;В</td><td>12&nbsp;В</td><td>12&nbsp;В</td><td>12&nbsp;В</td><td>12&nbsp;В</td></tr>
+          <tr><th scope="row">Гарантия</th><td>12&nbsp;месяцев</td><td>12&nbsp;месяцев</td><td>12&nbsp;месяцев</td><td>12&nbsp;месяцев</td><td>12&nbsp;месяцев</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="c-models__note">Значения для&nbsp;моделей, которые скоро поступят в&nbsp;продажу, уточним к&nbsp;старту продаж. Для&nbsp;грузовиков и&nbsp;спецтехники на&nbsp;24&nbsp;В есть отдельная модель JOIM, <a href="/contacts/">напишите нам</a>.</p>
+  </div>
+</section>
+
+<section class="c-section c-section--line" aria-labelledby="cp-pick-title">
+  <div class="container">
+    <div class="section-head"><h2 class="section-title" id="cp-pick-title">Какую выбрать</h2></div>
+    <ul class="c-cards">
+      <li><a class="c-card" href="/product/joim-easy-start-es2/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/deck/es2-stage.jpg" alt="" width="1258" height="941" loading="lazy" decoding="async"></span><p class="c-card__kicker">Малолитражка и&nbsp;городская машина</p><h3 class="c-card__title"><span class="nowrap">ES-2</span></h3><p class="c-card__text">Бензин до&nbsp;7&nbsp;л, дизель до&nbsp;4&nbsp;л. Самая компактная, с&nbsp;дисплеем заряда.</p><span class="c-card__foot">Скоро в&nbsp;продаже<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/product/joim-easy-start-es19/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/deck/es19-stage.jpg" alt="" width="1258" height="941" loading="lazy" decoding="async"></span><p class="c-card__kicker">Большинство легковых</p><h3 class="c-card__title"><span class="nowrap">ES-19</span></h3><p class="c-card__text">Бензин до&nbsp;8&nbsp;л, дизель до&nbsp;7&nbsp;л. Жесткий кейс в&nbsp;комплекте.</p><span class="c-card__foot">{{price es19}}<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/product/joim-easy-start-es29/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/deck/es29-stage.jpg" alt="" width="1258" height="941" loading="lazy" decoding="async"></span><p class="c-card__kicker">Дизель и&nbsp;большие моторы</p><h3 class="c-card__title"><span class="nowrap">ES-29</span></h3><p class="c-card__text">Дизель от&nbsp;7&nbsp;л, бензин от&nbsp;8&nbsp;л, больше 40&nbsp;запусков на&nbsp;заряде.</p><span class="c-card__foot">{{price es29}}<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/product/joim-easy-start-es99/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/deck/es99-stage.jpg" alt="" width="1258" height="941" loading="lazy" decoding="async"></span><p class="c-card__kicker">Запуск и&nbsp;подкачка колес</p><h3 class="c-card__title"><span class="nowrap">ES-99</span></h3><p class="c-card__text">Бензин до&nbsp;8&nbsp;л, дизель до&nbsp;7&nbsp;л и&nbsp;встроенный компрессор.</p><span class="c-card__foot">Скоро в&nbsp;продаже<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/product/joim-easy-start-es55/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/deck/es55-stage.jpg" alt="" width="1448" height="1082" loading="lazy" decoding="async"></span><p class="c-card__kicker">Любой мотор и&nbsp;компрессор</p><h3 class="c-card__title"><span class="nowrap">ES-55</span></h3><p class="c-card__text">До&nbsp;8&nbsp;000&nbsp;А: любой бензиновый и&nbsp;любой дизельный двигатель.</p><span class="c-card__foot">Скоро в&nbsp;продаже<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/collections/puskovoe-dlya-bolshogo-dvigatelya/"><span class="c-card__art" aria-hidden="true">{{> bp-crate}}</span><p class="c-card__kicker">Грузовики и&nbsp;спецтехника</p><h3 class="c-card__title">Сеть 24&nbsp;В</h3><p class="c-card__text">Для&nbsp;24&nbsp;В есть отдельная модель JOIM. Подберем под&nbsp;ваш парк.</p><span class="c-card__foot">Подробнее<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="c-section c-section--alt" aria-labelledby="cp-how-title">
+  <div class="container c-split">
+    <div class="prose">
+      <h2 id="cp-how-title">Как читать таблицу</h2>
+      <p><strong>Ток.</strong> Пусковой ток показывает, сколько устройство отдает при&nbsp;запуске, пиковый говорит о&nbsp;кратковременном максимуме. Сравнивайте модели по&nbsp;строкам «Бензин» и&nbsp;«Дизель»: они уже учитывают ток и&nbsp;емкость.</p>
+      <p><strong>Дизель тяжелее бензина.</strong> При&nbsp;одинаковом объеме дизелю нужно больше тока, поэтому у&nbsp;каждой модели предел по&nbsp;дизелю ниже.</p>
+      <p><strong>Запас на&nbsp;зиму.</strong> В&nbsp;мороз аккумулятор и&nbsp;масло густеют, мотор крутится тяжелее. Если живете там, где зимой ниже −20&nbsp;°C, берите модель на&nbsp;ступень выше.</p>
+      <p>Больше в&nbsp;статье <a href="/blog/vybor/">как выбрать пусковое устройство</a>.</p>
+    </div>
+    <div>{{> c-cta}}</div>
+  </div>
+</section>
+
+<section class="c-section" aria-labelledby="cp-faq-title">
+  <div class="container c-faq">
+    <div class="c-faq__head">
+      <h2 class="section-title" id="cp-faq-title">Частые вопросы</h2>
+      <p>Еще больше ответов в&nbsp;разделе <a href="/faq/">вопросов и&nbsp;ответов</a>.</p>
+    </div>
+    <div class="accordion">
+      <div class="accordion__item is-open">
+        <h3 class="accordion__head"><button class="accordion__btn" type="button">Можно взять модель мощнее, чем нужно?</button></h3>
+        <div class="accordion__panel"><div class="accordion__body"><p>Да. Мощная модель заводит и&nbsp;небольшие моторы, стартер возьмет столько тока, сколько ему нужно. Минус только в&nbsp;размере и&nbsp;цене.</p></div></div>
+      </div>
+      <div class="accordion__item">
+        <h3 class="accordion__head"><button class="accordion__btn" type="button">Когда появятся ES-2, ES-55 и&nbsp;ES-99?</button></h3>
+        <div class="accordion__panel"><div class="accordion__body"><p>Даты пока нет. На&nbsp;странице модели нажмите «Сообщить о&nbsp;поступлении», и&nbsp;мы напишем, как только она появится.</p></div></div>
+      </div>
+      <div class="accordion__item">
+        <h3 class="accordion__head"><button class="accordion__btn" type="button">Подойдет ли модель для&nbsp;мотоцикла или лодки?</button></h3>
+        <div class="accordion__panel"><div class="accordion__body"><p>Да, если у&nbsp;техники аккумулятор на&nbsp;12&nbsp;В. Для&nbsp;мотоцикла хватит любой модели линейки.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>

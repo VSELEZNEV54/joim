@@ -130,6 +130,8 @@ async function loadData() {
     const nb = (s) => escapeHtml(s).replace(/ (с|в|к|о|у|и|со|для) /g, ' $1&nbsp;').replace(p.model, `<span class="nowrap">${p.model}</span>`);
     p.nameHtml = nb(p.name);   // name остаётся чистым: он идёт в title, alt и JSON-LD
     p.shortHtml = nb(p.short);
+    // первый экран карточки: название без модели (строка над крупной моделью), h1 = nameLead + model
+    p.nameLead = nb(p.name.slice(0, p.name.lastIndexOf(p.model)).trim());
     p.typeName = p.type === 'vacuum' ? 'Автомобильный пылесос' : 'Пусковое устройство';
     p.aboutText = decodeEntities(stripTags(p.about || ''));
     p.reviewItems = (data.reviews || []).filter((r) => r.product === p.id).map((r) => ({ name: r.name, text: r.text, dateIso: r.date, dateFmt: formatDate(r.date) }));
@@ -166,7 +168,22 @@ async function loadData() {
     ratingFmt: avg.toFixed(1).replace('.', ','),
     countByHtml: `по&nbsp;${total}&nbsp;${plural(total, ['отзыву', 'отзывам', 'отзывам'])}`,
   };
-  return { products, productList: ordered, reviewsAll, reviewStats, categories, categoryById: Object.fromEntries(categories.map((c) => [c.id, c])) };
+  // Таблица страницы «Сравнение моделей» (/compare/): строка на каждую характеристику, ячейка на каждую модель в порядке каталога.
+  // Порядок строк задан явно: сначала то, по чему выбирают (ток, двигатели, запуски), в конце размеры и гарантия.
+  // Подпись строки берется у первой модели, где она есть; пустая ячейка значит, что у модели такой характеристики нет.
+  const CMP_ROWS = ['current', 'engines', 'starts', 'compressor', 'capacity', 'battery', 'voltage', 'temp', 'lamp', 'display', 'ports', 'adapter', 'clamps',
+    'motor', 'runtime', 'charge', 'filters', 'modes', 'hose', 'format', 'container', 'kitSet', 'storage', 'body', 'length', 'size', 'caseSize', 'warranty'];
+  const rowName = (key) => { for (const p of ordered) { const r = p.specList.find((x) => x.key === key); if (r) return r.name; } return ''; };
+  const cmpKeys = new Set(ordered.flatMap((p) => p.specList.map((x) => x.key)));
+  const missed = [...cmpKeys].filter((k) => !CMP_ROWS.includes(k));
+  if (missed.length) throw new Error(`products.json: характеристики ${missed.join(', ')} не стоят в CMP_ROWS (build.mjs), страница сравнения их не покажет`);
+  const compareRows = CMP_ROWS.filter((k) => cmpKeys.has(k)).map((key) => ({
+    key,
+    name: rowName(key),
+    cells: ordered.map((p) => ({ id: p.id, value: p.specs[key] && p.specList.some((x) => x.key === key) ? p.specs[key] : '' })),
+  }));
+
+  return { products, productList: ordered, compareRows, reviewsAll, reviewStats, categories, categoryById: Object.fromEntries(categories.map((c) => [c.id, c])) };
 }
 
 /* ---------- шаблонизатор ----------
@@ -392,6 +409,25 @@ function cleanJsonLd(html) {
     .replace(/&amp;/g, '&') + close);
 }
 
+// Чертеж (src/partials/bp-*.html) может стоять на странице несколько раз: его внутренние id (штриховки, обрезки) получают
+// суффикс -2, -3 у второго и следующих экземпляров, ссылки url(#…) внутри того же svg переименовываются вместе с ними.
+function uniqSvgIds(html) {
+  const seen = new Map();
+  return html.replace(/<svg\b[\s\S]*?<\/svg>/g, (svg) => {
+    const ids = [...svg.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+    if (!ids.length) return svg;
+    let out = svg;
+    for (const id of ids) {
+      const n = (seen.get(id) || 0) + 1;
+      seen.set(id, n);
+      if (n === 1) continue;
+      const nid = `${id}-${n}`;
+      out = out.replace(new RegExp(`(\\sid=")${id}(")`, 'g'), `$1${nid}$2`).replace(new RegExp(`#${id}\\b`, 'g'), `#${nid}`);
+    }
+    return out;
+  });
+}
+
 function lint(where, html, meta, isStub, known) {
   const tLen = decodeEntities(meta.title).length;
   if (tLen > 65) warn(where, `title ${tLen} зн. (нужно до 65)`);
@@ -499,6 +535,7 @@ function renderDocument({ meta, content, isStub, where }, shared) {
   html = markNav(html, meta);
   html = cleanJsonLd(html);
   html = html.replace(/\n[ \t]*\n+/g, '\n');
+  html = uniqSvgIds(html);
   lint(where, html, meta, isStub, shared.known);
   return { html, files: assets.files };
 }
@@ -575,7 +612,7 @@ async function main() {
     readJson(path.join(SRC, 'routes.json')),
     loadData(),
   ]);
-  const { products, productList, categories, categoryById, reviewsAll, reviewStats } = data;
+  const { products, productList, compareRows, categories, categoryById, reviewsAll, reviewStats } = data;
   const icons = new Set([...partials.icons.matchAll(/<symbol id="i-([\w-]+)"/g)].map((m) => m[1]));
   const pagesDir = path.join(SRC, 'pages');
   const pageFiles = (await readdir(pagesDir)).filter((f) => f.endsWith('.html')).map((f) => f.replace(/\.html$/, '')).sort();
@@ -593,7 +630,7 @@ async function main() {
   const generated = [...categories.map((c) => c.path), ...productList.map((p) => p.url)];
   indexable.push(...generated);
   const known = new Set(['/', ...pagePaths.keys(), ...generated, ...site.stubs.map((s) => s.path)]);
-  const shared = { layout, partials, site, products, productList, categories, categoryById, reviewsAll, reviewStats, icons, known, year: 2026 };
+  const shared = { layout, partials, site, products, productList, compareRows, categories, categoryById, reviewsAll, reviewStats, icons, known, year: 2026 };
 
   if (flags.has('--list')) {
     for (const n of pageFiles) {
@@ -659,6 +696,26 @@ async function main() {
     }
   }
 
+  // Плитки каталога (partials/model-tile.html): первая на всю ширину, дальше по две; последняя тоже на всю ширину, если без пары.
+  // Светлые и темные чередуются шахматкой (пара: светлая + темная, следующая наоборот). Светлой бывает только модель с вырезкой
+  // (modelTile.light): иначе пара меняется местами или остается темной. Ту же раскладку повторяет category.js после отбора.
+  const tileLayout = (list) => {
+    const n = list.length;
+    const lay = list.map(() => ({ full: false, light: false }));
+    if (!n) return [];
+    const has = (i) => !!list[i].modelTile?.light;
+    lay[0].full = true;
+    const rest = n - 1;
+    for (let k = 0; k < Math.floor(rest / 2); k++) {
+      const a = 1 + 2 * k, b = a + 1;
+      const order = k % 2 === 0 ? [a, b] : [b, a];
+      const pick = order.find(has);
+      if (pick != null) lay[pick].light = true;
+    }
+    if (rest % 2 === 1 && n > 1) { lay[n - 1].full = true; lay[n - 1].light = has(n - 1); }
+    return list.map((p, i) => ({ ...p, tileFull: lay[i].full, tileSize: lay[i].full ? 'full' : 'half', tileTone: lay[i].light ? 'light' : 'dark' }));
+  };
+
   if (wantCategories) {
     await buildFromTemplate('category', categories,
       (c) => ({
@@ -668,6 +725,7 @@ async function main() {
       (c) => ({
         cat: c,
         items: c.items,
+        tiles: tileLayout(c.items),
         chips: categories.map((x) => ({ ...x, active: x.id === c.id })),
       }));
   }

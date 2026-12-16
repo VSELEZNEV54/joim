@@ -14,7 +14,7 @@
 <meta property="og:description" content="Корзина магазина JOIM: проверьте состав заказа и оформите его. Курьер по Москве в день заказа, СДЭК по России за 2–7 дней, от 15 000 ₽ доставка бесплатно.">
 <meta property="og:url" content="https://joim-store.ru/cart/">
 <meta property="og:image" content="https://joim-store.ru/assets/img/deck/photo-hood.jpg">
-<meta name="theme-color" content="#0A0C0B">
+<meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="/joim/docs/assets/img/favicon.svg" type="image/svg+xml">
@@ -22,6 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/joim/docs/assets/css/main.css">
+<link rel="stylesheet" href="/joim/docs/assets/css/connect.css">
 <link rel="stylesheet" href="/joim/docs/assets/css/pages/cart.css">
 <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://joim-store.ru/"},{"@type":"ListItem","position":2,"name":"Корзина","item":"https://joim-store.ru/cart/"}]}</script>
@@ -33,12 +34,14 @@
 <symbol id="i-mark" viewBox="0 0 100 100"><g fill="currentColor" stroke="none" transform="translate(0 0.1) scale(0.1)"><g transform="translate(0,1003) scale(0.1,-0.1)"><path d="M7920 10000 c-63 -17 -169 -46 -235 -65 -66 -18 -147 -39 -180 -46 -33 -6 -107 -27 -164 -45 -57 -19 -138 -41 -180 -49 -42 -9 -114 -26 -161 -40 -47 -13 -125 -33 -175 -44 -49 -12 -130 -35 -180 -51 -49 -16 -130 -39 -180 -50 -49 -12 -137 -36 -195 -54 -58 -19 -148 -43 -200 -55 -52 -11 -114 -27 -137 -35 -23 -8 -95 -27 -160 -41 -65 -14 -167 -41 -228 -60 -60 -18 -164 -47 -230 -63 -66 -16 -176 -45 -245 -65 -411 -118 -512 -137 -740 -137 -353 0 -559 71 -798 273 -135 114 -214 214 -372 469 -129 210 -140 212 -501 87 -145 -51 -375 -129 -512 -175 -439 -148 -501 -198 -427 -345 478 -944 1046 -1456 1880 -1695 398 -115 1021 -110 1470 11 113 31 252 67 310 81 58 14 177 48 265 75 88 27 201 57 250 68 50 11 126 31 171 45 44 13 107 29 140 36 32 6 102 24 154 40 52 16 139 38 193 50 54 12 117 28 140 36 40 15 156 47 557 153 102 27 211 59 242 70 31 11 97 27 145 36 48 9 122 27 163 40 76 24 318 88 492 131 53 13 152 41 221 64 68 22 167 49 218 60 52 11 139 33 194 50 55 16 127 37 159 45 98 27 135 84 105 162 -13 36 -970 996 -1025 1029 -64 38 -113 38 -244 4z"/><path d="M1065 9174 c-68 -38 -1011 -989 -1040 -1049 -24 -51 -23 -113 2 -195 12 -36 28 -106 38 -155 9 -50 27 -124 39 -165 13 -41 52 -178 85 -305 34 -126 78 -284 98 -350 20 -66 47 -167 59 -225 13 -58 33 -139 45 -180 36 -125 97 -357 134 -506 19 -78 49 -186 66 -240 29 -91 63 -214 133 -494 15 -58 40 -150 56 -205 16 -55 36 -136 44 -180 9 -44 30 -123 46 -175 115 -373 94 -702 -64 -1025 -114 -231 -280 -396 -581 -576 -262 -156 -263 -108 5 -879 50 -146 107 -312 127 -370 90 -269 130 -278 434 -98 107 63 232 136 279 163 310 174 709 558 914 878 354 555 528 1372 401 1892 -14 61 -44 187 -65 280 -21 94 -48 197 -60 230 -24 68 -88 308 -131 495 -16 69 -43 166 -59 215 -16 50 -38 133 -49 185 -11 52 -35 145 -54 205 -19 61 -58 202 -87 315 -28 113 -69 262 -91 331 -21 69 -46 162 -54 206 -8 44 -27 118 -41 164 -13 46 -34 123 -44 171 -11 48 -33 129 -50 180 -16 51 -41 143 -55 203 -14 61 -41 157 -59 215 -19 58 -46 155 -60 215 -15 61 -46 184 -70 275 -24 91 -62 235 -84 322 -59 230 -109 285 -207 232z"/><path d="M9480 8331 c-51 -16 -383 -205 -585 -333 -599 -381 -1083 -1063 -1199 -1689 -14 -74 -33 -168 -43 -209 -32 -135 -26 -689 9 -837 15 -62 34 -154 43 -203 9 -50 31 -140 50 -201 19 -60 49 -165 65 -232 31 -124 103 -387 145 -532 12 -44 30 -118 39 -165 9 -47 29 -124 44 -170 16 -47 35 -110 42 -140 25 -112 113 -438 145 -545 19 -60 45 -158 59 -216 14 -59 40 -160 59 -225 19 -66 60 -222 92 -347 31 -126 63 -247 71 -270 9 -23 33 -114 55 -202 22 -88 51 -197 65 -242 29 -96 83 -302 130 -497 98 -399 94 -400 924 452 399 408 389 389 320 608 -22 70 -49 169 -60 220 -11 51 -31 128 -46 171 -14 43 -34 119 -45 168 -11 50 -31 126 -44 170 -13 44 -31 117 -40 163 -9 46 -28 115 -41 155 -14 40 -36 117 -49 172 -14 55 -45 174 -71 265 -25 91 -60 219 -79 285 -18 66 -41 158 -50 205 -10 47 -28 115 -41 152 -25 68 -83 287 -133 498 -15 63 -44 165 -63 225 -20 61 -44 148 -53 195 -9 47 -32 137 -50 200 -77 265 -75 437 6 685 124 384 319 609 722 836 157 88 187 143 142 269 -14 41 -44 129 -65 195 -88 276 -300 878 -319 909 -33 53 -91 75 -151 57z"/><path d="M5480 2374 c-157 -19 -377 -60 -480 -89 -47 -13 -132 -35 -190 -49 -58 -14 -139 -37 -180 -51 -41 -14 -128 -37 -193 -51 -65 -14 -130 -30 -145 -35 -15 -6 -88 -26 -162 -44 -74 -19 -155 -41 -180 -50 -25 -9 -99 -29 -165 -45 -66 -16 -163 -42 -215 -59 -52 -17 -133 -39 -180 -50 -47 -12 -122 -32 -167 -45 -45 -14 -120 -32 -166 -40 -46 -9 -124 -30 -173 -47 -49 -17 -134 -39 -189 -50 -55 -10 -140 -32 -190 -49 -107 -35 -380 -110 -530 -145 -59 -14 -148 -39 -197 -55 -49 -16 -125 -36 -170 -45 -119 -22 -634 -167 -680 -191 -151 -78 -132 -104 605 -836 389 -387 395 -389 652 -315 66 19 154 42 195 50 42 9 118 29 170 45 52 17 140 40 194 52 55 12 138 36 185 52 47 16 138 42 201 58 270 67 440 112 510 135 41 13 116 31 165 40 50 9 137 31 195 49 58 19 211 61 340 96 129 34 291 79 360 100 69 21 164 46 211 54 47 9 118 27 157 40 548 187 1018 152 1378 -102 160 -114 246 -213 402 -469 129 -210 179 -248 295 -223 62 13 524 168 657 220 52 20 174 62 270 93 346 112 350 132 108 546 -220 376 -414 637 -588 789 -611 535 -1398 802 -2110 716z"/></g></g></symbol>
 <symbol id="i-grid" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4.5 4.5h6.6v6.6H4.5zM12.9 4.5h6.6v6.6h-6.6zM4.5 12.9h6.6v6.6H4.5zM12.9 12.9h6.6v6.6h-6.6z"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="M15.5 15.5l4.5 4.5"/></symbol>
+<symbol id="i-compare" viewBox="0 0 24 24"><path d="M5.5 19.5v-8M12 19.5v-15M18.5 19.5v-11"/></symbol>
 <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 19.8s-7.6-4.5-7.6-10.1a4.2 4.2 0 0 1 7.6-2.5 4.2 4.2 0 0 1 7.6 2.5c0 5.6-7.6 10.1-7.6 10.1z"/></symbol>
 <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4.5h2.2l2 9.6a1.7 1.7 0 0 0 1.7 1.4h7.6a1.7 1.7 0 0 0 1.6-1.3L19.8 8H6"/><circle cx="9.5" cy="19.2" r="1.25"/><circle cx="16.8" cy="19.2" r="1.25"/></symbol>
 <symbol id="i-menu" viewBox="0 0 24 24"><path d="M5 9h14M5 15h14"/></symbol>
 <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
 <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17L17 7M8.5 7H17v8.5"/></symbol>
 <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4.5 12h14.5M13.5 6.5L19 12l-5.5 5.5"/></symbol>
+<symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4.5V19M6.5 13.5L12 19l5.5-5.5"/></symbol>
 <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19.5 12H5M10.5 6.5L5 12l5.5 5.5"/></symbol>
 <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9.5 5.5l6.5 6.5-6.5 6.5"/></symbol>
 <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></symbol>
@@ -57,78 +60,224 @@
 <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5h16V16H10.5L6 19.5V16H4z"/></symbol>
 <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.2"/></symbol>
 <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.8 12.5h9.4L17.5 7M10 10.5v5.5M14 10.5v5.5"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/></symbol>
 <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M8.5 5.2v13.6a.6.6 0 0 0 .9.5l11-6.8a.6.6 0 0 0 0-1l-11-6.8a.6.6 0 0 0-.9.5z"/></symbol>
 <symbol id="i-telegram" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M19.9 4.6L3.7 10.9c-.8.3-.8.9-.1 1.1l4.1 1.3 1.6 4.9c.2.5.4.6.8.6.3 0 .5-.2.7-.4l2-2 4.2 3.1c.8.4 1.3.2 1.5-.7l2.7-12.9c.3-1.1-.4-1.7-1.3-1.3zM9 13.1l8.2-5.2c.4-.2.7-.1.4.2l-6.8 6.1-.3 3.1z"/></symbol>
-<symbol id="i-vk" viewBox="0 0 24 24"><path stroke-width="1.9" d="M3.6 7.6c.5 5.4 3.4 8.8 8.8 8.8V7.6M12.4 12c2.9-.5 4.9-2.3 5.8-4.4M12.4 12c3.3.4 5.6 2 7 4.4"/></symbol>
+<symbol id="i-vk" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M13.07 17.6c-5.47 0-8.59-3.75-8.72-9.99h2.74c.09 4.58 2.11 6.52 3.71 6.92V7.61h2.58v3.95c1.58-.17 3.24-1.97 3.8-3.95h2.58c-.43 2.44-2.23 4.24-3.51 4.98 1.28.6 3.33 2.17 4.11 5.01h-2.84c-.61-1.9-2.13-3.37-4.14-3.57v3.57z"/></symbol>
+<symbol id="i-catalog" viewBox="0 0 24 24"><rect x="4" y="4" width="6.6" height="6.6" rx="1.8"/><rect x="13.4" y="4" width="6.6" height="6.6" rx="1.8"/><rect x="4" y="13.4" width="6.6" height="6.6" rx="1.8"/><circle cx="16.7" cy="16.7" r="3.3"/></symbol>
 <symbol id="i-sort" viewBox="0 0 24 24"><path d="M7 5v14M3.5 15.5L7 19l3.5-3.5M17 19V5M13.5 8.5L17 5l3.5 3.5"/></symbol>
+<symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+<symbol id="i-max" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12.181704 0.062813C18.790296 0.062813 23.972568 5.423376 23.972568 12.035376C23.972568 18.647376 18.625704 23.877672 12.245136 23.877672C9.980568 23.877672 8.883432 23.558808 7.116 22.307376C6.994296 22.221672 6.828 22.243944 6.725136 22.353672C5.365704 23.803944 1.884 24.82224 1.72457 22.84224C1.72457 19.389672 0 17.147376 0 11.97024C0 5.173104 5.573136 0.062813 12.181704 0.062813ZM12.366864 5.954808C9.231432 5.79024 6.783432 7.967376 6.243432 11.371944C5.796 14.191968 6.588 17.629104 7.266864 17.80224C7.554864 17.875968 8.245704 17.34624 8.749704 16.871376C8.844 16.78224 8.988 16.766808 9.097704 16.835376C9.882864 17.315376 10.770864 17.675376 11.749704 17.726808C14.969136 17.894808 17.821704 15.374808 17.991432 12.155376C18.159432 8.935944 15.586296 6.121104 12.366864 5.953104V5.954808Z"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="m3 10 18-7-6.5 18-3.3-7.8L3 10Z"/><path d="M11.2 13.2 21 3"/></symbol>
 </defs>
 </svg>
 <div class="topbar">
-  <p class="topbar__msg"><a href="/joim/docs/delivery/">Бесплатная доставка от&nbsp;15&nbsp;000&nbsp;₽</a></p>
+  <div class="container topbar__in">
+    <a class="topbar__item topbar__addr" href="/joim/docs/contacts/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><span>Москва, ул.&nbsp;Автозаводская, 23к2</span><span class="topbar__muted">самовывоз ежедневно 9:00–21:00</span></a>
+    <div class="topbar__end">
+      <a class="topbar__item topbar__tel" href="tel:+74951201140"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg><span>+7&nbsp;495&nbsp;120-11-40</span></a>
+      <a class="topbar__item topbar__mail" href="mailto:hello@joim-store.ru"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg><span>hello@joim-store.ru</span></a>
+      <a class="topbar__item topbar__tg" href="https://t.me/joim_support_bot" rel="noopener" aria-label="Поддержка в Telegram"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg><span>Поддержка<span class="topbar__long"> в&nbsp;Telegram</span></span></a>
+      <div class="topbar__social"><ul class="msg-icos" aria-label="JOIM в мессенджерах и соцсетях">
+  <li><a class="msg-ico msg-ico--wa" href="https://wa.me/74951201140" target="_blank" rel="noopener" data-msg="wa" aria-label="Написать в WhatsApp"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg></a></li>
+  <li><a class="msg-ico msg-ico--tg" href="https://t.me/joim_ru" target="_blank" rel="noopener" aria-label="Канал JOIM в Telegram"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-telegram"/></svg></a></li>
+  <li><a class="msg-ico msg-ico--max" href="https://max.ru/" target="_blank" rel="noopener" data-msg="max" aria-label="Написать в MAX"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-max"/></svg></a></li>
+  <li><a class="msg-ico msg-ico--vk" href="https://vk.com/joim_store" target="_blank" rel="noopener" aria-label="JOIM во ВКонтакте"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-vk"/></svg></a></li>
+</ul></div>
+    </div>
+  </div>
 </div>
 <header class="header" data-header>
   <div class="container header__in">
     <a class="logo" href="/joim/docs/" aria-label="JOIM: на главную">
-  <img class="logo__img" src="/joim/docs/assets/img/deck/logo-white.png" alt="JOIM" width="302" height="108" decoding="async">
+  <img class="logo__img" src="/joim/docs/assets/img/logo/joim-white.png" alt="JOIM" width="302" height="108" decoding="async">
 </a>
-    <button class="catalog-btn" type="button" data-catmenu-toggle aria-expanded="false" aria-controls="catmenu">
-      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-grid"/></svg><span>Каталог</span>
-    </button>
-    <nav class="nav" aria-label="Разделы магазина">
-      <a class="nav__link" href="/joim/docs/podbor/" data-nav-key="podbor">Подбор по&nbsp;машине</a>
-      <a class="nav__link" href="/joim/docs/delivery/" data-nav-key="delivery">Доставка и&nbsp;оплата</a>
-      <a class="nav__link" href="/joim/docs/reviews/" data-nav-key="reviews">Отзывы</a>
-      <a class="nav__link" href="/joim/docs/faq/" data-nav-key="faq">Частые вопросы</a>
-      <a class="nav__link nav__link--extra" href="/joim/docs/about/" data-nav-key="about">О&nbsp;бренде</a>
-      <a class="nav__link" href="/joim/docs/contacts/" data-nav-key="contacts">Контакты</a>
+    <button class="nav-cat" type="button" data-mega="catalog" aria-expanded="false" aria-controls="mega-catalog" data-nav-key="catalog"><svg class="icon nav-cat__icon" aria-hidden="true" focusable="false"><use href="#i-catalog"/></svg><span>Каталог</span><svg class="icon nav__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg></button>
+    <nav class="nav" aria-label="Разделы сайта">
+      <ul class="nav__list">
+        <li><a class="nav__link" href="/joim/docs/podbor/" data-nav-key="podbor">Подбор по&nbsp;машине</a></li>
+        <li class="nav__item--wide"><button class="nav__link" type="button" data-mega="collections" aria-expanded="false" aria-controls="mega-collections" data-nav-key="gifts"><span>Подборки</span><svg class="icon nav__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg></button></li>
+        <li><button class="nav__link" type="button" data-mega="solutions" aria-expanded="false" aria-controls="mega-solutions" data-nav-key="blog"><span>Решения и&nbsp;советы</span><svg class="icon nav__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg></button></li>
+        <li><button class="nav__link" type="button" data-mega="help" aria-expanded="false" aria-controls="mega-help" data-nav-key="delivery"><span>Покупателям</span><svg class="icon nav__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg></button></li>
+        <li class="nav__item--wide"><button class="nav__link" type="button" data-mega="brand" aria-expanded="false" aria-controls="mega-brand" data-nav-key="about"><span>О&nbsp;JOIM</span><svg class="icon nav__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg></button></li>
+        <li><a class="nav__link" href="/joim/docs/reviews/" data-nav-key="reviews">Отзывы</a></li>
+      </ul>
     </nav>
     <div class="header__tools">
-      <button class="round-btn" type="button" data-dialog-open="search" aria-haspopup="dialog" aria-label="Поиск по товарам"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"/></svg></button>
+      <button class="search-btn" type="button" data-dialog-open="search" aria-haspopup="dialog" aria-label="Поиск по товарам"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><span class="search-btn__text">Поиск</span></button>
+      <a class="round-btn header__cmp" href="/joim/docs/compare/" data-cmp-link hidden aria-label="Сравнение: пусто"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-compare"/></svg><span class="round-btn__count" data-cmp-count>0</span></a>
       <a class="round-btn" href="/joim/docs/favorites/" data-fav-link aria-label="Избранное: пусто"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-heart"/></svg><span class="round-btn__count" data-fav-count>0</span></a>
       <a class="round-btn" href="/joim/docs/cart/" data-cart-button aria-label="Корзина: пусто"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cart"/></svg><span class="round-btn__count" data-cart-count>0</span></a>
       <button class="round-btn round-btn--solid burger" type="button" data-dialog-open="menu" aria-haspopup="dialog" aria-expanded="false" aria-label="Открыть меню"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg></button>
     </div>
   </div>
-  <div class="catmenu" id="catmenu" data-catmenu hidden>
-    <div class="container">
-      <div class="catmenu__panel">
-        <ul class="catmenu__list">
-          <li>
-            <a class="catmenu__item" href="/joim/docs/catalog/">
-              <span class="catmenu__thumb"><img src="/joim/docs/assets/img/deck/pvc7.jpg" alt="" width="1300" height="840" loading="lazy" decoding="async"></span>
-              <span class="catmenu__text"><span class="catmenu__name">Все товары</span><span class="catmenu__count">8 товаров</span></span>
-            </a>
-          </li>
-          <li>
-            <a class="catmenu__item" href="/joim/docs/catalog/puskovye-ustroystva/">
-              <span class="catmenu__thumb"><img src="/joim/docs/assets/img/deck/es19.jpg" alt="" width="572" height="911" loading="lazy" decoding="async"></span>
-              <span class="catmenu__text"><span class="catmenu__name">Пусковые устройства</span><span class="catmenu__count">5 товаров</span></span>
-            </a>
-          </li>
-          <li>
-            <a class="catmenu__item" href="/joim/docs/catalog/puskovye-ustroystva/s-kompressorom/">
-              <span class="catmenu__thumb"><img src="/joim/docs/assets/img/deck/es99.jpg" alt="" width="740" height="921" loading="lazy" decoding="async"></span>
-              <span class="catmenu__text"><span class="catmenu__name">Пусковые с&nbsp;компрессором</span><span class="catmenu__count">2 товара</span></span>
-            </a>
-          </li>
-          <li>
-            <a class="catmenu__item" href="/joim/docs/catalog/puskovye-ustroystva/dlya-dizelya/">
-              <span class="catmenu__thumb"><img src="/joim/docs/assets/img/deck/es29.jpg" alt="" width="614" height="881" loading="lazy" decoding="async"></span>
-              <span class="catmenu__text"><span class="catmenu__name">Для&nbsp;дизеля и&nbsp;больших моторов</span><span class="catmenu__count">2 товара</span></span>
-            </a>
-          </li>
-          <li>
-            <a class="catmenu__item" href="/joim/docs/catalog/avtopylesosy/">
-              <span class="catmenu__thumb"><img src="/joim/docs/assets/img/deck/pvc7-body.jpg" alt="" width="740" height="760" loading="lazy" decoding="async"></span>
-              <span class="catmenu__text"><span class="catmenu__name">Автомобильные пылесосы</span><span class="catmenu__count">3 товара</span></span>
-            </a>
-          </li>
-        </ul>
-        <ul class="catmenu__links">
-          <li><a class="catmenu__link" href="/joim/docs/podbor/"><span>Подбор по&nbsp;машине</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
-          <li><a class="catmenu__link" href="/joim/docs/compare/es19-vs-es29/"><span>Сравнение <span class="nowrap">ES-19</span> и&nbsp;<span class="nowrap">ES-29</span></span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></li>
+  <div class="mega" id="mega-catalog" data-mega-panel="catalog" hidden>
+    <div class="container mega__in">
+      <div class="mega__col">
+        <p class="mega__title"><a href="/joim/docs/catalog/puskovye-ustroystva/">Пусковые устройства</a></p>
+        <ul class="mega__list">
+          <li><a href="/joim/docs/catalog/puskovye-ustroystva/">Все пусковые устройства</a></li>
+          <li><a href="/joim/docs/catalog/puskovye-ustroystva/dlya-dizelya/">Для дизеля и&nbsp;больших моторов</a></li>
+          <li><a href="/joim/docs/catalog/puskovye-ustroystva/s-kompressorom/">С&nbsp;компрессором</a></li>
+          <li><a href="/joim/docs/product/joim-easy-start-es19/">Easy Start <span class="nowrap">ES-19</span></a></li>
+          <li><a href="/joim/docs/product/joim-easy-start-es29/">Easy Start <span class="nowrap">ES-29</span></a></li>
+          <li><a href="/joim/docs/product/joim-easy-start-es2/">Easy Start <span class="nowrap">ES-2</span></a></li>
+          <li><a href="/joim/docs/product/joim-easy-start-es55/">Easy Start <span class="nowrap">ES-55</span></a></li>
+          <li><a href="/joim/docs/product/joim-easy-start-es99/">Easy Start <span class="nowrap">ES-99</span></a></li>
         </ul>
       </div>
+      <div class="mega__col">
+        <p class="mega__title"><a href="/joim/docs/catalog/avtopylesosy/">Автопылесосы</a></p>
+        <ul class="mega__list">
+          <li><a href="/joim/docs/catalog/avtopylesosy/">Все автопылесосы</a></li>
+          <li><a href="/joim/docs/product/joim-pvc1/">Автопылесос <span class="nowrap">PVC-1</span></a></li>
+          <li><a href="/joim/docs/product/joim-pvc7/">Автопылесос <span class="nowrap">PVC-7</span></a></li>
+          <li><a href="/joim/docs/product/joim-pvc8/">Автопылесос <span class="nowrap">PVC-8</span></a></li>
+        </ul>
+        <p class="mega__title mega__title--gap"><a href="/joim/docs/catalog/aksessuary/">Аксессуары</a></p>
+      </div>
+      <div class="mega__col">
+        <p class="mega__title">Выбрать модель</p>
+        <ul class="mega__list">
+          <li><a href="/joim/docs/podbor/">Подбор по&nbsp;двигателю</a></li>
+          <li><a href="/joim/docs/compare/">Сравнить модели</a></li>
+          <li><a href="/joim/docs/compare/es19-vs-es29/">Сравнение пусковых устройств</a></li>
+          <li><a href="/joim/docs/compare/avtopylesosy/">Сравнение автопылесосов</a></li>
+        </ul>
+        <a class="btn btn--solid btn--sm mega__more" href="/joim/docs/catalog/">Весь каталог<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a>
+      </div>
+      <a class="mega__card" href="/joim/docs/catalog/puskovye-ustroystva/">
+        <img src="/joim/docs/assets/img/deck/es19-stage.jpg.thumb.webp" alt="" width="640" height="479" loading="lazy" decoding="async">
+        <span class="mega__card-kicker">Хит продаж</span>
+        <span class="mega__card-name">Easy Start <span class="nowrap">ES-19</span></span>
+      </a>
+    </div>
+  </div>
+  <div class="mega" id="mega-collections" data-mega-panel="collections" hidden>
+    <div class="container mega__in">
+      <div class="mega__col">
+        <p class="mega__title">Пусковое под машину</p>
+        <ul class="mega__list">
+          <li><a href="/joim/docs/collections/puskovoe-dlya-malolitrazhki/">Для малолитражки</a></li>
+          <li><a href="/joim/docs/collections/puskovoe-dlya-bolshogo-dvigatelya/">Для большого двигателя</a></li>
+          <li><a href="/joim/docs/catalog/puskovye-ustroystva/dlya-dizelya/">Для дизеля</a></li>
+        </ul>
+        <a class="btn btn--outline btn--sm mega__more" href="/joim/docs/podbor/">Подобрать по&nbsp;машине<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a>
+      </div>
+      <div class="mega__col">
+        <p class="mega__title">Автопылесос под задачу</p>
+        <ul class="mega__list">
+          <li><a href="/joim/docs/collections/kakoy-avtopylesos-joim/">Какой автопылесос JOIM выбрать</a></li>
+        </ul>
+      </div>
+      <div class="mega__col">
+        <p class="mega__title"><a href="/joim/docs/gifts/">Подарок автомобилисту</a></p>
+        <ul class="mega__list">
+          <li><a href="/joim/docs/gifts/novyy-god/">На&nbsp;Новый год</a></li>
+          <li><a href="/joim/docs/gifts/23-fevralya/">К&nbsp;23&nbsp;Февраля</a></li>
+          <li><a href="/joim/docs/gifts/den-rozhdeniya/">На&nbsp;день рождения</a></li>
+        </ul>
+        <a class="btn btn--solid btn--sm mega__more" href="/joim/docs/gifts/">Все идеи подарков<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a>
+      </div>
+      <a class="mega__card" href="/joim/docs/gifts/">
+        <img src="/joim/docs/assets/img/deck/gift-es19-kit.jpg" alt="" width="1000" height="700" loading="lazy" decoding="async">
+        <span class="mega__card-kicker">К&nbsp;праздникам</span>
+        <span class="mega__card-name">Подарок автомобилисту</span>
+      </a>
+    </div>
+  </div>
+  <div class="mega" id="mega-solutions" data-mega-panel="solutions" hidden>
+    <div class="container mega__in">
+      <div class="mega__col">
+        <p class="mega__title">Запуск двигателя</p>
+        <ul class="mega__list">
+          <li><a href="/joim/docs/blog/akkumulyator/">Как завести машину, если сел аккумулятор</a></li>
+          <li><a href="/joim/docs/blog/vybor/">Как выбрать пусковое устройство</a></li>
+          <li><a href="/joim/docs/blog/kak-zaryadit-puskovoe-ustroystvo/">Как зарядить пусковое устройство</a></li>
+          <li><a href="/joim/docs/blog/zapusk-v-moroz/">Как завести машину в&nbsp;мороз</a></li>
+        </ul>
+      </div>
+      <div class="mega__col">
+        <p class="mega__title">Чистый салон</p>
+        <ul class="mega__list">
+          <li><a href="/joim/docs/blog/salon/">Как почистить салон автомобиля</a></li>
+          <li><a href="/joim/docs/blog/kak-vybrat-avtopylesos/">Как выбрать автопылесос</a></li>
+        </ul>
+      </div>
+      <div class="mega__col">
+        <p class="mega__title">Советы автомобилистам</p>
+        <ul class="mega__list">
+          <li><a href="/joim/docs/zima/">Подготовка машины к&nbsp;зиме</a></li>
+          <li><a href="/joim/docs/blog/kak-podkachat-koleso/">Как подкачать колесо в&nbsp;дороге</a></li>
+          <li><a href="/joim/docs/blog/chto-vzyat-v-dalnyuyu-poezdku/">Что взять в&nbsp;дальнюю поездку</a></li>
+        </ul>
+        <a class="btn btn--solid btn--sm mega__more" href="/joim/docs/blog/">Все статьи<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a>
+      </div>
+      <a class="mega__card" href="/joim/docs/blog/akkumulyator/">
+        <img src="/joim/docs/assets/img/deck/photo-hood.jpg.thumb.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+        <span class="mega__card-kicker">Решения и&nbsp;советы</span>
+        <span class="mega__card-name">Сел аккумулятор? Что делать</span>
+      </a>
+    </div>
+  </div>
+  <div class="mega" id="mega-help" data-mega-panel="help" hidden>
+    <div class="container mega__in">
+      <div class="mega__col">
+        <p class="mega__title">Покупка</p>
+        <ul class="mega__list">
+          <li><a href="/joim/docs/delivery/">Доставка и&nbsp;оплата</a></li>
+          <li><a href="/joim/docs/oplata-chastyami/">Оплата частями</a></li>
+          <li><a href="/joim/docs/warranty/">Гарантия и&nbsp;возврат</a></li>
+        </ul>
+      </div>
+      <div class="mega__col">
+        <p class="mega__title">Помощь</p>
+        <ul class="mega__list">
+          <li><a href="/joim/docs/faq/">Вопросы и&nbsp;ответы</a></li>
+          <li><a href="/joim/docs/instructions/">Инструкции по&nbsp;моделям</a></li>
+          <li><a href="/joim/docs/contacts/">Контакты и&nbsp;помощь</a></li>
+        </ul>
+      </div>
+      <div class="mega__col mega__col--contact">
+        <p class="mega__title">Связаться с&nbsp;JOIM</p>
+        <a class="mega__tel" href="tel:+74951201140">+7&nbsp;495&nbsp;120-11-40</a>
+        <a class="mega__mail" href="mailto:hello@joim-store.ru">hello@joim-store.ru</a>
+        <ul class="msg-row" aria-label="Написать в мессенджер">
+  <li><a class="btn btn--msg btn--msg-wa" href="https://wa.me/74951201140" target="_blank" rel="noopener" data-msg="wa"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg><span>WhatsApp</span></a></li>
+  <li><a class="btn btn--msg btn--msg-tg" href="https://t.me/joim_support_bot" target="_blank" rel="noopener" data-msg="tg"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-telegram"/></svg><span>Telegram</span></a></li>
+  <li><a class="btn btn--msg btn--msg-max" href="https://max.ru/" target="_blank" rel="noopener" data-msg="max"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-max"/></svg><span>MAX</span></a></li>
+</ul>
+        <p class="mega__note">Ежедневно с&nbsp;9:00 до&nbsp;21:00. Поможем с&nbsp;подбором, заказом и&nbsp;гарантией.</p>
+      </div>
+    </div>
+  </div>
+  <div class="mega" id="mega-brand" data-mega-panel="brand" hidden>
+    <div class="container mega__in">
+      <div class="mega__col">
+        <p class="mega__title">О&nbsp;бренде</p>
+        <ul class="mega__list">
+          <li><a href="/joim/docs/about/">О&nbsp;JOIM</a></li>
+          <li><a href="/joim/docs/contacts/">Контакты</a></li>
+        </ul>
+      </div>
+      <div class="mega__col">
+        <p class="mega__title">Партнерам</p>
+        <ul class="mega__list">
+          <li><a href="/joim/docs/corporate/">Опт и&nbsp;корпоративные подарки</a></li>
+        </ul>
+      </div>
+      <div class="mega__col">
+        <p class="mega__title">Мы на&nbsp;маркетплейсах</p>
+        <ul class="mega__list">
+          <li><a href="https://www.wildberries.ru/brands/19841883-joim" target="_blank" rel="nofollow noopener">Wildberries</a></li>
+          <li><a href="https://www.ozon.ru/seller/gruppa-brendov-joim-gfy-goods-for-you/" target="_blank" rel="nofollow noopener">Ozon</a></li>
+        </ul>
+      </div>
+      <a class="mega__card" href="/joim/docs/about/">
+        <img src="/joim/docs/assets/img/deck/mark-render-2.jpg" alt="" width="1672" height="941" loading="lazy" decoding="async">
+        <span class="mega__card-kicker">С&nbsp;2019 года</span>
+        <span class="mega__card-name">Электроника только для&nbsp;автомобиля</span>
+      </a>
     </div>
   </div>
 </header>
@@ -168,44 +317,56 @@
             <p class="cart-free__text" data-cart-delivery>От&nbsp;15&nbsp;000&nbsp;₽ курьер и&nbsp;СДЭК бесплатно.</p>
           </div>
         </div>
-        <div class="cart-sum__block">
-          <div class="cart-sum__head cart-sum__head--ways">
-            <h3 class="label">Способы получения</h3>
-            <a class="cart-sum__more" href="/joim/docs/delivery/">Подробнее<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
-          </div>
-          <!-- у курьера и СДЭК цена меняется на «бесплатно», когда сумма дошла до порога -->
-          <ul class="cart-ways">
-            <li>
-              <span>Курьер по&nbsp;Москве в&nbsp;день заказа</span>
-              <b class="cart-ways__price"><span data-cart-way-paid>490&nbsp;₽</span><span data-cart-way-free hidden>бесплатно</span></b>
-            </li>
-            <li>
-              <span>СДЭК по&nbsp;России, 2–7&nbsp;дней</span>
-              <b class="cart-ways__price"><span data-cart-way-paid>от&nbsp;390&nbsp;₽</span><span data-cart-way-free hidden>бесплатно</span></b>
-            </li>
-            <li>
-              <span>Почта России, 5–14&nbsp;дней</span>
-              <b class="cart-ways__price">от&nbsp;320&nbsp;₽</b>
-            </li>
-            <li>
-              <span>Самовывоз в&nbsp;Москве</span>
-              <b class="cart-ways__price">бесплатно</b>
-            </li>
-          </ul>
-        </div>
+        <!-- Оформление: способ получения выбирается здесь же (радиокнопки), поля по одному в строку, под формой мессенджеры.
+             Адрес не нужен для самовывоза и «подскажите по звонку»: поле прячет cart.js. Цена курьера и СДЭК меняется
+             на «бесплатно», когда сумма дошла до порога (data-cart-way-paid / data-cart-way-free). -->
         <div class="cart-sum__block">
           <form class="form cart-form" id="cart-order" data-form data-cart-form novalidate aria-labelledby="cart-form-title">
             <div class="form__main">
               <h3 class="label cart-sum__label" id="cart-form-title">Оформление заказа</h3>
-              <div class="form__row cart-form__row">
-                <div class="field">
-                  <label class="visually-hidden" for="cart-name">Ваше имя</label>
-                  <input class="input" id="cart-name" type="text" name="name" placeholder="Ваше имя" autocomplete="name" required data-error="Напишите, как к вам обращаться">
-                </div>
-                <div class="field">
-                  <label class="visually-hidden" for="cart-phone">Телефон</label>
-                  <input class="input" id="cart-phone" type="tel" name="phone" placeholder="+7 000 000-00-00" autocomplete="tel" inputmode="tel" required data-error="Оставьте телефон для связи">
-                </div>
+              <fieldset class="cart-ship">
+                <legend class="cart-ship__title">Как получить заказ <a class="cart-sum__more" href="/joim/docs/delivery/">Условия<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></legend>
+                <label class="cart-way">
+                  <input class="cart-way__input" type="radio" name="delivery" value="courier" checked data-cart-way>
+                  <span class="cart-way__dot" aria-hidden="true"></span>
+                  <span class="cart-way__name">Курьер по&nbsp;Москве<span class="cart-way__note">в&nbsp;день заказа</span></span>
+                  <b class="cart-ways__price"><span data-cart-way-paid>490&nbsp;₽</span><span data-cart-way-free hidden>бесплатно</span></b>
+                </label>
+                <label class="cart-way">
+                  <input class="cart-way__input" type="radio" name="delivery" value="cdek" data-cart-way>
+                  <span class="cart-way__dot" aria-hidden="true"></span>
+                  <span class="cart-way__name">СДЭК по&nbsp;России<span class="cart-way__note">пункт выдачи или курьер, 2–7&nbsp;дней</span></span>
+                  <b class="cart-ways__price"><span data-cart-way-paid>от&nbsp;390&nbsp;₽</span><span data-cart-way-free hidden>бесплатно</span></b>
+                </label>
+                <label class="cart-way">
+                  <input class="cart-way__input" type="radio" name="delivery" value="post" data-cart-way>
+                  <span class="cart-way__dot" aria-hidden="true"></span>
+                  <span class="cart-way__name">Почта России<span class="cart-way__note">5–14&nbsp;дней</span></span>
+                  <b class="cart-ways__price">от&nbsp;320&nbsp;₽</b>
+                </label>
+                <label class="cart-way">
+                  <input class="cart-way__input" type="radio" name="delivery" value="pickup" data-cart-way data-no-address>
+                  <span class="cart-way__dot" aria-hidden="true"></span>
+                  <span class="cart-way__name">Самовывоз в&nbsp;Москве<span class="cart-way__note">ул. Автозаводская, 23к2</span></span>
+                  <b class="cart-ways__price">бесплатно</b>
+                </label>
+                <label class="cart-way">
+                  <input class="cart-way__input" type="radio" name="delivery" value="manager" data-cart-way data-no-address>
+                  <span class="cart-way__dot" aria-hidden="true"></span>
+                  <span class="cart-way__name">Подскажите по&nbsp;телефону<span class="cart-way__note">менеджер подберет удобный способ</span></span>
+                </label>
+              </fieldset>
+              <div class="field">
+                <label class="visually-hidden" for="cart-name">Ваше имя</label>
+                <input class="input" id="cart-name" type="text" name="name" placeholder="Ваше имя" autocomplete="name" required data-error="Напишите, как к вам обращаться">
+              </div>
+              <div class="field">
+                <label class="visually-hidden" for="cart-phone">Телефон</label>
+                <input class="input" id="cart-phone" type="tel" name="phone" placeholder="+7 000 000-00-00" autocomplete="tel" inputmode="tel" required data-error="Оставьте телефон для связи">
+              </div>
+              <div class="field" data-cart-address>
+                <label class="visually-hidden" for="cart-address">Город и&nbsp;адрес</label>
+                <input class="input" id="cart-address" type="text" name="address" placeholder="Город и&nbsp;адрес или пункт СДЭК" autocomplete="street-address">
               </div>
               <div class="field">
                 <label class="visually-hidden" for="cart-comment">Комментарий к&nbsp;заказу</label>
@@ -214,10 +375,18 @@
               <label class="check">
                 <input class="check__input" type="checkbox" name="agree" required data-error="Нужно согласие на обработку данных">
                 <span class="check__box" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span>
-                <span class="check__text">Согласен с&nbsp;<a href="/joim/docs/privacy/">политикой конфиденциальности</a> и&nbsp;обработкой персональных данных</span>
+                <span class="check__text">Согласен с&nbsp;<a href="/joim/docs/privacy/">политикой конфиденциальности</a> и&nbsp;<a href="/joim/docs/personal-data-consent/">обработкой персональных данных</a></span>
               </label>
               <button class="btn btn--accent btn--lg btn--block cart-form__btn" type="submit" data-cart-submit>Оформить заказ</button>
-              <p class="cart-form__hint">Менеджер перезвонит и&nbsp;подтвердит заказ.</p>
+              <p class="cart-form__hint">Менеджер перезвонит, подтвердит заказ и&nbsp;срок доставки.</p>
+              <div class="msg-alt">
+  <p class="msg-alt__title">Или напишите нам в&nbsp;мессенджер</p>
+  <ul class="msg-row" aria-label="Написать в мессенджер">
+  <li><a class="btn btn--msg btn--msg-wa" href="https://wa.me/74951201140" target="_blank" rel="noopener" data-msg="wa"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg><span>WhatsApp</span></a></li>
+  <li><a class="btn btn--msg btn--msg-tg" href="https://t.me/joim_support_bot" target="_blank" rel="noopener" data-msg="tg"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-telegram"/></svg><span>Telegram</span></a></li>
+  <li><a class="btn btn--msg btn--msg-max" href="https://max.ru/" target="_blank" rel="noopener" data-msg="max"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-max"/></svg><span>MAX</span></a></li>
+</ul>
+</div>
             </div>
           </form>
         </div>
@@ -240,7 +409,7 @@
         <a class="btn btn--outline btn--lg" href="/joim/docs/">На&nbsp;главную</a>
       </div>
     </div>
-    <noscript><p class="cart-noscript">Корзина хранится в&nbsp;браузере: включите JavaScript, чтобы её увидеть. Товары можно посмотреть в&nbsp;<a class="link" href="/joim/docs/catalog/">каталоге</a>.</p></noscript>
+    <noscript><p class="cart-noscript">Корзина хранится в&nbsp;браузере: включите JavaScript, чтобы ее увидеть. Товары можно посмотреть в&nbsp;<a class="link" href="/joim/docs/catalog/">каталоге</a>.</p></noscript>
   </div>
 </section>
 <!-- Ряд компактных плиток: товары, которых в корзине нет (без скрипта: четыре первых по каталогу) -->
@@ -254,10 +423,11 @@
       <li><article class="product-card product-card--tile" data-product="es19" data-price="5837">
   <div class="product-card__media tile" style="--s:0.88">
     <a class="tile__link" href="/joim/docs/product/joim-easy-start-es19/" tabindex="-1" aria-hidden="true">
-      <img class="tile__img tile__img--tall" src="/joim/docs/assets/img/deck/es19.jpg" alt="Пусковое устройство JOIM Easy Start ES-19: чёрный корпус с лаймовыми вставками" width="572" height="911" loading="lazy" decoding="async">
+      <img class="tile__img tile__img--tall" src="/joim/docs/assets/img/deck/es19.jpg" alt="Пусковое устройство JOIM Easy Start ES-19: черный корпус с лаймовыми вставками" width="572" height="911" loading="lazy" decoding="async">
     </a>
     <span class="badge badge--accent product-card__badge">Хит продаж</span>
     <button class="fav-btn" type="button" data-fav="es19" aria-pressed="false" aria-label="В избранное: Easy Start ES-19"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-heart"/></svg></button>
+    <button class="fav-btn cmp-btn" type="button" data-compare="es19" aria-pressed="false" aria-label="Добавить к сравнению: Easy Start ES-19"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-compare"/></svg></button>
   </div>
   <div class="product-card__body">
     <h3 class="product-card__title"><a href="/joim/docs/product/joim-easy-start-es19/">Пусковое устройство JOIM Easy Start <span class="nowrap">ES-19</span></a></h3>
@@ -279,9 +449,10 @@
       <li><article class="product-card product-card--tile" data-product="es29" data-price="7604">
   <div class="product-card__media tile" style="--s:0.96;--y:3.5%;--dw:150%">
     <a class="tile__link" href="/joim/docs/product/joim-easy-start-es29/" tabindex="-1" aria-hidden="true">
-      <img class="tile__img tile__img--tall" src="/joim/docs/assets/img/deck/es29.jpg" alt="Пусковое устройство JOIM Easy Start ES-29: чёрный корпус с лаймовой кнопкой питания" width="614" height="881" loading="lazy" decoding="async">
+      <img class="tile__img tile__img--tall" src="/joim/docs/assets/img/deck/es29.jpg" alt="Пусковое устройство JOIM Easy Start ES-29: черный корпус с лаймовой кнопкой питания" width="614" height="881" loading="lazy" decoding="async">
     </a>
     <button class="fav-btn" type="button" data-fav="es29" aria-pressed="false" aria-label="В избранное: Easy Start ES-29"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-heart"/></svg></button>
+    <button class="fav-btn cmp-btn" type="button" data-compare="es29" aria-pressed="false" aria-label="Добавить к сравнению: Easy Start ES-29"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-compare"/></svg></button>
   </div>
   <div class="product-card__body">
     <h3 class="product-card__title"><a href="/joim/docs/product/joim-easy-start-es29/">Пусковое устройство JOIM Easy Start <span class="nowrap">ES-29</span></a></h3>
@@ -303,9 +474,10 @@
       <li><article class="product-card product-card--tile" data-product="pvc1" data-price="7281">
   <div class="product-card__media tile" style="--s:0.9;--tone:0.84;--dw:145%">
     <a class="tile__link" href="/joim/docs/product/joim-pvc1/" tabindex="-1" aria-hidden="true">
-      <img class="tile__img tile__img--tall" src="/joim/docs/assets/img/deck/pvc1.jpg" alt="Беспроводной автопылесос JOIM PVC-1 в двух цветах: оранжевом и чёрном" width="624" height="921" loading="lazy" decoding="async">
+      <img class="tile__img tile__img--tall" src="/joim/docs/assets/img/deck/pvc1.jpg" alt="Беспроводной автопылесос JOIM PVC-1 в двух цветах: оранжевом и черном" width="624" height="921" loading="lazy" decoding="async">
     </a>
     <button class="fav-btn" type="button" data-fav="pvc1" aria-pressed="false" aria-label="В избранное: Автопылесос PVC-1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-heart"/></svg></button>
+    <button class="fav-btn cmp-btn" type="button" data-compare="pvc1" aria-pressed="false" aria-label="Добавить к сравнению: Автопылесос PVC-1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-compare"/></svg></button>
   </div>
   <div class="product-card__body">
     <h3 class="product-card__title"><a href="/joim/docs/product/joim-pvc1/">Беспроводной автопылесос JOIM <span class="nowrap">PVC-1</span></a></h3>
@@ -331,6 +503,7 @@
     </a>
     <span class="badge badge--soft product-card__badge">Скоро</span>
     <button class="fav-btn" type="button" data-fav="es2" aria-pressed="false" aria-label="В избранное: Easy Start ES-2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-heart"/></svg></button>
+    <button class="fav-btn cmp-btn" type="button" data-compare="es2" aria-pressed="false" aria-label="Добавить к сравнению: Easy Start ES-2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-compare"/></svg></button>
   </div>
   <div class="product-card__body">
     <h3 class="product-card__title"><a href="/joim/docs/product/joim-easy-start-es2/">Пусковое устройство JOIM Easy Start <span class="nowrap">ES-2</span></a></h3>
@@ -361,82 +534,110 @@
 </main>
 <footer class="footer">
   <div class="container">
-    <div class="footer__brand">
-      <a class="logo logo--footer" href="/joim/docs/" aria-label="JOIM: на главную">
-  <img class="logo__img" src="/joim/docs/assets/img/deck/logo-on-dark.png" alt="JOIM Electronics" width="1156" height="485" loading="lazy" decoding="async">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="logo logo--footer" href="/joim/docs/" aria-label="JOIM: на главную">
+  <img class="logo__img" src="/joim/docs/assets/img/logo/joim-electronics-on-dark.png" alt="JOIM Electronics" width="1156" height="485" loading="lazy" decoding="async">
 </a>
+        <p class="footer__lead">Пусковые устройства и&nbsp;автопылесосы. Электроника только для&nbsp;автомобиля с&nbsp;2019 года.</p>
+      </div>
+      <div class="footer__contact">
+        <a class="footer__tel" href="tel:+74951201140">+7&nbsp;495&nbsp;120-11-40</a>
+        <a class="footer__mail" href="mailto:hello@joim-store.ru">hello@joim-store.ru</a>
+        <p class="footer__text">Самовывоз: Москва, ул.&nbsp;Автозаводская, 23к2. Ежедневно с&nbsp;9:00 до&nbsp;21:00</p>
+        <div class="footer__actions">
+          <a class="btn btn--msg btn--msg-tg" href="https://t.me/joim_support_bot" target="_blank" rel="noopener" data-msg="tg"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-telegram"/></svg><span>Поддержка в&nbsp;Telegram</span></a>
+          <ul class="msg-icos" aria-label="JOIM в мессенджерах и соцсетях">
+  <li><a class="msg-ico msg-ico--wa" href="https://wa.me/74951201140" target="_blank" rel="noopener" data-msg="wa" aria-label="Написать в WhatsApp"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg></a></li>
+  <li><a class="msg-ico msg-ico--tg" href="https://t.me/joim_ru" target="_blank" rel="noopener" aria-label="Канал JOIM в Telegram"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-telegram"/></svg></a></li>
+  <li><a class="msg-ico msg-ico--max" href="https://max.ru/" target="_blank" rel="noopener" data-msg="max" aria-label="Написать в MAX"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-max"/></svg></a></li>
+  <li><a class="msg-ico msg-ico--vk" href="https://vk.com/joim_store" target="_blank" rel="noopener" aria-label="JOIM во ВКонтакте"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-vk"/></svg></a></li>
+</ul>
+        </div>
+      </div>
     </div>
     <div class="footer__cols">
       <div class="footer__col">
-        <h2 class="footer__title">Контактная информация</h2>
-        <ul class="footer__list footer__list--lg">
-          <li><a href="tel:+74951201140">+7&nbsp;495&nbsp;120-11-40</a></li>
-          <li><a href="mailto:hello@joim-store.ru">hello@joim-store.ru</a></li>
-        </ul>
-        <h2 class="footer__title footer__title--gap">Соцсети</h2>
-        <ul class="social">
-          <li><a class="round-btn" href="https://t.me/joim_ru" rel="noopener" aria-label="JOIM в Telegram"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-telegram"/></svg></a></li>
-          <li><a class="round-btn" href="https://vk.com/joim_store" rel="noopener" aria-label="JOIM во ВКонтакте"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-vk"/></svg></a></li>
+        <h2 class="footer__title"><a href="/joim/docs/catalog/">Каталог</a></h2>
+        <ul class="footer__list">
+          <li><a href="/joim/docs/catalog/puskovye-ustroystva/">Пусковые устройства</a></li>
+          <li><a href="/joim/docs/catalog/puskovye-ustroystva/dlya-dizelya/">Для&nbsp;дизеля</a></li>
+          <li><a href="/joim/docs/catalog/puskovye-ustroystva/s-kompressorom/">С&nbsp;компрессором</a></li>
+          <li><a href="/joim/docs/catalog/avtopylesosy/">Автопылесосы</a></li>
+          <li><a href="/joim/docs/catalog/aksessuary/">Аксессуары</a></li>
+          <li><a href="/joim/docs/podbor/">Подбор по&nbsp;двигателю</a></li>
+          <li><a href="/joim/docs/compare/">Сравнение моделей</a></li>
         </ul>
       </div>
       <div class="footer__col">
-        <h2 class="footer__title">Адрес</h2>
-        <p class="footer__text">Самовывоз: Москва,<br>ул.&nbsp;Автозаводская, 23к2,<br>ежедневно с&nbsp;09:00 до&nbsp;21:00</p>
-        <p class="footer__text"><a href="https://t.me/joim_support_bot" rel="noopener">Поддержка в&nbsp;Telegram</a></p>
-      </div>
-      <div class="footer__col footer__col--catalog">
-        <h2 class="footer__title">Каталог</h2>
+        <h2 class="footer__title">Подборки</h2>
         <ul class="footer__list">
-          <li><a href="/joim/docs/catalog/">Все товары</a></li>
-          <li><a href="/joim/docs/catalog/puskovye-ustroystva/">Пусковые устройства</a></li>
-          <li><a href="/joim/docs/catalog/puskovye-ustroystva/s-kompressorom/">Пусковые с&nbsp;компрессором</a></li>
-          <li><a href="/joim/docs/catalog/puskovye-ustroystva/dlya-dizelya/">Для&nbsp;дизеля и&nbsp;больших моторов</a></li>
-          <li><a href="/joim/docs/catalog/avtopylesosy/">Автомобильные пылесосы</a></li>
+          <li><a href="/joim/docs/collections/puskovoe-dlya-malolitrazhki/">Для малолитражки</a></li>
+          <li><a href="/joim/docs/collections/puskovoe-dlya-bolshogo-dvigatelya/">Для большого двигателя</a></li>
+          <li><a href="/joim/docs/collections/kakoy-avtopylesos-joim/">Какой автопылесос выбрать</a></li>
+          <li><a class="footer__all" href="/joim/docs/gifts/">Все идеи подарков<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a></li>
         </ul>
       </div>
-      <div class="footer__col footer__col--nav">
-        <h2 class="footer__title">Навигация</h2>
-        <ul class="footer__list footer__list--2">
-          <li><a href="/joim/docs/podbor/">Подбор по&nbsp;машине</a></li>
-          <li><a href="/joim/docs/compare/es19-vs-es29/">Сравнение <span class="nowrap">ES-19</span> и&nbsp;<span class="nowrap">ES-29</span></a></li>
+      <div class="footer__col">
+        <h2 class="footer__title"><a href="/joim/docs/blog/">Решения и&nbsp;советы</a></h2>
+        <ul class="footer__list">
+          <li><a href="/joim/docs/blog/akkumulyator/">Сел аккумулятор</a></li>
+          <li><a href="/joim/docs/blog/vybor/">Как выбрать пусковое</a></li>
+          <li><a href="/joim/docs/blog/salon/">Чистый салон</a></li>
+          <li><a href="/joim/docs/zima/">Подготовка к&nbsp;зиме</a></li>
+          <li><a href="/joim/docs/blog/chto-vzyat-v-dalnyuyu-poezdku/">В&nbsp;дальнюю поездку</a></li>
+          <li><a class="footer__all" href="/joim/docs/blog/">Все статьи<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h2 class="footer__title">Покупателям</h2>
+        <ul class="footer__list">
           <li><a href="/joim/docs/delivery/">Доставка и&nbsp;оплата</a></li>
+          <li><a href="/joim/docs/oplata-chastyami/">Оплата частями</a></li>
           <li><a href="/joim/docs/warranty/">Гарантия и&nbsp;возврат</a></li>
-          <li><a href="/joim/docs/reviews/">Отзывы</a></li>
-          <li><a href="/joim/docs/faq/">Частые вопросы</a></li>
+          <li><a href="/joim/docs/faq/">Вопросы и&nbsp;ответы</a></li>
           <li><a href="/joim/docs/instructions/">Инструкции</a></li>
-          <li><a href="/joim/docs/blog/">Блог</a></li>
+          <li><a href="/joim/docs/contacts/">Контакты и&nbsp;помощь</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h2 class="footer__title"><a href="/joim/docs/about/">О&nbsp;JOIM и&nbsp;партнерам</a></h2>
+        <ul class="footer__list">
           <li><a href="/joim/docs/about/">О&nbsp;бренде</a></li>
-          <li><a href="/joim/docs/corporate/">Компаниям</a></li>
-          <li><a href="/joim/docs/gifts/">Подарки</a></li>
-          <li><a href="/joim/docs/zima/">Зима</a></li>
-          <li><a href="/joim/docs/contacts/">Контакты</a></li>
+          <li><a href="/joim/docs/corporate/">Опт и&nbsp;корпоративные подарки</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h2 class="footer__title"><a href="/joim/docs/reviews/">Отзывы</a></h2>
+        <ul class="footer__list">
+          <li><a href="/joim/docs/reviews/">Облако отзывов</a></li>
+          <li><a href="/joim/docs/reviews/#rev-action-title">Видео «JOIM в&nbsp;деле»</a></li>
+          <li><a href="https://www.wildberries.ru/brands/19841883-joim" target="_blank" rel="nofollow noopener">Отзывы на&nbsp;Wildberries</a></li>
+          <li><a href="https://www.ozon.ru/seller/gruppa-brendov-joim-gfy-goods-for-you/" target="_blank" rel="nofollow noopener">Отзывы на&nbsp;Ozon</a></li>
         </ul>
       </div>
     </div>
     <div class="footer__bottom">
-      <div class="footer__col">
-        <p class="footer__copy">© 2026 JOIM. Все права защищены.</p>
-        <p class="footer__demo">Адрес, телефон и&nbsp;реквизиты демонстрационные</p>
-      </div>
-      <ul class="footer__col footer__legal">
-        <li><a href="/joim/docs/privacy/">Политика конфиденциальности</a></li>
+      <p class="footer__copy">© 2026 JOIM. Адрес, телефон и&nbsp;реквизиты демонстрационные</p>
+      <ul class="footer__legal">
         <li><a href="/joim/docs/offer/">Публичная оферта</a></li>
+        <li><a href="/joim/docs/privacy/">Политика конфиденциальности</a></li>
+        <li><a href="/joim/docs/personal-data/">Обработка персональных данных</a></li>
+        <li><a href="/joim/docs/personal-data-consent/">Согласие на&nbsp;обработку данных</a></li>
+        <li><a href="/joim/docs/cookies/">Cookie</a></li>
       </ul>
-      <div class="footer__col footer__col--wide">
-        <p class="footer__mp">Мы на&nbsp;маркетплейсах: <a href="https://www.ozon.ru/seller/gruppa-brendov-joim-gfy-goods-for-you/" target="_blank" rel="nofollow noopener">Ozon</a>, <a href="https://www.wildberries.ru/brands/19841883-joim" target="_blank" rel="nofollow noopener">Wildberries</a></p>
-      </div>
     </div>
   </div>
 </footer>
 <dialog class="menu" id="menu" aria-label="Меню">
   <div class="menu__head">
     <a class="logo" href="/joim/docs/" aria-label="JOIM: на главную">
-  <img class="logo__img" src="/joim/docs/assets/img/deck/logo-white.png" alt="JOIM" width="302" height="108" decoding="async">
+  <img class="logo__img" src="/joim/docs/assets/img/logo/joim-white.png" alt="JOIM" width="302" height="108" decoding="async">
 </a>
     <button class="round-btn round-btn--solid" type="button" data-dialog-close aria-label="Закрыть меню"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
   </div>
   <div class="menu__body">
-    <p class="menu__label">Каталог</p>
+    <button class="menu__search" type="button" data-dialog-open="search" aria-haspopup="dialog"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><span>Поиск по&nbsp;товарам</span></button>
     <ul class="menu__cats">
       <li>
         <a class="menu__cat" href="/joim/docs/catalog/">
@@ -474,25 +675,63 @@
         </a>
       </li>
     </ul>
-    <nav aria-label="Разделы магазина">
-      <ul class="menu__list">
-        <li><a class="menu__link" href="/joim/docs/podbor/" data-nav-key="podbor">Подбор по&nbsp;машине</a></li>
-        <li><a class="menu__link" href="/joim/docs/compare/es19-vs-es29/" data-nav-key="compare"><span>Сравнение <span class="nowrap">ES-19</span> и&nbsp;<span class="nowrap">ES-29</span></span></a></li>
-        <li><a class="menu__link" href="/joim/docs/delivery/" data-nav-key="delivery">Доставка и&nbsp;оплата</a></li>
-        <li><a class="menu__link" href="/joim/docs/warranty/">Гарантия и&nbsp;возврат</a></li>
-        <li><a class="menu__link" href="/joim/docs/reviews/" data-nav-key="reviews">Отзывы</a></li>
-        <li><a class="menu__link" href="/joim/docs/faq/" data-nav-key="faq">Частые вопросы</a></li>
-        <li><a class="menu__link" href="/joim/docs/about/" data-nav-key="about">О&nbsp;бренде</a></li>
-        <li><a class="menu__link" href="/joim/docs/contacts/" data-nav-key="contacts">Контакты</a></li>
-      </ul>
+    <nav class="menu__nav" aria-label="Разделы сайта">
+      <a class="menu__link" href="/joim/docs/podbor/" data-nav-key="podbor">Подбор по&nbsp;машине</a>
+      <a class="menu__link" href="/joim/docs/compare/" data-nav-key="compare">Сравнение моделей</a>
+      <details class="menu__group">
+        <summary class="menu__link">Подборки<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg></summary>
+        <ul class="menu__sub">
+          <li><a href="/joim/docs/collections/puskovoe-dlya-malolitrazhki/">Пусковое для малолитражки</a></li>
+          <li><a href="/joim/docs/collections/puskovoe-dlya-bolshogo-dvigatelya/">Пусковое для большого двигателя</a></li>
+          <li><a href="/joim/docs/collections/kakoy-avtopylesos-joim/">Какой автопылесос JOIM выбрать</a></li>
+          <li><a class="menu__all" href="/joim/docs/gifts/">Все идеи подарков<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a></li>
+        </ul>
+      </details>
+      <details class="menu__group">
+        <summary class="menu__link">Решения и&nbsp;советы<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg></summary>
+        <ul class="menu__sub">
+          <li><a href="/joim/docs/blog/akkumulyator/">Сел аккумулятор: что делать</a></li>
+          <li><a href="/joim/docs/blog/vybor/">Как выбрать пусковое устройство</a></li>
+          <li><a href="/joim/docs/blog/kak-zaryadit-puskovoe-ustroystvo/">Как зарядить пусковое устройство</a></li>
+          <li><a href="/joim/docs/blog/salon/">Как почистить салон</a></li>
+          <li><a href="/joim/docs/zima/">Подготовка машины к&nbsp;зиме</a></li>
+          <li><a class="menu__all" href="/joim/docs/blog/">Все статьи<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a></li>
+        </ul>
+      </details>
+      <details class="menu__group">
+        <summary class="menu__link">Покупателям<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg></summary>
+        <ul class="menu__sub">
+          <li><a href="/joim/docs/delivery/">Доставка и&nbsp;оплата</a></li>
+          <li><a href="/joim/docs/warranty/">Гарантия и&nbsp;возврат</a></li>
+          <li><a href="/joim/docs/faq/">Вопросы и&nbsp;ответы</a></li>
+          <li><a href="/joim/docs/instructions/">Инструкции по&nbsp;моделям</a></li>
+          <li><a href="/joim/docs/contacts/">Контакты и&nbsp;помощь</a></li>
+        </ul>
+      </details>
+      <details class="menu__group">
+        <summary class="menu__link">О&nbsp;JOIM<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg></summary>
+        <ul class="menu__sub">
+          <li><a href="/joim/docs/about/">О&nbsp;бренде</a></li>
+          <li><a href="/joim/docs/corporate/">Опт и&nbsp;корпоративные подарки</a></li>
+        </ul>
+      </details>
+      <a class="menu__link" href="/joim/docs/reviews/" data-nav-key="reviews">Отзывы покупателей</a>
     </nav>
     <div class="menu__contact">
       <a class="menu__tel" href="tel:+74951201140">+7&nbsp;495&nbsp;120-11-40</a>
-      <p class="menu__hours">Самовывоз: Москва, ул.&nbsp;Автозаводская, 23к2, ежедневно 09:00–21:00</p>
-      <ul class="social">
-        <li><a class="round-btn" href="https://t.me/joim_ru" rel="noopener" aria-label="JOIM в Telegram"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-telegram"/></svg></a></li>
-        <li><a class="round-btn" href="https://vk.com/joim_store" rel="noopener" aria-label="JOIM во ВКонтакте"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-vk"/></svg></a></li>
-      </ul>
+      <a class="menu__mail" href="mailto:hello@joim-store.ru">hello@joim-store.ru</a>
+      <p class="menu__hours">Самовывоз: Москва, ул.&nbsp;Автозаводская, 23к2, ежедневно 9:00–21:00</p>
+      <div class="menu__msg"><ul class="msg-row" aria-label="Написать в мессенджер">
+  <li><a class="btn btn--msg btn--msg-wa" href="https://wa.me/74951201140" target="_blank" rel="noopener" data-msg="wa"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg><span>WhatsApp</span></a></li>
+  <li><a class="btn btn--msg btn--msg-tg" href="https://t.me/joim_support_bot" target="_blank" rel="noopener" data-msg="tg"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-telegram"/></svg><span>Telegram</span></a></li>
+  <li><a class="btn btn--msg btn--msg-max" href="https://max.ru/" target="_blank" rel="noopener" data-msg="max"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-max"/></svg><span>MAX</span></a></li>
+</ul></div>
+      <div class="menu__social"><ul class="msg-icos" aria-label="JOIM в мессенджерах и соцсетях">
+  <li><a class="msg-ico msg-ico--wa" href="https://wa.me/74951201140" target="_blank" rel="noopener" data-msg="wa" aria-label="Написать в WhatsApp"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg></a></li>
+  <li><a class="msg-ico msg-ico--tg" href="https://t.me/joim_ru" target="_blank" rel="noopener" aria-label="Канал JOIM в Telegram"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-telegram"/></svg></a></li>
+  <li><a class="msg-ico msg-ico--max" href="https://max.ru/" target="_blank" rel="noopener" data-msg="max" aria-label="Написать в MAX"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-max"/></svg></a></li>
+  <li><a class="msg-ico msg-ico--vk" href="https://vk.com/joim_store" target="_blank" rel="noopener" aria-label="JOIM во ВКонтакте"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-vk"/></svg></a></li>
+</ul></div>
     </div>
   </div>
 </dialog>
@@ -526,9 +765,17 @@
       <label class="check">
         <input class="check__input" type="checkbox" name="agree" required data-error="Нужно согласие на обработку данных">
         <span class="check__box" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span>
-        <span class="check__text">Согласен с&nbsp;<a href="/joim/docs/privacy/">политикой конфиденциальности</a></span>
+        <span class="check__text">Согласен с&nbsp;<a href="/joim/docs/privacy/">политикой</a> и&nbsp;<a href="/joim/docs/personal-data-consent/">обработкой данных</a></span>
       </label>
       <button class="btn btn--accent btn--lg btn--block" type="submit">Сообщить о&nbsp;поступлении</button>
+      <div class="msg-alt">
+  <p class="msg-alt__title">Или напишите нам в&nbsp;мессенджер</p>
+  <ul class="msg-row" aria-label="Написать в мессенджер">
+  <li><a class="btn btn--msg btn--msg-wa" href="https://wa.me/74951201140" target="_blank" rel="noopener" data-msg="wa"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg><span>WhatsApp</span></a></li>
+  <li><a class="btn btn--msg btn--msg-tg" href="https://t.me/joim_support_bot" target="_blank" rel="noopener" data-msg="tg"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-telegram"/></svg><span>Telegram</span></a></li>
+  <li><a class="btn btn--msg btn--msg-max" href="https://max.ru/" target="_blank" rel="noopener" data-msg="max"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-max"/></svg><span>MAX</span></a></li>
+</ul>
+</div>
     </div>
     <div class="form__success" data-form-success hidden>
       <h2 class="modal__title">Записали</h2>
@@ -544,9 +791,188 @@
     <figcaption class="lightbox__caption" data-lightbox-caption></figcaption>
   </figure>
 </dialog>
+<!-- Связь с JOIM на каждой странице (connect.css, connect.js). Ссылки мессенджеров только здесь: data-атрибуты на .connect.
+     Компьютер: «остров» внизу по центру (подбор, Telegram, MAX, WhatsApp, чат, телефон), появляется после первого экрана и прячется у подвала.
+     Телефон: круг справа внизу, значки в нем сменяются; на карточке товара круг поднимается над панелью покупки.
+     Окно: способы связи → чат с консультантом (быстрые вопросы, ответ, затем форма с выбором, куда ответить) или «Перезвоните мне».
+     Через полторы прокрутки экрана один раз за визит приходит сообщение: «1» на чате и короткая подсказка у круга.
+     Кнопки с data-chat-open="ES-19" на странице открывают чат сразу с вопросом по модели. Ничего не отправляется: это прототип. -->
+<div class="connect" data-connect
+     data-tg="https://t.me/joim_support_bot"
+     data-wa="https://wa.me/74951201140"
+     data-max="https://max.ru/"
+     data-phone="+74951201140">
+  <div class="dock" data-dock aria-label="Связаться с JOIM" role="region" inert>
+    <a class="dock__cta" href="/joim/docs/podbor/">Подобрать по&nbsp;машине</a>
+    <span class="dock__sep" aria-hidden="true"></span>
+    <a class="dock__btn msg-ico msg-ico--wa" href="https://wa.me/74951201140" target="_blank" rel="noopener" data-msg="wa" aria-label="Написать в WhatsApp"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg></a>
+    <a class="dock__btn msg-ico msg-ico--tg" href="https://t.me/joim_support_bot" target="_blank" rel="noopener" data-msg="tg" aria-label="Написать в Telegram"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-telegram"/></svg></a>
+    <a class="dock__btn msg-ico msg-ico--max" href="https://max.ru/" target="_blank" rel="noopener" data-msg="max" aria-label="Написать в MAX"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-max"/></svg></a>
+    <span class="dock__sep" aria-hidden="true"></span>
+    <button class="dock__chat" type="button" data-chat-open aria-haspopup="dialog" aria-controls="chat" aria-expanded="false">
+      <span class="chat-face" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mark"/></svg><span class="chat-badge" data-chat-badge hidden>1</span></span>
+      <span class="dock__label">Чат с&nbsp;консультантом</span>
+    </button>
+  </div>
+  <button class="chat-launch" type="button" data-chat-toggle aria-haspopup="dialog" aria-controls="chat" aria-expanded="false" aria-label="Связаться с нами">
+    <span class="chat-launch__face chat-launch__face--chat" data-current aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg></span>
+    <span class="chat-launch__face chat-launch__face--tg msg-ico msg-ico--tg" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-telegram"/></svg></span>
+    <span class="chat-launch__face chat-launch__face--max msg-ico msg-ico--max" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-max"/></svg></span>
+    <span class="chat-launch__face chat-launch__face--wa msg-ico msg-ico--wa" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg></span>
+    <span class="chat-launch__close" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></span>
+    <span class="chat-badge chat-launch__badge" data-chat-badge hidden aria-hidden="true">1</span>
+  </button>
+  <div class="chat-peek" data-chat-peek hidden>
+    <button class="chat-peek__body" type="button" data-chat-open>
+      <span class="chat-face chat-face--sm" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mark"/></svg></span>
+      <span><b>Консультант JOIM</b><span data-chat-peek-text>Подсказать, какая модель подойдет вашей машине?</span></span>
+    </button>
+    <button class="chat-peek__close" type="button" aria-label="Скрыть сообщение" data-chat-peek-close><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
+  </div>
+  <dialog class="chat" id="chat" aria-labelledby="chat-menu-title">
+    <!-- 1. Способы связи -->
+    <div class="chat__view" data-chat-menu>
+      <header class="chat__head">
+        <h2 class="chat__title" id="chat-menu-title" tabindex="-1">Напишите, как вам удобно</h2>
+        <button class="chat__x" type="button" aria-label="Закрыть" data-chat-close><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
+      </header>
+      <div class="chat__menu">
+        <button class="chat-row chat-row--chat" type="button" data-chat-enter>
+          <span class="chat-face" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mark"/></svg><span class="chat-badge" data-chat-badge hidden>1</span></span>
+          <span class="chat-row__text"><b>Чат на&nbsp;сайте</b><small>Консультант JOIM ответит здесь</small></span>
+          <svg class="icon chat-row__go" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg>
+        </button>
+        <a class="chat-row" href="https://t.me/joim_support_bot" target="_blank" rel="noopener" data-msg="tg">
+          <span class="chat-row__icon msg-ico msg-ico--tg" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-telegram"/></svg></span>
+          <span class="chat-row__text"><b>Telegram</b><small>Поддержка @joim_support_bot</small></span>
+          <svg class="icon chat-row__go" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg>
+        </a>
+        <a class="chat-row" href="https://max.ru/" target="_blank" rel="noopener" data-msg="max">
+          <span class="chat-row__icon msg-ico msg-ico--max" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-max"/></svg></span>
+          <span class="chat-row__text"><b>MAX</b><small>Напишите нам в&nbsp;мессенджере MAX</small></span>
+          <svg class="icon chat-row__go" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg>
+        </a>
+        <a class="chat-row" href="https://wa.me/74951201140" target="_blank" rel="noopener" data-msg="wa">
+          <span class="chat-row__icon msg-ico msg-ico--wa" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg></span>
+          <span class="chat-row__text"><b>WhatsApp</b><small>+7 495 120-11-40</small></span>
+          <svg class="icon chat-row__go" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg>
+        </a>
+        <button class="chat-row" type="button" data-chat-call>
+          <span class="chat-row__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg></span>
+          <span class="chat-row__text"><b>Перезвоните мне</b><small>Оставьте номер, позвоним сами</small></span>
+          <svg class="icon chat-row__go" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg>
+        </button>
+      </div>
+      <footer class="chat__foot">
+        <a class="chat__contact" href="tel:+74951201140"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>+7 495 120-11-40</a>
+        <a class="chat__contact" href="mailto:hello@joim-store.ru"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>hello@joim-store.ru</a>
+        <p class="chat__social">
+          <a class="msg-ico msg-ico--tg" href="https://t.me/joim_ru" target="_blank" rel="noopener" aria-label="Канал JOIM в Telegram"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-telegram"/></svg></a>
+          <a class="msg-ico msg-ico--vk" href="https://vk.com/joim_store" target="_blank" rel="noopener" aria-label="JOIM во ВКонтакте"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-vk"/></svg></a>
+        </p>
+      </footer>
+    </div>
+    <!-- 2. Чат с консультантом -->
+    <div class="chat__view chat__view--room" data-chat-room hidden>
+      <header class="chat__head chat__head--room">
+        <button class="chat__x chat__back" type="button" aria-label="К способам связи" data-chat-back><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-left"/></svg></button>
+        <span class="chat-face" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mark"/></svg></span>
+        <div class="chat__who">
+          <h2 class="chat__title" id="chat-room-title">Консультант JOIM</h2>
+          <p class="chat__status">Отвечаем в&nbsp;рабочее время</p>
+        </div>
+        <button class="chat__x" type="button" aria-label="Закрыть чат" data-chat-close><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
+      </header>
+      <div class="chat__scroll" data-chat-scroll>
+        <div class="chat__log" role="log" aria-label="Переписка" tabindex="-1" data-chat-log>
+          <p class="msg" data-chat-greeting>Здравствуйте! Подскажу, какое пусковое устройство или пылесос подойдет вашей машине. Что хотите узнать?</p>
+        </div>
+        <ul class="chat__quick" data-chat-quick aria-label="Частые вопросы">
+          <li><button class="chip" type="button" data-chat-ask="pick">Какая модель подойдет моей машине?</button></li>
+          <li><button class="chip" type="button" data-chat-ask="ship">Когда доставите?</button></li>
+          <li><button class="chip" type="button" data-chat-ask="warranty">Как работает гарантия?</button></li>
+          <li><button class="chip" type="button" data-chat-ask="opt">Нужно несколько штук для компании</button></li>
+        </ul>
+        <form class="form chat__lead" data-form data-chat-lead novalidate hidden>
+          <input type="hidden" name="conversation" value="">
+          <div class="form__main">
+            <div class="field">
+              <label class="field__label" for="chat-name">Имя</label>
+              <input class="input" id="chat-name" type="text" name="name" autocomplete="name" placeholder="Как к&nbsp;вам обращаться" required data-error="Напишите, как к вам обращаться">
+            </div>
+            <div class="field">
+              <label class="field__label" for="chat-tel">Телефон</label>
+              <input class="input" id="chat-tel" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7 000 000-00-00" required data-error="Оставьте телефон для связи">
+            </div>
+            <fieldset class="chat__via">
+              <legend class="field__label">Куда ответить</legend>
+              <label class="via"><input type="radio" name="via" value="Звонок" checked><span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>Звонок</span></label>
+              <label class="via via--tg"><input type="radio" name="via" value="Telegram"><span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-telegram"/></svg>Telegram</span></label>
+              <label class="via via--max"><input type="radio" name="via" value="MAX"><span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-max"/></svg>MAX</span></label>
+              <label class="via via--wa"><input type="radio" name="via" value="WhatsApp"><span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg>WhatsApp</span></label>
+            </fieldset>
+            <label class="check">
+              <input class="check__input" type="checkbox" name="agree" required data-error="Нужно согласие на обработку данных">
+              <span class="check__box" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span>
+              <span class="check__text">Согласен с&nbsp;<a href="/joim/docs/privacy/">политикой</a> и&nbsp;<a href="/joim/docs/personal-data-consent/">обработкой данных</a></span>
+            </label>
+            <button class="btn btn--accent btn--block" type="submit">Отправить консультанту</button>
+          </div>
+          <div class="form__success chat__ok" data-form-success hidden>
+            <b data-chat-ok-title>Спасибо, вопрос у&nbsp;нас</b>
+            <span data-chat-ok-text>Консультант ответит в&nbsp;рабочее время.</span>
+          </div>
+        </form>
+      </div>
+      <form class="chat__compose" data-chat-compose>
+        <label class="visually-hidden" for="chat-q">Ваш вопрос</label>
+        <input class="chat__input" id="chat-q" name="q" placeholder="Напишите вопрос" maxlength="500" autocomplete="off" required>
+        <button class="chat__send" type="submit" aria-label="Отправить"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-send"/></svg></button>
+      </form>
+    </div>
+    <!-- 3. Перезвоните мне -->
+    <div class="chat__view" data-chat-callback hidden>
+      <header class="chat__head">
+        <button class="chat__x chat__back" type="button" aria-label="К способам связи" data-chat-back><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron-left"/></svg></button>
+        <h2 class="chat__title" id="chat-call-title">Перезвоним</h2>
+        <button class="chat__x" type="button" aria-label="Закрыть" data-chat-close><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button>
+      </header>
+      <form class="form chat__call" data-form data-form-reset novalidate>
+        <div class="form__main">
+          <p class="chat__hint">Оставьте номер, консультант позвонит и&nbsp;поможет выбрать модель или оформить заказ.</p>
+          <div class="field">
+            <label class="field__label" for="call-name">Имя</label>
+            <input class="input" id="call-name" type="text" name="name" autocomplete="name" placeholder="Как к&nbsp;вам обращаться" required data-error="Напишите, как к вам обращаться">
+          </div>
+          <div class="field">
+            <label class="field__label" for="call-tel">Телефон</label>
+            <input class="input" id="call-tel" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7 000 000-00-00" required data-error="Оставьте телефон для связи">
+          </div>
+          <fieldset class="chat__via">
+            <legend class="field__label">Когда удобно</legend>
+            <label class="via"><input type="radio" name="when" value="Сейчас" checked><span>Сейчас</span></label>
+            <label class="via"><input type="radio" name="when" value="До 14:00"><span>До&nbsp;14:00</span></label>
+            <label class="via"><input type="radio" name="when" value="После 14:00"><span>После 14:00</span></label>
+          </fieldset>
+          <label class="check">
+            <input class="check__input" type="checkbox" name="agree" required data-error="Нужно согласие на обработку данных">
+            <span class="check__box" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span>
+            <span class="check__text">Согласен с&nbsp;<a href="/joim/docs/privacy/">политикой</a> и&nbsp;<a href="/joim/docs/personal-data-consent/">обработкой данных</a></span>
+          </label>
+          <button class="btn btn--accent btn--block" type="submit">Жду звонка</button>
+        </div>
+        <div class="form__success chat__ok" data-form-success hidden>
+          <b>Заявка принята</b>
+          <span>Перезвоним в&nbsp;выбранное время.</span>
+        </div>
+      </form>
+    </div>
+  </dialog>
+</div>
 <div class="visually-hidden" aria-live="polite" data-live></div>
 <script src="/joim/docs/assets/js/data.js" defer></script>
 <script src="/joim/docs/assets/js/main.js" defer></script>
+<script src="/joim/docs/assets/js/connect.js" defer></script>
 <script src="/joim/docs/assets/js/pages/cart.js" defer></script>
 </body>
 </html>

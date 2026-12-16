@@ -13,18 +13,47 @@
 }
 
 /* ---------- 1. Заголовок и чипы категорий ---------- */
+/* ---------- 0. Первый экран раздела в духе no.co ----------
+   Черный фон, по центру крупный заголовок и одна строка. Ниже линейка кадров товаров раздела (до пяти): кадры одной высоты стоят
+   вплотную, края каждого растворены в черный, поэтому прямоугольников снимков не видно. На телефоне видны три кадра. */
+.main:has(.cat-hero) { background: linear-gradient(#000, #000) top / 100% 900px no-repeat, var(--bg); }
+.cat-hero { position: relative; padding: clamp(32px, 4vw, 72px) 0 clamp(24px, 3vw, 48px); background: #000; overflow: hidden; text-align: center; }
+.cat-hero__copy { position: relative; z-index: 1; padding: 0 var(--gutter); }
+.cat-hero__title { max-width: 18ch; margin: 0 auto; font-size: clamp(40px, 5.6vw, 104px); font-weight: 700; line-height: .98; letter-spacing: -.035em; }
+.cat-hero__lead { max-width: 46ch; margin: clamp(16px, 1.4vw, 24px) auto 0; color: var(--text-2); font-size: clamp(16px, 1.25vw, 20px); line-height: 1.45; }
+.cat-hero__line { display: flex; justify-content: center; align-items: flex-end; gap: 0; height: clamp(220px, 30vw, 520px); margin: clamp(24px, 3vw, 48px) 0 0; padding: 0 var(--gutter); list-style: none; }
+.cat-hero__item { flex: 0 1 auto; height: 100%; margin: 0 -1.6%; animation: cat-rise .9s var(--ease) both; }
+.cat-hero__item:nth-child(2) { animation-delay: .08s; }
+.cat-hero__item:nth-child(3) { animation-delay: .16s; }
+.cat-hero__item:nth-child(4) { animation-delay: .24s; }
+.cat-hero__item:nth-child(5) { animation-delay: .32s; }
+.cat-hero__item:nth-child(n+6) { display: none; }
+.cat-hero__item img {
+  width: auto; height: 100%; max-width: none;
+  filter: contrast(1.25) brightness(.96);
+  -webkit-mask-image: radial-gradient(ellipse 46% 50% at 50% 52%, #000 34%, rgba(0, 0, 0, .6) 62%, transparent 92%);
+  mask-image: radial-gradient(ellipse 46% 50% at 50% 52%, #000 34%, rgba(0, 0, 0, .6) 62%, transparent 92%);
+}
+@keyframes cat-rise { from { opacity: 0; transform: translateY(24px); } }
+@media (max-width: 767px) {
+  .cat-hero__line { height: clamp(180px, 56vw, 300px); }
+  .cat-hero__item:nth-child(n+4) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .cat-hero__item { animation: none; } }
+.cat-hero + .cat { padding-top: clamp(24px, 2.4vw, 40px); }
+
 .cat-head { padding-bottom: 24px; }
 .cat-chips { margin-bottom: clamp(28px, 2.6vw, 40px); }
 
 /* ---------- 2. Панель над списком ---------- */
 .cat-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 20px; min-height: 44px; padding-bottom: 20px; }
-.cat-bar__count { font: 400 12px/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cat-bar__count { font: 400 13px/1.4 var(--font); color: var(--text-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .cat-bar__note { display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 1.3; color: var(--text-2); }
 .cat-bar__note .icon { width: 18px; height: 18px; color: var(--accent); }
 .cat-bar__stock { gap: 8px; }
 .cat-bar__stock::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); transition: background-color .2s; }
 .cat-bar__stock[aria-pressed="true"]::before { background: currentColor; }
-.no-js .cat-bar__stock, .no-js .cat-find, .no-js .cat-sort { display: none; }
+.no-js .cat-bar__stock, .no-js .cat-find { display: none; }
 
 /* поиск по списку */
 .cat-find { position: relative; flex: 0 1 300px; min-width: 180px; margin-left: auto; }
@@ -61,7 +90,9 @@
    Карточка-строка общая (main.css, раздел 9). Здесь её раскладка для каталога на десктопе: три зоны в одну строку высотой
    около 400–450 px: рендер · название, «для чего» и поля 2 × 2 · колонка покупки за тонкой линией. Название и цена стоят
    на верхней линии, поля и кнопки на нижней: у всех строк списка они на одних местах, список читается сверху вниз. */
-.cat-rows.is-swap > li { animation: cat-in .32s var(--ease) both; } /* смена порядка или отбора: строки проявляются на новых местах */
+.cat-rows.is-swap > li, .cat-models.is-swap > li { animation: cat-in .32s var(--ease) both; } /* смена порядка или отбора: строки проявляются на новых местах */
+/* плитки каталога: на всю ширину окна, как на главной (models.css) */
+.cat-models { margin-bottom: clamp(48px, 5vw, 96px); }
 @keyframes cat-in { from { opacity: 0; transform: translateY(8px); } }
 
 /* PVC-1: в невысокой строке пара пылесосов упиралась в верхнюю линию; кадр чуть меньше и ниже */

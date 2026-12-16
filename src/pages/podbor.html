@@ -2,7 +2,7 @@
 {
   "path": "/podbor/",
   "title": "Подбор пускового устройства по автомобилю: какое выбрать",
-  "description": "Подбор пускового устройства JOIM по автомобилю: три вопроса про топливо, объём двигателя и зимнюю стоянку. Покажем подходящую модель и цену от 5 837 ₽.",
+  "description": "Подбор пускового устройства JOIM по автомобилю: три вопроса про топливо, объем двигателя и зимнюю стоянку. Покажем подходящую модель и цену от 5 837 ₽.",
   "h1": "Подбор пускового устройства по&nbsp;автомобилю",
   "crumb": "Подбор по&nbsp;машине",
   "parents": [],
@@ -22,10 +22,10 @@
   </div>
 </div>
 
-<!-- 2. Виджет: слева светлая карточка с тремя вопросами и чертежом устройства внизу, справа результат на тёмной странице:
+<!-- 2. Виджет: слева светлая карточка с тремя вопросами и чертежом устройства внизу, справа результат на темной странице:
      рендер модели стоит прямо на ней (общая сцена .stage), вокруг тонкая линия.
      Без скрипта показан ответ для значений по умолчанию (бензин, 1,6 л, гараж или паркинг).
-     Расчёт ведёт /assets/js/pages/podbor.js по пределам из справочника товаров. -->
+     Расчет ведет /assets/js/pages/podbor.js по пределам из справочника товаров. -->
 <section class="pick-tool" aria-labelledby="pick-title">
   <div class="container">
     <h2 class="visually-hidden" id="pick-title">Параметры автомобиля и&nbsp;подходящая модель</h2>
@@ -42,11 +42,11 @@
 
         <div class="pick-q pick-volume">
           <div class="pick-volume__head">
-            <label class="pick-q__label" for="pick-volume">Объём двигателя</label>
-            <div class="qty pick-volume__stepper" role="group" aria-label="Объём двигателя с шагом 0,1 литра">
-              <button class="qty__btn" type="button" data-pick-step="-1" aria-label="Уменьшить объём на 0,1 литра">{{icon minus}}</button>
+            <label class="pick-q__label" for="pick-volume">Объем двигателя</label>
+            <div class="qty pick-volume__stepper" role="group" aria-label="Объем двигателя с шагом 0,1 литра">
+              <button class="qty__btn" type="button" data-pick-step="-1" aria-label="Уменьшить объем на 0,1 литра">{{icon minus}}</button>
               <output class="qty__val" for="pick-volume" aria-live="off" data-pick-out>1,6&nbsp;л</output>
-              <button class="qty__btn" type="button" data-pick-step="1" aria-label="Увеличить объём на 0,1 литра">{{icon plus}}</button>
+              <button class="qty__btn" type="button" data-pick-step="1" aria-label="Увеличить объем на 0,1 литра">{{icon plus}}</button>
             </div>
           </div>
           <input class="range pick-range" type="range" id="pick-volume" min="0.8" max="8" step="0.1" value="1.6" aria-valuetext="1,6 литра" data-pick-volume>
@@ -80,15 +80,15 @@
         </div>
         <div class="pick-result__body">
           <div class="pick-result__head">
-            <p class="label pick-result__label">Вам подойдёт</p>
+            <p class="label pick-result__label">Вам подойдет</p>
             <div class="pick-model" data-pick-model="es19">
               <h3 class="pick-model__name"><a href="{{products.es19.url}}"><span class="visually-hidden">Пусковое устройство JOIM </span>Easy&nbsp;Start <span class="nowrap">{{products.es19.model}}</span></a></h3>
-              <!-- средняя часть строки зависит от топлива: её переключает podbor.js; цифры из справочника -->
+              <!-- средняя часть строки зависит от топлива: ее переключает podbor.js; цифры из справочника -->
               <p class="pick-model__specs">{{{products.es19.specs.current}}}&nbsp;· <span data-pick-fuel="petrol">бензин до&nbsp;{{products.es19.limitPetrol}}&nbsp;л</span><span data-pick-fuel="diesel" hidden>дизель до&nbsp;{{products.es19.limitDiesel}}&nbsp;л</span>&nbsp;· {{{products.es19.specs.starts}}}&nbsp;запусков</p>
             </div>
             <div class="pick-model" data-pick-model="es29" hidden>
               <h3 class="pick-model__name"><a href="{{products.es29.url}}"><span class="visually-hidden">Пусковое устройство JOIM </span>Easy&nbsp;Start <span class="nowrap">{{products.es29.model}}</span></a></h3>
-              <!-- у старшей модели нижней границы объёма в строке нет: она спорила бы с рекомендацией для моторов меньше 7 л -->
+              <!-- у старшей модели нижней границы объема в строке нет: она спорила бы с рекомендацией для моторов меньше 7 л -->
               <p class="pick-model__specs">{{{products.es29.specs.current}}}&nbsp;· {{{products.es29.specs.capacity}}}&nbsp;· {{{products.es29.specs.starts}}}&nbsp;запусков</p>
             </div>
           </div>
@@ -115,6 +115,19 @@
       </div>
 
     </div>
+
+    <!-- «Тоже подойдут»: все остальные пусковые устройства, которые тянут нужный объем (podbor.js), основная рекомендация выше -->
+    <div class="pick-also" data-pick-also hidden>
+      <h3 class="pick-also__title">Тоже подойдут</h3>
+      <p class="pick-also__text">Модели, которые тоже заведут вашу машину: с&nbsp;компрессором для&nbsp;колес или с&nbsp;большим запасом.</p>
+      <ul class="pick-also__list">
+{{> pick-alt es2 petrol=7 diesel=4 comp=0}}
+{{> pick-alt es19 petrol=8 diesel=7 comp=0}}
+{{> pick-alt es99 petrol=8 diesel=7 comp=1}}
+{{> pick-alt es29 petrol= diesel= comp=0}}
+{{> pick-alt es55 petrol= diesel= comp=1}}
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -127,8 +140,8 @@
     <div class="pick-how__grid">
       <div class="bp-card pick-how__card">
         <h3 class="bp-card__title">Предел <span class="nowrap">ES-19</span> и&nbsp;запас на&nbsp;зиму</h3>
-        <p class="bp-card__text"><span class="nowrap">ES-19</span> рассчитан на&nbsp;бензиновые моторы до&nbsp;{{products.es19.limitPetrol}}&nbsp;л и&nbsp;дизельные до&nbsp;{{products.es19.limitDiesel}}&nbsp;л. Если машина зимует на&nbsp;улице, берём запас в&nbsp;полтора раза: литий на&nbsp;холоде отдаёт меньше.</p>
-        <p class="bp-card__text">Объём с&nbsp;запасом укладывается в&nbsp;предел: подойдёт <a class="link nowrap" href="{{products.es19.url}}">ES-19</a>. Выходит за&nbsp;него: нужна <a class="link nowrap" href="{{products.es29.url}}">ES-29</a>.</p>
+        <p class="bp-card__text"><span class="nowrap">ES-19</span> рассчитан на&nbsp;бензиновые моторы до&nbsp;{{products.es19.limitPetrol}}&nbsp;л и&nbsp;дизельные до&nbsp;{{products.es19.limitDiesel}}&nbsp;л. Если машина зимует на&nbsp;улице, берем запас в&nbsp;полтора раза: литий на&nbsp;холоде отдает меньше.</p>
+        <p class="bp-card__text">Объем с&nbsp;запасом укладывается в&nbsp;предел: подойдет <a class="link nowrap" href="{{products.es19.url}}">ES-19</a>. Выходит за&nbsp;него: нужна <a class="link nowrap" href="{{products.es29.url}}">ES-29</a>.</p>
         <dl class="pick-rule">
           <div><dt>Предел <span class="nowrap">ES-19</span>, бензин</dt><dd>{{products.es19.limitPetrol}}&nbsp;л</dd></div>
           <div><dt>Предел <span class="nowrap">ES-19</span>, дизель</dt><dd>{{products.es19.limitDiesel}}&nbsp;л</dd></div>
@@ -187,7 +200,7 @@
             <img src="{{products.es19.img}}" alt="" width="{{products.es19.w}}" height="{{products.es19.h}}" loading="lazy" decoding="async">
             <img src="{{products.es29.img}}" alt="" width="{{products.es29.w}}" height="{{products.es29.h}}" loading="lazy" decoding="async">
           </span>
-          <span class="cat-tile__title">Сравнить <span class="nowrap">ES-19</span> и&nbsp;<span class="nowrap">ES-29</span><span class="cat-tile__note">Ток, ёмкость, запуски на&nbsp;заряде и&nbsp;цена в&nbsp;одной таблице</span></span>
+          <span class="cat-tile__title">Сравнить <span class="nowrap">ES-19</span> и&nbsp;<span class="nowrap">ES-29</span><span class="cat-tile__note">Ток, емкость, запуски на&nbsp;заряде и&nbsp;цена в&nbsp;одной таблице</span></span>
           <span class="round-btn round-btn--glass cat-tile__arrow" aria-hidden="true">{{icon arrow-up-right}}</span>
         </a>
       </li>
@@ -200,7 +213,7 @@
       </li>
       <li>
         <a class="bp-card pick-call" href="tel:+74951201140">
-          <span class="bp-card__title pick-call__title">Или позвоните, подберём вместе</span>
+          <span class="bp-card__title pick-call__title">Или позвоните, подберем вместе</span>
           <b class="pick-call__tel">+7&nbsp;495&nbsp;120-11-40</b>
           <span class="round-btn pick-call__btn" aria-hidden="true">{{icon phone}}</span>
           {{> bp-gear cls=bp-card__art}}
@@ -214,7 +227,7 @@
 <div class="pick-bar" data-pick-bar>
   <div class="container pick-bar__in">
     <a class="pick-bar__info" href="#result">
-      <span class="pick-bar__name"><span class="pick-bar__pre">Подойдёт </span><b data-pick-short>{{products.es19.short}}</b></span>
+      <span class="pick-bar__name"><span class="pick-bar__pre">Подойдет </span><b data-pick-short>{{products.es19.short}}</b></span>
       <span class="price pick-bar__price" data-pick-price>{{price es19}}</span>
     </a>
     <button class="btn btn--accent btn--sm pick-bar__btn" type="button" data-add-to-cart="es19" data-pick-add>В&nbsp;корзину</button>

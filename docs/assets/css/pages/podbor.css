@@ -12,7 +12,7 @@
 .pick { display: grid; grid-template-columns: minmax(0, var(--pick-form)) minmax(0, 1fr); gap: var(--gap); }
 
 /* вопросы: светлая карточка. Вопросы стоят от верхнего края, низ карточки отдан чертежу устройства (срезан нижним краем, как в карточках bp-card) */
-.pick__form { position: relative; display: flex; flex-direction: column; justify-content: flex-start; gap: 34px; min-width: 0; padding: 36px 36px 40px; border-radius: var(--r); background: linear-gradient(165deg, #EEF1F0 0%, #F8FAF9 46%, #E8ECEA 100%); overflow: hidden; isolation: isolate; }
+.pick__form { position: relative; display: flex; flex-direction: column; justify-content: flex-start; gap: 34px; min-width: 0; padding: 36px 36px 40px; border-radius: var(--r); background: linear-gradient(165deg, #EEF1F0 0%, #F8FAF9 46%, #EBEBEB 100%); overflow: hidden; isolation: isolate; }
 /* чертёж привязан к верху карточки и начинается сразу под вопросами: на любой высоте карточки он не заходит под подсказку, низ срезает край */
 .pick__art { position: absolute; right: -14px; top: 424px; z-index: -1; width: 264px; height: auto; color: var(--bp); opacity: .9; pointer-events: none; }
 .pick-q { min-width: 0; margin: 0; padding: 0; border: 0; }
@@ -239,3 +239,26 @@
   .pick-seg__label { padding-inline: 12px; }
   .pick-model__name { font-size: 22px; }
 }
+
+/* ---------- «Тоже подойдут»: остальные модели, которые тянут нужный объем (podbor.js, partials/pick-alt.html) ----------
+   Карточки в ряд на черном, рендер сверху, вся карточка кликабельна. Видимые карточки делят ряд поровну. */
+.pick-also { margin-top: clamp(28px, 2.6vw, 44px); }
+.pick-also__title { font-size: clamp(22px, 1.8vw, 28px); font-weight: 600; letter-spacing: -.02em; }
+.pick-also__text { max-width: 72ch; margin-top: 8px; font-size: 15px; line-height: 1.5; color: var(--text-2); }
+.pick-also__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+@media (max-width: 1099px) { .pick-also__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 479px) { .pick-also__list { grid-template-columns: minmax(0, 1fr); } .pick-alt { grid-template-columns: 40% minmax(0, 1fr); grid-template-rows: none; } .pick-alt__media { aspect-ratio: auto; min-height: 150px; } .pick-alt__body { padding: 16px 16px 16px 4px; } .pick-alt__name { font-size: 18px; } }
+.pick-alt { position: relative; display: grid; grid-template-rows: auto 1fr; min-width: 0; border-radius: var(--r); box-shadow: inset 0 0 0 1px var(--line-strong); background: #000; overflow: hidden; transition: box-shadow .2s; }
+.pick-alt[hidden] { display: none; }
+.pick-alt:hover { box-shadow: inset 0 0 0 1px var(--text-3); }
+.pick-alt__media { position: relative; aspect-ratio: 4 / 3; }
+.pick-alt__body { display: grid; align-content: start; gap: 6px; padding: 4px 20px 20px; }
+.pick-alt__tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.pick-alt__tag { padding: 3px 9px; border-radius: var(--pill); box-shadow: inset 0 0 0 1px var(--line-strong); font-size: 12.5px; color: var(--text-2); }
+.pick-alt__tag--on { box-shadow: none; background: var(--accent); color: var(--on-accent); }
+.pick-alt__name { margin-top: 4px; font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
+.pick-alt__link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.pick-alt__link:focus-visible { outline: none; }
+.pick-alt:has(.pick-alt__link:focus-visible) { box-shadow: inset 0 0 0 2px var(--focus); }
+.pick-alt__specs { font-size: 14px; line-height: 1.4; color: var(--text-2); }
+.pick-alt__price { margin-top: 4px; font-size: 16px; font-weight: 600; }

@@ -1,0 +1,183 @@
+<!--page
+{
+  "path": "/blog/vybor/",
+  "title": "Как выбрать пусковое устройство: ток, объем мотора и мороз",
+  "description": "Как выбрать пусковое устройство для машины: тип и объем мотора, пусковой и пиковый ток, емкость, работа в мороз. Таблица совместимости моделей JOIM.",
+  "h1": "Как выбрать пусковое устройство",
+  "crumb": "Как выбрать пусковое устройство",
+  "parents": [{ "name": "Решения и советы", "path": "/blog/" }],
+  "nav": "blog",
+  "css": ["pages/content.css"],
+  "js": ["pages/content.js"],
+  "ogType": "article",
+  "ogImage": "/assets/img/deck/es29-stage.jpg"
+}
+-->
+
+<!-- Постоянное руководство по выбору (образец blog-akkumulyator.html). Обложка чертежом bp-gear.
+     Цифры моделей и таблица совместимости только из src/data/products.json. -->
+
+<header class="c-hero">
+  <div class="container c-hero__in">
+    <p class="c-hero__kicker"><a href="/blog/">Решения и&nbsp;советы</a><span aria-hidden="true">·</span><span>Выбор устройства</span></p>
+    <h1 class="c-hero__title">Как выбрать пусковое устройство</h1>
+    <p class="c-hero__lead">Бустер подбирают не&nbsp;по&nbsp;цене и&nbsp;не&nbsp;по&nbsp;самой крупной цифре на&nbsp;коробке, а&nbsp;по&nbsp;мотору вашей машины. Разберем, где найти параметры двигателя, что значат пусковой и&nbsp;пиковый ток и&nbsp;как сверить модель с&nbsp;вашей машиной.</p>
+    <ul class="c-hero__meta">
+      <li>{{icon clock}}8&nbsp;минут</li>
+      <li>Обновлено 15&nbsp;декабря 2026</li>
+    </ul>
+    <div class="c-hero__actions">
+      <a class="btn btn--accent btn--lg" href="/podbor/">Подобрать по&nbsp;машине</a>
+      <a class="btn btn--soft btn--lg" href="#tablica">Таблица моделей</a>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <figure class="c-cover">
+    <div class="c-cover__frame c-cover__frame--art">{{> bp-gear}}</div>
+  </figure>
+
+  <div class="c-layout">
+    <nav class="c-toc" aria-label="Содержание">
+      <p class="c-toc__title">Содержание</p>
+      <ol>
+        <li><a href="#parametry">Параметры вашей машины</a></li>
+        <li><a href="#tok">Пусковой и&nbsp;пиковый ток</a></li>
+        <li><a href="#obem">Объем и&nbsp;тип мотора</a></li>
+        <li><a href="#emkost">Емкость и&nbsp;число запусков</a></li>
+        <li><a href="#moroz">Запуск в&nbsp;мороз</a></li>
+        <li><a href="#eshe">Что еще сравнить</a></li>
+        <li><a href="#tablica">Таблица совместимости</a></li>
+        <li><a href="#primery">Примеры выбора</a></li>
+      </ol>
+    </nav>
+
+    <div class="prose">
+      <h2 id="parametry">Параметры вашей машины</h2>
+      <p>Для&nbsp;выбора нужны три значения. Все они есть в&nbsp;документах на&nbsp;машину.</p>
+      <ol>
+        <li><b>Тип двигателя.</b> Бензин или дизель, в&nbsp;ПТС это графа «тип двигателя».</li>
+        <li><b>Рабочий объем.</b> В&nbsp;ПТС он указан в&nbsp;кубических сантиметрах. Для&nbsp;выбора переведите в&nbsp;литры, например 1&nbsp;998&nbsp;см³ это 2,0&nbsp;л. Объем есть и&nbsp;в&nbsp;руководстве по&nbsp;эксплуатации.</li>
+        <li><b>Напряжение бортовой сети.</b> У&nbsp;легковых машин и&nbsp;кроссоверов 12&nbsp;В. Грузовики и&nbsp;автобусы часто работают от&nbsp;24&nbsp;В, для&nbsp;них есть отдельная модель JOIM для&nbsp;сети 24&nbsp;В.</li>
+      </ol>
+      <p>Объем иногда написан на&nbsp;крышке двигателя или в&nbsp;названии комплектации. Но&nbsp;лучше сверить с&nbsp;ПТС: у&nbsp;одной и&nbsp;той же модели машины бывают моторы разного объема.</p>
+
+      <h2 id="tok">Пусковой и&nbsp;пиковый ток</h2>
+      <p>Ток в&nbsp;амперах самая заметная цифра на&nbsp;коробке. Производители указывают его по-разному, поэтому важно понимать, что именно написано.</p>
+      <ul>
+        <li><b>Пиковый ток</b> это максимум, который устройство отдает на&nbsp;доли секунды в&nbsp;момент старта, когда стартер только начинает вращаться.</li>
+        <li><b>Пусковой ток</b> устройство держит, пока стартер прокручивает мотор. Он всегда ниже пикового у&nbsp;одного и&nbsp;того же устройства.</li>
+      </ul>
+      <p>У&nbsp;<span class="nowrap">ES-19</span> указан пусковой ток 3&nbsp;300&nbsp;А, у&nbsp;<span class="nowrap">ES-29</span> пиковый ток 5&nbsp;000&nbsp;А. Напрямую такие цифры сравнивать нельзя, это разные величины. Поэтому при&nbsp;выборе важнее не&nbsp;ампер на&nbsp;коробке, а&nbsp;объем и&nbsp;тип мотора, на&nbsp;которые производитель рассчитал модель.</p>
+      <p>Запас по&nbsp;току нужен в&nbsp;мороз. Масло густеет, мотор крутится тяжелее, и&nbsp;стартер просит больше тока, чем летом.</p>
+
+      <h2 id="obem">Объем и&nbsp;тип мотора</h2>
+      <p>Чем больше объем, тем больше ток нужен стартеру. Дизелю нужно еще больше: у&nbsp;него выше степень сжатия, и&nbsp;мотор тяжелее провернуть. Поэтому у&nbsp;одной модели предел для&nbsp;дизеля ниже, чем для&nbsp;бензина.</p>
+      <p>Например, <span class="nowrap">ES-19</span> заводит бензин до&nbsp;8&nbsp;л и&nbsp;дизель до&nbsp;7&nbsp;л. Базовая <span class="nowrap">ES-2</span>, которая скоро появится в&nbsp;продаже, рассчитана на&nbsp;бензин до&nbsp;7&nbsp;л и&nbsp;дизель до&nbsp;4&nbsp;л. <span class="nowrap">ES-29</span> сделан для&nbsp;больших моторов: дизель от&nbsp;7&nbsp;л и&nbsp;бензин от&nbsp;8&nbsp;л.</p>
+      <p>Выбирайте модель с&nbsp;запасом, а&nbsp;не&nbsp;впритык. Если ваш мотор близок к&nbsp;пределу модели, а&nbsp;зимы в&nbsp;регионе холодные, посмотрите на&nbsp;модель старше.</p>
+      <div class="c-pick">
+        <p class="c-pick__label">Подходит большинству легковых машин</p>
+        {{> c-mini es19}}
+      </div>
+
+      <h2 id="emkost">Емкость и&nbsp;число запусков</h2>
+      <p>Емкость показывает, сколько энергии запасено в&nbsp;батарее бустера. У&nbsp;<span class="nowrap">ES-19</span> и&nbsp;<span class="nowrap">ES-29</span> она указана в&nbsp;милливатт-часах. У&nbsp;<span class="nowrap">ES-19</span> это 29&nbsp;600&nbsp;мВт·ч, у&nbsp;<span class="nowrap">ES-29</span> 59&nbsp;000&nbsp;мВт·ч.</p>
+      <p>Некоторые производители пишут емкость в&nbsp;миллиампер-часах. Эти единицы нельзя сравнивать напрямую, ведь мА·ч зависят от&nbsp;напряжения, при&nbsp;котором их посчитали. Сравнивайте модели в&nbsp;одних единицах или по&nbsp;числу запусков.</p>
+      <p>Число запусков на&nbsp;одном заряде указано в&nbsp;характеристиках. У&nbsp;<span class="nowrap">ES-19</span> более&nbsp;20, у&nbsp;<span class="nowrap">ES-29</span> более&nbsp;40. В&nbsp;мороз и&nbsp;на&nbsp;большом моторе запусков будет меньше, поэтому заряжайте бустер после каждого использования. Большая емкость пригодится, если вы часто выручаете других или ездите далеко от&nbsp;города.</p>
+
+      <h2 id="moroz">Запуск в&nbsp;мороз</h2>
+      <p>В&nbsp;холод растет нагрузка на&nbsp;стартер, а&nbsp;батарея самого бустера отдает меньше. Это свойство всех литиевых аккумуляторов, не&nbsp;только пусковых устройств.</p>
+      <p>По&nbsp;паспорту <span class="nowrap">ES-19</span> и&nbsp;<span class="nowrap">ES-29</span> работают на&nbsp;морозе до&nbsp;−30&nbsp;°C. Чтобы устройство отдало максимум, держите его в&nbsp;салоне или дома и&nbsp;приносите к&nbsp;машине теплым. Подробнее в&nbsp;статье о&nbsp;<a href="/blog/zapusk-v-moroz/">запуске в&nbsp;сильный мороз</a>.</p>
+
+      <h2 id="eshe">Что еще сравнить</h2>
+      <ul class="c-check">
+        <li>Клеммы. У&nbsp;<span class="nowrap">ES-19</span> они с&nbsp;модулем защиты, у&nbsp;<span class="nowrap">ES-29</span> со&nbsp;световым индикатором подключения.</li>
+        <li>Фонарь. 700&nbsp;лм у&nbsp;<span class="nowrap">ES-19</span> и&nbsp;1&nbsp;000&nbsp;лм у&nbsp;<span class="nowrap">ES-29</span>, у&nbsp;обоих есть стробоскоп и&nbsp;SOS.</li>
+        <li>Разъемы для&nbsp;телефона. У&nbsp;<span class="nowrap">ES-19</span> и&nbsp;<span class="nowrap">ES-29</span> по&nbsp;два USB и&nbsp;Type-C, бустер работает как повербанк.</li>
+        <li>Кейс. У&nbsp;<span class="nowrap">ES-19</span> он на&nbsp;липучке Velcro и&nbsp;держится на&nbsp;стенке багажника.</li>
+        <li>Компрессор, если хотите подкачивать колеса. Он будет у&nbsp;<span class="nowrap">ES-55</span> и&nbsp;<span class="nowrap">ES-99</span>, обе модели скоро в&nbsp;продаже.</li>
+        <li>Гарантия. На&nbsp;пусковые устройства JOIM 12&nbsp;месяцев.</li>
+      </ul>
+
+      <h2 id="tablica">Таблица совместимости</h2>
+      <p>Данные из&nbsp;характеристик моделей JOIM.</p>
+      <div class="c-table-wrap">
+        <table>
+          <thead><tr><th>Модель</th><th>Ток</th><th>Бензин</th><th>Дизель</th><th>Запусков</th><th>Наличие</th></tr></thead>
+          <tbody>
+            <tr><td><a href="/product/joim-easy-start-es2/"><span class="nowrap">ES-2</span></a></td><td>пусковой до&nbsp;3&nbsp;000&nbsp;А</td><td>до&nbsp;7&nbsp;л</td><td>до&nbsp;4&nbsp;л</td><td>около&nbsp;15</td><td>скоро в&nbsp;продаже</td></tr>
+            <tr><td><a href="/product/joim-easy-start-es19/"><span class="nowrap">ES-19</span></a></td><td>пусковой 3&nbsp;300&nbsp;А</td><td>до&nbsp;8&nbsp;л</td><td>до&nbsp;7&nbsp;л</td><td>более&nbsp;20</td><td>{{price es19}}</td></tr>
+            <tr><td><a href="/product/joim-easy-start-es99/"><span class="nowrap">ES-99</span></a></td><td>пусковой до&nbsp;5&nbsp;000&nbsp;А, компрессор</td><td>до&nbsp;8&nbsp;л</td><td>до&nbsp;7&nbsp;л</td><td>более&nbsp;20</td><td>скоро в&nbsp;продаже</td></tr>
+            <tr><td><a href="/product/joim-easy-start-es29/"><span class="nowrap">ES-29</span></a></td><td>пиковый 5&nbsp;000&nbsp;А</td><td>от&nbsp;8&nbsp;л</td><td>от&nbsp;7&nbsp;л</td><td>более&nbsp;40</td><td>{{price es29}}</td></tr>
+            <tr><td><a href="/product/joim-easy-start-es55/"><span class="nowrap">ES-55</span></a></td><td>пусковой до&nbsp;8&nbsp;000&nbsp;А, компрессор</td><td>любой</td><td>любой</td><td>около&nbsp;25</td><td>скоро в&nbsp;продаже</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><span class="nowrap">ES-19</span> и&nbsp;<span class="nowrap">ES-29</span> работают с&nbsp;бортовой сетью 12&nbsp;В. Все модели рядом собраны в&nbsp;<a href="/compare/puskovye-ustroystva/">сравнении пусковых устройств</a>, а&nbsp;отличия двух моделей в&nbsp;продаже в&nbsp;<a href="/compare/es19-vs-es29/">сравнении <span class="nowrap">ES-19</span> и&nbsp;<span class="nowrap">ES-29</span></a>.</p>
+
+      <h2 id="primery">Примеры выбора</h2>
+      <ul>
+        <li><b>Городская малолитражка, бензин 1,4–1,6&nbsp;л.</b> <span class="nowrap">ES-19</span>, объем мотора далеко от&nbsp;предела модели. Больше вариантов в&nbsp;подборке <a href="/collections/puskovoe-dlya-malolitrazhki/">пусковых для&nbsp;малолитражки</a>.</li>
+        <li><b>Седан или кроссовер, бензин до&nbsp;3,5&nbsp;л или дизель до&nbsp;3&nbsp;л.</b> <span class="nowrap">ES-19</span>, мотор укладывается в&nbsp;пределы для&nbsp;бензина до&nbsp;8&nbsp;л и&nbsp;дизеля до&nbsp;7&nbsp;л.</li>
+        <li><b>Большой мотор, дизель от&nbsp;7&nbsp;л или бензин от&nbsp;8&nbsp;л.</b> Грузовая техника на&nbsp;12&nbsp;В, лодки и&nbsp;катера. Здесь нужен <span class="nowrap">ES-29</span>, смотрите подборку <a href="/collections/puskovoe-dlya-bolshogo-dvigatelya/">для&nbsp;большого двигателя</a>.</li>
+        <li><b>Заводить и&nbsp;подкачивать колеса.</b> <span class="nowrap">ES-99</span> для&nbsp;бензина до&nbsp;8&nbsp;л и&nbsp;дизеля до&nbsp;7&nbsp;л или <span class="nowrap">ES-55</span> для&nbsp;любого мотора. Обе модели скоро в&nbsp;продаже.</li>
+        <li><b>Грузовик с&nbsp;сетью 24&nbsp;В.</b> Нужна отдельная модель JOIM для&nbsp;сети 24&nbsp;В, подскажем в&nbsp;чате.</li>
+      </ul>
+      <div class="c-note c-note--tip">
+        <b>Пусковое не&nbsp;заменяет зарядное</b>
+        <p>Бустер заводит мотор, но&nbsp;не&nbsp;заряжает аккумулятор. Если батарея садится регулярно, ее нужно заряжать или менять. Подробно в&nbsp;статье <a href="/blog/puskovoe-ili-zaryadnoe/">пусковое или зарядное устройство</a>.</p>
+      </div>
+    </div>
+
+    <aside class="c-aside" aria-label="Модели для запуска">
+      <p class="c-aside__label">Для&nbsp;дизеля от&nbsp;7&nbsp;л и&nbsp;бензина от&nbsp;8&nbsp;л</p>
+      {{> product-card es29}}
+    </aside>
+  </div>
+</div>
+
+<section class="c-section c-section--line" aria-label="Подбор модели">
+  <div class="container">{{> c-cta}}</div>
+</section>
+
+<section class="c-section c-section--alt" aria-labelledby="art-faq-title">
+  <div class="container c-faq">
+    <div class="c-faq__head">
+      <h2 class="section-title" id="art-faq-title">Частые вопросы</h2>
+      <p>Еще больше ответов в&nbsp;разделе <a href="/faq/">вопросов и&nbsp;ответов</a>.</p>
+    </div>
+    <div class="accordion">
+      <div class="accordion__item is-open">
+        <h3 class="accordion__head"><button class="accordion__btn" type="button">Что важнее, ток или емкость?</button></h3>
+        <div class="accordion__panel"><div class="accordion__body"><p>Для&nbsp;запуска важны ток и&nbsp;предел по&nbsp;объему мотора. Емкость определяет, сколько запусков хватит на&nbsp;одном заряде и&nbsp;сколько раз можно подзарядить телефон.</p></div></div>
+      </div>
+      <div class="accordion__item">
+        <h3 class="accordion__head"><button class="accordion__btn" type="button">Не&nbsp;навредит ли машине бустер с&nbsp;большим током?</button></h3>
+        <div class="accordion__panel"><div class="accordion__body"><p>Стартер берет столько тока, сколько ему нужно, поэтому запас по&nbsp;току машине не&nbsp;вредит. Главное, чтобы мотор попадал в&nbsp;пределы модели из&nbsp;ее характеристик.</p></div></div>
+      </div>
+      <div class="accordion__item">
+        <h3 class="accordion__head"><button class="accordion__btn" type="button">Подойдет ли пусковое устройство для&nbsp;грузовика?</button></h3>
+        <div class="accordion__panel"><div class="accordion__body"><p>Если бортовая сеть 12&nbsp;В, смотрите на&nbsp;<span class="nowrap">ES-29</span> для&nbsp;дизеля от&nbsp;7&nbsp;л и&nbsp;бензина от&nbsp;8&nbsp;л. Для&nbsp;сети 24&nbsp;В есть отдельная модель JOIM для&nbsp;сети 24&nbsp;В.</p></div></div>
+      </div>
+      <div class="accordion__item">
+        <h3 class="accordion__head"><button class="accordion__btn" type="button">Я не&nbsp;знаю объем мотора. Как выбрать?</button></h3>
+        <div class="accordion__panel"><div class="accordion__body"><p>Объем указан в&nbsp;ПТС и&nbsp;в&nbsp;руководстве по&nbsp;эксплуатации. Можно пройти <a href="/podbor/">подбор по&nbsp;машине</a>, а&nbsp;если остались вопросы, напишите в&nbsp;чат.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="c-section" aria-labelledby="art-more-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title" id="art-more-title">Еще по&nbsp;теме</h2>
+      <a class="btn btn--soft btn--sm" href="/blog/">Все советы{{icon arrow-up-right icon--move}}</a>
+    </div>
+    <ul class="c-cards">
+      <li><a class="c-card" href="/blog/puskovoe-ili-zaryadnoe/"><span class="c-card__art" aria-hidden="true">{{> bp-device}}</span><p class="c-card__kicker">Сравнение</p><h3 class="c-card__title">Пусковое или зарядное устройство</h3><span class="c-card__foot">7&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/zavesti-mashinu-odnomu/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/deck/photo-yellow.jpg" alt="" width="1364" height="2046" loading="lazy" decoding="async"></span><p class="c-card__kicker">Статья</p><h3 class="c-card__title">Как завести машину одному</h3><span class="c-card__foot">7&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/zapusk-v-moroz/"><span class="c-card__art" aria-hidden="true">{{> bp-battery}}</span><p class="c-card__kicker">Статья</p><h3 class="c-card__title">Как завести машину в&nbsp;сильный мороз</h3><span class="c-card__foot">7&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+    </ul>
+  </div>
+</section>

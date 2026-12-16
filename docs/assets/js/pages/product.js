@@ -1,6 +1,6 @@
 /* product: скрипт страницы товара (src/templates/product.html).
-   Галерея (стрелки, миниатюры столбцом или строкой, свайп через scroll-snap, клавиши, видео по клику, запасной адрес для лёгких
-   копий кадров), счётчик количества, прилипание панели покупки на компьютере, липкая нижняя панель на узком экране,
+   Галерея (стрелки, миниатюры столбцом или строкой, свайп через scroll-snap, клавиши, видео по клику, запасной адрес для легких
+   копий кадров), счетчик количества, прилипание панели покупки на компьютере, липкая нижняя панель на узком экране,
    стрелки ленты отзывов.
    Корзина, избранное, окна и аккордеон живут в main.js. */
 (function () {
@@ -99,7 +99,7 @@
       if (!frame) frame = window.requestAnimationFrame(sync);
     }, { passive: true });
     track.addEventListener('scrollend', function () { unlock(); sync(); });
-    // палец или колесо перехватывают ленту: дальше состояние снова идёт за прокруткой
+    // палец или колесо перехватывают ленту: дальше состояние снова идет за прокруткой
     ['touchstart', 'wheel'].forEach(function (type) { track.addEventListener(type, unlock, { passive: true }); });
 
     // остальные кадры подгружаются заранее при первом обращении к галерее: листание без пустых окон
@@ -136,12 +136,12 @@
         video.hidden = false;
         btn.hidden = true;
         var started = video.play();
-        if (started && typeof started.catch === 'function') started.catch(function () { /* автозапуск запрещён: остаются кнопки плеера */ });
+        if (started && typeof started.catch === 'function') started.catch(function () { /* автозапуск запрещен: остаются кнопки плеера */ });
         video.focus({ preventScroll: true });
       });
     });
 
-    // лёгкие копии кадров (миниатюра .thumb.webp, комплект .webp): если файла нет, ставим исходный кадр из data-full
+    // легкие копии кадров (миниатюра .thumb.webp, комплект .webp): если файла нет, ставим исходный кадр из data-full
     function fallback(img) {
       var full = img.getAttribute('data-full');
       if (!full || img.getAttribute('src') === full) return;
@@ -157,7 +157,7 @@
       if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) fallback(img);
     });
 
-    // пока дальше в ленте есть скрытые миниатюры, её край (нижний у столбца, правый у строки) тает
+    // пока дальше в ленте есть скрытые миниатюры, ее край (нижний у столбца, правый у строки) тает
     function markThumbs() {
       if (!thumbsBox) return;
       var rest = thumbsVertical()
@@ -167,7 +167,7 @@
     }
     if (thumbsBox) thumbsBox.addEventListener('scroll', markThumbs, { passive: true });
 
-    // после поворота экрана и смены ширины окно остаётся на своём кадре
+    // после поворота экрана и смены ширины окно остается на своем кадре
     var resizeTimer = 0;
     window.addEventListener('resize', function () {
       window.clearTimeout(resizeTimer);
@@ -224,17 +224,44 @@
 
   /* ---------- Липкая нижняя панель покупки (узкий экран) ----------
      Видна, пока основной кнопки нет на экране. Над формой внизу страницы и над футером прячется: не закрывает поля и ссылки. */
+  /* ---------- Липкая полоса разделов: подсветка раздела на экране ---------- */
+  function initNav() {
+    var links = $$('[data-pdp-nav-links] a');
+    if (!links.length || !('IntersectionObserver' in window)) return;
+    var targets = links.map(function (a) {
+      var el = document.getElementById(a.getAttribute('href').slice(1));
+      return el ? (el.closest('section') || el) : null;
+    });
+    var shown = new Set();
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) shown.add(e.target); else shown.delete(e.target); });
+      var active = -1;
+      targets.forEach(function (t, i) { if (t && shown.has(t) && active < 0) active = i; });
+      links.forEach(function (a, i) { if (i === active) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      var cur = links[active];
+      if (cur && cur.parentElement && cur.parentElement.parentElement) {
+        var box = cur.parentElement.parentElement;
+        var l = cur.offsetLeft, r = l + cur.offsetWidth;
+        if (l < box.scrollLeft || r > box.scrollLeft + box.clientWidth) box.scrollTo({ left: l - 16, behavior: 'smooth' });
+      }
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    targets.forEach(function (t) { if (t) io.observe(t); });
+  }
+
   function initBar() {
     var bar = $('[data-buy-bar]');
-    var buy = $('[data-buy]');
-    if (!bar || !buy || !('IntersectionObserver' in window)) return;
-    var state = { buy: true, end: false };
-    var apply = function () { bar.classList.toggle('is-visible', !state.buy && !state.end); };
-    // «на экране» значит видна хотя бы половина ряда с кнопкой, а не его краешек
-    new IntersectionObserver(function (entries) {
-      state.buy = entries[entries.length - 1].intersectionRatio >= 0.5;
+    var buy = $('[data-buy]'); // ряда покупки в панели справа больше нет: кнопки стоят на первом экране
+    if (!bar || !('IntersectionObserver' in window)) return;
+    var hero = $('.pdp-hero__buy');
+    var state = { buy: !!buy, hero: !!hero, end: false };
+    var apply = function () { bar.classList.toggle('is-visible', !state.buy && !state.hero && !state.end); };
+    // «на экране» значит видна хотя бы половина ряда с кнопкой, а не его краешек; кнопки первого экрана тоже считаются
+    var buyIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) { state[entry.target === buy ? 'buy' : 'hero'] = entry.intersectionRatio >= 0.5; });
       apply();
-    }, { rootMargin: '-88px 0px 0px 0px', threshold: [0, 0.5, 1] }).observe(buy);
+    }, { rootMargin: '-88px 0px 0px 0px', threshold: [0, 0.5, 1] });
+    if (buy) buyIo.observe(buy);
+    if (hero) buyIo.observe(hero);
     var seen = [];
     var endIo = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -264,6 +291,7 @@
     initQty();
     initSide();
     initBar();
+    initNav();
     initReviews();
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init);

@@ -2,7 +2,7 @@
    Рисует список из window.JOIM.cart и обновляет его по событию cart:change (эта страница, другая вкладка, возврат по истории).
    Три состояния: товары и сводка · пусто · «Заявка принята» (после успешной проверки формы корзина очищается).
    Кнопки количества и удаления (data-cart-inc, data-cart-dec, data-cart-remove внутри строки с data-id) и проверку формы
-   (data-form) ведёт main.js; здесь: строки, сводка, порог бесплатной доставки, ряд плиток, липкая сводка и нижняя панель. */
+   (data-form) ведет main.js; здесь: строки, сводка, порог бесплатной доставки, ряд плиток, липкая сводка и нижняя панель. */
 (() => {
   'use strict';
   const J = window.JOIM;
@@ -146,7 +146,7 @@
     done.hidden = !(sent && items.length === 0);
     if (items.length) renderSummary(J.cart.count(), J.cart.total());
 
-    // строку удалили: фокус встаёт на удаление соседней строки, а в опустевшей корзине на кнопку «Перейти в каталог»
+    // строку удалили: фокус встает на удаление соседней строки, а в опустевшей корзине на кнопку «Перейти в каталог»
     if (refocus) {
       const near = list.children[Math.min(Math.max(refocus.index, 0), list.children.length - 1)];
       const target = (refocus.key && $(`[data-focus-key="${refocus.key}"]:not(:disabled)`, list)) || (near && $('[data-cart-remove]', near))
@@ -162,14 +162,23 @@
     syncBar();
   }
 
-  /* ---------- Оформление: проверку ведёт main.js, после неё приходит form:sent ---------- */
+  /* ---------- Способ получения: для самовывоза и «подскажите по телефону» адрес не нужен ---------- */
+  const address = form ? $('[data-cart-address]', form) : null;
+  const syncAddress = () => {
+    if (!address) return;
+    const way = form.querySelector('[data-cart-way]:checked');
+    address.hidden = !!(way && way.hasAttribute('data-no-address'));
+  };
+  if (form) { form.addEventListener('change', (e) => { if (e.target.matches('[data-cart-way]')) syncAddress(); }); syncAddress(); }
+
+  /* ---------- Оформление: проверку ведет main.js, после нее приходит form:sent ---------- */
   if (form) form.addEventListener('form:sent', () => {
     const count = J.cart.count();
     const total = J.cart.total();
     if (doneOrder) doneOrder.innerHTML = count ? `В${NB}заявке <b>${count}${NB}${J.plural(count, GOODS)}</b> на${NB}<b>${J.formatPrice(total)}</b>` : '';
     sent = true;
-    J.cart.clear(); // придёт cart:change, render() покажет сообщение вместо пустой корзины
-    // форма возвращается в исходное состояние: следующий заказ с этой страницы начнётся с чистых полей
+    J.cart.clear(); // придет cart:change, render() покажет сообщение вместо пустой корзины
+    // форма возвращается в исходное состояние: следующий заказ с этой страницы начнется с чистых полей
     form.reset();
     form.classList.remove('is-sent');
     $$('.is-invalid', form).forEach((el) => el.classList.remove('is-invalid'));
@@ -205,7 +214,7 @@
     io.observe(submit);
     if (footer) io.observe(footer);
   }
-  // «Оформить» в панели: страница едет к форме, фокус встаёт в первое поле
+  // «Оформить» в панели: страница едет к форме, фокус встает в первое поле
   const go = $('[data-cart-go]');
   if (go && form) go.addEventListener('click', (e) => {
     e.preventDefault();

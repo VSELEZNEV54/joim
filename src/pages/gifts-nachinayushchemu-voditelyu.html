@@ -1,0 +1,141 @@
+<!--page
+{
+  "path": "/gifts/nachinayushchemu-voditelyu/",
+  "title": "Подарок начинающему водителю: что подарить от JOIM",
+  "description": "Подарок начинающему водителю: пусковое устройство JOIM с защитой от неправильного подключения клемм и автопылесос. Что проверить по машине и как пользоваться.",
+  "h1": "Подарок начинающему водителю",
+  "crumb": "Начинающему водителю",
+  "parents": [{ "name": "Подарок автомобилисту", "path": "/gifts/" }],
+  "nav": "gifts",
+  "css": ["pages/content.css"],
+  "ogImage": "/assets/img/deck/es19-kit.png"
+}
+-->
+
+<!-- Подарки (см. .claude/docs/content-kit.md, раздел 5): первый экран по центру · идеи для первой машины ·
+     что проверить по машине · как пользоваться (шаги из jumpSteps в products.json) · первая проверка подарка ·
+     почему это хороший подарок · вопросы · связь · еще идеи. -->
+
+<header class="c-hero c-hero--center">
+  <div class="container c-hero__in">
+    <p class="c-hero__kicker"><a href="/gifts/">Подарок автомобилисту</a><span aria-hidden="true">·</span><span>Начинающему водителю</span></p>
+    <h1 class="c-hero__title">Подарок начинающему водителю</h1>
+    <p class="c-hero__lead">Права получены, первая машина стоит во&nbsp;дворе, а&nbsp;опыта пока мало. Хороший подарок здесь тот, с&nbsp;которым легко разобраться с&nbsp;первого раза. Например, пусковое устройство с&nbsp;защитой от&nbsp;ошибок или&nbsp;пылесос для&nbsp;новой машины.</p>
+    <div class="c-hero__actions">
+      <a class="btn btn--accent btn--lg" href="#idei">Смотреть идеи</a>
+      <a class="btn btn--soft btn--lg" href="/podbor/">Подобрать по&nbsp;машине</a>
+    </div>
+  </div>
+</header>
+
+<section class="c-section c-section--flush" id="idei" aria-labelledby="ideas-title">
+  <div class="container">
+    <div class="section-head"><h2 class="section-title" id="ideas-title">Идеи для&nbsp;первой машины</h2></div>
+    <ul class="c-models">
+      <li><p class="c-pick__label">Клеммы с&nbsp;защитой от&nbsp;неправильного подключения</p>{{> product-card es19}}</li>
+      <li><p class="c-pick__label">Чистый салон без&nbsp;поездки на&nbsp;мойку</p>{{> product-card pvc1}}</li>
+      <li><p class="c-pick__label">Скоро. Дисплей покажет заряд в&nbsp;процентах</p>{{> product-card es2}}</li>
+    </ul>
+  </div>
+</section>
+
+<section class="c-section c-section--alt" aria-labelledby="check-title">
+  <div class="container">
+    <div class="section-head"><h2 class="section-title" id="check-title">Что проверить по&nbsp;машине</h2></div>
+    <ol class="c-row-steps">
+      <li><b>Топливо и&nbsp;объем</b><p>Они записаны в&nbsp;ПТС. <span class="nowrap">ES-19</span> заводит бензин до&nbsp;8&nbsp;л и&nbsp;дизель до&nbsp;7&nbsp;л, этого хватает почти любой легковой машине.</p></li>
+      <li><b>Напряжение</b><p>У&nbsp;легковых машин сеть 12&nbsp;В. На&nbsp;нее рассчитаны модели Easy Start.</p></li>
+      <li><b>Где аккумулятор</b><p>Иногда он стоит не&nbsp;под&nbsp;капотом. Посмотрите в&nbsp;инструкции к&nbsp;машине, есть ли отдельные точки для&nbsp;запуска.</p></li>
+    </ol>
+  </div>
+</section>
+
+<div class="container">
+  <div class="c-layout c-layout--solo">
+    <div class="prose">
+      <h2 id="kak">Как пользоваться пусковым</h2>
+      <p>Запуск укладывается в&nbsp;пять шагов. Если перепутать плюс и&nbsp;минус, модуль защиты в&nbsp;клеммах не&nbsp;даст подать ток.</p>
+      <ol class="c-steps">
+        <li><b>Подключите кабель</b><p>Вставьте кабель с&nbsp;клеммами в&nbsp;пусковое устройство.</p></li>
+        <li><b>Наденьте зажимы</b><p>Красный на&nbsp;плюс аккумулятора, черный на&nbsp;минус.</p></li>
+        <li><b>Включите и&nbsp;заводите</b><p>Включите устройство, подождите десять секунд и&nbsp;поверните ключ.</p></li>
+        <li><b>Выключите устройство</b><p>Когда мотор завелся, выключите бустер и&nbsp;выньте кабель из&nbsp;гнезда.</p></li>
+        <li><b>Снимите зажимы</b><p>Сначала черный, потом красный.</p></li>
+      </ol>
+
+      <h2 id="proverka">Первая проверка подарка</h2>
+      <ul class="c-check">
+        <li>Вместе прочитайте инструкцию на&nbsp;русском, она лежит в&nbsp;кейсе.</li>
+        <li>Найдите кнопку фонаря и&nbsp;режим SOS, чтобы не&nbsp;искать их ночью.</li>
+        <li>Положите кейс в&nbsp;багажник, он держится на&nbsp;липучке на&nbsp;стенке.</li>
+        <li>Договоритесь проверять заряд раз в&nbsp;пару месяцев и&nbsp;подзаряжать через Type-C.</li>
+      </ul>
+      <figure>
+        <img src="/assets/img/deck/es19-kit.png" alt="Комплект ES-19 в&nbsp;кейсе: устройство, клеммы, адаптер и&nbsp;кабель" width="1280" height="853" loading="lazy" decoding="async">
+        <figcaption>Комплект <span class="nowrap">ES-19</span>. Устройство заряжено с&nbsp;завода, инструкция на&nbsp;русском.</figcaption>
+      </figure>
+      <div class="c-pick">
+        <p class="c-pick__label">Хит продаж для&nbsp;первой машины</p>
+        {{> product-card es19 view=row}}
+      </div>
+      <p>Что еще стоит положить в&nbsp;первую машину, собрали в&nbsp;статье <a href="/blog/chto-kupit-v-pervuyu-mashinu/">о&nbsp;покупках для&nbsp;первой машины</a>. Подробные инструкции по&nbsp;моделям есть в&nbsp;разделе <a href="/instructions/">инструкций</a>.</p>
+    </div>
+  </div>
+</div>
+
+<section class="c-section c-section--alt" aria-labelledby="why-title">
+  <div class="container">
+    <div class="section-head"><h2 class="section-title" id="why-title">Почему это хороший подарок</h2></div>
+    <ul class="c-terms">
+      <li class="c-term"><span class="c-term__icon">{{icon shield}}</span><h3 class="c-term__title">Жесткий кейс</h3><p class="c-term__text"><span class="nowrap">ES-19</span> приезжает в&nbsp;кейсе на&nbsp;молнии. Клеммы, кабель и&nbsp;инструкция лежат вместе и&nbsp;не&nbsp;потеряются в&nbsp;багажнике.</p></li>
+      <li class="c-term"><span class="c-term__icon">{{icon check}}</span><h3 class="c-term__title">Заряжено с&nbsp;завода</h3><p class="c-term__text"><span class="nowrap">ES-19</span> готов выручить с&nbsp;первого дня, а&nbsp;через USB зарядит телефон.</p></li>
+      <li class="c-term"><span class="c-term__icon">{{icon return}}</span><h3 class="c-term__title">Гарантия 12&nbsp;месяцев</h3><p class="c-term__text">Чек не&nbsp;нужен, заказ находим по&nbsp;телефону. Брак меняем без&nbsp;экспертизы.</p></li>
+      <li class="c-term"><span class="c-term__icon">{{icon truck}}</span><h3 class="c-term__title">Доставка к&nbsp;сроку</h3><p class="c-term__text">По&nbsp;Москве в&nbsp;день заказа, по&nbsp;России СДЭК за&nbsp;2–7&nbsp;дней. Все условия на&nbsp;странице <a href="/delivery/">доставки</a>.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="c-section" aria-labelledby="gift-faq-title">
+  <div class="container c-faq">
+    <div class="c-faq__head">
+      <h2 class="section-title" id="gift-faq-title">Частые вопросы</h2>
+      <p>Еще больше ответов в&nbsp;разделе <a href="/faq/">вопросов и&nbsp;ответов</a>.</p>
+    </div>
+    <div class="accordion">
+      <div class="accordion__item is-open">
+        <h3 class="accordion__head"><button class="accordion__btn" type="button">Что будет, если перепутать клеммы?</button></h3>
+        <div class="accordion__panel"><div class="accordion__body"><p>Модуль защиты не&nbsp;даст подать ток. Переставьте зажимы правильно, красный на&nbsp;плюс, черный на&nbsp;минус, и&nbsp;повторите запуск.</p></div></div>
+      </div>
+      <div class="accordion__item">
+        <h3 class="accordion__head"><button class="accordion__btn" type="button">Заведет, если аккумулятор сел полностью?</button></h3>
+        <div class="accordion__panel"><div class="accordion__body"><p>Да. Бустер отдает ток прямо на&nbsp;стартер. Крутите стартер не&nbsp;дольше 5&nbsp;секунд, между попытками пауза 30&nbsp;секунд. Подробнее в&nbsp;статье <a href="/blog/akkumulyator/">о&nbsp;севшем аккумуляторе</a>.</p></div></div>
+      </div>
+      <div class="accordion__item">
+        <h3 class="accordion__head"><button class="accordion__btn" type="button">Сколько бустер держит заряд?</button></h3>
+        <div class="accordion__panel"><div class="accordion__body"><p>Несколько месяцев. Проверяйте заряд раз в&nbsp;пару месяцев, а&nbsp;в&nbsp;сильный мороз храните устройство в&nbsp;салоне или&nbsp;дома.</p></div></div>
+      </div>
+      <div class="accordion__item">
+        <h3 class="accordion__head"><button class="accordion__btn" type="button">Можно ли вернуть подарок?</button></h3>
+        <div class="accordion__panel"><div class="accordion__body"><p>Да, в&nbsp;течение 14&nbsp;дней. Условия на&nbsp;странице <a href="/warranty/">гарантии и&nbsp;возврата</a>.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="c-section c-section--line" aria-label="Связаться с нами">
+  <div class="container">{{> c-ask}}</div>
+</section>
+
+<section class="c-section c-section--alt" aria-labelledby="gift-more-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title" id="gift-more-title">Еще идеи</h2>
+      <a class="btn btn--soft btn--sm" href="/gifts/">Все подарки{{icon arrow-up-right icon--move}}</a>
+    </div>
+    <ul class="c-cards">
+      <li><a class="c-card" href="/blog/chto-kupit-v-pervuyu-mashinu/"><span class="c-card__art" aria-hidden="true">{{> bp-crate}}</span><p class="c-card__kicker">Чек-лист</p><h3 class="c-card__title">Что купить в&nbsp;первую машину</h3><p class="c-card__text">Обязательное по&nbsp;ПДД и&nbsp;то, что выручает чаще всего.</p><span class="c-card__foot">Читать<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/gifts/den-rozhdeniya/"><span class="c-card__art" aria-hidden="true">{{> bp-box}}</span><p class="c-card__kicker">Повод</p><h3 class="c-card__title">Подарок на&nbsp;день рождения</h3><p class="c-card__text">Под&nbsp;привычки водителя и&nbsp;с&nbsp;доставкой к&nbsp;дате.</p><span class="c-card__foot">Смотреть идеи<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/collections/puskovoe-dlya-malolitrazhki/"><span class="c-card__art" aria-hidden="true">{{> bp-battery}}</span><p class="c-card__kicker">Подборка</p><h3 class="c-card__title">Пусковое для&nbsp;малолитражки</h3><p class="c-card__text">Что проверить по&nbsp;мотору и&nbsp;почему хватит <span class="nowrap">ES-19</span>.</p><span class="c-card__foot">Открыть<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+    </ul>
+  </div>
+</section>

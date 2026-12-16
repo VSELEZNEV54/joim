@@ -1,0 +1,86 @@
+<!--page
+{
+  "path": "/compare/",
+  "title": "Сравнение моделей JOIM: пусковые устройства и автопылесосы рядом",
+  "description": "Выберите до четырех моделей JOIM и сравните характеристики рядом: пусковой ток, двигатели, запуски на заряде, компрессор, работа пылесоса и гарантия.",
+  "h1": "Сравнение моделей",
+  "crumb": "Сравнение моделей",
+  "parents": [{ "name": "Каталог", "path": "/catalog/" }],
+  "nav": "compare",
+  "css": ["pages/compare-pick.css"],
+  "js": ["pages/compare-pick.js"]
+}
+-->
+
+<!-- Сравнение любых моделей. Модели добавляют кнопкой сравнения на плитках каталога, в карточке товара и здесь, в выборе
+     под заголовком (до четырех, список в localStorage: main.js, раздел «Сравнение»). Таблица собрана сборкой из products.json
+     (compareRows в build.mjs) для всех моделей сразу; скрипт pages/compare-pick.js оставляет столбцы выбранных моделей
+     в порядке выбора и прячет строки, где у них нет значений. Без скрипта таблица показывает все модели.
+     Пока список пуст, для примера стоят ES-19 и ES-29: первый же выбор сохраняет их в список. -->
+
+<header class="cmpx-hero">
+  <div class="container">
+    <h1 class="cmpx-hero__title">Сравнение моделей</h1>
+    <p class="cmpx-hero__lead">Выберите до&nbsp;четырех моделей, и&nbsp;мы поставим их характеристики рядом. Добавлять модели можно и&nbsp;кнопкой {{icon compare cmpx-hero__ico}} на&nbsp;плитках каталога и&nbsp;в&nbsp;карточке товара.</p>
+    <div class="cmpx-pick" aria-label="Выбор моделей для сравнения">
+      <div class="cmpx-pick__group">
+        <p class="cmpx-pick__title">Пусковые устройства</p>
+        <ul class="cmpx-pick__list">
+{{#each productList}}{{#if type == "jump"}}          <li><button class="cmpx-pick__item" type="button" data-compare="{{id}}" aria-pressed="false"><span class="cmpx-pick__thumb" aria-hidden="true"><img src="{{modelTile.light.src}}" alt="" width="{{modelTile.light.w}}" height="{{modelTile.light.h}}" loading="lazy" decoding="async"></span><span class="cmpx-pick__name">{{model}}</span>{{icon check cmpx-pick__check}}</button></li>
+{{/if}}{{/each}}        </ul>
+      </div>
+      <div class="cmpx-pick__group">
+        <p class="cmpx-pick__title">Автопылесосы</p>
+        <ul class="cmpx-pick__list">
+{{#each productList}}{{#if type == "vacuum"}}          <li><button class="cmpx-pick__item" type="button" data-compare="{{id}}" aria-pressed="false"><span class="cmpx-pick__thumb" aria-hidden="true"><img src="{{modelTile.light.src}}" alt="" width="{{modelTile.light.w}}" height="{{modelTile.light.h}}" loading="lazy" decoding="async"></span><span class="cmpx-pick__name">{{model}}</span>{{icon check cmpx-pick__check}}</button></li>
+{{/if}}{{/each}}        </ul>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="paper cmpx" aria-labelledby="cmpx-title" data-cmpx>
+  <div class="container">
+    <div class="cmpx__bar">
+      <h2 class="cmpx__title" id="cmpx-title">Характеристики</h2>
+      <p class="cmpx__note" data-cmpx-note aria-live="polite">Все модели JOIM</p>
+      <div class="cmpx__tools">
+        <button class="chip chip--outline cmpx__diff" type="button" aria-pressed="false" data-cmpx-diff>Только отличия</button>
+        <button class="chip chip--outline cmpx__clear" type="button" data-cmpx-clear hidden>Очистить</button>
+      </div>
+    </div>
+    <div class="cmpx__scroll">
+      <div class="cmpx__grid" role="table" aria-labelledby="cmpx-title" style="--n: {{productList.length}}">
+        <div class="cmpx__row cmpx__row--head" role="row">
+          <div class="cmpx__label cmpx__corner" role="columnheader"><span class="visually-hidden">Характеристика</span></div>
+{{#each productList}}          <div class="cmpx__head" role="columnheader" data-col="{{id}}">
+            <button class="cmpx__remove" type="button" data-cmpx-remove="{{id}}" aria-label="Убрать из сравнения: {{short}}">{{icon close}}</button>
+            <a class="cmpx__pic" href="{{url}}" tabindex="-1" aria-hidden="true"><img src="{{modelTile.light.src}}" alt="" width="{{modelTile.light.w}}" height="{{modelTile.light.h}}" loading="lazy" decoding="async"></a>
+            <p class="cmpx__type">{{typeName}}</p>
+            <a class="cmpx__name" href="{{url}}">{{{shortHtml}}}</a>
+{{#if inStock}}            <p class="cmpx__price">{{{priceHtml}}}</p>
+            <p class="cmpx__btns"><button class="btn btn--accent btn--sm" type="button" data-add-to-cart="{{id}}" data-qty="1">В&nbsp;корзину</button><a class="btn btn--outline btn--sm" href="{{url}}">Подробнее<span class="visually-hidden"> о&nbsp;{{short}}</span></a></p>
+{{else}}            <p class="cmpx__price cmpx__price--soon">Скоро в&nbsp;продаже</p>
+            <p class="cmpx__btns"><button class="btn btn--accent btn--sm" type="button" data-notify="{{id}}" aria-haspopup="dialog">Сообщить о&nbsp;поступлении</button><a class="btn btn--outline btn--sm" href="{{url}}">Подробнее<span class="visually-hidden"> о&nbsp;{{short}}</span></a></p>
+{{/if}}          </div>
+{{/each}}        </div>
+{{#each compareRows}}        <div class="cmpx__row" role="row" data-row="{{key}}">
+          <div class="cmpx__label" role="rowheader">{{{name}}}</div>
+{{#each cells}}          <div class="cmpx__cell" role="cell" data-col="{{id}}"{{#if !value}} data-empty{{/if}}>{{#if value}}{{{value}}}{{else}}<span class="cmpx__none">нет</span>{{/if}}</div>
+{{/each}}        </div>
+{{/each}}      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section cmpx-more" aria-labelledby="cmpx-more-title">
+  <div class="container">
+    <h2 class="section-title" id="cmpx-more-title">Готовые сравнения</h2>
+    <ul class="cmpx-more__list">
+      <li><a class="cmpx-more__card" href="/compare/es19-vs-es29/"><span class="cmpx-more__kicker">Подробно, по&nbsp;сценариям</span><span class="cmpx-more__name"><span class="nowrap">ES-19</span> или <span class="nowrap">ES-29</span></span>{{icon arrow-right cmpx-more__arrow}}</a></li>
+      <li><a class="cmpx-more__card" href="/compare/puskovye-ustroystva/"><span class="cmpx-more__kicker">Пять моделей Easy Start</span><span class="cmpx-more__name">Все пусковые устройства</span>{{icon arrow-right cmpx-more__arrow}}</a></li>
+      <li><a class="cmpx-more__card" href="/compare/avtopylesosy/"><span class="cmpx-more__kicker">PVC-1, PVC-7 и&nbsp;PVC-8</span><span class="cmpx-more__name">Все автопылесосы</span>{{icon arrow-right cmpx-more__arrow}}</a></li>
+      <li><a class="cmpx-more__card cmpx-more__card--accent" href="/podbor/"><span class="cmpx-more__kicker">Не&nbsp;знаете, с&nbsp;чего начать</span><span class="cmpx-more__name">Подбор по&nbsp;машине</span>{{icon arrow-right cmpx-more__arrow}}</a></li>
+    </ul>
+  </div>
+</section>

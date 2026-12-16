@@ -1,6 +1,6 @@
 /* category: каталог и категории (шаблон src/templates/category.html).
-   Порядок карточек-строк (по умолчанию, сначала дешевле, сначала дороже: товары без цены всегда в конце), поиск по текущему
-   списку, переключатель «В продаже». Всё работает на месте: строки переставляются в списке, лишние вынимаются из него.
+   Плитки моделей (partials/model-tile.html): поиск по текущему списку, переключатель «В продаже», порядок из адреса
+   (?sort=asc|desc, товары без цены всегда в конце); после отбора плитки заново раскладываются шахматкой. Все работает на месте: строки переставляются в списке, лишние вынимаются из него.
    Состояние хранится в адресе страницы. */
 (() => {
   'use strict';
@@ -29,11 +29,10 @@
   const stockBtn = $('[data-cat-stock]');
   const emptyDefault = emptyText ? emptyText.textContent : '';
 
-  // карточки в исходном порядке каталога: цена и статус берутся из разметки карточки
+  // плитки в исходном порядке каталога: цена (у товаров в продаже) лежит на строке списка, название в заголовке плитки
   const items = Array.from(grid.querySelectorAll('[data-cat-item]')).map((li, index) => {
-    const card = $('.product-card', li);
-    const raw = card ? card.getAttribute('data-price') : '';
-    const title = $('.product-card__title', li);
+    const raw = li.getAttribute('data-price') || '';
+    const title = $('.model__title', li);
     return {
       li,
       index,
@@ -67,7 +66,7 @@
   }
 
   /* ---------- Отбор и порядок ---------- */
-  // поиск идёт по общему справочнику (название, модель, тип, категория), результат сужается до товаров этой страницы
+  // поиск идет по общему справочнику (название, модель, тип, категория), результат сужается до товаров этой страницы
   function matchIds(q) {
     if (!q) return null;
     if (typeof J.search === 'function') return new Set(J.search(q).map((p) => p.id));
@@ -86,6 +85,31 @@
       });
     }
     return list;
+  }
+
+  /* ---------- Раскладка плиток: та же, что делает сборка (tileLayout в build.mjs) ----------
+     первая на всю ширину, дальше по две, последняя без пары тоже на всю ширину; светлые и темные шахматкой,
+     светлой бывает только плитка с вырезкой (data-has-light) */
+  function layout(list) {
+    const n = list.length;
+    const lay = list.map(() => ({ full: false, light: false }));
+    const has = (i) => !!$('.model', list[i].li)?.hasAttribute('data-has-light');
+    if (n) lay[0].full = true;
+    const rest = n - 1;
+    for (let k = 0; k < Math.floor(rest / 2); k++) {
+      const a = 1 + 2 * k, b = a + 1;
+      const pickIdx = (k % 2 === 0 ? [a, b] : [b, a]).find(has);
+      if (pickIdx != null) lay[pickIdx].light = true;
+    }
+    if (n > 1 && rest % 2 === 1) { lay[n - 1].full = true; lay[n - 1].light = has(n - 1); }
+    list.forEach((it, i) => {
+      const tile = $('.model', it.li);
+      it.li.classList.toggle('is-full', lay[i].full);
+      if (!tile) return;
+      tile.classList.toggle('model--full', lay[i].full);
+      tile.classList.toggle('model--half', !lay[i].full);
+      tile.classList.toggle('paper', lay[i].light);
+    });
   }
 
   let shownKey = null;
@@ -108,6 +132,7 @@
     const frag = document.createDocumentFragment();
     list.forEach((it) => frag.appendChild(it.li));
     grid.appendChild(frag);
+    layout(list);
 
     const none = list.length === 0;
     grid.hidden = none;
@@ -178,7 +203,7 @@
 
   render();
 
-  /* ---------- Типографика: модель в абзаце описания не рвётся по дефису (в справочнике она без nowrap) ---------- */
+  /* ---------- Типографика: модель в абзаце описания не рвется по дефису (в справочнике она без nowrap) ---------- */
   document.querySelectorAll('.cat-about__lead').forEach((p) => {
     p.innerHTML = p.innerHTML.replace(/(?:ES|PVC)-\d+/g, (model) => `<span class="nowrap">${model}</span>`);
   });

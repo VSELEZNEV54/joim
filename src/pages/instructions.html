@@ -1,0 +1,114 @@
+<!--page
+{
+  "path": "/instructions/",
+  "title": "Как пользоваться пусковым устройством JOIM: инструкции",
+  "description": "Как пользоваться пусковым устройством JOIM: подключение клемм, запуск, зарядка и хранение. Уход за автопылесосом PVC-1: контейнер, фильтры и насадки.",
+  "h1": "Инструкции по&nbsp;моделям",
+  "crumb": "Инструкции",
+  "parents": [{ "name": "Решения и советы", "path": "/blog/" }],
+  "nav": "blog",
+  "css": ["pages/content.css"],
+  "js": ["pages/content.js"]
+}
+-->
+
+<!-- Инструкции. Порядок запуска из products.json (jumpSteps), он совпадает с бумажной инструкцией в коробке.
+     Электронных паспортов (PDF) на сайте пока нет: когда клиент пришлет файлы, ссылки встанут в карточки моделей вверху. -->
+
+<header class="c-hero c-hero--center">
+  <div class="container c-hero__in">
+    <h1 class="c-hero__title">Инструкции по&nbsp;моделям</h1>
+    <p class="c-hero__lead">Как пользоваться пусковым устройством, заряжать и&nbsp;хранить его, как ухаживать за&nbsp;автопылесосом. Бумажная инструкция лежит в&nbsp;коробке с&nbsp;каждым устройством.</p>
+    <ul class="c-chips" aria-label="Разделы">
+      <li><a class="chip" href="#zapusk">Запуск мотора</a></li>
+      <li><a class="chip" href="#zaryadka">Зарядка и&nbsp;хранение</a></li>
+      <li><a class="chip" href="#pylesos">Уход за&nbsp;пылесосом</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="c-section c-section--flush" aria-labelledby="in-models-title">
+  <div class="container">
+    <h2 class="visually-hidden" id="in-models-title">Модели</h2>
+    <ul class="c-cards">
+      <li><a class="c-card" href="#zapusk"><span class="c-card__art c-card__art--photo"><img src="/assets/img/deck/es19-stage.jpg" alt="" width="1258" height="941" loading="lazy" decoding="async"></span><p class="c-card__kicker">Пусковое устройство</p><h3 class="c-card__title">Easy Start <span class="nowrap">ES-19</span></h3><p class="c-card__text">Бензин до&nbsp;8&nbsp;л, дизель до&nbsp;7&nbsp;л. Запуск, зарядка и&nbsp;ошибки.</p><span class="c-card__foot">Читать инструкцию<span class="c-card__go">{{icon arrow-down}}</span></span></a></li>
+      <li><a class="c-card" href="#zapusk"><span class="c-card__art c-card__art--photo"><img src="/assets/img/deck/es29-stage.jpg" alt="" width="1258" height="941" loading="lazy" decoding="async"></span><p class="c-card__kicker">Пусковое устройство</p><h3 class="c-card__title">Easy Start <span class="nowrap">ES-29</span></h3><p class="c-card__text">Для&nbsp;дизеля от&nbsp;7&nbsp;л и&nbsp;бензина от&nbsp;8&nbsp;л. Запуск, зарядка и&nbsp;ошибки.</p><span class="c-card__foot">Читать инструкцию<span class="c-card__go">{{icon arrow-down}}</span></span></a></li>
+      <li><a class="c-card" href="#pylesos"><span class="c-card__art c-card__art--photo"><img src="/assets/img/deck/pvc1-stage.jpg" alt="" width="1672" height="941" loading="lazy" decoding="async"></span><p class="c-card__kicker">Автопылесос</p><h3 class="c-card__title"><span class="nowrap">PVC-1</span></h3><p class="c-card__text">Зарядка, фильтры и&nbsp;насадки.</p><span class="c-card__foot">Читать инструкцию<span class="c-card__go">{{icon arrow-down}}</span></span></a></li>
+    </ul>
+  </div>
+</section>
+
+<div class="container">
+  <div class="c-layout">
+    <nav class="c-toc" aria-label="Содержание">
+      <p class="c-toc__title">Содержание</p>
+      <ol>
+        <li><a href="#zapusk">Как завести мотор</a></li>
+        <li><a href="#oshibki">Если мотор не&nbsp;заводится</a></li>
+        <li><a href="#zaryadka">Зарядка и&nbsp;хранение</a></li>
+        <li><a href="#powerbank">Повербанк и&nbsp;фонарь</a></li>
+        <li><a href="#pylesos">Уход за&nbsp;пылесосом</a></li>
+      </ol>
+    </nav>
+
+    <div class="prose">
+      <h2 id="zapusk">Как завести мотор</h2>
+      <p>Порядок одинаковый для&nbsp;всех пусковых устройств JOIM. Перед запуском выключите фары, печку, магнитолу и&nbsp;обогрев стекол.</p>
+      <ol class="c-steps">
+        {{#each products.es19.steps}}<li><b>Шаг {{number}}</b><p>{{{this}}}</p></li>
+        {{/each}}
+      </ol>
+      <div class="c-note c-note--warn">
+        <b>Безопасность</b>
+        <p>Не&nbsp;подключайте клеммы к&nbsp;вздутому, треснувшему или протекающему аккумулятору. Не&nbsp;допускайте касания красного и&nbsp;черного зажимов друг с&nbsp;другом. Модели из&nbsp;этой инструкции рассчитаны на&nbsp;сеть 12&nbsp;В. Для&nbsp;грузовиков и&nbsp;спецтехники на&nbsp;24&nbsp;В есть отдельная модель JOIM.</p>
+      </div>
+
+      <h2 id="oshibki">Если мотор не&nbsp;заводится</h2>
+      <ul class="c-check">
+        <li>Крутите стартер не&nbsp;дольше 5&nbsp;секунд, между попытками делайте паузу 30&nbsp;секунд.</li>
+        <li>Проверьте, что зажимы держатся за&nbsp;металл клемм, а&nbsp;не&nbsp;за&nbsp;окислы или пластик крышки.</li>
+        <li>Проверьте заряд устройства: при&nbsp;низком заряде сначала зарядите его.</li>
+        <li>Если стартер крутит бодро, а&nbsp;мотор не&nbsp;схватывает, дело не&nbsp;в&nbsp;аккумуляторе: проверьте топливо и&nbsp;зажигание.</li>
+        <li>Для&nbsp;большого дизеля нужна модель с&nbsp;запасом по&nbsp;току. Сверьтесь с&nbsp;<a href="/podbor/">подбором по&nbsp;машине</a>.</li>
+      </ul>
+
+      <h2 id="zaryadka">Зарядка и&nbsp;хранение</h2>
+      <p>Устройство приходит заряженным с&nbsp;завода. Чтобы оно было готово в&nbsp;нужный момент:</p>
+      <ul>
+        <li>заряжайте его полностью после каждого запуска;</li>
+        <li>проверяйте заряд раз в&nbsp;пару месяцев, даже если не&nbsp;пользовались;</li>
+        <li>заряжайте при&nbsp;комнатной температуре, а&nbsp;не&nbsp;в&nbsp;холодной машине;</li>
+        <li>не&nbsp;оставляйте устройство под&nbsp;солнцем на&nbsp;торпеде летом;</li>
+        <li>в&nbsp;сильный мороз держите его в&nbsp;салоне или дома до&nbsp;запуска.</li>
+      </ul>
+      <p>Подробнее о&nbsp;зарядке в&nbsp;статье <a href="/blog/kak-zaryadit-puskovoe-ustroystvo/">как зарядить пусковое устройство</a>.</p>
+      <div class="c-pick">
+        <p class="c-pick__label">Для&nbsp;большинства легковых машин</p>
+        {{> c-mini es19}}
+      </div>
+
+      <h2 id="powerbank">Повербанк и&nbsp;фонарь</h2>
+      <p>Через USB и&nbsp;Type-C пусковое устройство заряжает телефон, планшет или навигатор. Встроенный фонарь работает в&nbsp;обычном режиме, а&nbsp;также в&nbsp;режимах стробоскопа и&nbsp;SOS: включите его, если остановились на&nbsp;обочине в&nbsp;темноте.</p>
+      <p>После того как зарядили от&nbsp;устройства телефон, проверьте остаток заряда: для&nbsp;запуска мотора нужен запас.</p>
+
+      <h2 id="pylesos">Уход за&nbsp;пылесосом</h2>
+      <p>В&nbsp;<span class="nowrap">PVC-1</span> три ступени очистки: циклон, фильтр грубой очистки и&nbsp;HEPA. Чтобы мощность не&nbsp;падала:</p>
+      <ol class="c-steps">
+        <li><b>Опустошайте контейнер</b><p>После каждой уборки, не&nbsp;дожидаясь, пока он заполнится. Мусор в&nbsp;контейнере снижает тягу.</p></li>
+        <li><b>Очищайте фильтры</b><p>Выбейте пыль из&nbsp;фильтров над&nbsp;мусорным ведром. Если фильтр промывали, полностью высушите его перед установкой.</p></li>
+        <li><b>Протирайте насадки</b><p>Щетку и&nbsp;щелевую насадку очищайте от&nbsp;шерсти и&nbsp;волос, они наматываются на&nbsp;ворс.</p></li>
+        <li><b>Заряжайте по&nbsp;Type-C</b><p>Полная зарядка занимает около 2,5&nbsp;часа. Заряда хватает до&nbsp;40&nbsp;минут работы.</p></li>
+      </ol>
+      <p>Пылесос не&nbsp;предназначен для&nbsp;воды и&nbsp;мокрого мусора. Режим обдува подходит для&nbsp;дефлекторов, щелей и&nbsp;накачки матраса или мяча.</p>
+    </div>
+
+    <aside class="c-aside" aria-label="Автопылесос">
+      <p class="c-aside__label">Для&nbsp;уборки салона</p>
+      {{> product-card pvc1}}
+    </aside>
+  </div>
+</div>
+
+<section class="c-section c-section--line" aria-label="Связь с&nbsp;поддержкой">
+  <div class="container">{{> c-ask}}</div>
+</section>

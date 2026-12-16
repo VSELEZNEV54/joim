@@ -1,0 +1,7 @@
+<!-- Окно ролика: со звуком и управлением. Наполняет reels.js по кнопке [data-reel] -->
+<dialog class="modal modal--media reel-view" id="reel" aria-labelledby="reel-title">
+  <button class="round-btn modal__close" type="button" data-dialog-close aria-label="Закрыть ролик">{{icon close}}</button>
+  <div class="reel-view__media" data-reel-media></div>
+  <p class="reel-view__title" id="reel-title" data-reel-title></p>
+  <p class="reel-view__note" data-reel-note hidden>Полная версия ролика со&nbsp;звуком появится здесь, когда загрузим видео.</p>
+</dialog>

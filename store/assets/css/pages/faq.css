@@ -65,3 +65,9 @@
   .faq-more .link-card { justify-content: center; min-height: 0; padding: 16px 76px 16px 18px; }
   .faq-more .link-card__arrow { left: auto; right: 18px; top: 50%; bottom: auto; margin-top: -22px; }
 }
+
+/* мессенджеры в карточке «Не нашли ответа?»: карточка светлая, кнопки на ней темные */
+.faq-ask__msgr { position: relative; z-index: 1; margin-top: 12px; }
+.faq-ask__msgr .msgr__btn { background: #000000; color: #F5F5F5; }
+.faq-ask__msgr .msgr__btn:hover { background: #1C1C1C; }
+.faq-ask__actions .btn .icon { margin-right: 8px; }
