@@ -5,131 +5,16 @@
   "description": "Подарок на День автомобилиста в последнее воскресенье октября: пусковые устройства и автопылесос JOIM водителю и коллегам. Компаниям опт и оплата по счету.",
   "h1": "Подарок на&nbsp;День автомобилиста",
   "crumb": "На День автомобилиста",
-  "parents": [{ "name": "Подарок автомобилисту", "path": "/gifts/" }],
+  "parents": [{"name": "Подарок автомобилисту", "path": "/gifts/"}],
   "nav": "gifts",
-  "css": ["pages/content.css"],
-  "ogImage": "/assets/img/deck/mark-render-2.jpg"
+  "css": ["pages/content.css", "models.css", "reels.css", "pages/landing.css"],
+  "js": ["reels.js", "pages/landing.js"],
+  "bodyClass": "page-landing",
+  "ogImage": "/assets/img/hero/es99-hero.jpg",
+  "preloadImage": ["/assets/img/hero/es99-hero.jpg"],
+  "landing": "denavto"
 }
 -->
 
-<!-- Подарки (см. .claude/docs/content-kit.md, раздел 5): первый экран по центру · обложка · идеи для поездок ·
-     если дарите коллегам (опт и счет) · когда заказать · почему это хороший подарок · как выбрать без знания мотора ·
-     вопросы · связь · еще идеи. День автомобилиста: последнее воскресенье октября, в 2027 году 31 октября.
-     Ориентир «до 24 октября» посчитан по верхней границе срока СДЭК (7 дней). -->
-
-<header class="c-hero c-hero--center">
-  <div class="container c-hero__in">
-    <p class="c-hero__kicker"><a href="/gifts/">Подарок автомобилисту</a><span aria-hidden="true">·</span><span>День автомобилиста</span></p>
-    <h1 class="c-hero__title">Подарок на&nbsp;День автомобилиста</h1>
-    <p class="c-hero__lead">День работников автомобильного транспорта отмечают в&nbsp;последнее воскресенье октября, в&nbsp;2027&nbsp;году это 31&nbsp;октября. Праздник приходится на&nbsp;начало холодов, так что пусковое устройство пригодится уже в&nbsp;ноябре.</p>
-    <div class="c-hero__actions">
-      <a class="btn btn--accent btn--lg" href="#idei">Смотреть идеи</a>
-      <a class="btn btn--soft btn--lg" href="/corporate/">Подарки для&nbsp;компании</a>
-    </div>
-  </div>
-</header>
-
-<div class="container">
-  <figure class="c-cover">
-    <div class="c-cover__frame"><img src="/assets/img/deck/mark-render-2.jpg" alt="Знак JOIM на&nbsp;карбоновой фактуре" width="1672" height="941" fetchpriority="high" decoding="async"></div>
-  </figure>
-</div>
-
-<section class="c-section c-section--flush" id="idei" aria-labelledby="ideas-title">
-  <div class="container">
-    <div class="section-head"><h2 class="section-title" id="ideas-title">Для&nbsp;ежедневных и&nbsp;рабочих поездок</h2></div>
-    <ul class="c-models">
-      <li><p class="c-pick__label">Для&nbsp;легковой машины на&nbsp;каждый день</p>{{> product-card es19}}</li>
-      <li><p class="c-pick__label">Для&nbsp;дизеля, внедорожника и&nbsp;грузовой техники на&nbsp;12&nbsp;В</p>{{> product-card es29}}</li>
-      <li><p class="c-pick__label">Для&nbsp;салона, где всегда пассажиры</p>{{> product-card pvc1}}</li>
-    </ul>
-  </div>
-</section>
-
-<div class="container">
-  <div class="c-layout c-layout--solo">
-    <div class="prose">
-      <h2 id="kollegam">Если дарите коллегам</h2>
-      <p>К&nbsp;профессиональному празднику подарки часто покупают сразу на&nbsp;отдел или&nbsp;на&nbsp;всех водителей компании. Мы поставляем устройства оптом напрямую от&nbsp;бренда.</p>
-      <ul class="c-check">
-        <li>Подберем модели под&nbsp;задачу и&nbsp;парк машин.</li>
-        <li>Выставим счет, оплата для&nbsp;юрлиц.</li>
-        <li>Гарантия 12&nbsp;месяцев на&nbsp;каждое устройство.</li>
-        <li>Для&nbsp;грузовиков и&nbsp;спецтехники с&nbsp;сетью 24&nbsp;В&nbsp;есть отдельная модель JOIM.</li>
-      </ul>
-      <p><a class="btn btn--soft" href="/corporate/">Условия для&nbsp;компаний</a></p>
-
-      <h2 id="kogda">Когда заказать</h2>
-      <ul class="c-facts">
-        <li><b>31&nbsp;октября</b><span>День автомобилиста в&nbsp;2027&nbsp;году</span></li>
-        <li><b>2–7&nbsp;дней</b><span>СДЭК по&nbsp;России, ориентир для&nbsp;заказа 24&nbsp;октября</span></li>
-        <li><b>15:00</b><span>до&nbsp;этого времени заказ по&nbsp;Москве привезем в&nbsp;тот же день</span></li>
-      </ul>
-      <p>От&nbsp;15&nbsp;000&nbsp;₽ курьер и&nbsp;СДЭК бесплатно, а&nbsp;от&nbsp;20&nbsp;000&nbsp;₽ доступна <a href="/oplata-chastyami/">рассрочка на&nbsp;6&nbsp;месяцев</a> без&nbsp;переплаты. Все способы на&nbsp;странице <a href="/delivery/">доставки и&nbsp;оплаты</a>.</p>
-
-      <h2 id="vybor">Как выбрать, если не&nbsp;знаете мотор</h2>
-      <p>Спросите марку и&nbsp;модель машины и&nbsp;пройдите <a href="/podbor/">подбор по&nbsp;машине</a>. Если узнать не&nbsp;получается, берите <span class="nowrap">ES-19</span>. По&nbsp;паспорту он заводит бензин до&nbsp;8&nbsp;л и&nbsp;дизель до&nbsp;7&nbsp;л, этого хватает почти любой легковой машине.</p>
-      <div class="c-pick">
-        <p class="c-pick__label">Хит продаж для&nbsp;легковых машин</p>
-        {{> product-card es19 view=row}}
-      </div>
-    </div>
-  </div>
-</div>
-
-<section class="c-section c-section--alt" aria-labelledby="why-title">
-  <div class="container">
-    <div class="section-head"><h2 class="section-title" id="why-title">Почему это хороший подарок</h2></div>
-    <ul class="c-terms">
-      <li class="c-term"><span class="c-term__icon">{{icon shield}}</span><h3 class="c-term__title">Жесткий кейс</h3><p class="c-term__text"><span class="nowrap">ES-19</span> приезжает в&nbsp;кейсе на&nbsp;молнии с&nbsp;клеммами и&nbsp;инструкцией на&nbsp;русском.</p></li>
-      <li class="c-term"><span class="c-term__icon">{{icon check}}</span><h3 class="c-term__title">Заряжено с&nbsp;завода</h3><p class="c-term__text">Бустер можно сразу положить в&nbsp;машину перед первыми заморозками.</p></li>
-      <li class="c-term"><span class="c-term__icon">{{icon return}}</span><h3 class="c-term__title">Гарантия 12&nbsp;месяцев</h3><p class="c-term__text">Чек не&nbsp;нужен, заказ находим по&nbsp;телефону. Брак меняем без&nbsp;экспертизы.</p></li>
-      <li class="c-term"><span class="c-term__icon">{{icon truck}}</span><h3 class="c-term__title">Доставка к&nbsp;празднику</h3><p class="c-term__text">По&nbsp;Москве в&nbsp;день заказа, по&nbsp;России СДЭК за&nbsp;2–7&nbsp;дней.</p></li>
-    </ul>
-  </div>
-</section>
-
-<section class="c-section" aria-labelledby="gift-faq-title">
-  <div class="container c-faq">
-    <div class="c-faq__head">
-      <h2 class="section-title" id="gift-faq-title">Частые вопросы</h2>
-      <p>Еще больше ответов в&nbsp;разделе <a href="/faq/">вопросов и&nbsp;ответов</a>.</p>
-    </div>
-    <div class="accordion">
-      <div class="accordion__item is-open">
-        <h3 class="accordion__head"><button class="accordion__btn" type="button">Когда отмечают День автомобилиста?</button></h3>
-        <div class="accordion__panel"><div class="accordion__body"><p>В&nbsp;последнее воскресенье октября. Официально это День работников автомобильного транспорта, в&nbsp;2027&nbsp;году он выпадает на&nbsp;31&nbsp;октября.</p></div></div>
-      </div>
-      <div class="accordion__item">
-        <h3 class="accordion__head"><button class="accordion__btn" type="button">Можно ли купить несколько устройств для&nbsp;коллектива?</button></h3>
-        <div class="accordion__panel"><div class="accordion__body"><p>Да. Компаниям выставляем счет и&nbsp;поставляем устройства оптом. Оставьте заявку на&nbsp;странице <a href="/corporate/">для&nbsp;компаний</a>, подберем модели и&nbsp;пришлем условия.</p></div></div>
-      </div>
-      <div class="accordion__item">
-        <h3 class="accordion__head"><button class="accordion__btn" type="button">Подойдет ли пусковое для&nbsp;грузовика?</button></h3>
-        <div class="accordion__panel"><div class="accordion__body"><p>Если сеть 12&nbsp;В, подойдет <span class="nowrap">ES-29</span>, он рассчитан на&nbsp;грузовую технику. Для&nbsp;сети 24&nbsp;В&nbsp;есть отдельная модель JOIM, напишите нам, и&nbsp;мы подскажем.</p></div></div>
-      </div>
-      <div class="accordion__item">
-        <h3 class="accordion__head"><button class="accordion__btn" type="button">Можно ли вернуть подарок?</button></h3>
-        <div class="accordion__panel"><div class="accordion__body"><p>Да, в&nbsp;течение 14&nbsp;дней. Условия на&nbsp;странице <a href="/warranty/">гарантии и&nbsp;возврата</a>.</p></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="c-section c-section--line" aria-label="Связаться с нами">
-  <div class="container">{{> c-ask}}</div>
-</section>
-
-<section class="c-section c-section--alt" aria-labelledby="gift-more-title">
-  <div class="container">
-    <div class="section-head">
-      <h2 class="section-title" id="gift-more-title">Еще идеи</h2>
-      <a class="btn btn--soft btn--sm" href="/gifts/">Все подарки{{icon arrow-up-right icon--move}}</a>
-    </div>
-    <ul class="c-cards">
-      <li><a class="c-card" href="/gifts/voditelyu-so-stazhem/"><span class="c-card__art" aria-hidden="true">{{> bp-map}}</span><p class="c-card__kicker">Получатель</p><h3 class="c-card__title">Водителю со&nbsp;стажем</h3><p class="c-card__text">Что уточнить, чтобы подарок не&nbsp;повторил то, что уже есть.</p><span class="c-card__foot">Смотреть идеи<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
-      <li><a class="c-card" href="/corporate/"><span class="c-card__art" aria-hidden="true">{{> bp-crate}}</span><p class="c-card__kicker">Компаниям</p><h3 class="c-card__title">Опт и&nbsp;корпоративные подарки</h3><p class="c-card__text">Счет для&nbsp;юрлиц и&nbsp;подбор моделей под&nbsp;парк машин.</p><span class="c-card__foot">Открыть<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
-      <li><a class="c-card" href="/gifts/novyy-god/"><span class="c-card__art" aria-hidden="true">{{> bp-box}}</span><p class="c-card__kicker">Повод</p><h3 class="c-card__title">Подарок на&nbsp;Новый год</h3><p class="c-card__text">Для&nbsp;зимних поездок и&nbsp;ухода за&nbsp;салоном.</p><span class="c-card__foot">Смотреть идеи<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
-    </ul>
-  </div>
-</section>
+<!-- Посадочная. Тексты, ролики и модели: src/data/landings.mjs, ключ «denavto». Разметка: src/partials/landing.html -->
+{{> landing}}

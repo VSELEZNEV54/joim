@@ -3,37 +3,41 @@
   "path": "/blog/poezdki-s-sobakoy/",
   "title": "Что взять в поездку с собакой на машине: памятка водителю",
   "description": "Что взять в поездку с собакой на машине: вещи для дороги и уборки, как устроить питомца в салоне, защитить обивку от шерсти и лап и убрать салон после поездки.",
-  "h1": "Советы для поездок с собакой",
+  "h1": "Что взять в поездку с собакой на машине",
   "crumb": "Поездки с собакой",
   "parents": [{ "name": "Решения и советы", "path": "/blog/" }],
   "nav": "blog",
-  "css": ["pages/content.css"],
+  "css": ["pages/content.css", "pages/article.css"],
   "js": ["pages/content.js"],
   "ogType": "article",
+  "published": "2026-12-15",
+  "updated": "2026-12-22",
   "ogImage": "/assets/img/deck/pvc1-stage.jpg"
 }
 -->
 
 <!-- Статья: вещи в поездку с собакой, безопасность в салоне, защита обивки, уборка после. Факты о моделях из src/data/products.json -->
 
-<header class="c-hero">
+<header class="c-hero a-hero">
+  <span class="a-hero__mark" aria-hidden="true">{{icon mark}}</span>
   <div class="container c-hero__in">
     <p class="c-hero__kicker"><a href="/blog/">Решения и&nbsp;советы</a><span aria-hidden="true">·</span><span>Советы водителям</span></p>
-    <h1 class="c-hero__title">Советы для&nbsp;поездок с&nbsp;собакой</h1>
+    <h1 class="c-hero__title">Что взять в&nbsp;поездку с&nbsp;собакой на&nbsp;машине</h1>
     <p class="c-hero__lead">Что взять в&nbsp;поездку с&nbsp;собакой на&nbsp;машине, чтобы питомцу было безопасно, а&nbsp;водителю спокойно. Короткий список вещей, защита салона от&nbsp;шерсти и&nbsp;лап и&nbsp;порядок уборки после дороги.</p>
     <ul class="c-hero__meta">
       <li>{{icon clock}}6&nbsp;минут</li>
-      <li>Обновлено 15&nbsp;декабря 2026</li>
+      <li>Опубликовано <time datetime="2026-12-15">15&nbsp;декабря 2026</time></li>
+      <li>Обновлено {{updatedFmt}}</li>
     </ul>
   </div>
 </header>
 
 <div class="container">
   <figure class="c-cover">
-    <div class="c-cover__frame c-cover__frame--art" aria-hidden="true">{{> bp-box}}</div>
+    <div class="c-cover__frame"><img src="/assets/img/blog/poezdki-s-sobakoy.jpg" alt="Собака в&nbsp;шлейке на&nbsp;заднем сиденье с&nbsp;защитной накидкой, рядом пылесос JOIM PVC-7" width="1920" height="1080" fetchpriority="high" decoding="async"></div>
   </figure>
 
-  <div class="c-layout">
+  <div class="c-layout a-layout">
     <nav class="c-toc" aria-label="Содержание">
       <p class="c-toc__title">Содержание</p>
       <ol>
@@ -64,6 +68,7 @@
 
       <h2 id="v-salone">Как устроить собаку в&nbsp;салоне</h2>
       <p>Собака не&nbsp;должна свободно ходить по&nbsp;салону. Она отвлекает водителя, а&nbsp;при&nbsp;резком торможении может пострадать сама и&nbsp;травмировать пассажиров.</p>
+      {{> flow-sobaka}}
       <ul>
         <li>Маленькую собаку возите в&nbsp;переноске. Переноску ставят на&nbsp;пол за&nbsp;передним сиденьем или пристегивают ремнем на&nbsp;заднем сиденье.</li>
         <li>Среднюю и&nbsp;крупную собаку устраивайте на&nbsp;заднем сиденье в&nbsp;шлейке, пристегнутой автомобильным ремнем к&nbsp;замку, или в&nbsp;автогамаке.</li>
@@ -103,7 +108,7 @@
         <li><b>Снимите и&nbsp;вытряхните гамак и&nbsp;коврики</b><p>Лучше на&nbsp;улице, подальше от&nbsp;машины, чтобы шерсть не&nbsp;налетела обратно в&nbsp;салон.</p></li>
         <li><b>Соберите шерсть резиной</b><p>Резиновой перчаткой проведите по&nbsp;сиденьям в&nbsp;одну сторону, шерсть скатается в&nbsp;валики.</p></li>
         <li><b>Пропылесосьте</b><p>Щеткой для&nbsp;обивки сиденья, щелевой насадкой швы и&nbsp;стыки, шлангом пол под&nbsp;сиденьями и&nbsp;багажник.</p></li>
-        <li><b>Проветрите салон</b><p>Оставьте двери открытыми на&nbsp;10–15&nbsp;минут, чтобы ушел запах.</p></li>
+        <li><b>Проветрите салон</b><p>Оставьте двери открытыми на&nbsp;<span class="nowrap">10–15&nbsp;минут</span>, чтобы ушел запах.</p></li>
         <li><b>Почистите пылесос</b><p>Вытряхните контейнер и&nbsp;снимите шерсть с&nbsp;фильтра и&nbsp;щеток.</p></li>
       </ol>
       <div class="c-note c-note--tip">
@@ -118,10 +123,7 @@
       <p>С&nbsp;застрявшей в&nbsp;ткани шерстью справиться сложнее. Подробный порядок с&nbsp;резиной, щеткой и&nbsp;пылесосом в&nbsp;инструкции <a href="/blog/kak-ubrat-sherst-iz-salona/">как убрать шерсть из&nbsp;салона</a>, а&nbsp;общий порядок уборки в&nbsp;руководстве <a href="/blog/salon/">как почистить салон автомобиля</a>.</p>
     </div>
 
-    <aside class="c-aside" aria-label="Модель для поездок">
-      <p class="c-aside__label">На&nbsp;дачу и&nbsp;в&nbsp;долгую дорогу</p>
-      {{> product-card es19}}
-    </aside>
+    {{> art-aside-road}}
   </div>
 </div>
 
@@ -163,9 +165,9 @@
       <a class="btn btn--soft btn--sm" href="/blog/">Все советы{{icon arrow-up-right icon--move}}</a>
     </div>
     <ul class="c-cards">
-      <li><a class="c-card" href="/blog/kak-ubrat-sherst-iz-salona/"><span class="c-card__art c-card__art--photo" aria-hidden="true"><img src="/assets/img/deck/pvc1-detail-1.jpg" alt="" width="656" height="875" loading="lazy" decoding="async"></span><p class="c-card__kicker">Уборка салона</p><h3 class="c-card__title">Как убрать шерсть из&nbsp;салона</h3><p class="c-card__text">Сиденья, ковролин и&nbsp;багажник после поездки с&nbsp;питомцем.</p><span class="c-card__foot">6&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
-      <li><a class="c-card" href="/blog/salon/"><span class="c-card__art c-card__art--photo" aria-hidden="true"><img src="/assets/img/deck/pvc1-detail-4.jpg" alt="" width="656" height="875" loading="lazy" decoding="async"></span><p class="c-card__kicker">Руководство</p><h3 class="c-card__title">Как почистить салон автомобиля</h3><p class="c-card__text">Порядок сухой уборки от&nbsp;ковриков до&nbsp;багажника.</p><span class="c-card__foot">7&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
-      <li><a class="c-card" href="/blog/sovety-na-leto/"><span class="c-card__art" aria-hidden="true">{{> bp-gear}}</span><p class="c-card__kicker">Сезон</p><h3 class="c-card__title">Советы автомобилистам на&nbsp;лето</h3><p class="c-card__text">Жара, кондиционер, аккумулятор и&nbsp;долгие поездки.</p><span class="c-card__foot">7&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/kak-ubrat-sherst-iz-salona/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/blog/kak-ubrat-sherst-iz-salona-s.jpg" alt="" width="800" height="450" loading="lazy" decoding="async"></span><p class="c-card__kicker">Уборка салона</p><h3 class="c-card__title">Как убрать шерсть из&nbsp;салона</h3><p class="c-card__text">Сиденья, ковролин и&nbsp;багажник после поездки с&nbsp;питомцем.</p><span class="c-card__foot">6&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/salon/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/blog/salon-s.jpg" alt="" width="800" height="450" loading="lazy" decoding="async"></span><p class="c-card__kicker">Руководство</p><h3 class="c-card__title">Как почистить салон автомобиля</h3><p class="c-card__text">Порядок сухой уборки от&nbsp;ковриков до&nbsp;багажника.</p><span class="c-card__foot">7&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/sovety-na-leto/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/blog/sovety-na-leto-s.jpg" alt="" width="800" height="450" loading="lazy" decoding="async"></span><p class="c-card__kicker">Сезон</p><h3 class="c-card__title">Советы автомобилистам на&nbsp;лето</h3><p class="c-card__text">Жара, кондиционер, аккумулятор и&nbsp;долгие поездки.</p><span class="c-card__foot">7&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
     </ul>
   </div>
 </section>

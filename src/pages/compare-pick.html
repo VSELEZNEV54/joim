@@ -3,7 +3,7 @@
   "path": "/compare/",
   "title": "Сравнение моделей JOIM: пусковые устройства и автопылесосы рядом",
   "description": "Выберите до четырех моделей JOIM и сравните характеристики рядом: пусковой ток, двигатели, запуски на заряде, компрессор, работа пылесоса и гарантия.",
-  "h1": "Сравнение моделей",
+  "h1": "Сравнение моделей JOIM",
   "crumb": "Сравнение моделей",
   "parents": [{ "name": "Каталог", "path": "/catalog/" }],
   "nav": "compare",
@@ -20,7 +20,7 @@
 
 <header class="cmpx-hero">
   <div class="container">
-    <h1 class="cmpx-hero__title">Сравнение моделей</h1>
+    <h1 class="cmpx-hero__title">Сравнение моделей JOIM</h1>
     <p class="cmpx-hero__lead">Выберите до&nbsp;четырех моделей, и&nbsp;мы поставим их характеристики рядом. Добавлять модели можно и&nbsp;кнопкой {{icon compare cmpx-hero__ico}} на&nbsp;плитках каталога и&nbsp;в&nbsp;карточке товара.</p>
     <div class="cmpx-pick" aria-label="Выбор моделей для сравнения">
       <div class="cmpx-pick__group">
@@ -61,7 +61,7 @@
 {{#if inStock}}            <p class="cmpx__price">{{{priceHtml}}}</p>
             <p class="cmpx__btns"><button class="btn btn--accent btn--sm" type="button" data-add-to-cart="{{id}}" data-qty="1">В&nbsp;корзину</button><a class="btn btn--outline btn--sm" href="{{url}}">Подробнее<span class="visually-hidden"> о&nbsp;{{short}}</span></a></p>
 {{else}}            <p class="cmpx__price cmpx__price--soon">Скоро в&nbsp;продаже</p>
-            <p class="cmpx__btns"><button class="btn btn--accent btn--sm" type="button" data-notify="{{id}}" aria-haspopup="dialog">Сообщить о&nbsp;поступлении</button><a class="btn btn--outline btn--sm" href="{{url}}">Подробнее<span class="visually-hidden"> о&nbsp;{{short}}</span></a></p>
+            <p class="cmpx__btns"><button class="btn btn--accent btn--sm" type="button" data-notify="{{id}}" aria-haspopup="dialog" aria-label="Сообщить о поступлении: {{short}}"><span>Сообщить<span class="cmpx__long"> о&nbsp;поступлении</span></span></button><a class="btn btn--outline btn--sm" href="{{url}}">Подробнее<span class="visually-hidden"> о&nbsp;{{short}}</span></a></p>
 {{/if}}          </div>
 {{/each}}        </div>
 {{#each compareRows}}        <div class="cmpx__row" role="row" data-row="{{key}}">

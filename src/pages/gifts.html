@@ -6,23 +6,23 @@
   "h1": "Подарок автомобилисту",
   "crumb": "Подарок автомобилисту",
   "nav": "gifts",
-  "css": ["pages/content.css"],
-  "ogImage": "/assets/img/deck/photo-yellow.jpg"
+  "css": ["pages/content.css", "models.css"],
+  "ogImage": "/assets/img/deck/gift-es19-kit.jpg"
 }
 -->
 
 <!-- Хаб «Подарок автомобилисту» (см. .claude/docs/content-kit.md, раздел 5): заголовок по центру с чипами-якорями ·
-     карточки поводов и получателей (шесть подстраниц) · модели по бюджету · почему это хороший подарок ·
+     карточки поводов и получателей (шесть подстраниц) · что подарить (partials/gift-card.html) · почему это хороший подарок ·
      как выбрать без знания мотора · подбор · вопросы. Упаковку, открытки и акции не обещаем: их нет на сайте. -->
 
 <header class="c-hero c-hero--center">
   <div class="container c-hero__in">
     <h1 class="c-hero__title">Подарок автомобилисту</h1>
-    <p class="c-hero__lead">Вещь, которая выручит морозным утром или&nbsp;наведет порядок в&nbsp;салоне. Выберите повод или&nbsp;получателя, а&nbsp;модель подскажем, даже если вы не&nbsp;знаете, какой у&nbsp;машины мотор.</p>
+    <p class="c-hero__lead">Полезный подарок, о&nbsp;котором вспомнят в&nbsp;трудную минуту. Пусковое устройство заведет машину, если сел аккумулятор, автопылесос наведет порядок в&nbsp;салоне.</p>
     <ul class="c-chips" aria-label="Разделы страницы">
       <li><a class="chip" href="#povod">По&nbsp;поводу</a></li>
       <li><a class="chip" href="#komu">Кому</a></li>
-      <li><a class="chip" href="#byudzhet">По&nbsp;бюджету</a></li>
+      <li><a class="chip" href="#byudzhet">Что подарить</a></li>
       <li><a class="chip" href="#kak-vybrat">Как выбрать</a></li>
     </ul>
   </div>
@@ -32,8 +32,8 @@
   <div class="container">
     <div class="section-head"><h2 class="section-title" id="occasion-title">По&nbsp;поводу</h2></div>
     <ul class="c-cards">
-      <li><a class="c-card c-card--big" href="/gifts/novyy-god/"><span class="c-card__art" aria-hidden="true">{{> bp-gear}}</span><p class="c-card__kicker">31&nbsp;декабря</p><h3 class="c-card__title">Подарок на&nbsp;Новый год</h3><p class="c-card__text">Для&nbsp;зимних поездок, семейной машины и&nbsp;ухода за&nbsp;салоном.</p><span class="c-card__foot">Смотреть идеи<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
-      <li><a class="c-card c-card--big" href="/gifts/23-fevralya/"><span class="c-card__art" aria-hidden="true">{{> bp-seal}}</span><p class="c-card__kicker">23&nbsp;февраля</p><h3 class="c-card__title">Подарок на&nbsp;23&nbsp;Февраля</h3><p class="c-card__text">Пусковое на&nbsp;февральские морозы и&nbsp;пылесос для&nbsp;зимней грязи в&nbsp;салоне.</p><span class="c-card__foot">Смотреть идеи<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/gifts/novyy-god/"><span class="c-card__art" aria-hidden="true">{{> bp-gear}}</span><p class="c-card__kicker">31&nbsp;декабря</p><h3 class="c-card__title">Подарок на&nbsp;Новый год</h3><p class="c-card__text">Для&nbsp;зимних поездок, семейной машины и&nbsp;ухода за&nbsp;салоном.</p><span class="c-card__foot">Смотреть идеи<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/gifts/23-fevralya/"><span class="c-card__art" aria-hidden="true">{{> bp-seal}}</span><p class="c-card__kicker">23&nbsp;февраля</p><h3 class="c-card__title">Подарок на&nbsp;23&nbsp;Февраля</h3><p class="c-card__text">Пусковое на&nbsp;февральские морозы и&nbsp;пылесос для&nbsp;зимней грязи в&nbsp;салоне.</p><span class="c-card__foot">Смотреть идеи<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
       <li><a class="c-card" href="/gifts/den-rozhdeniya/"><span class="c-card__art" aria-hidden="true">{{> bp-box}}</span><p class="c-card__kicker">Любая дата</p><h3 class="c-card__title">Подарок на&nbsp;день рождения</h3><p class="c-card__text">Под&nbsp;привычки водителя: много ездит, возит детей или&nbsp;питомцев.</p><span class="c-card__foot">Смотреть идеи<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
       <li><a class="c-card" href="/gifts/den-avtomobilista/"><span class="c-card__art" aria-hidden="true">{{> bp-device}}</span><p class="c-card__kicker">Последнее воскресенье октября</p><h3 class="c-card__title">Подарок на&nbsp;День автомобилиста</h3><p class="c-card__text">Водителю, коллеге или&nbsp;всей команде к&nbsp;профессиональному празднику.</p><span class="c-card__foot">Смотреть идеи<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
     </ul>
@@ -52,11 +52,11 @@
 
 <section class="c-section c-section--alt" id="byudzhet" aria-labelledby="budget-title">
   <div class="container">
-    <div class="section-head"><h2 class="section-title" id="budget-title">По&nbsp;бюджету и&nbsp;задаче</h2></div>
-    <ul class="c-models">
-      <li><p class="c-pick__label">Меньший бюджет. Запуск мотора у&nbsp;большинства легковых машин</p>{{> product-card es19}}</li>
-      <li><p class="c-pick__label">Для&nbsp;того, кто следит за&nbsp;чистотой салона</p>{{> product-card pvc1}}</li>
-      <li><p class="c-pick__label">Больший бюджет. Дизель, внедорожник или&nbsp;пикап</p>{{> product-card es29}}</li>
+    <div class="section-head"><h2 class="section-title" id="budget-title">Что можно подарить</h2></div>
+    <ul class="gcards">
+      <li>{{> gift-card es19}}</li>
+      <li>{{> gift-card es29}}</li>
+      <li>{{> gift-card pvc1}}</li>
     </ul>
   </div>
 </section>
@@ -80,12 +80,12 @@
       <p>Для&nbsp;пылесоса знать мотор не&nbsp;нужно, он подойдет любой машине. С&nbsp;пусковым устройством все тоже решается за&nbsp;пару минут.</p>
       <ol class="c-steps">
         <li><b>Узнайте марку и&nbsp;модель машины</b><p>Объем мотора часто есть в&nbsp;названии комплектации, а&nbsp;точно он записан в&nbsp;ПТС.</p></li>
-        <li><b>Пройдите подбор</b><p><a href="/podbor/">Подбор по&nbsp;машине</a> задаст три вопроса и&nbsp;покажет модель с&nbsp;ценой.</p></li>
+        <li><b>Пройдите подбор</b><p><a href="/podbor/">Подбор по&nbsp;машине</a> задаст пять вопросов и&nbsp;покажет подходящие модели.</p></li>
         <li><b>Не&nbsp;получилось узнать</b><p>Берите <span class="nowrap">ES-19</span>. По&nbsp;паспорту он заводит бензин до&nbsp;8&nbsp;л и&nbsp;дизель до&nbsp;7&nbsp;л, этого хватает почти любой легковой машине.</p></li>
       </ol>
       <p>Если подарок не&nbsp;подошел, вернуть товар можно в&nbsp;течение 14&nbsp;дней. Сомневаетесь в&nbsp;выборе? Напишите нам марку машины, подскажем.</p>
     </div>
-    <div class="c-split__media"><img src="/assets/img/deck/photo-yellow.jpg" alt="Пусковые устройства JOIM Easy Start ES-19 и&nbsp;ES-29 рядом с&nbsp;жестким кейсом" width="1364" height="2046" loading="lazy" decoding="async"></div>
+    <div class="c-split__media"><img src="/assets/img/deck/gift-es19-kit.jpg" alt="Пусковое устройство JOIM Easy Start ES-19 в&nbsp;открытом кейсе: клеммы, зарядка и&nbsp;кабели" width="1000" height="700" loading="lazy" decoding="async"></div>
   </div>
 </section>
 
@@ -102,7 +102,7 @@
     <div class="accordion">
       <div class="accordion__item is-open">
         <h3 class="accordion__head"><button class="accordion__btn" type="button">Можно ли вернуть подарок, если не&nbsp;подошел?</button></h3>
-        <div class="accordion__panel"><div class="accordion__body"><p>Да, в&nbsp;течение 14&nbsp;дней. Условия на&nbsp;странице <a href="/warranty/">гарантии и&nbsp;возврата</a>.</p></div></div>
+        <div class="accordion__panel"><div class="accordion__body"><p>Да, в&nbsp;течение 14&nbsp;дней. Условия на&nbsp;странице <a href="/delivery/#warranty">гарантии и&nbsp;возврата</a>.</p></div></div>
       </div>
       <div class="accordion__item">
         <h3 class="accordion__head"><button class="accordion__btn" type="button">Нужен ли чек для&nbsp;гарантии?</button></h3>
@@ -110,7 +110,7 @@
       </div>
       <div class="accordion__item">
         <h3 class="accordion__head"><button class="accordion__btn" type="button">Успеет ли подарок к&nbsp;празднику?</button></h3>
-        <div class="accordion__panel"><div class="accordion__body"><p>По&nbsp;Москве курьер привозит в&nbsp;день заказа, если оформить его до&nbsp;15:00, а&nbsp;самовывоз работает ежедневно с&nbsp;9:00&nbsp;до&nbsp;21:00. В&nbsp;другой город закладывайте до&nbsp;7&nbsp;дней на&nbsp;СДЭК. Подробнее на&nbsp;странице <a href="/delivery/">доставки и&nbsp;оплаты</a>.</p></div></div>
+        <div class="accordion__panel"><div class="accordion__body"><p>По&nbsp;Москве курьер привозит в&nbsp;день заказа, если оформить его до&nbsp;15:00. В&nbsp;другой город закладывайте до&nbsp;7&nbsp;дней на&nbsp;СДЭК. Подробнее на&nbsp;странице <a href="/delivery/">доставки и&nbsp;оплаты</a>.</p></div></div>
       </div>
       <div class="accordion__item">
         <h3 class="accordion__head"><button class="accordion__btn" type="button">Можно ли купить подарки для&nbsp;сотрудников?</button></h3>

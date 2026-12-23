@@ -168,14 +168,19 @@
     if (!address) return;
     const way = form.querySelector('[data-cart-way]:checked');
     address.hidden = !!(way && way.hasAttribute('data-no-address'));
+    const input = address.querySelector('input');
+    input.required = !address.hidden; // без адреса сервер не примет заказ с доставкой
+    input.disabled = address.hidden;
   };
   if (form) { form.addEventListener('change', (e) => { if (e.target.matches('[data-cart-way]')) syncAddress(); }); syncAddress(); }
 
   /* ---------- Оформление: проверку ведет main.js, после нее приходит form:sent ---------- */
-  if (form) form.addEventListener('form:sent', () => {
+  if (form) form.addEventListener('form:sent', (e) => {
+    const number = (e.detail && e.detail.response && (e.detail.response.number || (e.detail.response.order || {}).number)) || '';
     const count = J.cart.count();
     const total = J.cart.total();
-    if (doneOrder) doneOrder.innerHTML = count ? `В${NB}заявке <b>${count}${NB}${J.plural(count, GOODS)}</b> на${NB}<b>${J.formatPrice(total)}</b>` : '';
+    if (doneOrder) doneOrder.innerHTML = count ? `${number ? `Заказ${NB}<b></b>. ` : ''}В${NB}заявке <b>${count}${NB}${J.plural(count, GOODS)}</b> на${NB}<b>${J.formatPrice(total)}</b>` : '';
+    if (number && doneOrder && count) doneOrder.querySelector('b').textContent = number;
     sent = true;
     J.cart.clear(); // придет cart:change, render() покажет сообщение вместо пустой корзины
     // форма возвращается в исходное состояние: следующий заказ с этой страницы начнется с чистых полей

@@ -247,7 +247,8 @@
   .cmp-table tbody th[scope="row"] { grid-column: 1 / -1; padding: 0 var(--cmp-inset) 2px; }
   .cmp-table tbody td { padding: 5px var(--cmp-inset); font-size: 14.5px; line-height: 1.4; }
   .cmp-table td.is-win { background: var(--cmp-win); border-radius: var(--r); }
-  .cmp-table td.is-win::before { display: block; margin: 0 0 5px; transform: none; }
+  .cmp-table td.is-win { position: relative; padding-right: 20px; }
+  .cmp-table td.is-win::before { position: absolute; top: 11px; right: 9px; margin: 0; transform: none; }
   .cmp-table__sub { display: block; font-size: 13px; }
   .cmp-table tbody tr.cmp-table__group { display: block; padding: 22px 0 4px; border-bottom: 0; }
   .cmp-table .cmp-table__group th { padding: 0; }
@@ -285,6 +286,9 @@
 
   .cmp-more__grid { grid-template-columns: minmax(0, 1fr); }
   .cmp-more .cat-tile { height: auto; aspect-ratio: 1 / .62; }
+  .cmp-more .cat-tile__title { max-width: 54%; }
+  .cmp-more .cat-tile__note { max-width: 9em; }
+  .cmp-more .cat-tile__img { transform-origin: 100% 50%; }
   .cmp-brands { min-height: 250px; }
   .cmp-brands .bp-card__art { width: 220px; right: -36px; bottom: -92px; }
 }
@@ -292,6 +296,7 @@
   /* узкая плитка: бейдж не должен заходить под кнопку-сердце */
   .cmp-prod__badge-more { display: none; }
 }
+@media (max-width: 399px) { .cmp-prod__badge { top: auto; bottom: 8px; } } /* «Хит продаж» и сердце рядом не помещаются */
 @media (max-width: 359px) {
   .cmp-tools { grid-template-columns: minmax(0, 1fr); }
   .cmp-tools__switch { grid-column: 1; grid-row: 3; justify-self: start; }

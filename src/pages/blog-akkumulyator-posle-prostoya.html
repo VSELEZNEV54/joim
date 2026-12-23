@@ -7,34 +7,38 @@
   "crumb": "После простоя",
   "parents": [{ "name": "Решения и советы", "path": "/blog/" }],
   "nav": "blog",
-  "css": ["pages/content.css"],
+  "css": ["pages/content.css", "pages/article.css"],
   "js": ["pages/content.js"],
   "ogType": "article",
+  "published": "2026-12-15",
+  "updated": "2026-12-22",
   "ogImage": "/assets/img/deck/es19-stage.jpg"
 }
 -->
 
-<!-- Статья по образцу blog-akkumulyator.html. Обложка чертежом bp-battery.
+<!-- Статья по образцу blog-akkumulyator.html.
      Факты о моделях из src/data/products.json, шаги запуска из jumpSteps. -->
 
-<header class="c-hero">
+<header class="c-hero a-hero">
+  <span class="a-hero__mark" aria-hidden="true">{{icon mark}}</span>
   <div class="container c-hero__in">
     <p class="c-hero__kicker"><a href="/blog/">Решения и&nbsp;советы</a><span aria-hidden="true">·</span><span>Аккумулятор и&nbsp;запуск</span></p>
     <h1 class="c-hero__title">Сел аккумулятор после простоя</h1>
     <p class="c-hero__lead">Машина простояла несколько недель, а&nbsp;стартер не&nbsp;крутит. Разберем, почему аккумулятор садится на&nbsp;стоянке, как завести мотор и&nbsp;когда разового запуска мало.</p>
     <ul class="c-hero__meta">
       <li>{{icon clock}}7&nbsp;минут</li>
-      <li>Обновлено 15&nbsp;декабря 2026</li>
+      <li>Опубликовано <time datetime="2026-12-15">15&nbsp;декабря 2026</time></li>
+      <li>Обновлено {{updatedFmt}}</li>
     </ul>
   </div>
 </header>
 
 <div class="container">
   <figure class="c-cover">
-    <div class="c-cover__frame c-cover__frame--art">{{> bp-battery}}</div>
+    <div class="c-cover__frame"><img src="/assets/img/blog/akkumulyator-posle-prostoya.jpg" alt="Пусковое устройство JOIM ES-99 под капотом рядом с аккумулятором" width="1920" height="1080" style="object-position: 50% 38%" fetchpriority="high" decoding="async"></div>
   </figure>
 
-  <div class="c-layout">
+  <div class="c-layout a-layout">
     <nav class="c-toc" aria-label="Содержание">
       <p class="c-toc__title">Содержание</p>
       <ol>
@@ -61,6 +65,7 @@
 
       <h2 id="osmotr">Что проверить после простоя</h2>
       <p>Перед запуском потратьте пару минут на&nbsp;осмотр. Он подскажет, можно ли заводить сразу.</p>
+      {{> flow-prostoy}}
       <ul class="c-check">
         <li>Корпус аккумулятора целый, без&nbsp;вздутий, трещин и&nbsp;подтеков.</li>
         <li>На&nbsp;клеммах нет белого или зеленого налета, провода держатся крепко.</li>
@@ -72,6 +77,7 @@
 
       <h2 id="zapusk">Как завести машину</h2>
       <p>Проще всего после простоя запустить мотор от&nbsp;пускового устройства. Оно отдает ток прямо на&nbsp;стартер и&nbsp;заводит даже с&nbsp;полностью севшим аккумулятором. Выключите фары, печку и&nbsp;магнитолу, затем действуйте по&nbsp;шагам.</p>
+      {{> flow-booster}}
       <ol class="c-steps">
         <li><b>Подключите кабель</b><p>Вставьте кабель с&nbsp;клеммами в&nbsp;пусковое устройство.</p></li>
         <li><b>Наденьте зажимы</b><p>Красный зажим на&nbsp;плюс аккумулятора, черный на&nbsp;минус.</p></li>
@@ -95,20 +101,20 @@
         <table>
           <thead><tr><th>Ситуация</th><th>Что делать</th></tr></thead>
           <tbody>
-            <tr><td>Простояла несколько недель, завелась с&nbsp;бустера, дальше заводится сама</td><td>Проехать 30–40&nbsp;минут без&nbsp;пробок, дальше обычный режим</td></tr>
+            <tr><td>Простояла несколько недель, завелась с&nbsp;бустера, дальше заводится сама</td><td>Проехать <span class="nowrap">30–40&nbsp;минут</span> без&nbsp;пробок, дальше обычный режим</td></tr>
             <tr><td>Завелась, но&nbsp;через день-два снова не&nbsp;крутит</td><td>Зарядить аккумулятор от&nbsp;сети и&nbsp;проверить на&nbsp;СТО</td></tr>
             <tr><td>Батарея села в&nbsp;ноль, панель не&nbsp;горела</td><td>Полностью зарядить зарядным устройством</td></tr>
-            <tr><td>Аккумулятору больше 4–5&nbsp;лет, садится после каждой стоянки</td><td>Проверить под&nbsp;нагрузкой на&nbsp;СТО, возможно, пора менять</td></tr>
+            <tr><td>Аккумулятору больше <span class="nowrap">4–5</span>&nbsp;лет, садится после каждой стоянки</td><td>Проверить под&nbsp;нагрузкой на&nbsp;СТО, возможно, пора менять</td></tr>
             <tr><td>Новый аккумулятор садится за&nbsp;несколько дней</td><td>Искать утечку тока и&nbsp;проверить генератор</td></tr>
           </tbody>
         </table>
       </div>
-      <p>Если есть мультиметр, измерьте напряжение на&nbsp;клеммах при&nbsp;выключенном моторе, лучше через несколько часов после поездки. Заряженная батарея показывает около&nbsp;12,6–12,7&nbsp;В, около&nbsp;12,2&nbsp;В это примерно половина заряда, а&nbsp;ниже 12&nbsp;В разряд глубокий. Точнее состояние покажет проверка под&nbsp;нагрузкой на&nbsp;СТО.</p>
+      <p>Если есть мультиметр, измерьте напряжение на&nbsp;клеммах при&nbsp;выключенном моторе, лучше через несколько часов после поездки. Заряженная батарея показывает около&nbsp;12,<span class="nowrap">6–12</span>,7&nbsp;В, около&nbsp;12,2&nbsp;В это примерно половина заряда, а&nbsp;ниже 12&nbsp;В разряд глубокий. Точнее состояние покажет проверка под&nbsp;нагрузкой на&nbsp;СТО.</p>
       <p>Генератор на&nbsp;ходу заряжает батарею не&nbsp;полностью, особенно зимой и&nbsp;в&nbsp;пробках. После глубокого разряда свинцово-кислотному аккумулятору нужна полная зарядка от&nbsp;сети, иначе он быстрее теряет емкость. Чем отличаются два типа устройств и&nbsp;когда нужно каждое, разобрали в&nbsp;статье <a href="/blog/puskovoe-ili-zaryadnoe/">пусковое или зарядное устройство</a>.</p>
 
       <h2 id="posle">После запуска</h2>
       <ul>
-        <li>Не&nbsp;глушите мотор сразу и&nbsp;проедьте 30–40&nbsp;минут. Лучше по&nbsp;трассе или без&nbsp;пробок, с&nbsp;выключенными обогревами, если позволяет погода.</li>
+        <li>Не&nbsp;глушите мотор сразу и&nbsp;проедьте <span class="nowrap">30–40&nbsp;минут</span>. Лучше по&nbsp;трассе или без&nbsp;пробок, с&nbsp;выключенными обогревами, если позволяет погода.</li>
         <li>Проверьте часы, магнитолу и&nbsp;стеклоподъемники. После глубокого разряда некоторые машины сбрасывают настройки, порядок восстановления есть в&nbsp;руководстве.</li>
         <li>Посмотрите на&nbsp;панель. Ошибки из-за низкого напряжения иногда остаются в&nbsp;памяти блоков. Если лампы не&nbsp;погасли после поездки, покажите машину диагносту.</li>
       </ul>
@@ -127,10 +133,7 @@
       </div>
     </div>
 
-    <aside class="c-aside" aria-label="Модели для запуска">
-      <p class="c-aside__label">Если мотор большой или дизельный</p>
-      {{> product-card es29}}
-    </aside>
+    {{> art-aside-start}}
   </div>
 </div>
 
@@ -151,7 +154,7 @@
       </div>
       <div class="accordion__item">
         <h3 class="accordion__head"><button class="accordion__btn" type="button">Можно ли просто прогреть машину на&nbsp;месте?</button></h3>
-        <div class="accordion__panel"><div class="accordion__body"><p>Прогрев на&nbsp;холостых батарею почти не&nbsp;заряжает, особенно с&nbsp;включенной печкой и&nbsp;обогревами. Нужна поездка 30–40&nbsp;минут или зарядное устройство.</p></div></div>
+        <div class="accordion__panel"><div class="accordion__body"><p>Прогрев на&nbsp;холостых батарею почти не&nbsp;заряжает, особенно с&nbsp;включенной печкой и&nbsp;обогревами. Нужна поездка <span class="nowrap">30–40&nbsp;минут</span> или зарядное устройство.</p></div></div>
       </div>
       <div class="accordion__item">
         <h3 class="accordion__head"><button class="accordion__btn" type="button">Заведет ли бустер после долгой стоянки?</button></h3>
@@ -172,9 +175,9 @@
       <a class="btn btn--soft btn--sm" href="/blog/">Все советы{{icon arrow-up-right icon--move}}</a>
     </div>
     <ul class="c-cards">
-      <li><a class="c-card" href="/blog/akkumulyator/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/deck/photo-hood.jpg" alt="" width="1672" height="940" loading="lazy" decoding="async"></span><p class="c-card__kicker">Статья</p><h3 class="c-card__title">Как завести машину, если сел аккумулятор</h3><span class="c-card__foot">7&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
-      <li><a class="c-card" href="/blog/puskovoe-ili-zaryadnoe/"><span class="c-card__art" aria-hidden="true">{{> bp-device}}</span><p class="c-card__kicker">Сравнение</p><h3 class="c-card__title">Пусковое или зарядное устройство</h3><span class="c-card__foot">7&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
-      <li><a class="c-card" href="/blog/kak-zaryadit-puskovoe-ustroystvo/"><span class="c-card__art" aria-hidden="true">{{> bp-gear}}</span><p class="c-card__kicker">Уход</p><h3 class="c-card__title">Как зарядить пусковое устройство</h3><span class="c-card__foot">6&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/akkumulyator/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/blog/akkumulyator-s.jpg" alt="" width="800" height="450" loading="lazy" decoding="async"></span><p class="c-card__kicker">Статья</p><h3 class="c-card__title">Как завести машину, если сел аккумулятор</h3><span class="c-card__foot">7&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/puskovoe-ili-zaryadnoe/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/blog/puskovoe-ili-zaryadnoe-s.jpg" alt="" width="800" height="450" loading="lazy" decoding="async"></span><p class="c-card__kicker">Сравнение</p><h3 class="c-card__title">Пусковое или зарядное устройство</h3><span class="c-card__foot">7&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/kak-zaryadit-puskovoe-ustroystvo/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/blog/kak-zaryadit-puskovoe-ustroystvo-s.jpg" alt="" width="800" height="450" loading="lazy" decoding="async"></span><p class="c-card__kicker">Уход</p><h3 class="c-card__title">Как зарядить пусковое устройство</h3><span class="c-card__foot">6&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
     </ul>
   </div>
 </section>

@@ -1,0 +1,11 @@
+<!-- Лента «JOIM в деле» со всеми роликами: «О бренде» и «Отзывы» (reels.css, reels.js). -->
+<div class="reels__head">
+  <h2 class="reels__title" id="reels-title">JOIM в&nbsp;деле</h2>
+  <p class="reels__sub">Запуски на&nbsp;реальных машинах: от&nbsp;мотоцикла до&nbsp;трактора и&nbsp;мотора V12. Ролики владельцев и&nbsp;блогеров.</p>
+  <button class="reels__toggle" type="button" data-reels-toggle aria-pressed="false"><span class="reels__ico-pause">{{icon pause}}</span><span class="reels__ico-play">{{icon play}}</span><span data-reels-label>Остановить ленту</span></button>
+</div>
+<div class="reels__track" data-reels-track>
+  <ul class="reels__list" data-reels-list aria-label="Ролики с&nbsp;JOIM">
+{{> reels-list}}  </ul>
+</div>
+<div class="reels__cursor" aria-hidden="true" data-reels-cursor><span data-reels-cursor-text>Смотреть полностью</span></div>

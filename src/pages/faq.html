@@ -1,93 +1,338 @@
 <!--page
 {
   "path": "/faq/",
-  "title": "Вопросы и ответы о пусковых устройствах и автопылесосе JOIM",
-  "description": "Ответы на частые вопросы о JOIM: заведет ли при полностью севшем аккумуляторе, что будет, если перепутать клеммы, как устройство работает на морозе.",
+  "title": "Вопросы и ответы о пусковых устройствах и автопылесосах JOIM",
+  "description": "59 ответов о пусковых устройствах и автопылесосах JOIM: запуск с севшим аккумулятором, мороз, выбор модели, подкачка шин, оплата, доставка и гарантия.",
   "h1": "Вопросы и&nbsp;ответы",
+  "crumb": "Вопросы и ответы",
   "parents": [],
-  "nav": "faq",
-  "css": ["pages/faq.css"]
+  "nav": "delivery",
+  "css": ["secnav.css", "pages/faq.css"],
+  "js": ["secnav.js", "pages/faq.js"]
 }
 -->
 
-<!-- Вопросы и ответы: заголовок · слева три группы вопросов (темные строки аккордеона), справа липкая светлая карточка «Не нашли ответа?»
-     с чертежом · три ссылки.
-     Вопросы и ответы из content-pack, раздел 6; про доставку, оплату и технику помимо автомобиля: факты из разделов 2 и 4. Цифры моделей из справочника. -->
+<!-- Банк вопросов: заголовок с поиском · липкая строка разделов (secnav.css) · слева группы вопросов (аккордеон), справа липкая светлая карточка
+     «Не нашли ответа?» с чертежом · три ссылки. Поиск и подсветка в pages/faq.js, без скрипта все вопросы просто открываются.
+     Цифры моделей из справочника, порядок действий и режимы из инструкций к моделям. -->
 
-<!-- 1. Заголовок -->
+<!-- 1. Заголовок и поиск -->
 <div class="container">
   <div class="page-head faq-head">
     <h1 class="page-title">Вопросы и&nbsp;ответы</h1>
-    <p class="lead">Коротко о&nbsp;том, что спрашивают чаще всего: запуск с&nbsp;севшим аккумулятором, клеммы, мороз, выбор модели и&nbsp;заказ.</p>
+    <form class="faq-search" role="search" data-faq-search hidden>
+      <label class="visually-hidden" for="faq-q">Найти вопрос</label>
+      {{icon search faq-search__ico}}
+      <input class="input faq-search__input" id="faq-q" type="search" placeholder="Например, мороз" autocomplete="off" enterkeyhint="search">
+    </form>
   </div>
 </div>
 
+<div class="faq-wrap">
+<nav class="secnav" aria-label="Разделы вопросов" data-secnav>
+  <div class="container">
+    <ul class="chips secnav__list">
+      <li><a class="chip" href="#start" aria-current="true">Запуск двигателя</a></li>
+      <li><a class="chip" href="#choice">Выбор модели</a></li>
+      <li><a class="chip" href="#battery">Зарядка и&nbsp;хранение</a></li>
+      <li><a class="chip" href="#tire">Подкачка шин</a></li>
+      <li><a class="chip" href="#vacuum">Автопылесос</a></li>
+      <li><a class="chip" href="#order">Заказ, оплата и&nbsp;доставка</a></li>
+      <li><a class="chip" href="#warranty">Гарантия и&nbsp;возврат</a></li>
+      <li><a class="chip" href="#gift">Подарки и&nbsp;опт</a></li>
+    </ul>
+  </div>
+</nav>
+
 <!-- 2. Вопросы по группам и карточка поддержки -->
-<section class="faq" aria-labelledby="faq-start-title">
+<section class="faq" aria-label="Вопросы и&nbsp;ответы">
   <div class="container faq__in">
 
-    <div class="faq__groups">
-      <div class="faq-group">
-        <h2 class="faq-group__title" id="faq-start-title">Запуск двигателя</h2>
+    <div class="faq__groups" data-faq>
+      <p class="faq-empty" data-faq-empty hidden>Такого вопроса здесь пока нет. Напишите нам, ответим лично.</p>
+      <section class="faq-group secnav-target" id="start" aria-labelledby="start-title" data-faq-group>
+        <h2 class="faq-group__title" id="start-title">Запуск двигателя</h2>
         <div class="accordion">
           <div class="accordion__item is-open">
             <h3 class="accordion__head"><button class="accordion__btn" type="button">Заведет, если аккумулятор сел полностью?</button></h3>
             <div class="accordion__panel"><div class="accordion__body"><p>Да. Устройство не&nbsp;подзаряжает аккумулятор, а&nbsp;отдает ток прямо на&nbsp;стартер.</p></div></div>
           </div>
           <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Как правильно подключить клеммы?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p>Сначала вставьте кабель зажимов в&nbsp;устройство. Потом красный зажим на&nbsp;плюс аккумулятора, черный на&nbsp;минус. Включите устройство, подождите 10&nbsp;секунд и&nbsp;заводите. Схема для&nbsp;каждой модели есть в&nbsp;<a href="/instructions/">инструкциях</a>.</p></div></div>
+          </div>
+          <div class="accordion__item">
             <h3 class="accordion__head"><button class="accordion__btn" type="button">Что будет, если перепутать клеммы?</button></h3>
-            <div class="accordion__panel"><div class="accordion__body"><p>Ничего. <span class="nowrap">MCU-чип</span> проверяет полярность до&nbsp;подачи тока и&nbsp;не&nbsp;запустит процесс, индикатор покажет ошибку.</p></div></div>
+            <div class="accordion__panel"><div class="accordion__body"><p>Ничего. <span class="nowrap">MCU-чип</span> проверяет полярность до&nbsp;подачи тока и&nbsp;не&nbsp;запустит процесс, индикатор покажет ошибку. Переставьте зажимы и&nbsp;повторите.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Не&nbsp;завелось с&nbsp;первого раза. Что делать?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p>Проверьте, что заряд устройства выше 75&nbsp;%, а&nbsp;зажимы стоят плотно и&nbsp;на&nbsp;чистом металле: грязь и&nbsp;ржавчина мешают току. Снимите зажимы на&nbsp;30&nbsp;секунд и&nbsp;повторите запуск.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Клеммы подключены, а&nbsp;индикатор не&nbsp;горит. Почему?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p>Так бывает, когда аккумулятор сильно разряжен. В&nbsp;моделях <span class="nowrap">ES-2</span>, <span class="nowrap">ES-55</span> и&nbsp;<span class="nowrap">ES-99</span> для&nbsp;этого есть режим BOOST: до&nbsp;подключения зажимов удерживайте кнопку на&nbsp;модуле 3&nbsp;секунды, пока не&nbsp;загорится зеленый.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Когда снимать зажимы после запуска?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p>В&nbsp;течение 30&nbsp;секунд. Сначала выключите устройство и&nbsp;выньте кабель, потом снимите черный зажим, за&nbsp;ним красный.</p></div></div>
           </div>
           <div class="accordion__item">
             <h3 class="accordion__head"><button class="accordion__btn" type="button">Работает на&nbsp;морозе?</button></h3>
-            <div class="accordion__panel"><div class="accordion__body"><p>Да. Встроенный датчик температуры следит за&nbsp;нагревом батареи и&nbsp;корректирует отдачу. На&nbsp;сильном морозе устройство лучше держать в&nbsp;салоне, а&nbsp;не&nbsp;в&nbsp;багажнике: любой литий на&nbsp;холоде отдает меньше.</p></div></div>
+            <div class="accordion__panel"><div class="accordion__body"><p>Да, <span class="nowrap">ES-19</span> и&nbsp;<span class="nowrap">ES-29</span> работают до&nbsp;−30&nbsp;°C. На&nbsp;сильном морозе держите устройство в&nbsp;салоне или&nbsp;дома, а&nbsp;не&nbsp;в&nbsp;багажнике: любой литий на&nbsp;холоде отдает меньше.</p></div></div>
           </div>
           <div class="accordion__item">
-            <h3 class="accordion__head"><button class="accordion__btn" type="button">Подходит только для&nbsp;автомобиля?</button></h3>
-            <div class="accordion__panel"><div class="accordion__body"><p>Нет. Пусковые устройства JOIM подходят не&nbsp;только машине: мотоциклы, лодки и&nbsp;катера, гидроциклы, снегоходы, грузовые.</p></div></div>
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Сколько раз можно завести на&nbsp;одном заряде?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p><span class="nowrap">ES-19</span> более 20 раз, <span class="nowrap">ES-29</span> более 40. Одна попытка забирает от&nbsp;3&nbsp;до&nbsp;8&nbsp;% заряда.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Не&nbsp;навредит ли устройство электронике машины?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p>Нет. Стартер берет столько тока, сколько ему нужно, а&nbsp;модуль защиты следит за&nbsp;полярностью, коротким замыканием и&nbsp;нагревом.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Почему стартер крутит, а&nbsp;мотор не&nbsp;заводится?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p>Значит, дело не&nbsp;в&nbsp;аккумуляторе. Чаще всего виноваты топливо, свечи или&nbsp;замерзшая солярка. Пусковое устройство помогает только стартеру.</p></div></div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div class="faq-group">
-        <h2 class="faq-group__title">Выбор и&nbsp;уход</h2>
+      <section class="faq-group secnav-target" id="choice" aria-labelledby="choice-title" data-faq-group>
+        <h2 class="faq-group__title" id="choice-title">Выбор модели</h2>
         <div class="accordion">
           <div class="accordion__item">
-            <h3 class="accordion__head"><button class="accordion__btn" type="button">Чем ES-19 отличается от&nbsp;ES-29?</button></h3>
-            <div class="accordion__panel"><div class="accordion__body"><p>Током и&nbsp;запасом. <span class="nowrap">ES-19</span>: {{{products.es19.specs.current}}}, {{{products.es19.specs.capacity}}}, {{{products.es19.specs.starts}}} запусков, {{{products.es19.specs.engines}}}. <span class="nowrap">ES-29</span>: {{{products.es29.specs.current}}}, {{{products.es29.specs.capacity}}}, {{{products.es29.specs.starts}}} запусков, {{{products.es29.specs.engines}}}, плюс фонарь на&nbsp;1&nbsp;000&nbsp;лм и&nbsp;адаптер с&nbsp;Lightning. Подробнее в&nbsp;<a href="/compare/es19-vs-es29/">сравнении <span class="nowrap">ES-19</span> и&nbsp;<span class="nowrap">ES-29</span></a>, а&nbsp;под&nbsp;свой мотор модель подскажет <a href="/podbor/">подбор по&nbsp;машине</a>.</p></div></div>
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Какая модель подойдет моей машине?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p>Смотрите на&nbsp;топливо и&nbsp;объем мотора. <span class="nowrap">ES-19</span> заводит бензин до&nbsp;8&nbsp;л и&nbsp;дизель до&nbsp;7&nbsp;л, это почти любая легковая. Точнее подскажет <a href="/podbor/">подбор по&nbsp;машине</a>.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button"><span>Чем <span class="nowrap">ES-19</span> отличается от&nbsp;<span class="nowrap">ES-29</span>?</span></button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p>Моторами и&nbsp;запасом. <span class="nowrap">ES-19</span>: {{{products.es19.specs.engines}}}, {{{products.es19.specs.capacity}}}, {{{products.es19.specs.starts}}} запусков. <span class="nowrap">ES-29</span>: {{{products.es29.specs.engines}}}, {{{products.es29.specs.capacity}}}, {{{products.es29.specs.starts}}} запусков и&nbsp;фонарь на&nbsp;1&nbsp;000&nbsp;лм. Подробнее в&nbsp;<a href="/compare/es19-vs-es29/">сравнении</a>.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Где посмотреть объем двигателя?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p>В&nbsp;СТС или&nbsp;ПТС, строка «Рабочий объем двигателя». Он указан в&nbsp;кубических сантиметрах: 1&nbsp;598&nbsp;см³ это 1,6&nbsp;л.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Не&nbsp;слишком ли мощное устройство для&nbsp;малолитражки?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p>Нет. Маленький мотор возьмет ровно столько тока, сколько ему нужно. Подробнее на&nbsp;странице <a href="/collections/puskovoe-dlya-malolitrazhki/">для&nbsp;малолитражки</a>.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Подойдет для&nbsp;мотоцикла, лодки или&nbsp;снегохода?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p>Да, если сеть 12&nbsp;В&nbsp;и&nbsp;есть электрический стартер. <span class="nowrap">ES-19</span> заводит мотоциклы, лодки, гидроциклы и&nbsp;снегоходы.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Подойдет для&nbsp;грузовика и&nbsp;спецтехники?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p>Посчитайте аккумуляторы. Один это 12&nbsp;В, подойдет <span class="nowrap">ES-29</span>. Два вместе обычно дают 24&nbsp;В, для&nbsp;них есть отдельная модель JOIM. Напишите марку техники, подскажем.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Машина на&nbsp;газу. Какую модель брать?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p>Заводится такая машина на&nbsp;бензине, поэтому выбирайте по&nbsp;объему бензинового мотора.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Подойдет ли гибриду или&nbsp;электромобилю?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p>Напишите нам марку и&nbsp;год. У&nbsp;многих таких машин есть отдельная батарея на&nbsp;12&nbsp;В, но&nbsp;подключаться к&nbsp;ней нужно строго по&nbsp;инструкции к&nbsp;автомобилю.</p></div></div>
           </div>
           <div class="accordion__item">
             <h3 class="accordion__head"><button class="accordion__btn" type="button">Пусковое и&nbsp;пуско-зарядное устройство: в&nbsp;чем разница?</button></h3>
             <div class="accordion__panel"><div class="accordion__body"><p>Пуско-зарядное работает от&nbsp;розетки и&nbsp;стоит в&nbsp;гараже. Пусковое (бустер) работает от&nbsp;своей батареи и&nbsp;лежит в&nbsp;машине: заводит мотор там, где сел аккумулятор.</p></div></div>
           </div>
           <div class="accordion__item">
-            <h3 class="accordion__head"><button class="accordion__btn" type="button">Сколько держит заряд без&nbsp;использования?</button></h3>
-            <div class="accordion__panel"><div class="accordion__body"><p>Несколько месяцев в&nbsp;режиме ожидания. Подзаряжать стоит раз в&nbsp;3–4&nbsp;месяца, индикатор 0–100&nbsp;% покажет остаток.</p></div></div>
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Чем лучше проводов для&nbsp;прикуривания?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p>Проводам нужна вторая машина. Пусковое устройство заводит само, даже если рядом никого нет.</p></div></div>
           </div>
           <div class="accordion__item">
-            <h3 class="accordion__head"><button class="accordion__btn" type="button">Пылесос справится с&nbsp;песком и&nbsp;шерстью?</button></h3>
-            <div class="accordion__panel"><div class="accordion__body"><p>Да. В&nbsp;циклонной схеме тяжелая фракция уходит в&nbsp;контейнер, не&nbsp;забивая фильтр. Фильтры промываются под&nbsp;водой и&nbsp;ставятся обратно.</p></div></div>
+            <h3 class="accordion__head"><button class="accordion__btn" type="button"><span>Когда появятся <span class="nowrap">ES-2</span>, <span class="nowrap">ES-55</span> и&nbsp;<span class="nowrap">ES-99</span>?</span></button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p>Точной даты пока нет. Нажмите «Сообщить» на&nbsp;карточке модели, и&nbsp;мы напишем, когда она появится в&nbsp;продаже.</p></div></div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div class="faq-group">
-        <h2 class="faq-group__title">Заказ и&nbsp;гарантия</h2>
+      <section class="faq-group secnav-target" id="battery" aria-labelledby="battery-title" data-faq-group>
+        <h2 class="faq-group__title" id="battery-title">Зарядка и&nbsp;хранение</h2>
+        <div class="accordion">
+          <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Как зарядить устройство?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p>Кабелем Type-C из&nbsp;комплекта от&nbsp;обычного адаптера. Лучше брать родные кабель и&nbsp;блок.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Приезжает заряженным?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p><span class="nowrap">ES-19</span> заряжен с&nbsp;завода. Любую модель перед первой поездкой проверьте по&nbsp;индикатору и&nbsp;дозарядите, если уровень ниже 75&nbsp;%.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Сколько держит заряд без&nbsp;использования?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p>Несколько месяцев. Проверяйте раз в&nbsp;пару месяцев и&nbsp;подзаряжайте раз в&nbsp;<span class="nowrap">3–4&nbsp;месяца</span>, даже если не&nbsp;пользовались.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Можно возить в&nbsp;бардачке?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p>Да, в&nbsp;бардачке или&nbsp;багажнике. Внутри 9 защит, среди них от&nbsp;перегрева, короткого замыкания и&nbsp;перезаряда. Не&nbsp;оставляйте устройство на&nbsp;торпеде под&nbsp;солнцем. На&nbsp;все модели есть декларация ЕАЭС, ее можно открыть в&nbsp;карточке товара.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Можно ли зарядить телефон?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p>Да, у&nbsp;всех пусковых JOIM есть USB. Подключите телефон кабелем и&nbsp;нажмите кнопку включения.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Как включить фонарь?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p>На&nbsp;<span class="nowrap">ES-19</span> и&nbsp;<span class="nowrap">ES-29</span> трижды быстро нажмите кнопку, на&nbsp;<span class="nowrap">ES-2</span> удерживайте ее 2&nbsp;секунды, на&nbsp;<span class="nowrap">ES-55</span> и&nbsp;<span class="nowrap">ES-99</span> есть отдельная кнопка. Все режимы описаны в&nbsp;<a href="/instructions/">инструкции вашей модели</a>.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Пустят ли с&nbsp;устройством в&nbsp;самолет?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p>Решает авиакомпания. Спросите до&nbsp;поездки и&nbsp;назовите емкость: у&nbsp;<span class="nowrap">ES-19</span> это 29,6&nbsp;Вт·ч, у&nbsp;<span class="nowrap">ES-29</span> 59&nbsp;Вт·ч.</p></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="faq-group secnav-target" id="tire" aria-labelledby="tire-title" data-faq-group>
+        <h2 class="faq-group__title" id="tire-title">Подкачка шин</h2>
+        <div class="accordion">
+          <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">В&nbsp;каких моделях есть компрессор?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p>В&nbsp;<span class="nowrap">ES-55</span> и&nbsp;<span class="nowrap">ES-99</span>. Одно устройство и&nbsp;заводит мотор, и&nbsp;качает колеса.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Как задать давление?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p>Кнопкой компрессора выберите режим: автомобиль, мотоцикл, велосипед или&nbsp;мяч. Кнопками плюс и&nbsp;минус поставьте нужное давление и&nbsp;включите подкачку. Шаги с&nbsp;фото есть в&nbsp;<a href="/instructions/es99/">инструкции <span class="nowrap">ES-99</span></a>.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Как выключить компрессор?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p>Удерживайте кнопку питания 2&nbsp;секунды. Если забыли, устройство выключится само через 30&nbsp;секунд.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Сколько можно качать без&nbsp;перерыва?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p>До&nbsp;8&nbsp;минут, потом дайте компрессору остыть 3&nbsp;минуты. Ставьте устройство вертикально и&nbsp;не&nbsp;закрывайте решетки.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Какое давление нужно моей машине?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p>Оно указано на&nbsp;наклейке в&nbsp;проеме двери водителя или&nbsp;на&nbsp;лючке бака. Проверяйте на&nbsp;холодных шинах.</p></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="faq-group secnav-target" id="vacuum" aria-labelledby="vacuum-title" data-faq-group>
+        <h2 class="faq-group__title" id="vacuum-title">Автопылесос</h2>
+        <div class="accordion">
+          <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Пылесос справится с&nbsp;песком и&nbsp;шерстью?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p>Да. В&nbsp;<span class="nowrap">PVC-1</span> тяжелый мусор уходит в&nbsp;контейнер и&nbsp;не&nbsp;забивает фильтр, а&nbsp;шерсть с&nbsp;обивки поднимает щетка из&nbsp;комплекта.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Сколько работает на&nbsp;одном заряде?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p><span class="nowrap">PVC-1</span> и&nbsp;<span class="nowrap">PVC-7</span> до&nbsp;40&nbsp;минут, <span class="nowrap">PVC-8</span> до&nbsp;20&nbsp;минут. Этого хватает на&nbsp;салон и&nbsp;багажник.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Сколько заряжается?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p><span class="nowrap">PVC-1</span> 2,5&nbsp;часа, <span class="nowrap">PVC-8</span> 3,5&nbsp;часа, <span class="nowrap">PVC-7</span> 4&nbsp;часа. Все по&nbsp;USB Type-C.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Нужно ли покупать сменные фильтры?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p>Нет. Фильтры моются под&nbsp;краном и&nbsp;ставятся обратно. Главное, полностью их высушить.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Как часто чистить фильтр?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p>Как только пылесос стал тянуть слабее. У&nbsp;<span class="nowrap">PVC-1</span> на&nbsp;дисплее мигает значок контейнера: пора высыпать мусор. Порядок разборки есть в&nbsp;<a href="/instructions/pvc1/">инструкции <span class="nowrap">PVC-1</span></a>.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Можно ли собирать воду?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p>Нет. Все модели только для&nbsp;сухой уборки. Поломка из-за&nbsp;воды не&nbsp;считается гарантийным случаем.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Пылесос выключился сам. Почему?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p>Сел аккумулятор, заполнен контейнер или&nbsp;забит воздуховод. Зарядите, высыпьте мусор, проверьте насадку и&nbsp;фильтр.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Можно ли надуть матрас или&nbsp;мяч?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p>Да. У&nbsp;<span class="nowrap">PVC-1</span> есть обдув и&nbsp;три сопла: для&nbsp;кругов и&nbsp;мячей, для&nbsp;матрасов и&nbsp;чтобы сдувать пыль.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button"><span>Когда появятся <span class="nowrap">PVC-7</span> и&nbsp;<span class="nowrap">PVC-8</span>?</span></button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p>Дату и&nbsp;цену объявим к&nbsp;старту продаж. Нажмите «Сообщить» на&nbsp;карточке, и&nbsp;мы напишем первыми.</p></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="faq-group secnav-target" id="order" aria-labelledby="order-title" data-faq-group>
+        <h2 class="faq-group__title" id="order-title">Заказ, оплата и&nbsp;доставка</h2>
         <div class="accordion">
           <div class="accordion__item">
             <h3 class="accordion__head"><button class="accordion__btn" type="button">Как быстро привезете?</button></h3>
-            <div class="accordion__panel"><div class="accordion__body"><p>По&nbsp;Москве курьер привозит в&nbsp;день заказа, если оформить его до&nbsp;15:00, это стоит 490&nbsp;₽. По&nbsp;России отправляем СДЭК: 2–7&nbsp;дней, от&nbsp;390&nbsp;₽. От&nbsp;15&nbsp;000&nbsp;₽ курьер и&nbsp;СДЭК бесплатно. Все способы на&nbsp;странице <a href="/delivery/">«Доставка и&nbsp;оплата»</a>.</p></div></div>
+            <div class="accordion__panel"><div class="accordion__body"><p>По&nbsp;Москве курьер привозит в&nbsp;день заказа, если оформить до&nbsp;15:00. По&nbsp;России СДЭК везет <span class="nowrap">2–7&nbsp;дней</span>, Почта России <span class="nowrap">5–14&nbsp;дней</span>.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Сколько стоит доставка?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p>Курьер по&nbsp;Москве 490&nbsp;₽, СДЭК от&nbsp;390&nbsp;₽, Почта России от&nbsp;320&nbsp;₽. Есть и&nbsp;доставка Ozon. От&nbsp;15&nbsp;000&nbsp;₽ курьер и&nbsp;СДЭК бесплатно. Все условия на&nbsp;странице <a href="/delivery/#ship">доставки</a>.</p></div></div>
           </div>
           <div class="accordion__item">
             <h3 class="accordion__head"><button class="accordion__btn" type="button">Как оплатить заказ?</button></h3>
-            <div class="accordion__panel"><div class="accordion__body"><p>Картой на&nbsp;сайте, наличными или картой при&nbsp;получении в&nbsp;Москве, по&nbsp;счету для&nbsp;юрлиц. При&nbsp;заказе от&nbsp;20&nbsp;000&nbsp;₽ доступна рассрочка на&nbsp;6&nbsp;месяцев без&nbsp;переплаты.</p></div></div>
+            <div class="accordion__panel"><div class="accordion__body"><p>Картой или&nbsp;по&nbsp;СБП на&nbsp;сайте, наличными или&nbsp;картой при&nbsp;получении в&nbsp;Москве, по&nbsp;счету для&nbsp;компаний.</p></div></div>
           </div>
           <div class="accordion__item">
-            <h3 class="accordion__head"><button class="accordion__btn" type="button">Что с&nbsp;гарантией и&nbsp;возвратом?</button></h3>
-            <div class="accordion__panel"><div class="accordion__body"><p>12&nbsp;месяцев гарантии от&nbsp;производителя. Брак меняем без&nbsp;экспертизы. Подробные условия на&nbsp;странице <a href="/warranty/">«Гарантия и&nbsp;возврат»</a>.</p></div></div>
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Можно ли забрать заказ на&nbsp;Ozon или&nbsp;Wildberries?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p>Да. Закажите в&nbsp;магазине JOIM на&nbsp;<a href="{{site.marketplaces.ozon}}" target="_blank" rel="nofollow noopener">Ozon</a> или&nbsp;<a href="{{site.marketplaces.wb}}" target="_blank" rel="nofollow noopener">Wildberries</a> и&nbsp;заберите в&nbsp;ближайшем пункте выдачи.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Проверяете ли комплект перед отправкой?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p>Да. Сверяем комплект и&nbsp;снимаем упаковку на&nbsp;видео.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Можно ли изменить или&nbsp;отменить заказ?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p>Да, пока он не&nbsp;отправлен. Напишите нам номер заказа в&nbsp;чат или&nbsp;мессенджер.</p></div></div>
           </div>
         </div>
-      </div>
+      </section>
+
+      <section class="faq-group secnav-target" id="warranty" aria-labelledby="warranty-title" data-faq-group>
+        <h2 class="faq-group__title" id="warranty-title">Гарантия и&nbsp;возврат</h2>
+        <div class="accordion">
+          <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Какая гарантия?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p>12&nbsp;месяцев со&nbsp;дня получения на&nbsp;каждое устройство. Брак меняем без&nbsp;экспертизы и&nbsp;оплачиваем обратную отправку.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Как обратиться по&nbsp;гарантии?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p>Напишите нам модель, номер заказа и&nbsp;что случилось. Фото или&nbsp;видео ускорят ответ. Порядок описан в&nbsp;разделе <a href="/delivery/#warranty">«Гарантия и&nbsp;возврат»</a>.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Можно ли вернуть, если просто не&nbsp;подошло?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p>Да, в&nbsp;течение 14&nbsp;дней. Устройство не&nbsp;должно быть в&nbsp;использовании, нужны упаковка и&nbsp;весь комплект.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Нужен ли чек?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p>Желательно, но&nbsp;не&nbsp;обязательно. Подойдет номер заказа, выписка по&nbsp;карте или&nbsp;скриншот покупки.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Купил на&nbsp;маркетплейсе. Гарантия действует?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p>Да. Возврат в&nbsp;первые дни оформляется в&nbsp;кабинете площадки, а&nbsp;если устройство сломалось позже, пишите нам напрямую.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Есть ли документы на&nbsp;товар?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p>Да, на&nbsp;все модели есть декларации о&nbsp;соответствии ЕАЭС. Они открываются в&nbsp;карточке товара по&nbsp;кнопке «Проверено».</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Что будет, если разобрать устройство самому?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p>Гарантия перестанет действовать. Напишите нам, поможем без&nbsp;отвертки.</p></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="faq-group secnav-target" id="gift" aria-labelledby="gift-title" data-faq-group>
+        <h2 class="faq-group__title" id="gift-title">Подарки и&nbsp;опт</h2>
+        <div class="accordion">
+          <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Что подарить, если не&nbsp;знаю, какая у&nbsp;человека машина?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p><span class="nowrap">ES-19</span>: он заводит почти любую легковую. Или&nbsp;пылесос <span class="nowrap">PVC-1</span>, он подойдет к&nbsp;любой машине. Идеи собраны в&nbsp;<a href="/gifts/">подборке подарков</a>.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Есть ли подарочная упаковка?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p><span class="nowrap">ES-19</span>, <span class="nowrap">ES-29</span> и&nbsp;<span class="nowrap">PVC-1</span> приезжают в&nbsp;кейсе. С&nbsp;ним подарок выглядит готовым.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Работаете с&nbsp;юрлицами?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p>Да. Выставляем счет, готовим документы, поставляем оптом. <a href="/corporate/">Условия для&nbsp;компаний</a>.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__head"><button class="accordion__btn" type="button">Можно ли нанести логотип?</button></h3>
+            <div class="accordion__panel"><div class="accordion__body"><p>Да, для&nbsp;корпоративных заказов. Напишите тираж и&nbsp;срок, рассчитаем.</p></div></div>
+          </div>
+        </div>
+      </section>
     </div>
 
     <aside class="faq__side" aria-labelledby="faq-ask-title">
@@ -97,12 +342,12 @@
         <ul class="faq-ask__actions">
           <li><button class="btn btn--solid btn--block" type="button" data-dialog-open="ask" aria-haspopup="dialog">Задать вопрос</button></li>
           <li><button class="btn btn--outline btn--block" type="button" data-chat-open>{{icon chat}}Чат с&nbsp;консультантом</button></li>
-          <li><a class="btn btn--outline btn--block" href="tel:+74951201140">+7&nbsp;495&nbsp;120-11-40</a></li>
-        </ul>
+{{#if site.contacts.phone}}          <li><a class="btn btn--outline btn--block" href="{{site.contacts.phoneHref}}">{{{site.contacts.phoneHtml}}}</a></li>
+{{/if}}        </ul>
         <div class="msgr faq-ask__msgr" aria-label="Мессенджеры">
           <a class="msgr__btn" data-msg="tg" href="https://t.me/joim_support_bot" target="_blank" rel="noopener">{{icon telegram}}<span>Telegram</span></a>
-          <a class="msgr__btn" data-msg="max" href="https://max.ru/" target="_blank" rel="noopener">{{icon max}}<span>MAX</span></a>
-          <a class="msgr__btn" data-msg="wa" href="https://wa.me/74951201140" target="_blank" rel="noopener">{{icon whatsapp}}<span>WhatsApp</span></a>
+          <a class="msgr__btn" data-msg="max" href="{{site.contacts.maxHref}}"{{{site.contacts.maxAttrs}}}>{{icon max}}<span>MAX</span></a>
+          <a class="msgr__btn" data-msg="wa" href="{{site.contacts.waHref}}"{{{site.contacts.waAttrs}}}>{{icon whatsapp}}<span>WhatsApp</span></a>
         </div>
         {{> bp-gear cls=bp-card__art}}
       </div>
@@ -110,6 +355,7 @@
 
   </div>
 </section>
+</div>
 
 <!-- 3. Куда дальше -->
 <section class="section paper faq-more" aria-labelledby="faq-more-title">
@@ -119,13 +365,13 @@
       <li>
         <a class="link-card" href="/instructions/">
           <span class="link-card__title">Инструкции</span>
-          <span class="link-card__text">Запуск двигателя за&nbsp;пять шагов</span>
+          <span class="link-card__text">Схемы и&nbsp;порядок действий для&nbsp;каждой модели</span>
           <span class="round-btn link-card__arrow" aria-hidden="true">{{icon arrow-up-right}}</span>
         </a>
       </li>
       <li>
         <a class="link-card" href="/delivery/">
-          <span class="link-card__title">Доставка и&nbsp;оплата</span>
+          <span class="link-card__title">Доставка, оплата и&nbsp;гарантия</span>
           <span class="link-card__text">Москва в&nbsp;день заказа, по&nbsp;России <span class="nowrap">2–7&nbsp;дней</span></span>
           <span class="round-btn link-card__arrow" aria-hidden="true">{{icon arrow-up-right}}</span>
         </a>
@@ -133,7 +379,7 @@
       <li>
         <a class="link-card" href="/podbor/">
           <span class="link-card__title">Подбор по&nbsp;машине</span>
-          <span class="link-card__text">Три вопроса про&nbsp;мотор и&nbsp;ответ с&nbsp;ценой</span>
+          <span class="link-card__text">Пять вопросов и&nbsp;подходящие модели</span>
           <span class="round-btn link-card__arrow" aria-hidden="true">{{icon arrow-up-right}}</span>
         </a>
       </li>
@@ -160,11 +406,7 @@
         <label class="visually-hidden" for="ask-msg">Ваш вопрос</label>
         <textarea class="textarea" id="ask-msg" name="message" placeholder="Ваш вопрос" required data-error="Напишите вопрос"></textarea>
       </div>
-      <label class="check">
-        <input class="check__input" type="checkbox" name="agree" required data-error="Нужно согласие на обработку данных">
-        <span class="check__box" aria-hidden="true">{{icon check}}</span>
-        <span class="check__text">Согласен с&nbsp;<a href="/privacy/">политикой конфиденциальности</a></span>
-      </label>
+      {{> consent}}
       <button class="btn btn--accent btn--lg btn--block" type="submit">Отправить вопрос</button>
       {{> msg-alt}}
     </div>
@@ -176,22 +418,4 @@
   </form>
 </dialog>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    { "@type": "Question", "name": "Заведет, если аккумулятор сел полностью?", "acceptedAnswer": { "@type": "Answer", "text": "Да. Устройство не подзаряжает аккумулятор, а отдает ток прямо на стартер." } },
-    { "@type": "Question", "name": "Что будет, если перепутать клеммы?", "acceptedAnswer": { "@type": "Answer", "text": "Ничего. MCU-чип проверяет полярность до подачи тока и не запустит процесс, индикатор покажет ошибку." } },
-    { "@type": "Question", "name": "Работает на морозе?", "acceptedAnswer": { "@type": "Answer", "text": "Да. Встроенный датчик температуры следит за нагревом батареи и корректирует отдачу. На сильном морозе устройство лучше держать в салоне, а не в багажнике: любой литий на холоде отдает меньше." } },
-    { "@type": "Question", "name": "Подходит только для автомобиля?", "acceptedAnswer": { "@type": "Answer", "text": "Нет. Пусковые устройства JOIM подходят не только машине: мотоциклы, лодки и катера, гидроциклы, снегоходы, грузовые." } },
-    { "@type": "Question", "name": "Чем ES-19 отличается от ES-29?", "acceptedAnswer": { "@type": "Answer", "text": "Током и запасом. ES-19: {{{products.es19.specs.current}}}, {{{products.es19.specs.capacity}}}, {{{products.es19.specs.starts}}} запусков, {{{products.es19.specs.engines}}}. ES-29: {{{products.es29.specs.current}}}, {{{products.es29.specs.capacity}}}, {{{products.es29.specs.starts}}} запусков, {{{products.es29.specs.engines}}}, плюс фонарь на 1 000 лм и адаптер с Lightning." } },
-    { "@type": "Question", "name": "Пусковое и пуско-зарядное устройство: в чем разница?", "acceptedAnswer": { "@type": "Answer", "text": "Пуско-зарядное работает от розетки и стоит в гараже. Пусковое (бустер) работает от своей батареи и лежит в машине: заводит мотор там, где сел аккумулятор." } },
-    { "@type": "Question", "name": "Сколько держит заряд без использования?", "acceptedAnswer": { "@type": "Answer", "text": "Несколько месяцев в режиме ожидания. Подзаряжать стоит раз в 3–4 месяца, индикатор 0–100 % покажет остаток." } },
-    { "@type": "Question", "name": "Пылесос справится с песком и шерстью?", "acceptedAnswer": { "@type": "Answer", "text": "Да. В циклонной схеме тяжелая фракция уходит в контейнер, не забивая фильтр. Фильтры промываются под водой и ставятся обратно." } },
-    { "@type": "Question", "name": "Как быстро привезете?", "acceptedAnswer": { "@type": "Answer", "text": "По Москве курьер привозит в день заказа, если оформить его до 15:00, это стоит 490 ₽. По России отправляем СДЭК: 2–7 дней, от 390 ₽. От 15 000 ₽ курьер и СДЭК бесплатно." } },
-    { "@type": "Question", "name": "Как оплатить заказ?", "acceptedAnswer": { "@type": "Answer", "text": "Картой на сайте, наличными или картой при получении в Москве, по счету для юрлиц. При заказе от 20 000 ₽ доступна рассрочка на 6 месяцев без переплаты." } },
-    { "@type": "Question", "name": "Что с гарантией и возвратом?", "acceptedAnswer": { "@type": "Answer", "text": "12 месяцев гарантии от производителя. Брак меняем без экспертизы. Подробные условия на странице «Гарантия и возврат»." } }
-  ]
-}
-</script>
+<!-- JSON-LD страницы (вопросы) собирает src/seo.mjs из данных и видимого текста, здесь его не пишем -->

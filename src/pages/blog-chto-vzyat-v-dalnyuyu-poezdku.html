@@ -3,37 +3,41 @@
   "path": "/blog/chto-vzyat-v-dalnyuyu-poezdku/",
   "title": "Что взять в дорогу на машине: чек-лист для дальней поездки",
   "description": "Что взять в дорогу на машине: памятка перед выездом, вещи для салона и багажника и что выручит вдали от сервиса, если сел аккумулятор или спустило колесо.",
-  "h1": "Что взять в дальнюю поездку на машине",
+  "h1": "Что взять в дорогу на машине",
   "crumb": "Дальняя поездка",
   "parents": [{ "name": "Решения и советы", "path": "/blog/" }],
   "nav": "blog",
-  "css": ["pages/content.css"],
+  "css": ["pages/content.css", "pages/article.css"],
   "js": ["pages/content.js"],
   "ogType": "article",
+  "published": "2026-12-15",
+  "updated": "2026-12-22",
   "ogImage": "/assets/img/deck/es29-stage.jpg"
 }
 -->
 
 <!-- Чек-лист: проверка машины перед выездом, вещи для салона и багажника, аккумулятор и колеса вдали от сервиса, сезон. Факты о моделях из src/data/products.json -->
 
-<header class="c-hero">
+<header class="c-hero a-hero">
+  <span class="a-hero__mark" aria-hidden="true">{{icon mark}}</span>
   <div class="container c-hero__in">
     <p class="c-hero__kicker"><a href="/blog/">Решения и&nbsp;советы</a><span aria-hidden="true">·</span><span>Советы водителям</span></p>
-    <h1 class="c-hero__title">Что взять в&nbsp;дальнюю поездку на&nbsp;машине</h1>
+    <h1 class="c-hero__title">Что взять в&nbsp;дорогу на&nbsp;машине</h1>
     <p class="c-hero__lead">Чек-лист перед выездом и&nbsp;список того, что взять в&nbsp;дорогу на&nbsp;машине для&nbsp;салона и&nbsp;багажника. Отдельно о&nbsp;том, что выручит вдали от&nbsp;сервиса, если сел аккумулятор или спустило колесо.</p>
     <ul class="c-hero__meta">
       <li>{{icon clock}}7&nbsp;минут</li>
-      <li>Обновлено 15&nbsp;декабря 2026</li>
+      <li>Опубликовано <time datetime="2026-12-15">15&nbsp;декабря 2026</time></li>
+      <li>Обновлено {{updatedFmt}}</li>
     </ul>
   </div>
 </header>
 
 <div class="container">
   <figure class="c-cover">
-    <div class="c-cover__frame c-cover__frame--art" aria-hidden="true">{{> bp-map}}</div>
+    <div class="c-cover__frame"><img src="/assets/img/blog/chto-vzyat-v-dalnyuyu-poezdku.jpg" alt="Багажник, собранный в&nbsp;дорогу: пусковое устройство JOIM ES-29, сумка, плед и&nbsp;термос" width="1920" height="1080" fetchpriority="high" decoding="async"></div>
   </figure>
 
-  <div class="c-layout">
+  <div class="c-layout a-layout">
     <nav class="c-toc" aria-label="Содержание">
       <p class="c-toc__title">Содержание</p>
       <ol>
@@ -50,6 +54,7 @@
     <div class="prose">
       <h2 id="pered-vyezdom">Проверка перед выездом</h2>
       <p>За&nbsp;день-два до&nbsp;поездки проверьте машину. Это займет полчаса и&nbsp;избавит от&nbsp;большей части неприятностей в&nbsp;дороге.</p>
+      {{> flow-doroga}}
       <ul class="c-check">
         <li>давление в&nbsp;шинах, включая запаску, на&nbsp;холодных колесах;</li>
         <li>уровень масла, охлаждающей и&nbsp;тормозной жидкости;</li>
@@ -124,10 +129,7 @@
       <p>В&nbsp;межсезонье возьмите и&nbsp;щетку со&nbsp;скребком, и&nbsp;солнцезащитные очки. За&nbsp;день пути погода может поменяться несколько раз, особенно если едете с&nbsp;юга на&nbsp;север или в&nbsp;горы.</p>
     </div>
 
-    <aside class="c-aside" aria-label="Модель для поездок">
-      <p class="c-aside__label">Для&nbsp;дизеля и&nbsp;внедорожника</p>
-      {{> product-card es29}}
-    </aside>
+    {{> art-aside-road}}
   </div>
 </div>
 
@@ -169,9 +171,9 @@
       <a class="btn btn--soft btn--sm" href="/blog/">Все советы{{icon arrow-up-right icon--move}}</a>
     </div>
     <ul class="c-cards">
-      <li><a class="c-card" href="/blog/akkumulyator/"><span class="c-card__art" aria-hidden="true">{{> bp-device}}</span><p class="c-card__kicker">Статья</p><h3 class="c-card__title">Как завести машину, если сел аккумулятор</h3><p class="c-card__text">Пусковое устройство, провода и&nbsp;что делать после запуска.</p><span class="c-card__foot">7&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
-      <li><a class="c-card" href="/blog/kak-podkachat-koleso/"><span class="c-card__art c-card__art--photo" aria-hidden="true"><img src="/assets/img/deck/action-4-podkachka.jpg" alt="" width="506" height="922" loading="lazy" decoding="async"></span><p class="c-card__kicker">Статья</p><h3 class="c-card__title">Как подкачать колесо в&nbsp;дороге</h3><p class="c-card__text">Давление, компрессор и&nbsp;что делать с&nbsp;проколом.</p><span class="c-card__foot">7&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
-      <li><a class="c-card" href="/blog/sovety-na-leto/"><span class="c-card__art" aria-hidden="true">{{> bp-gear}}</span><p class="c-card__kicker">Сезон</p><h3 class="c-card__title">Советы автомобилистам на&nbsp;лето</h3><p class="c-card__text">Жара, кондиционер, аккумулятор и&nbsp;долгие поездки.</p><span class="c-card__foot">7&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/akkumulyator/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/blog/akkumulyator-s.jpg" alt="" width="800" height="450" loading="lazy" decoding="async"></span><p class="c-card__kicker">Статья</p><h3 class="c-card__title">Как завести машину, если сел аккумулятор</h3><p class="c-card__text">Пусковое устройство, провода и&nbsp;что делать после запуска.</p><span class="c-card__foot">7&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/kak-podkachat-koleso/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/blog/kak-podkachat-koleso-s.jpg" alt="" width="800" height="450" loading="lazy" decoding="async"></span><p class="c-card__kicker">Статья</p><h3 class="c-card__title">Как подкачать колесо в&nbsp;дороге</h3><p class="c-card__text">Давление, компрессор и&nbsp;что делать с&nbsp;проколом.</p><span class="c-card__foot">7&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/sovety-na-leto/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/blog/sovety-na-leto-s.jpg" alt="" width="800" height="450" loading="lazy" decoding="async"></span><p class="c-card__kicker">Сезон</p><h3 class="c-card__title">Советы автомобилистам на&nbsp;лето</h3><p class="c-card__text">Жара, кондиционер, аккумулятор и&nbsp;долгие поездки.</p><span class="c-card__foot">7&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
     </ul>
   </div>
 </section>

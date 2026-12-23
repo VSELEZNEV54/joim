@@ -4,22 +4,38 @@
 //   node build.mjs home         одна страница по имени файла src/pages/<имя>.html (можно несколько имён)
 //   node build.mjs category     пять страниц категорий из шаблона src/templates/category.html
 //   node build.mjs product      восемь страниц товаров из шаблона src/templates/product.html
+//   node build.mjs article      статьи из блоков (панель или src/data/articles.json) из шаблона src/templates/article.html
 //   node build.mjs stubs        только заглушки из src/routes.json
+// Подборки и подарки: содержание в src/data/landings.mjs, разметка в src/partials/landing.html, адрес и мета в src/pages/<имя>.html
+// (поле "landing": "<ключ>"). Ролики лент: src/data/reels.json.
 //   node build.mjs --list       показать маршруты и выйти
 // Единственный источник цен, статусов, картинок и характеристик: src/data/products.json.
 // Из него сборка делает страницы и файл store/assets/js/data.js (справочник для корзины, поиска и избранного
 // с готовой разметкой карточки товара в трёх вариантах: плитка, «по две в ряд», строка).
 // Сборка идемпотентна: файл переписывается только если изменился, запись атомарная (tmp + rename),
 // папка store/ никогда не очищается, поэтому параллельные запуски друг другу не мешают.
-// Каждый запуск также обновляет store/sitemap.xml (только настоящие страницы) и store/robots.txt.
+// Каждый запуск также обновляет store/sitemap.xml (только настоящие страницы), store/robots.txt и товарный фид store/feed.yml.
+// Теги обложек, JSON-LD и файлы для роботов делает src/seo.mjs, обложки рисует scripts/covers.mjs, готовую сборку проверяет scripts/check-seo.mjs.
 import { readFile, writeFile, mkdir, rename, readdir, unlink } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { randomBytes } from 'node:crypto';
+import { LANDINGS, MATERIALS } from './src/data/landings.mjs';
+import { LP_ART } from './src/data/lp-art.mjs';
+import { PRODUCT_SEO } from './src/data/product-seo.mjs';
+import { MANUALS } from './src/data/manuals.mjs';
+import { reviewsFeed } from './src/reviews-feed.mjs';
+import { headTags, jsonLd, sitemapXml, robotsTxt, feedYml, feedDate } from './src/seo.mjs';
+import { webpSwap } from './src/webp.mjs';
+import { TOPICS, prepareArticles, relatedCards } from './src/articles.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const SRC = path.join(ROOT, 'src');
-const OUT = path.join(ROOT, 'store');
+// Сборку вызывает и панель (admin/): она передает папку результата, цены со статусами и адрес сайта переменными окружения.
+// Без переменных сборка пишет в store/ и берет все из src/. Описание переменных: admin/README.md, раздел «Контракт со сборкой».
+const OUT = path.resolve(process.env.BUILD_OUT || path.join(ROOT, 'store'));
+const SITE_URL = (process.env.SITE_URL || '').replace(/\/+$/, '');
+const SITE_NOINDEX = process.env.SITE_NOINDEX === '1'; // стенд: все страницы закрыты от индексации
 const NBSP = ' ';
 const FREE_DELIVERY_FROM = 15000;
 const TILE_RATIO = 5 / 6; // пропорция тёмной плитки товара (ширина / высота)
@@ -28,6 +44,7 @@ const args = process.argv.slice(2);
 const flags = new Set(args.filter((a) => a.startsWith('--')));
 const names = args.filter((a) => !a.startsWith('--')).map((a) => a.replace(/\.html$/, ''));
 
+const toWebp = webpSwap(path.join(ROOT, 'store'));
 const warnings = [];
 const errors = [];
 const warn = (where, msg) => warnings.push(`${where}: ${msg}`);
@@ -74,11 +91,14 @@ const stripTags = (s) => String(s).replace(/<[^>]*>/g, '');
 // Справочник: src/data/products.json → товары (по id и списком в порядке каталога) и категории со своими товарами.
 async function loadData() {
   const data = await readJson(path.join(SRC, 'data/products.json'));
+  // цены, статусы и метки из раздела панели «Товары»: { "es19": { "price": 5990, "status": "in_stock", "badge": "" } }
+  const cms = process.env.CMS_PRODUCTS_JSON ? await readJson(process.env.CMS_PRODUCTS_JSON) : {};
   const catById = Object.fromEntries(data.categories.map((c) => [c.id, c]));
   const products = {};
   const productList = [];
   for (const raw of data.products) {
-    const p = { ...raw };
+    const p = { ...raw, ...cms[raw.id] };
+    p.basePrice = raw.price; // цена из файла: по ней в мета-текстах находится старая цена, если ее поменяли в панели
     p.inStock = p.status === 'in_stock';
     p.soon = !p.inStock;
     p.priceFmt = p.price != null ? formatPrice(p.price) : 'Скоро в' + NBSP + 'продаже';
@@ -130,19 +150,42 @@ async function loadData() {
     const nb = (s) => escapeHtml(s).replace(/ (с|в|к|о|у|и|со|для) /g, ' $1&nbsp;').replace(p.model, `<span class="nowrap">${p.model}</span>`);
     p.nameHtml = nb(p.name);   // name остаётся чистым: он идёт в title, alt и JSON-LD
     p.shortHtml = nb(p.short);
-    // первый экран карточки: название без модели (строка над крупной моделью), h1 = nameLead + model
-    p.nameLead = nb(p.name.slice(0, p.name.lastIndexOf(p.model)).trim());
+    // Заголовок карточки (h1): тип устройства, модель и главное отличие, у каждой модели свой. У пусковых собирается
+    // из характеристик («на 3 300 А», «до 8 000 А»), у пылесосов пишется в поле h1.
+    // На странице это мелкая строка над крупной моделью. Он же идет в JSON-LD и фид.
+    if (!p.h1 && !(p.type === 'jump' && p.specs.current)) throw new Error(`products.json: у товара «${p.id}» нет поля h1 и нет характеристики current`);
+    const amps = String(p.specs.current || '').replace(/&nbsp;/g, ' ');
+    p.h1 = p.h1 || `Пусковое устройство${p.specs.compressor ? ' с компрессором' : ''} JOIM ${p.model} ${/^до /.test(amps) ? amps : `на ${amps}`}`;
+    p.h1Html = nb(p.h1).replace('JOIM <span class="nowrap">', '<span class="nowrap">JOIM ').replace(/ ((?:на|до) \d[\d ]* А)$/, ' <span class="nowrap">$1</span>');
     p.typeName = p.type === 'vacuum' ? 'Автомобильный пылесос' : 'Пусковое устройство';
+    p.card = cardOf(raw, p);
+    // подарочная карточка: название всегда с типом устройства, чтобы его понял тот, кто покупает такую вещь впервые
+    p.gift = raw.gift && { nameHtml: p.type === 'vacuum' ? `Автомобильный пылесос JOIM <span class="nowrap">${p.model}</span>` : `Пусковое устройство <span class="nowrap">${p.shortHtml}</span>`, what: typo(raw.gift.what), fit: raw.gift.fit.map((x) => typo(x)) };
     p.aboutText = decodeEntities(stripTags(p.about || ''));
+    if (!PRODUCT_SEO[p.id]) throw new Error(`src/data/product-seo.mjs: нет текста о товаре «${p.id}»`);
+    p.seo = { title: typo(PRODUCT_SEO[p.id].title), p: PRODUCT_SEO[p.id].p.map((x) => typo(x)) };
     p.reviewItems = (data.reviews || []).filter((r) => r.product === p.id).map((r) => ({ name: r.name, text: r.text, dateIso: r.date, dateFmt: formatDate(r.date) }));
     p.steps = p.type === 'jump' && p.inStock ? (data.jumpSteps || []) : [];
-    p.gallery = (p.gallery || []).map((g, i) => ({ ...g, dark: g.bg === 'dark', light: g.bg !== 'dark', isVideo: !!g.video, n: i + 1, first: i === 0 }));
+    // own: кадр из deck, studio, scheme или demo, рядом лежат легкие копии (.thumb.webp, .webp) от mkimg.mjs.
+    // Фото со старого сайта клиента перенесены в /assets/img/products/ как есть, без копий: идут как готовые файлы.
+    p.gallery = (p.gallery || []).map((g, i) => {
+      const own = /^\/assets\/img\/(deck|studio|scheme|demo)\//.test(g.src);
+      const studio = g.bg === 'studio'; // белая студия: .claude/tools/studio.py
+      return { ...g, dark: g.bg === 'dark', studio, light: g.bg !== 'dark' && !studio, own, webpPair: own && g.bg !== 'dark' && !studio, isVideo: !!g.video, n: i + 1, first: i === 0 };
+    });
     for (const c of p.cats) if (!catById[c]) throw new Error(`products.json: у товара «${p.id}» неизвестная категория «${c}»`);
     products[p.id] = p;
     productList.push(p);
   }
   // порядок каталога: сначала товары в продаже, потом «скоро»; внутри групп порядок файла
   const ordered = [...productList.filter((p) => p.inStock), ...productList.filter((p) => p.soon)];
+  // Группы каталога: на странице всех товаров пусковые и пылесосы стоят отдельно (в ряду моделей между ними разделитель), в разделе
+  // группа одна. Пусковые по четыре в ряд, пылесосы по три. next: плитка-ссылка, которая занимает место до конца последнего ряда.
+  const groupsOf = (c, items) => {
+    const group = (type, extra) => ({ id: type, cols: type === 'vacuum' ? 3 : 4, items: items.filter((p) => p.type === type), ...extra });
+    if (c.id !== 'all') return [group(c.id === 'pylesosy' ? 'vacuum' : 'jump', { next: c.id === 'pylesosy' || c.id === 'kompressor' ? c.id : 'podbor' })];
+    return [group('jump', { titleHtml: catById.puskovye.name, path: catById.puskovye.path, next: 'podbor' }), group('vacuum', { titleHtml: catById.pylesosy.name, path: catById.pylesosy.path })];
+  };
   const categories = data.categories.map((c) => {
     const items = c.id === 'all' ? ordered : ordered.filter((p) => p.cats.includes(c.id));
     const count = items.length;
@@ -155,6 +198,7 @@ async function loadData() {
       inStockCount: items.filter((p) => p.inStock).length,
       allSoon: items.every((p) => p.soon),
       isAll: c.id === 'all',
+      groups: groupsOf(c, items),
     };
   });
   const reviewsAll = (data.reviews || []).map((r) => ({ ...r, dateIso: r.date, dateFmt: formatDate(r.date), productName: products[r.product]?.name, productUrl: products[r.product]?.url, productShort: products[r.product]?.short }));
@@ -359,17 +403,13 @@ function parsePage(name, raw) {
 }
 
 function crumbsFor(meta, site) {
-  if (meta.path === '/' || meta.crumbs === false) return { html: '', jsonld: '' };
+  if (meta.path === '/' || meta.crumbs === false) return { html: '', items: [] };
   const items = [{ name: 'Главная', path: '/' }, ...(meta.parents || []), { name: meta.crumb || meta.h1, path: meta.path }];
   const li = items.map((it, i) => (i === items.length - 1
     ? `<li class="crumbs__item" aria-current="page">${escapeHtml(it.name)}</li>`
     : `<li class="crumbs__item"><a href="${it.path}">${escapeHtml(it.name)}</a></li>`)).join('');
   const html = `<div class="container"><nav class="crumbs" aria-label="Хлебные крошки"><ol class="crumbs__list">${li}</ol></nav></div>`;
-  const ld = {
-    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
-    itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: decodeEntities(it.name), item: site.origin + it.path })),
-  };
-  return { html, jsonld: `<script type="application/ld+json">${JSON.stringify(ld)}</script>` };
+  return { html, items };
 }
 
 function markNav(html, meta) {
@@ -381,20 +421,45 @@ function markNav(html, meta) {
   });
 }
 
+// Цена в title и description: {{price es19}} дает «5 837 ₽» с обычными пробелами. Цену, вписанную цифрами, тоже обновляем,
+// если ее поменяли в панели. У товара без цены оборот «купить за …», «цена …» превращается в «скоро в продаже» и обратно.
+function metaText(s, products, own = '') {
+  let t = String(s ?? '');
+  for (const p of Object.values(products)) {
+    if (p.basePrice == null || (p.price === p.basePrice && p.inStock)) continue;
+    const digits = String(p.basePrice).replace(/\B(?=(\d{3})+(?!\d))/g, '[\\s\\u00a0]?');
+    t = t.replace(new RegExp(`(?<!\\d[\\s\\u00a0]?)${digits}[\\s\\u00a0]?₽`, 'g'), `{{price ${p.id}}}`);
+  }
+  const self = products[own];
+  if (self?.inStock && self.price != null) {
+    t = t.replace(/скоро в продаже$/i, `купить за {{price ${own}}}`).replace(/Сообщим(?:,| о )[^.]*\.$/, `Цена {{price ${own}}}.`);
+  }
+  return t.replace(/(?:(купить за|за|от|цена)\s+)?\{\{\s*price\s+([\w-]+)\s*\}\}/gi, (m, lead, id) => {
+    const p = products[id];
+    if (!p) return m;
+    if (p.inStock && p.price != null) return (lead ? lead + ' ' : '') + decodeEntities(p.priceHtml);
+    return /^[А-Я]/.test(lead || '') ? 'Скоро в продаже' : 'скоро в продаже';
+  });
+}
+
 const absUrl = (site, u) => (/^https?:/.test(u) ? u : site.origin + u);
+
+// у первого экрана на телефоне свой вертикальный кадр (<phone>.jpg и <phone>-780.jpg): загружаем заранее только один из двух
+const withPhone = (phone, wide) => (phone ? [{ href: `${phone}.jpg`, srcset: `${phone}-780.jpg 780w, ${phone}.jpg 1290w`, sizes: '100vw', media: '(max-width: 599px)' }, { ...wide, media: '(min-width: 600px)' }] : [wide]);
 
 function assetTags(meta, isStub) {
   const list = (v) => (Array.isArray(v) ? v : v ? [v] : []);
   const css = isStub ? [] : list(meta.css);
   const js = isStub ? [] : list(meta.js);
-  const preload = isStub ? [] : list(meta.preloadImage);
+  const lpHero = meta.landing && LANDINGS[meta.landing]?.hero;
+  const preload = isStub ? [] : lpHero?.phone ? withPhone(lpHero.phone, { href: lpHero.img }) : list(meta.preloadImage);
   return {
     pageCss: (isStub ? ['pages/stub.css'] : css).map((f) => `<link rel="stylesheet" href="/assets/css/${f}">`).join('\n'),
     pageJs: js.map((f) => `<script src="/assets/js/${f}" defer></script>`).join('\n'),
     // строка (адрес) или объект { href, srcset, sizes } для картинки с набором размеров
     preload: preload.map((u) => (typeof u === 'string'
       ? `<link rel="preload" as="image" href="${escapeHtml(u)}" fetchpriority="high">`
-      : `<link rel="preload" as="image" href="${escapeHtml(u.href)}"${u.srcset ? ` imagesrcset="${escapeHtml(u.srcset)}"` : ''}${u.sizes ? ` imagesizes="${escapeHtml(u.sizes)}"` : ''} fetchpriority="high">`)).join('\n'),
+      : `<link rel="preload" as="image" href="${escapeHtml(u.href)}"${u.srcset ? ` imagesrcset="${escapeHtml(u.srcset)}"` : ''}${u.sizes ? ` imagesizes="${escapeHtml(u.sizes)}"` : ''}${u.media ? ` media="${escapeHtml(u.media)}"` : ''} fetchpriority="high">`)).join('\n'),
     files: [...css.map((f) => `assets/css/${f}`), ...js.map((f) => `assets/js/${f}`)],
   };
 }
@@ -507,25 +572,33 @@ function renderStubContent(meta, shared, where) {
   }, where);
 }
 
-function renderDocument({ meta, content, isStub, where }, shared) {
-  const { site, layout } = shared;
+function renderDocument({ meta: rawMeta, content, isStub, where }, shared) {
+  const { site, layout, products } = shared;
+  const meta = { ...rawMeta, title: metaText(rawMeta.title, products, rawMeta._product), description: metaText(rawMeta.description, products, rawMeta._product) };
+  if (meta._article) Object.assign(meta, { ogType: 'article', published: meta._article.published, updated: meta._article.updated });
   const crumbs = crumbsFor(meta, site);
   const assets = assetTags(meta, isStub);
+  // обложка, даты и JSON-LD: src/seo.mjs. Обложки лежат в store/, даже если собираем в другую папку
+  const head = headTags({ site, meta, publicDir: path.join(ROOT, 'store'), fallback: meta.ogImage || site.ogImage });
+  const seoLd = isStub ? '' : jsonLd({
+    site, content, image: head.image, crumbs: crumbs.items, products: Object.values(products),
+    meta: { ...meta, _product: products[meta._product], _category: shared.categoryById[meta._category] },
+  });
   const pageName = meta._name || 'stub';
   const ctx = {
     ...shared,
     title: meta.title,
     description: meta.description,
     canonical: meta.canonical === false ? '' : site.origin + meta.path,
-    robots: isStub ? 'noindex, follow' : (meta.robots || 'index, follow'),
+    robots: SITE_NOINDEX ? 'noindex, nofollow' : isStub ? 'noindex, follow' : (meta.robots || 'index, follow, max-image-preview:large'),
     ogType: meta.ogType || 'website',
-    ogImage: absUrl(site, meta.ogImage || site.ogImage),
+    seoHead: head.html,
     nav: meta.nav || '',
     // has-dark-top: страница начинается с экрана-сцены во всю ширину, шапка над ним прозрачная до первой прокрутки (см. main.css, раздел «Шапка»).
     // Сама шапка тёмная на всех страницах.
     bodyClass: [`page-${isStub ? 'stub' : pageName}`, !isStub && meta.darkTop ? 'has-dark-top' : '', meta.bodyClass].filter(Boolean).join(' '),
     crumbs: crumbs.html,
-    crumbsJsonLd: crumbs.jsonld,
+    seoLd,
     pageCss: assets.pageCss,
     pageJs: assets.pageJs,
     preload: assets.preload,
@@ -535,9 +608,59 @@ function renderDocument({ meta, content, isStub, where }, shared) {
   html = markNav(html, meta);
   html = cleanJsonLd(html);
   html = html.replace(/\n[ \t]*\n+/g, '\n');
+  html = keepModels(labelTables(html));
   html = uniqSvgIds(html);
+  html = toWebp(html); // легкие копии фото: scripts/webp.mjs
   lint(where, html, meta, isStub, shared.known);
   return { html, files: assets.files };
+}
+
+/* Название модели и диапазон не рвутся по дефису: «ES-|29», «Type-|C», «2–|7 дней». Работает только внутри абзацев, ячеек, ответов и ссылок
+   в тексте: там лишний <span> не становится отдельным элементом ряда. Вопрос аккордеона (flex) целиком получает обертку. */
+const KEEP = /(?:ES|PVC)-\d{1,2}(?!\d)|(?:USB|Type)-C\b|Т-40|\d+[–-]\d+(?:&nbsp;[а-я%]+)?/g;
+const KEEP_IN = new Set(['p', 'td', 'dd', 'figcaption', 'li', 'b', 'strong', 'span', 'a']);
+const VOID = new Set(['area', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
+// Таблицы статей от трех колонок на телефоне складываются в карточки: подпись колонки берется из data-col.
+function labelTables(html) {
+  return html.replace(/(<div class="c-table-wrap">\s*)<table>([\s\S]*?)<\/table>/g, (all, open, inner) => {
+    const head = [...(inner.split('</thead>')[0]).matchAll(/<th(?:\s[^>]*)?>([\s\S]*?)<\/th>/g)].map((m) => decodeEntities(stripTags(m[1])).trim());
+    if (head.length < 3) return all;
+    const [thead, ...rest] = inner.split('</thead>');
+    const rows = rest.join('</thead>').replace(/<tr>([\s\S]*?)<\/tr>/g, (r, cells) => {
+      let i = -1;
+      return `<tr>${cells.replace(/<td>([\s\S]*?)<\/td>/g, (c, t) => { i += 1; return i ? `<td data-col="${head[i].replace(/"/g, '&quot;')}"><span>${t}</span></td>` : c; })}</tr>`;
+    });
+    return `${open}<table class="c-table--stack">${thead}</thead>${rows}</table>`;
+  });
+}
+
+function keepModels(html) {
+  const at = html.indexOf('<main');
+  const end = html.indexOf('</main>');
+  if (at < 0 || end < 0) return html;
+  const wrap = (s) => s.replace(KEEP, '<span class="nowrap">$&</span>');
+  const stack = [];
+  const body = html.slice(at, end)
+    .replace(/(<button class="accordion__btn"[^>]*>)([\s\S]*?)(<\/button>)/g, (m, a, t, z) => (/^\s*<span>/.test(t) ? m : `${a}<span>${t.trim()}</span>${z}`))
+    .split(/(<!--[\s\S]*?-->|<(?:script|style|svg|select|textarea|dialog)\b[\s\S]*?<\/(?:script|style|svg|select|textarea|dialog)>|<[^>]+>)/)
+    .map((x) => {
+      if (!x) return x;
+      if (x[0] === '<') {
+        const m = x.match(/^<(\/?)([a-z][a-z0-9]*)/i);
+        if (!m || x.startsWith('<!--') || /^<(?:script|style|svg|select|textarea|dialog)\b/.test(x)) return x;
+        const tag = m[2].toLowerCase();
+        if (m[1]) { const i = stack.map((s) => s.tag).lastIndexOf(tag); if (i >= 0) stack.length = i; }
+        else if (!VOID.has(tag) && !x.endsWith('/>')) stack.push({ tag, cls: (x.match(/class="([^"]*)"/) || [])[1] || '' });
+        return x;
+      }
+      const el = stack[stack.length - 1];
+      if (!el || !KEEP_IN.has(el.tag) || stack.some((s) => /nowrap|visually-hidden/.test(s.cls))) return x;
+      // строки списков, ссылки и подписи бывают рядами: их трогаем только в тексте документа, статьи и ответа
+      const prose = stack.some((s) => /(?:^| )(?:doc|prose|accordion__body|accordion__btn|pdp-seo__text|cat-about__text)(?: |$)/.test(s.cls));
+      const plain = el.tag === 'p' || el.tag === 'td' || el.tag === 'dd' || el.tag === 'figcaption' || (el.tag === 'span' && stack.length > 1 && stack[stack.length - 2].tag === 'td');
+      return plain || prose ? wrap(x) : x;
+    });
+  return html.slice(0, at) + body.join('') + html.slice(end);
 }
 
 /* ---------- запись ---------- */
@@ -603,6 +726,148 @@ function dataJs(shared) {
     + `window.JOIM_DATA = ${JSON.stringify(data)};\n`;
 }
 
+/* ---------- контакты и реквизиты (src/routes.json: seller, contacts) ----------
+   Пустое поле значит «данных пока нет»: телефон, самовывоз и часы не выводятся нигде, а кнопки WhatsApp и MAX открывают чат
+   с выбранным способом ответа (connect.js). Впишите значение, и оно появится на всех страницах сразу. */
+function contactFields(c) {
+  const digits = String(c.phone || '').replace(/\D/g, '');
+  const out = ' target="_blank" rel="noopener"';
+  const msg = (url) => ({ href: url || '/contacts/', attrs: url ? out : ' data-msg-form' });
+  const wa = msg(c.whatsapp), max = msg(c.max);
+  return {
+    ...c,
+    phoneHref: digits ? `tel:+${digits}` : '',
+    phoneHtml: escapeHtml(c.phone || '').replace(/ /g, '&nbsp;'),
+    waHref: wa.href, waAttrs: wa.attrs, maxHref: max.href, maxAttrs: max.attrs,
+  };
+}
+
+/* ---------- посадочные: подборки и подарки (src/data/landings.mjs) ----------
+   Тексты в данных обычные, здесь они получают неразрывные пробелы и строку без переноса для названий моделей. */
+const SHORT = 'в|на|с|к|о|у|и|а|но|по|за|до|от|для|не|ни|без|при|из|со|ко|об|или|же|ли';
+const UNIT = '₽|л(?![а-яё])|А(?![а-яё])|В(?![а-яё])|дн|мес|час|лм|мм|°|%|зап|мод|лет|литр|минут|секунд|шаг|объем|мВт|Февраля|октября|декабря|февраля|соп';
+function typo(s) {
+  return String(s).split(/(<[^>]*>)/).map((x) => {
+    if (x.startsWith('<')) return x;
+    let t = x;
+    for (let i = 0; i < 2; i++) t = t.replace(new RegExp(`(^|[\\s(«]|&nbsp;)(${SHORT}) (?=\\S)`, 'gi'), '$1$2&nbsp;');
+    return t.replace(new RegExp(`(^|[\\s(«]|&nbsp;)(${SHORT}) $`, 'gi'), '$1$2&nbsp;')
+      .replace(new RegExp(`(\\d) (?=(?:${UNIT}))`, 'g'), '$1&nbsp;')
+      .replace(/(\d) (?=\d{3}(?:\D|$))/g, '$1&nbsp;')
+      .replace(/(\d) (?=×)/g, '$1&nbsp;').replace(/× (?=\d)/g, '×&nbsp;')
+      .replace(/(\d)–(?=\d)/g, '$1\u2060–\u2060') // «2–2,3 л» не рвется по тире
+      .replace(/\b(ES-(?:19|29|55|99|2)|PVC-[178]|Т-40|Type-C|Harley-Davidson|V-Rod)(?!\d)/g, '<span class="nowrap">$1</span>');
+  }).join('');
+}
+// поля с адресами и служебными значениями идут в разметку как есть
+const RAW_KEYS = new Set(['i', 'href', 'img', 'src', 'id', 'ids', 'pos', 'mpos', 'from', 'compare', 'chat', 'more', 'alt', 'next']);
+const typoDeep = (v, key = '') => {
+  if (typeof v === 'string') return RAW_KEYS.has(key) ? v : typo(v);
+  if (Array.isArray(v)) return RAW_KEYS.has(key) ? v : v.map((x) => typoDeep(x));
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, typoDeep(x, k)]));
+  return v;
+};
+/* Столбцы «во сколько раз запас» на посадочных. Один блок столбца равен мотору посетителя (own), сколько блоков, столько раз запас.
+   Предел модели приходит строкой из паспорта: «до 8 л» точный, «от 8 л» и «любой» открыты сверху и гаснут. */
+const OPEN_TOP = 0.6;
+function chartOf(bars, product, pickId) {
+  const num = (s) => Number(String(s).replace(/&nbsp;| /g, ' ').match(/\d+(?:,\d+)?/)?.[0].replace(',', '.'));
+  const own = num(bars.find((b) => b.own).val);
+  const ratio = (b) => (b.own ? 1 : /любой/.test(b.val) ? null : Math.round((num(b.val) / own) * 10) / 10);
+  const top = Math.max(...bars.map((b) => ratio(b) ?? 0));
+  const rows = bars.map((b) => {
+    const r = ratio(b), open = !b.own && !/^до/.test(b.val);
+    return { b, r, open, size: (r ?? top + OPEN_TOP) + (open ? OPEN_TOP : 0) };
+  });
+  const max = Math.max(...rows.map((x) => x.size));
+  return {
+    unit: +(100 / max).toFixed(3), count: rows.length,
+    cols: rows.map(({ b, r, open, size }) => {
+      const blocks = [];
+      const solid = open ? size - OPEN_TOP : size;
+      for (let i = 0; i * 1 < solid - 0.001; i++) blocks.push({ i, b: +((Math.min(1, solid - i) / size) * 100).toFixed(3), cls: i ? 'is-more' : 'is-own' });
+      if (open) blocks.push({ i: blocks.length, b: +((OPEN_TOP / size) * 100).toFixed(3), cls: 'is-open' });
+      const text = r === null ? 'любой' : `×${String(r).replace('.', ',')}`;
+      const p = b.id && product(b.id);
+      return { own: !!b.own, name: p ? p.model : b.name, url: p?.url, val: r === null ? '' : b.val, pick: b.id === pickId, soon: p ? !p.inStock : false, from: open && r !== null, x: text, h: +((size / max) * 100).toFixed(3), blocks,
+        spoken: b.own ? '' : r === null ? 'заводит любой мотор' : `запас ${open ? 'от ' : ''}${String(r).replace('.', ',')} раза` };
+    }),
+  };
+}
+/* Карточка модели (partials/model-card.html) и ряд моделей вверху каталога. В products.json, поле card: line (чем отличается),
+   big [характеристика, подпись] крупным числом, rows [подпись, характеристика, свой текст] строками, row (картинка для ряда).
+   Значения берутся из specs. «petrol» и «diesel» выделяются из строки «Двигатели», у модели без компрессора пишем «нет». */
+function cardOf(raw, p) {
+  const c = raw.card;
+  if (!c) throw new Error(`products.json: у товара «${p.id}» нет поля card (карточка каталога)`);
+  const fuel = (re) => {
+    const s = String(p.specs.engines || '');
+    if (new RegExp(`любой&?[a-z;]*\\s*${re}`).test(s)) return 'любой мотор';
+    const m = s.match(new RegExp(`${re}[а-я]*(?:&nbsp;|\\s)(до|от)&nbsp;([\\d,]+)&nbsp;л`));
+    if (!m) throw new Error(`products.json: у товара «${p.id}» в «Двигателях» не найден ${re}`);
+    return `${m[1]}&nbsp;${m[2]}&nbsp;л`;
+  };
+  const value = (key) => {
+    if (key === 'petrol') return fuel('бензин');
+    if (key === 'diesel') return fuel('дизел');
+    if (key === 'compressor' && !p.specs.compressor) return 'нет';
+    if (p.specs[key] == null) throw new Error(`products.json: у товара «${p.id}» в card указана характеристика «${key}», которой нет в specs`);
+    return p.specs[key];
+  };
+  const [bigKey, bigLabel] = c.big;
+  return {
+    ...c,
+    lineHtml: typo(c.line), shortHtml: typo(c.short),
+    kindHtml: p.type === 'vacuum' ? 'Автомобильный пылесос' : `Пусковое устройство${p.specs.compressor ? ' с&nbsp;компрессором' : ''}`,
+    bigHtml: value(bigKey).replace(/^(до|от|более|около)&nbsp;/, '<small>$1</small>&nbsp;'),
+    bigLabel: bigLabel ? typo(bigLabel) : `${p.specs.currentType || 'пусковой'} ток`,
+    rows: c.rows.map(([label, key, text]) => ({ label: typo(label), html: text ? typo(text) : value(key), no: key === 'compressor' && !p.specs.compressor })),
+  };
+}
+const REEL = (r) => ({ ...r, titleHtml: typo(r.title), modelHtml: typo(r.model) });
+function landingCtx(key, { products, reels }) {
+  const raw = LANDINGS[key];
+  if (!raw) throw new Error(`в src/data/landings.mjs нет посадочной «${key}»`);
+  const need = (map, id, what) => { if (!map[id]) throw new Error(`landings.mjs, «${key}»: нет ${what} «${id}»`); return map[id]; };
+  const l = typoDeep(raw);
+  l.ask = !!raw.ask;
+  const byReel = Object.fromEntries(reels.map((r) => [r.id, r]));
+  const product = (id) => need(products, id, 'товара');
+  l.reels.items = l.reels.ids.map((id) => need(byReel, id, 'ролика'));
+  const art = (k) => { if (!LP_ART[k]) throw new Error(`landings.mjs, «${key}»: нет рисунка «${k}» в lp-art.mjs`); return LP_ART[k]; };
+  l.art = LP_ART;
+  l.moreItems = l.more.map((k) => ({ ...typoDeep(need(MATERIALS, k, 'материала')), tall: MATERIALS[k].h > MATERIALS[k].w }));
+  if (l.stops) { // «Подбор по машине»: своя разметка (src/pages/podbor.html), общие только ролики, вопросы и материалы
+    l.stops = l.stops.map((s) => ({ ...s, reel: s.reel && need(byReel, s.reel, 'ролика'), item: s.id && product(s.id) }));
+    return l;
+  }
+  if (l.big.bars) Object.assign(l.big, chartOf(l.big.bars, product, l.spot.id));
+  l.big.pair = l.big.pair?.map((x) => ({ ...x, art: art(x.i) }));
+  l.safe.items = l.safe.items.map((x) => ({ ...x, art: art(x.i) }));
+  l.adv.wide.art = art(l.adv.wide.i);
+  l.cert = product(l.spot.id).type === 'vacuum' ? 'cert-vacuum' : 'cert-jump';
+  l.big.list = l.big.list?.map((x) => {
+    if (l.gift && !product(x.id).gift) throw new Error(`landings.mjs, «${key}»: у товара «${x.id}» нет поля gift в products.json`);
+    return { ...product(x.id), why: x.t, giftWhat: x.what, giftFit: x.fit, when: x.when }; // не fit: у товара это поле занято посадкой фото
+  });
+  l.vs.head = l.vs.cols;
+  l.vs.rows = l.vs.rows.map(([name, ...cells]) => ({ name, cells: cells.map((html, i) => ({ html, col: decodeEntities(stripTags(l.vs.cols[i].name)), pick: !!l.vs.cols[i].pick })) }));
+  l.vs.wide = l.vs.cols.length > 2;
+  l.hero.facts = l.hero.facts.map(([big, p]) => ({ big, p }));
+  l.spot = { ...l.spot, stats: l.spot.stats.map(([big, p]) => ({ big, p })), item: product(l.spot.id) };
+  // плитки: светлые и темные через одну; светлой бывает только модель с вырезкой
+  // светлые и черные плитки чередуются; модель, у которой хорош только светлый кадр (modelTile.lightFirst), всегда на белом
+  const odd = l.cat.ids.some((id, i) => product(id).modelTile.lightFirst && i % 2 === 0) ? 0 : 1;
+  l.cat.items = l.cat.ids.map((id, i) => ({ ...product(id), tone: i % 2 === odd && product(id).modelTile.light ? 'light' : 'dark' }));
+  // подарки: карточки с параметрами (model-card.html), по желанию группами (cat.groups: заголовок, подпись и модели)
+  if (l.gift) l.cat.groups = (l.cat.groups || [{ ids: l.cat.ids }]).map((g) => ({ ...g, cols: g.ids.length > 3 ? 4 : 3, items: g.ids.map((id) => product(id)) }));
+  l.cat.count = l.cat.items.length + (l.cat.v24 ? 1 : 0);
+  l.cat.compareCount = l.cat.compare.split(',').length;
+  l.cat.compareThree = l.cat.compareCount === 3;
+  l.cat.kits = l.cat.items.filter((p) => p.kitImg && p.kit?.length);
+  return l;
+}
+
 /* ---------- основной ход ---------- */
 
 async function main() {
@@ -612,25 +877,43 @@ async function main() {
     readJson(path.join(SRC, 'routes.json')),
     loadData(),
   ]);
+  if (SITE_URL) site.origin = SITE_URL;
+  site.contacts = contactFields(site.contacts || {});
   const { products, productList, compareRows, categories, categoryById, reviewsAll, reviewStats } = data;
+  // ролики «JOIM в деле»: все для посадочных, для общей ленты (главная, карточки товаров) без home: false
+  const reels = (await readJson(path.join(SRC, 'data/reels.json'))).map(REEL);
+  const reelsHome = reels.filter((r) => r.home !== false);
   const icons = new Set([...partials.icons.matchAll(/<symbol id="i-([\w-]+)"/g)].map((m) => m[1]));
   const pagesDir = path.join(SRC, 'pages');
   const pageFiles = (await readdir(pagesDir)).filter((f) => f.endsWith('.html')).map((f) => f.replace(/\.html$/, '')).sort();
 
   // все адреса сайта: по ним проверяются внутренние ссылки и собирается sitemap.xml
   const pagePaths = new Map();
+  const pageMeta = new Map();
   const indexable = [];
+  const updatedAt = new Map(); // дата смысловой правки из меты страницы: идет в lastmod
   for (const n of pageFiles) {
     try {
       const p = parsePage(n, await read(path.join(pagesDir, `${n}.html`)));
       pagePaths.set(p.meta.path, n);
+      pageMeta.set(p.meta.path, p.meta);
       if (!p.isEmpty && !/noindex/.test(p.meta.robots || '')) indexable.push(p.meta.path);
+      if (p.meta.updated) updatedAt.set(p.meta.path, p.meta.updated);
     } catch { /* ошибка появится при сборке самой страницы */ }
   }
-  const generated = [...categories.map((c) => c.path), ...productList.map((p) => p.url)];
+  // статьи из блоков: из панели или из src/data/articles.json. Адрес, занятый сверстанной страницей, пропускаем
+  const articles = prepareArticles(await readJson(process.env.CMS_ARTICLES_JSON || path.join(SRC, 'data/articles.json')), { typo, products, formatDate })
+    .filter((a) => !pagePaths.has(a.url) || warn(`статья ${a.id}`, `адрес ${a.url} занят страницей src/pages/${pagePaths.get(a.url)}.html, статья пропущена`));
+  const hubArticles = Object.fromEntries(TOPICS.map((t) => [t.id, articles.filter((a) => a.topic === t.id)]));
+  // инструкции по моделям: своя страница у каждой модели и схема в карточке товара (src/data/manuals.mjs)
+  const manuals = ['es19', 'es29', 'es2', 'es55', 'es99', 'pvc1', 'pvc7', 'pvc8'].filter((id) => MANUALS[id] && products[id])
+    .map((id) => ({ id, url: `/instructions/${id}/`, model: products[id].model, isJump: products[id].type === 'jump', product: products[id], ...typoDeep(MANUALS[id]) }));
+  const manualById = Object.fromEntries(manuals.map((m) => [m.id, m]));
+  const manualsJump = manuals.filter((m) => m.isJump), manualsVacuum = manuals.filter((m) => !m.isJump);
+  const generated = [...categories.map((c) => c.path), ...productList.map((p) => p.url), ...articles.map((a) => a.url), ...manuals.map((m) => m.url)];
   indexable.push(...generated);
   const known = new Set(['/', ...pagePaths.keys(), ...generated, ...site.stubs.map((s) => s.path)]);
-  const shared = { layout, partials, site, products, productList, compareRows, categories, categoryById, reviewsAll, reviewStats, icons, known, year: 2026 };
+  const shared = { layout, partials, site, products, productList, compareRows, categories, categoryById, reviewsAll, reviewStats, feed: reviewsFeed({ reviews: reviewsAll, extra: site.reviewsExtra, products, formatDate }), reelsAll: reels, reelsHome, icons, known, articles, hubArticles, manualsJump, manualsVacuum, year: 2026 };
 
   if (flags.has('--list')) {
     for (const n of pageFiles) {
@@ -639,6 +922,8 @@ async function main() {
     }
     for (const c of categories) console.log(`${c.path.padEnd(52)} src/templates/category.html (категория ${c.id})`);
     for (const p of productList) console.log(`${p.url.padEnd(52)} src/templates/product.html (товар ${p.id})`);
+    for (const m of manuals) console.log(`${m.url.padEnd(52)} src/templates/manual.html (инструкция ${m.id})`);
+    for (const a of articles) console.log(`${a.url.padEnd(52)} src/templates/article.html (статья ${a.id})`);
     for (const s of site.stubs) console.log(`${s.path.padEnd(52)} заглушка (src/routes.json)`);
     return;
   }
@@ -647,24 +932,30 @@ async function main() {
   const wantStubs = everything || names.includes('stubs');
   const wantCategories = everything || names.includes('category') || names.includes('categories');
   const wantProducts = everything || names.includes('product') || names.includes('products');
-  const special = new Set(['stubs', 'category', 'categories', 'product', 'products']);
+  const wantManuals = everything || names.includes('manual') || names.includes('manuals');
+  const wantArticles = everything || names.includes('article') || names.includes('articles');
+  const special = new Set(['stubs', 'category', 'categories', 'product', 'products', 'article', 'articles', 'manual', 'manuals']);
   const wantPages = everything ? pageFiles : names.filter((n) => !special.has(n));
   const log = [];
 
   // справочник для браузера нужен любой странице: обновляем при каждом запуске
-  try { await writeIfChanged(path.join(OUT, 'assets/js/data.js'), dataJs(shared)); }
+  try {
+    await writeIfChanged(path.join(OUT, 'assets/js/data.js'), dataJs(shared));
+    if (shared.feed.more) await writeIfChanged(path.join(OUT, 'assets/data/reviews.json'), JSON.stringify(shared.feed.rest)); // хвост ленты /reviews/
+  }
   catch (e) { errors.push(`store/assets/js/data.js: ${e.message}`); }
 
   for (const name of wantPages) {
     const where = `src/pages/${name}.html`;
     try {
-      if (!pageFiles.includes(name)) throw new Error(`нет такого файла. Есть: ${pageFiles.join(', ')}; а также category, product, stubs`);
+      if (!pageFiles.includes(name)) throw new Error(`нет такого файла. Есть: ${pageFiles.join(', ')}; а также category, product, manual, stubs`);
       const page = parsePage(name, await read(path.join(pagesDir, `${name}.html`)));
       page.meta._name = name;
       if (page.meta.nav && !site.navKeys?.[page.meta.nav]) warn(where, `неизвестный пункт меню nav: «${page.meta.nav}». Есть: ${Object.keys(site.navKeys || {}).join(', ')}`);
       for (const f of all(page.meta.css)) await ensureFile(`assets/css/${f}`, `/* ${name}: стили страницы ${page.meta.path} */\n`);
       for (const f of all(page.meta.js)) await ensureFile(`assets/js/${f}`, `/* ${name}: скрипт страницы ${page.meta.path} */\n`);
-      const content = page.isEmpty ? renderStubContent(page.meta, shared, where) : render(page.body, shared, where);
+      const base = { ...shared, updatedFmt: page.meta.updated ? formatDate(page.meta.updated) : '' }; // дата правки статьи: одна для страницы, разметки и sitemap
+      const content = page.isEmpty ? renderStubContent(page.meta, shared, where) : render(page.body, page.meta.landing ? { ...base, h1: page.meta.h1, l: landingCtx(page.meta.landing, { products, reels }) } : base, where);
       const { html } = renderDocument({ meta: page.meta, content, isStub: page.isEmpty, where }, shared);
       const state = await writeIfChanged(outFile(page.meta.path), html);
       log.push(`${page.meta.path.padEnd(52)} ${state}${page.isEmpty ? ' (заглушка: исходник пуст)' : ''}`);
@@ -696,36 +987,14 @@ async function main() {
     }
   }
 
-  // Плитки каталога (partials/model-tile.html): первая на всю ширину, дальше по две; последняя тоже на всю ширину, если без пары.
-  // Светлые и темные чередуются шахматкой (пара: светлая + темная, следующая наоборот). Светлой бывает только модель с вырезкой
-  // (modelTile.light): иначе пара меняется местами или остается темной. Ту же раскладку повторяет category.js после отбора.
-  const tileLayout = (list) => {
-    const n = list.length;
-    const lay = list.map(() => ({ full: false, light: false }));
-    if (!n) return [];
-    const has = (i) => !!list[i].modelTile?.light;
-    lay[0].full = true;
-    const rest = n - 1;
-    for (let k = 0; k < Math.floor(rest / 2); k++) {
-      const a = 1 + 2 * k, b = a + 1;
-      const order = k % 2 === 0 ? [a, b] : [b, a];
-      const pick = order.find(has);
-      if (pick != null) lay[pick].light = true;
-    }
-    if (rest % 2 === 1 && n > 1) { lay[n - 1].full = true; lay[n - 1].light = has(n - 1); }
-    return list.map((p, i) => ({ ...p, tileFull: lay[i].full, tileSize: lay[i].full ? 'full' : 'half', tileTone: lay[i].light ? 'light' : 'dark' }));
-  };
-
   if (wantCategories) {
     await buildFromTemplate('category', categories,
       (c) => ({
-        path: c.path, title: c.title, description: c.description, h1: c.h1, crumb: c.crumb, parents: c.parents, nav: c.nav,
-        bodyClass: `cat-${c.id}`, ogImage: c.img, preloadImage: c.items[0]?.img,
+        path: c.path, _category: c.id, title: c.title, description: c.description, h1: c.h1, crumb: c.crumb, parents: c.parents, nav: c.nav,
+        bodyClass: `cat-${c.id}`, ogImage: c.img, // первый экран: заголовок и ряд моделей, картинки ряда легкие, заранее их не грузим
       }),
       (c) => ({
         cat: c,
-        items: c.items,
-        tiles: tileLayout(c.items),
         chips: categories.map((x) => ({ ...x, active: x.id === c.id })),
       }));
   }
@@ -733,16 +1002,39 @@ async function main() {
   if (wantProducts) {
     await buildFromTemplate('product', productList,
       (p) => ({
-        path: p.url, title: p.title, description: p.description, h1: p.name, crumb: p.short,
+        path: p.url, _product: p.id, title: p.title, description: p.description, h1: p.h1, crumb: p.short,
         parents: [{ name: 'Каталог', path: '/catalog/' }, ...(p.cat.id !== 'all' ? [{ name: p.cat.name, path: p.cat.path }] : [])],
-        nav: 'catalog', bodyClass: `product-${p.id}${p.soon ? ' is-soon' : ''}`, ogType: 'product', ogImage: p.img, preloadImage: p.gallery[0]?.src || p.img,
+        nav: 'catalog', bodyClass: `product-${p.id}${p.soon ? ' is-soon' : ''}`, ogType: 'product', ogImage: p.img, // первый экран карточки: кадр «в деле», если его нет, сцена товара
+        preloadImage: p.hero ? withPhone(p.hero.phone, { href: p.hero.src, ...(p.hero.small ? { srcset: `${p.hero.small} 1200w, ${p.hero.src} ${p.hero.w}w`, sizes: '100vw' } : {}) }) : (p.stage?.src || p.img),
       }),
       (p) => {
         // «Вам может быть интересно»: сначала товары той же категории, потом остальные; четыре штуки
         const same = productList.filter((x) => x.id !== p.id && x.type === p.type);
         const other = productList.filter((x) => x.id !== p.id && x.type !== p.type);
-        return { ...p, p, related: [...same, ...other].slice(0, 4), isJump: p.type === 'jump', isVacuum: p.type === 'vacuum' };
+        return { ...p, p, related: [...same, ...other].slice(0, 4), isJump: p.type === 'jump', isVacuum: p.type === 'vacuum', manual: manualById[p.id] };
       });
+  }
+
+  if (wantManuals) {
+    await buildFromTemplate('manual', manuals,
+      (m) => ({
+        path: m.url, _manual: m.product.url, h1: `Инструкция JOIM ${m.model}`, crumb: m.model, parents: [{ name: 'Инструкции', path: '/instructions/' }], ogImage: m.product.img, ogType: 'article',
+        title: m.isJump ? `Инструкция JOIM ${m.model}: как завести машину, кнопки и индикаторы` : `Инструкция JOIM ${m.model}: включение, насадки и чистка фильтра`,
+        description: m.isJump ? `Инструкция к пусковому устройству JOIM ${m.model} со схемами: кнопки и разъемы, запуск двигателя по шагам, фонарь, зарядка, что делать, если не завелась.`
+          : `Инструкция к автопылесосу JOIM ${m.model} со схемами: включение и режимы, какая насадка для чего, чистка фильтра по шагам, зарядка и частые неполадки.`,
+      }),
+      (m) => ({ manual: m, switcher: [{ name: 'Пусковые', list: manualsJump }, { name: 'Пылесосы', list: manualsVacuum }].map((g) => ({ name: g.name, items: g.list.map((x) => ({ url: x.url, model: x.model, active: x.id === m.id })) })) }));
+  }
+
+  if (wantArticles && articles.length) {
+    const hub = await read(path.join(pagesDir, 'blog.html'));
+    await buildFromTemplate('article', articles,
+      (a) => ({
+        path: a.url, title: a.seo_title || a.title, description: a.intro, h1: a.title, crumb: a.card_title || a.title,
+        ogImage: a.cover.src, preloadImage: a.cover.src,
+        _article: { published: a.published, updated: a.updated, title: a.title, description: a.intro, cover: a.cover },
+      }),
+      (a) => ({ ...a, more: relatedCards(a, articles, pageMeta, hub, escapeHtml) }));
   }
 
   if (wantStubs) {
@@ -763,11 +1055,18 @@ async function main() {
   // sitemap.xml: только настоящие страницы (заглушки с noindex в него не попадают); robots.txt статический.
   // Корзина и избранное закрыты от индекса метатегом noindex: в robots.txt их не запрещаем, иначе робот не откроет страницу и не увидит метатег
   try {
-    const urls = [...new Set(indexable)].sort().map((p) => `  <url><loc>${site.origin}${p}</loc></url>`).join('\n');
-    await writeIfChanged(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
-    await writeIfChanged(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site.origin}/sitemap.xml\n`);
+    for (const a of articles) if (a.updated) updatedAt.set(a.url, a.updated);
+    await writeIfChanged(path.join(OUT, 'sitemap.xml'), sitemapXml(site.origin, indexable.map((p) => ({ path: p, updated: updatedAt.get(p) }))));
+    await writeIfChanged(path.join(OUT, 'robots.txt'), robotsTxt(site.origin, { noindex: SITE_NOINDEX }));
+    if (site.seo?.indexNowKey) await writeIfChanged(path.join(OUT, `${site.seo.indexNowKey}.txt`), site.seo.indexNowKey);
+    // товарный фид для Яндекса: дата в нем меняется, только если изменились товары или прошли сутки
+    const feedFile = path.join(OUT, 'feed.yml');
+    const prev = await read(feedFile).catch(() => '');
+    const d = feedDate(prev);
+    const feed = (date) => feedYml({ site, products: productList, categories, date, moscow: site.seo?.feedDelivery });
+    await writeIfChanged(feedFile, d.keep && feed(d.prev) === prev ? prev : feed(d.fresh));
   } catch (e) {
-    errors.push(`sitemap.xml / robots.txt: ${e.message}`);
+    errors.push(`sitemap.xml / robots.txt / feed.yml: ${e.message}`);
   }
 
   console.log(log.join('\n'));

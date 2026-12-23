@@ -73,6 +73,178 @@
   .model__acts { top: 12px; right: 12px; }
   .model:has(> .model__acts) { padding-top: 72px; }
 }
+/* две кнопки не помещаются в строку: одна под другой, одинаковой ширины */
+@media (min-width: 768px) and (max-width: 899px) {
+  .model--half .model__links { flex-direction: column; align-items: stretch; width: 100%; max-width: 260px; margin-inline: auto; }
+}
 @media (max-width: 359px) {
   .model__links { flex-direction: column; align-items: stretch; width: 100%; max-width: 260px; }
+}
+
+/* ---------- Карточка модели с параметрами (partials/model-card.html): каталог и подарки ----------
+   Белая карточка на черном: студийное фото, что это, название, чем отличается, главная цифра, параметры, цена и кнопки.
+   Список .mcards--4 (пусковые) и .mcards--3 (пылесосы). Семь строк карточки общие на весь ряд (subgrid): названия, цифры и кнопки
+   соседних карточек стоят на одних линиях. */
+.mcards { --cols: 4; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 12px; }
+.mcards--3 { --cols: 3; }
+.mcards > li { display: grid; min-width: 0; }
+.mcard {
+  --pad: clamp(18px, 1.5vw, 28px);
+  color-scheme: light; --surface: #fff; --surface-2: var(--paper-2); --surface-3: #DDDDDD; --line: var(--paper-line); --text: var(--paper-ink); --text-2: var(--paper-muted); --focus: var(--paper-ink); --star: var(--accent-ink);
+  position: relative; display: flex; flex-direction: column; min-width: 0; overflow: hidden; border-radius: var(--r-lg); background: #fff; color: var(--paper-ink);
+}
+@supports (grid-template-rows: subgrid) {
+  .mcards > li:not(.mnext) { grid-row: span 7; grid-template-rows: subgrid; row-gap: 0; }
+  .mcard { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; row-gap: 0; }
+  .mcards > li.mnext { grid-row: span 7; }
+}
+.mcard > :not(.mcard__photo, .mcard__acts, .mcard__cert) { margin-inline: var(--pad); }
+.mcard__photo { position: relative; aspect-ratio: 1 / .94; }
+.mcards--3 .mcard__photo { aspect-ratio: 1 / .8; }
+.mcard__photo img { position: absolute; inset: 7% 6% 3%; width: 88%; height: 90%; object-fit: contain; transition: transform .7s var(--ease); }
+.mcard:hover .mcard__photo img { transform: scale(1.035); }
+.mcard__badge { white-space: nowrap; position: absolute; top: var(--pad); left: var(--pad); padding: 7px 13px; border-radius: var(--pill); background: var(--accent); color: var(--on-accent); font-size: 13.5px; font-weight: 600; line-height: 1.15; }
+.mcard__badge--new { background: #111; color: #fff; }
+.mcard__kind { padding-top: 6px; font-size: 15px; line-height: 1.3; color: var(--text-2); text-wrap: balance; }
+.mcard__title { margin-top: 4px; font: 700 clamp(24px, 1.95vw, 34px)/1.08 var(--font); letter-spacing: -.035em; }
+.mcard__hit::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.mcard__hit:focus-visible { outline: none; }
+.mcard__hit:focus-visible::after { outline: 2px solid var(--focus); outline-offset: -4px; border-radius: var(--r-lg); }
+.mcard__line { margin-top: 10px; font-size: 15.5px; line-height: 1.42; color: var(--text-2); text-wrap: pretty; }
+.mcard__big { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin-top: 20px; font-size: 14.5px; line-height: 1.25; color: var(--text-2); }
+.mcard__big b { font-size: clamp(32px, 2.75vw, 48px); font-weight: 700; line-height: 1; letter-spacing: -.045em; color: var(--text); white-space: nowrap; }
+.mcard__big small { font-size: max(12.5px, .5em); font-weight: 600; letter-spacing: -.02em; }
+.mcard__specs { margin-top: 16px; font-size: 14.5px; line-height: 1.3; }
+.mcard__specs > div { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); gap: 14px; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--line); }
+.mcard__specs dt { color: var(--text-2); }
+.mcard__specs dd { margin: 0; font-weight: 500; text-align: right; text-wrap: balance; }
+.mcard__specs dd.is-no { font-weight: 400; color: var(--text-2); }
+.mcard__foot { display: grid; align-content: end; gap: 14px; padding: 18px 0 var(--pad); border-top: 1px solid var(--line); }
+.mcard__price { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 28px; font-size: clamp(20px, 1.5vw, 25px); font-weight: 600; line-height: 1.1; letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
+.mcard__rate { display: inline-flex; align-items: center; gap: 5px; font-size: 15px; font-weight: 500; letter-spacing: 0; }
+.mcard__rate .icon { width: 16px; height: 16px; fill: var(--star); stroke: none; transform: translateY(-1px); }
+/* уже 300 px две кнопки не помещаются в строку: встают одна под другой во всю ширину, сразу у всех карточек ряда */
+.mcard__btns { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px; }
+.mcard__btns .btn { flex: 1 1 calc((300px - 100%) * 999); min-width: min-content; max-width: 100%; min-height: 46px; padding-inline: 12px; font-size: 15px; white-space: nowrap; }
+.mcard__btns .btn--accent { flex-grow: 1.6; }
+.mcard__btns .btn--outline { box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, .5); color: var(--paper-ink); }
+.mcard__btns .btn--outline:hover { background: var(--paper-ink); color: #fff; box-shadow: none; }
+.mcard__acts { position: absolute; top: calc(var(--pad) - 6px); right: calc(var(--pad) - 6px); z-index: 2; display: grid; gap: 6px; }
+.mcard__act { width: 44px; height: 44px; background: rgba(0, 0, 0, .05); color: var(--paper-ink); }
+.mcard__act:hover { background: rgba(0, 0, 0, .12); }
+.mcard__act .icon { width: 20px; height: 20px; }
+.mcard__act.is-active { background: var(--accent); color: var(--on-accent); }
+.mcard__act.is-active[data-fav] .icon { fill: currentColor; }
+/* печать «Проверено»: в углу фото одна печать, подпись читает программа экранного доступа */
+.mcard__cert { position: absolute; z-index: 2; top: calc(var(--pad) - 6px + 100px); right: calc(var(--pad) - 6px); width: 44px; justify-content: center; }
+.mcard__cert .cert-chip__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.mcard__cert .seal { width: 44px; height: 44px; }
+
+/* плитка-ссылка в конце списка: занимает место до конца ряда при любом числе карточек */
+.mnext { position: relative; }
+.mnext__in { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 20px; min-height: 320px; padding: clamp(24px, 2.6vw, 48px); border-radius: var(--r-lg); overflow: hidden; background: #000; color: #fff; }
+.mnext__in img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 42% 50%; transition: transform 1.2s var(--ease); }
+.mnext__in::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 34%, rgba(0, 0, 0, .62) 68%, rgba(0, 0, 0, .86) 100%); }
+.mnext__in:hover img { transform: scale(1.03); }
+.mnext__text { display: grid; gap: 10px; max-width: 30em; font-size: 17px; line-height: 1.45; color: rgba(255, 255, 255, .88); text-wrap: pretty; }
+.mnext__text b { font-size: clamp(26px, 2.5vw, 44px); font-weight: 700; line-height: 1.06; letter-spacing: -.035em; color: #fff; text-wrap: balance; }
+@media (min-width: 1280px) {
+  .mcards--4 > .mnext:nth-child(4n+1) { grid-column: span 4; }
+  .mcards--4 > .mnext:nth-child(4n+2) { grid-column: span 3; }
+  .mcards--4 > .mnext:nth-child(4n+3) { grid-column: span 2; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) { .mcards--4 { --cols: 3; } }
+@media (max-width: 1279px) and (min-width: 640px) { .mcards--3 .mcard__photo img { left: 9%; width: 72%; } } /* широкий пылесос не задевает кнопки справа */
+@media (min-width: 1024px) {
+  .mcards--3 > .mnext:nth-child(3n+1) { grid-column: span 3; }
+  /* во всю ширину плитка низкая: кадр сдвинут вправо, слева на черном текст */
+  .mcards--3 > .mnext:nth-child(3n+1) .mnext__in { min-height: clamp(320px, 27vw, 480px); }
+  .mcards--3 > .mnext:nth-child(3n+1) .mnext__in img { inset: 0 0 0 auto; width: 84%; object-position: 50% 34%; }
+  .mcards--3 > .mnext:nth-child(3n+1) .mnext__in::before { background: linear-gradient(90deg, #000 16.2%, rgba(0, 0, 0, .7) 34%, rgba(0, 0, 0, 0) 52%); }
+  .mcards--3 > .mnext:nth-child(3n+1) .mnext__text { max-width: 25em; }
+  .mcards--3 > .mnext:nth-child(3n+2) { grid-column: span 2; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .mcards--4 > .mnext:nth-child(3n+1) { grid-column: span 3; }
+  .mcards--4 > .mnext:nth-child(3n+2) { grid-column: span 2; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .mcards { --cols: 2; }
+  .mcards > .mnext:nth-child(odd) { grid-column: 1 / -1; }
+  /* последняя карточка без пары: во всю ширину, фото слева */
+  .mcards > li:not(.mnext):last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .mcards > li:not(.mnext):last-child:nth-child(odd) .mcard { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .mcards > li:not(.mnext):last-child:nth-child(odd) .mcard > :not(.mcard__photo, .mcard__acts, .mcard__cert) { grid-column: 2; margin-left: 0; }
+  .mcards > li:not(.mnext):last-child:nth-child(odd) .mcard__photo { grid-area: 1 / 1 / 8 / 2; aspect-ratio: auto; }
+  .mcards > li:not(.mnext):last-child:nth-child(odd) .mcard__kind { padding: 28px 60px 0 0; }
+}
+@media (max-width: 639px) {
+  /* телефон: слева фото, справа тип и модель, ниже во всю ширину чем отличается, цифра и параметры */
+  .mcards { --cols: 1; gap: 8px; }
+  .mcards > li:not(.mnext), .mcards > li.mnext { grid-row: auto; grid-template-rows: none; }
+  .mcards > li:not(.mnext) { container-type: inline-size; }
+  .mcard { --pad: 18px; grid-template-columns: 38% minmax(0, 1fr); grid-template-rows: 1fr 1fr auto auto auto auto; grid-row: auto; padding-top: 16px; }
+  .mcard > :not(.mcard__photo, .mcard__acts, .mcard__cert) { grid-column: 1 / -1; }
+  .mcard > .mcard__kind, .mcard > .mcard__title { grid-column: 2; margin-left: 4px; }
+  .mcard > .mcard__kind { grid-row: 1; align-self: end; }
+  .mcard > .mcard__title { grid-row: 2; align-self: start; }
+  .mcard > .mcard__line { grid-row: 3; margin-top: 14px; }
+  .mcard .mcard__photo, .mcards--3 .mcard__photo { grid-area: 1 / 1 / 3 / 2; aspect-ratio: auto; min-height: 178px; margin-left: 10px; }
+  .mcard__photo img { inset: 34px 0 0; width: 100%; height: calc(100% - 34px); }
+  .mcard__badge { top: 2px; left: 8px; padding: 6px 11px; font-size: 12.5px; }
+  .mcard__title { font-size: clamp(23px, 6.8vw, 28px); }
+  .mcard__line { font-size: 16px; }
+  .mcard > .mcard__big { grid-area: 4 / 1 / 5 / 3; margin-top: 16px; padding-right: 104px; min-height: 48px; align-content: center; }
+  .mcard__big b { font-size: clamp(32px, 9.6vw, 40px); }
+  .mcard__big span { flex-basis: 100%; }
+  .mcard__acts { position: relative; top: auto; right: auto; grid-area: 4 / 1 / 5 / 3; justify-self: end; align-self: center; grid-auto-flow: column; margin: 16px var(--pad) 0 0; }
+  .mcard__cert { display: none; } /* на телефоне печать не помещается рядом с кнопками, декларация открывается в карточке товара */
+  .mcard__specs { margin-top: 12px; }
+  .mcard__specs > div { padding: 8px 0; }
+  .mnext__in { min-height: 400px; padding: 20px 18px; }
+  .mnext__in::before { background: linear-gradient(180deg, rgba(0, 0, 0, 0) 14%, rgba(0, 0, 0, .74) 46%, rgba(0, 0, 0, .95) 76%); }
+  .mnext__in img { object-position: 42% 0; }
+  .mnext__btn { width: 100%; }
+}
+
+/* узкая карточка (320 px и лента в подборках): цифра не доходит до кнопок */
+@media (max-width: 639px) {
+  @container (max-width: 352px) { .mcard__big b { font-size: 30px; } }
+  @container (max-width: 312px) { .mcard__big b { font-size: 26px; } .mcard > .mcard__big { padding-right: 98px; } }
+  @container (max-width: 284px) { .mcard { --pad: 16px; } .mcard__big b { font-size: 22px; } .mcard > .mcard__big { padding-right: 94px; } .mcard__title { font-size: 21px; } }
+}
+
+/* ---------- Карточка подарка (partials/gift-card.html): страницы поводов и хаб подарков ----------
+   Комплект на белом, полное название с типом устройства, простыми словами что это, «Подойдет, если», цена и кнопки. */
+.gcards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; text-align: left; }
+.gcards > li { display: grid; min-width: 0; }
+.gcard {
+  --pad: clamp(20px, 2vw, 36px);
+  color-scheme: light; --surface: #fff; --surface-2: var(--paper-2); --surface-3: #DDDDDD; --line: var(--paper-line); --text: var(--paper-ink); --text-2: var(--paper-muted); --focus: var(--paper-ink); --star: var(--accent-ink);
+  position: relative; display: flex; flex-direction: column; min-width: 0; padding: 0 var(--pad); border-radius: var(--r-lg); background: #fff; color: var(--paper-ink);
+}
+@supports (grid-template-rows: subgrid) {
+  .gcards > li { grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; }
+  .gcard { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; row-gap: 0; }
+}
+.gcard__img { position: relative; display: block; height: clamp(220px, 21vw, 360px); margin: var(--pad) 0 clamp(18px, 1.8vw, 30px); }
+.gcard__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: transform .7s var(--ease); }
+.gcard:hover .gcard__img img { transform: scale(1.03); }
+.gcard__when { white-space: nowrap; position: absolute; top: 0; left: 0; padding: 7px 13px; border-radius: var(--pill); background: #111; color: #fff; font-size: 13.5px; font-weight: 600; line-height: 1.15; }
+.gcard__when ~ img, .gcard__img:has(.gcard__when) img { inset: 40px 0 0; height: calc(100% - 40px); }
+.gcard__title { font: 700 clamp(23px, 1.9vw, 32px)/1.1 var(--font); letter-spacing: -.035em; text-wrap: balance; }
+.gcard__hit::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.gcard__hit:focus-visible { outline: none; }
+.gcard__hit:focus-visible::after { outline: 2px solid var(--focus); outline-offset: -4px; border-radius: var(--r-lg); }
+.gcard__what { margin-top: 12px; font-size: 16.5px; line-height: 1.5; color: var(--text); text-wrap: pretty; }
+.gcard__fit { margin-top: 20px; padding-bottom: 22px; font-size: 15.5px; line-height: 1.42; }
+.gcard__fit p { margin-bottom: 10px; font-weight: 600; }
+.gcard__fit ul { display: grid; gap: 8px; }
+.gcard__fit li { display: flex; gap: 10px; color: var(--text-2); }
+.gcard__fit .icon { flex: none; width: 19px; height: 19px; margin-top: 1px; color: var(--accent-ink); stroke-width: 2.4; }
+@media (max-width: 899px) {
+  .gcards { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .gcards > li { grid-row: auto; grid-template-rows: none; }
+  .gcard { display: flex; }
+  .gcard__img { height: clamp(210px, 58vw, 320px); }
 }

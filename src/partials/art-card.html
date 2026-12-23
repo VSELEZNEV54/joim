@@ -1,0 +1,9 @@
+<!-- Маленькая карточка устройства для статьи, две в ряд (partials art-aside-*). Вызов: partial art-card с id товара.
+     Строка под моделью короткая, цифры те же, что в src/data/products.json. -->
+<li><article class="a-card">
+  <div class="a-card__media"><img src="{{img}}" alt="" width="{{w}}" height="{{h}}" loading="lazy" decoding="async"></div>
+  <p class="a-card__name"><a href="{{url}}">{{model}}</a></p>
+  <p class="a-card__text">{{#if id == "es19"}}Бензин до&nbsp;8&nbsp;л, дизель до&nbsp;7&nbsp;л{{/if}}{{#if id == "es29"}}Бензин от&nbsp;8&nbsp;л, дизель от&nbsp;7&nbsp;л{{/if}}{{#if id == "es2"}}Бензин до&nbsp;7&nbsp;л, дизель до&nbsp;4&nbsp;л{{/if}}{{#if id == "es55"}}Любой мотор и&nbsp;подкачка колес{{/if}}{{#if id == "es99"}}Бензин до&nbsp;8&nbsp;л и&nbsp;подкачка колес{{/if}}{{#if id == "pvc1"}}До&nbsp;40&nbsp;минут работы, гибкий шланг{{/if}}{{#if id == "pvc7"}}Для&nbsp;машины и&nbsp;дома{{/if}}{{#if id == "pvc8"}}Для&nbsp;салона и&nbsp;багажника{{/if}}</p>
+  <p class="a-card__price{{#if soon}} a-card__price--soon{{/if}}">{{{priceHtml}}}</p>
+  {{#if inStock}}<button class="btn btn--accent btn--xs a-card__btn" type="button" data-add-to-cart="{{id}}" aria-label="В корзину: {{short}}">В&nbsp;корзину</button>{{else}}<button class="btn btn--outline btn--xs a-card__btn" type="button" data-notify="{{id}}" aria-haspopup="dialog" aria-label="Сообщить о поступлении: {{short}}">Сообщить</button>{{/if}}
+</article></li>

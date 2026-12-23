@@ -71,7 +71,10 @@
         <ul class="mega__list">
           <li><a href="/collections/puskovoe-dlya-malolitrazhki/">Для малолитражки</a></li>
           <li><a href="/collections/puskovoe-dlya-bolshogo-dvigatelya/">Для большого двигателя</a></li>
-          <li><a href="/catalog/puskovye-ustroystva/dlya-dizelya/">Для дизеля</a></li>
+          <li><a href="/collections/puskovoe-dlya-benzina/">Для бензинового двигателя</a></li>
+          <li><a href="/collections/puskovoe-dlya-dizelya/">Для дизеля</a></li>
+          <li><a href="/collections/puskovoe-dlya-gruzovika/">Для грузовика и&nbsp;самосвала</a></li>
+          <li><a href="/collections/puskovoe-dlya-spectehniki/">Для спецтехники</a></li>
         </ul>
         <a class="btn btn--outline btn--sm mega__more" href="/podbor/">Подобрать по&nbsp;машине{{icon arrow-right}}</a>
       </div>
@@ -87,6 +90,7 @@
           <li><a href="/gifts/novyy-god/">На&nbsp;Новый год</a></li>
           <li><a href="/gifts/23-fevralya/">К&nbsp;23&nbsp;Февраля</a></li>
           <li><a href="/gifts/den-rozhdeniya/">На&nbsp;день рождения</a></li>
+          <li><a href="/gifts/den-avtomobilista/">На&nbsp;День автомобилиста</a></li>
         </ul>
         <a class="btn btn--solid btn--sm mega__more" href="/gifts/">Все идеи подарков{{icon arrow-right}}</a>
       </div>
@@ -138,9 +142,9 @@
       <div class="mega__col">
         <p class="mega__title">Покупка</p>
         <ul class="mega__list">
-          <li><a href="/delivery/">Доставка и&nbsp;оплата</a></li>
-          <li><a href="/oplata-chastyami/">Оплата частями</a></li>
-          <li><a href="/warranty/">Гарантия и&nbsp;возврат</a></li>
+          <li><a href="/delivery/#pay">Оплата</a></li>
+          <li><a href="/delivery/#ship">Доставка</a></li>
+          <li><a href="/delivery/#warranty">Гарантия и&nbsp;возврат</a></li>
         </ul>
       </div>
       <div class="mega__col">
@@ -153,10 +157,10 @@
       </div>
       <div class="mega__col mega__col--contact">
         <p class="mega__title">Связаться с&nbsp;JOIM</p>
-        <a class="mega__tel" href="tel:+74951201140">+7&nbsp;495&nbsp;120-11-40</a>
+        {{#if site.contacts.phone}}<a class="mega__tel" href="{{site.contacts.phoneHref}}">{{{site.contacts.phoneHtml}}}</a>{{/if}}
         <a class="mega__mail" href="mailto:hello@joim-store.ru">hello@joim-store.ru</a>
         {{> msg-row}}
-        <p class="mega__note">Ежедневно с&nbsp;9:00 до&nbsp;21:00. Поможем с&nbsp;подбором, заказом и&nbsp;гарантией.</p>
+        <p class="mega__note">{{#if site.contacts.hours}}{{{site.contacts.hours}}}. {{/if}}Поможем с&nbsp;подбором, заказом и&nbsp;гарантией.</p>
       </div>
     </div>
   </div>
@@ -178,10 +182,7 @@
       </div>
       <div class="mega__col">
         <p class="mega__title">Мы на&nbsp;маркетплейсах</p>
-        <ul class="mega__list">
-          <li><a href="{{site.marketplaces.wb}}" target="_blank" rel="nofollow noopener">Wildberries</a></li>
-          <li><a href="{{site.marketplaces.ozon}}" target="_blank" rel="nofollow noopener">Ozon</a></li>
-        </ul>
+        {{> mp-row small=1}}
       </div>
       <a class="mega__card" href="/about/">
         <img src="/assets/img/deck/mark-render-2.jpg" alt="" width="1672" height="941" loading="lazy" decoding="async">

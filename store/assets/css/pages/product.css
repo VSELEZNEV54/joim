@@ -23,10 +23,14 @@
 .pdp-hero--photo .pdp-hero__media::after { background: linear-gradient(180deg, rgba(0, 0, 0, .25) 0%, rgba(0, 0, 0, 0) 16%, rgba(0, 0, 0, 0) 56%, rgba(0, 0, 0, .62) 80%, #000 100%); }
 /* кадр выше окна и сдвинут вверх: устройство стоит над названием, а не под ним */
 .pdp-hero--photo .pdp-hero__photo { top: -22%; height: 122%; filter: brightness(1.22) contrast(1.04); }
-@media (max-width: 599px) { .pdp-hero--photo .pdp-hero__photo { top: -8%; height: 100%; } }
 /* кадры Higgsfield: без осветления, --lift (поле hero.lift) поднимает кадр, чтобы устройство стояло над названием */
-.pdp-hero--full .pdp-hero__photo { top: calc(var(--lift, 0%) * -1); filter: none; }
+.pdp-hero--full .pdp-hero__photo { top: calc(var(--lift, 0%) * -1); height: var(--zoom, 122%); filter: none; }
 .pdp-hero__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: hero-in 1.4s var(--ease) both; }
+/* вертикальный экран планшета: у кадра с высоким устройством своя точка обрезки (hero.tpos, hero.tlift), чтобы его не срезало справа */
+@media (min-width: 600px) and (max-aspect-ratio: 1/1) {
+  .pdp-hero--tall .pdp-hero__photo { top: calc(var(--tlift, 0%) * -1); height: var(--tzoom, 86%); object-position: var(--tpos) !important; }
+  .pdp-hero--tall .pdp-hero__media::after { background: linear-gradient(180deg, rgba(0, 0, 0, .25) 0%, rgba(0, 0, 0, 0) 14%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, .8) 70%, #000 79%, #000 100%); }
+}
 .pdp-hero__img {
   position: absolute; left: var(--ax); top: var(--ay); width: auto; max-width: none; height: 96%;
   transform: translate(calc(var(--cx, 50%) * -1), calc(var(--cy, 50%) * -1));
@@ -38,10 +42,13 @@
 @keyframes hero-rise { from { opacity: 0; transform: translate(calc(var(--cx, 50%) * -1), calc(var(--cy, 50%) * -1 + 3%)) scale(.97); } }
 @keyframes hero-in { from { opacity: 0; transform: scale(1.04); } }
 .pdp-hero__text { position: relative; padding: 0 var(--gutter); text-align: center; }
+/* h1: мелкая строка с полным названием для поиска, свой текст у каждой модели; крупная модель под ней: оформление, не заголовок */
 .pdp-hero__title { display: grid; justify-items: center; gap: clamp(6px, .6vw, 12px); margin: 0; font-weight: 700; }
-.pdp-hero__lead { font-size: clamp(15px, 1.15vw, 19px); font-weight: 500; line-height: 1.3; color: rgba(255, 255, 255, .78); letter-spacing: 0; }
-.pdp-hero__model { font-size: clamp(64px, 10.5vw, 196px); line-height: .88; letter-spacing: -.045em; white-space: nowrap; color: #fff; }
-.pdp-hero__keys { margin: clamp(14px, 1.2vw, 22px) auto 0; max-width: 40ch; color: rgba(255, 255, 255, .78); font-size: clamp(15px, 1.15vw, 19px); line-height: 1.4; }
+.pdp-hero__lead { margin: 0; font-size: clamp(15px, 1.15vw, 19px); font-weight: 500; line-height: 1.3; color: rgba(255, 255, 255, .78); letter-spacing: 0; text-wrap: balance; }
+.pdp-hero__model { margin: 0; font-size: clamp(64px, 10.5vw, 196px); line-height: .88; letter-spacing: -.045em; white-space: nowrap; color: #fff; }
+/* широкий, но невысокий экран (1920×1000): название чуть меньше, чтобы подпись не заходила на устройство в кадре */
+@media (min-width: 1600px) and (max-height: 1060px) { .pdp-hero__model { font-size: min(10.5vw, 15vh, 196px); } }
+.pdp-hero__keys { margin: clamp(14px, 1.2vw, 22px) auto 0; max-width: 40ch; text-wrap: balance; color: rgba(255, 255, 255, .78); font-size: clamp(15px, 1.15vw, 19px); line-height: 1.4; }
 .pdp-hero__buy { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin-top: clamp(24px, 2.2vw, 36px); }
 .pdp-hero__price { margin: 0 12px 0 0; font-size: clamp(26px, 2.1vw, 34px); font-weight: 600; letter-spacing: -.02em; color: #fff; }
 .pdp-hero__price--soon { font-size: clamp(17px, 1.3vw, 20px); font-weight: 500; color: rgba(255, 255, 255, .78); letter-spacing: 0; }
@@ -56,16 +63,19 @@
 /* до 900 px справа внизу круглая кнопка чата (56 px на 16 px от края): кнопки первого экрана стоят выше нее */
 @media (max-width: 899px) { .pdp-hero { --ay: 36%; padding-bottom: 96px; } .pdp-hero__img { height: 78%; } }
 @media (max-width: 599px) {
-  .pdp-hero { --ay: 30%; min-height: max(560px, calc(100svh - var(--sticky-top) - 48px)); }
+  /* телефон: свой вертикальный кадр (hero.phone, 1290×2480) от шапки до низа экрана, устройство целиком в верхней половине,
+     сцена продолжается под названием и кнопками. Экран заходит под строку пути (60px), она лежит поверх фото */
+  .main:has(.pdp-hero--photo) .crumbs { position: relative; z-index: 1; height: 60px; margin-bottom: -60px; padding-bottom: 0; }
+  .main:has(.pdp-hero--photo) .crumbs :is(a, span, li) { color: rgba(255, 255, 255, .86); }
+  .pdp-hero { --ay: 30%; min-height: max(704px, calc(100svh - var(--sticky-top) + 8px), 152vw); }
   .pdp-hero__img { height: 54%; }
-  .pdp-hero:not(.pdp-hero--full) .pdp-hero__photo { object-position: 42% 50% !important; }
-  /* кадры Higgsfield на телефоне: фото в верхней части экрана, название и кнопки ниже на черном, устройство не прячется под текстом */
-  .pdp-hero--full .pdp-hero__photo { top: 0; height: 56%; object-position: var(--mpos, 50% 50%) !important; }
-  .pdp-hero--full .pdp-hero__media::after { background: linear-gradient(180deg, rgba(0, 0, 0, .25) 0%, rgba(0, 0, 0, 0) 14%, rgba(0, 0, 0, 0) 36%, rgba(0, 0, 0, .75) 50%, #000 56%, #000 100%); }
+  .pdp-hero--photo .pdp-hero__photo { top: 0; height: 100%; object-position: 50% 0% !important; }
+  .pdp-hero--photo .pdp-hero__media::after { background: linear-gradient(180deg, rgba(0, 0, 0, .64) 0%, rgba(0, 0, 0, .4) 7%, rgba(0, 0, 0, 0) 14%, rgba(0, 0, 0, 0) 42%, rgba(0, 0, 0, .5) 54%, rgba(0, 0, 0, .62) 76%, rgba(0, 0, 0, .8) 100%); }
   .pdp-hero__price { width: 100%; margin: 0 0 4px; }
   .pdp-hero__buy .btn { flex: 1 1 auto; min-width: 0; }
   /* «Сообщить о поступлении» длиннее «В корзину»: кнопка сжимается и переносит строку, круги избранного и сравнения остаются рядом */
   .pdp-hero__buy .pdp-hero__cart { flex: 1 1 0; }
+  @media (max-width: 359px) { .pdp-hero__buy { gap: 8px; } .pdp-hero__buy .pdp-hero__cart { padding-inline: 8px; font-size: 15px; letter-spacing: -.02em; } .pdp-hero__buy .pdp-hero__fav { width: 52px; height: 52px; } }
   .pdp-hero__cart[data-notify] { padding-inline: 14px; font-size: 15px; line-height: 1.15; white-space: normal; text-align: center; }
 }
 
@@ -85,9 +95,25 @@ html:has(.pdp-nav) { scroll-padding-top: calc(var(--sticky-top) + 56px + 16px); 
 @media (max-width: 1099px) { .pdp-nav__type { display: none; } }
 @media (max-width: 899px) {
   .pdp-nav__in { gap: 12px; min-height: 48px; padding-right: 0; }
-  .pdp-nav__links { margin-left: 0; padding-right: var(--gutter); -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  .pdp-nav__links a { position: relative; }
+  .pdp-nav__links a::after { content: ""; position: absolute; inset: -4px 0; } /* зона касания 44 px */
+  .pdp-nav__links { margin: -4px 0; padding: 4px var(--gutter) 4px 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14px, #000 85%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14px, #000 85%, transparent); }
   .pdp-nav__buy { display: none; }
   html:has(.pdp-nav) { scroll-padding-top: calc(var(--sticky-top) + 48px + 12px); }
+}
+
+/* вертикальный телефон: первый экран ровно по высоте окна, цена и кнопка видны без прокрутки. Размеры от svh: не прыгают вместе с адресной строкой */
+@media (max-width: 599px) and (orientation: portrait) {
+  .pdp-hero { min-height: max(470px, calc(100svh - var(--sticky-top))); padding-bottom: clamp(16px, calc((100svh - 560px) * .3), 96px); }
+  .pdp-hero__title { gap: clamp(3px, .7svh, 6px); }
+  .pdp-hero__model { font-size: clamp(50px, 9.6svh, 64px); }
+  .pdp-hero__keys { margin-top: clamp(6px, 1.5svh, 14px); }
+  .pdp-hero__buy { margin-top: clamp(10px, 2.6svh, 24px); }
+}
+/* короткий экран (до 720 px): кадр выше, под текстом почти черный, чтобы строки не спорили с устройством */
+@media (max-width: 599px) and (max-height: 720px) and (orientation: portrait) {
+  .pdp-hero--photo .pdp-hero__photo { top: -28px; height: calc(100% + 28px); }
+  .pdp-hero--photo .pdp-hero__media::after { background: linear-gradient(180deg, rgba(0, 0, 0, .64) 0%, rgba(0, 0, 0, .4) 8%, rgba(0, 0, 0, 0) 16%, rgba(0, 0, 0, 0) 32%, rgba(0, 0, 0, .74) 48%, rgba(0, 0, 0, .88) 62%, #000 100%); }
 }
 
 /* кнопки мессенджеров в панели покупки */
@@ -155,24 +181,38 @@ html:has(.pdp-nav) { scroll-padding-top: calc(var(--sticky-top) + 56px + 16px); 
 .pdp-gallery__slide--light::before { content: ""; position: absolute; inset: 8% 6% 4%; background: radial-gradient(closest-side, rgba(255, 255, 255, .1), rgba(255, 255, 255, 0)); pointer-events: none; }
 .pdp-gallery__slide--light .pdp-gallery__zoom { inset: 7% 9%; }
 .pdp-gallery__slide--light .pdp-gallery__img { filter: drop-shadow(0 22px 26px rgba(0, 0, 0, .5)); }
+/* студийный кадр съемки: белая плитка на все окно, товар в центре с полями из самого снимка (studio.py).
+   edge: крупный план, обрезанный краем снимка, заполняет плитку целиком, иначе был бы виден срез */
+.pdp-gallery__slide--studio { background: #fff; border-radius: var(--r-lg); }
+.pdp-gallery__slide--studio .pdp-gallery__img { width: 100%; height: 100%; object-fit: contain; }
+.pdp-gallery__slide--edge .pdp-gallery__img { object-fit: cover; }
+/* схема с размерами: подписи идут до краев кадра, под стрелки оставлены поля. Счетчик на схеме и на видео скрыт */
+.pdp-gallery.no-count .pdp-gallery__count { visibility: hidden; }
+@media (hover: hover) { .pdp-gallery__slide--scheme .pdp-gallery__img { padding-inline: 60px; } }
 /* видео: кадр 16:9 по центру окна, постер с кнопкой, сам ролик грузится только после клика */
 .pdp-gallery__player { position: relative; width: 100%; max-height: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: var(--r-lg); overflow: hidden; }
 .pdp-gallery__play { position: absolute; inset: 0; display: grid; place-items: center; width: 100%; height: 100%; }
 .pdp-gallery__play:focus-visible { outline-offset: -4px; }
 .pdp-gallery__poster { width: 100%; height: 100%; object-fit: cover; }
+/* обзор модели от бренда: вертикальный или квадратный ролик на светлом фоне, плитка белая и занята целиком */
+.pdp-gallery__slide--demo .pdp-gallery__player { height: 100%; aspect-ratio: auto; background: #fff; }
+.pdp-gallery__slide--demo .pdp-gallery__video { background: #fff; }
 .pdp-gallery__play-icon { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: var(--accent); color: var(--on-accent); transition: transform .25s var(--ease), background-color .2s; }
 .pdp-gallery__play-icon .icon { width: 26px; height: 26px; margin-left: 3px; }
 .pdp-gallery__play:hover .pdp-gallery__play-icon { transform: scale(1.06); background: var(--text); }
 .pdp-gallery__video { position: absolute; inset: 0; width: 100%; height: 100%; background: #000; object-fit: contain; }
 /* поверх окна: счётчик кадров слева внизу, стрелки справа внизу */
-.pdp-gallery__count { position: absolute; left: 4px; bottom: 6px; z-index: 2; display: inline-flex; align-items: center; gap: .5em; min-height: 44px; font: 400 12px/1 var(--font-mono); color: var(--text-3); font-variant-numeric: tabular-nums; pointer-events: none; }
-.pdp-gallery__count b { font-weight: 500; color: var(--text); }
+/* черный фон: счетчик и стрелки читаются и на белой плитке, и на темном кадре */
+.pdp-gallery__count { position: absolute; left: 12px; bottom: 12px; z-index: 2; display: inline-flex; align-items: center; gap: .5em; min-height: 32px; padding: 0 12px; border-radius: 99px; background: rgba(0, 0, 0, .82); font: 400 12px/1 var(--font-mono); color: rgba(255, 255, 255, .72); font-variant-numeric: tabular-nums; pointer-events: none; }
+.pdp-gallery__count b { font-weight: 500; color: #fff; }
 .pdp-gallery__total::before { content: "/"; margin-right: .5em; }
 .pdp-gallery__total::after { content: counter(pdp-slide, decimal-leading-zero); }
-.pdp-gallery__arrows { position: absolute; right: 0; bottom: 6px; z-index: 2; display: flex; gap: 8px; }
-.pdp-gallery__arrow { background: rgba(255, 255, 255, .08); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+/* стрелки по бокам на середине высоты: внизу их закрывала бы панель с мессенджерами */
+.pdp-gallery__arrows { position: absolute; inset: 0 12px; z-index: 2; display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
+.pdp-gallery__arrow { pointer-events: auto; }
+.pdp-gallery__arrow { background: rgba(0, 0, 0, .82); color: #fff; box-shadow: 0 0 0 1px rgba(255, 255, 255, .22); }
 .pdp-gallery__arrow:hover:not(:disabled) { background: var(--accent); color: var(--on-accent); }
-.pdp-gallery__arrow:disabled { opacity: .3; }
+.pdp-gallery__arrow:disabled { opacity: 1; background: rgba(0, 0, 0, .28); color: rgba(255, 255, 255, .8); }
 .no-js .pdp-gallery__arrows, .no-js .pdp-gallery__count, .no-js .pdp-gallery__play { display: none; }
 .no-js .pdp-gallery__video[hidden] { display: block !important; }
 @media (hover: none) { .pdp-gallery__arrows { display: none; } }
@@ -186,6 +226,8 @@ html:has(.pdp-nav) { scroll-padding-top: calc(var(--sticky-top) + 56px + 16px); 
 .pdp-thumb:focus-visible { outline-offset: -2px; }
 .pdp-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; opacity: .62; transition: opacity .2s; }
 .pdp-thumb--light img { object-fit: contain; padding: 8px; }
+.pdp-thumb--studio { background: #fff; }
+.pdp-thumb--studio img { object-position: 50% 50%; opacity: .78; }
 .pdp-thumb:hover img, .pdp-thumb.is-active img { opacity: 1; }
 .pdp-thumb::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 0 var(--accent); transition: box-shadow .2s; pointer-events: none; }
 .pdp-thumb.is-active::after { box-shadow: inset 0 0 0 2px var(--accent); }
@@ -230,9 +272,6 @@ html:has(.pdp-nav) { scroll-padding-top: calc(var(--sticky-top) + 56px + 16px); 
 .pdp-manager__tel { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 16px; font-weight: 600; white-space: nowrap; }
 .pdp-manager__tel .icon { width: 18px; height: 18px; color: var(--paper-muted); }
 .pdp-manager__tel:hover { text-decoration: underline; text-underline-offset: 4px; }
-.pdp__mp { display: block; padding-block: 10px; font-size: 14px; line-height: 20px; color: var(--text-3); }
-.pdp__mp a { color: var(--text-2); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
-.pdp__mp a:hover { color: var(--text); }
 .pdp-buy { margin-top: 26px; padding: clamp(22px, 2vw, 32px); background: var(--surface); border-radius: var(--r); box-shadow: inset 0 0 0 1px var(--line); container-type: inline-size; }
 .pdp-buy__price-row { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; }
 .pdp-buy__price { font-size: clamp(40px, 3.3vw, 52px); font-weight: 700; line-height: 1; letter-spacing: -.035em; }
@@ -263,6 +302,8 @@ html:has(.pdp-nav) { scroll-padding-top: calc(var(--sticky-top) + 56px + 16px); 
 .pdp-buy__ship .icon { width: 19px; height: 19px; margin-top: 1px; color: var(--text-3); }
 .pdp-buy__ship b { font-weight: 500; color: var(--text); }
 .pdp-buy__more { margin: 6px 0 -10px; font-size: 14px; }
+.pdp__out { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-top: 20px; }
+@media (max-width: 767px) { .pdp-more > .pdp__out { flex: 1 1 100%; } }
 .pdp__links { display: flex; flex-wrap: wrap; gap: 0 22px; }
 .pdp__link { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; font-size: 14.5px; color: var(--text-2); transition: color .2s; }
 .pdp__link:hover { color: var(--text); }
@@ -271,48 +312,38 @@ html:has(.pdp-nav) { scroll-padding-top: calc(var(--sticky-top) + 56px + 16px); 
 
 /* ---------- Полоса ключевых цифр: общий компонент .stats ---------- */
 
-/* ---------- 2. «Что умеет»: мозаика ----------
-   Широкая плитка во всю ширину и три плитки в ряд; плитки делят линии общего компонента .mosaic. Текст слева сверху, картинка:
-   --photo  фотография во всю плитку с затемнением под текст;
-   --scene  кадр серии «товар справа, слева пустая сцена»: левый край растворён под текст;
-   --cut    вырезка на прозрачном фоне стоит внизу плитки на светлом пятне;
-   --shot   вертикальный кадр серии: стоит справа внизу, края растворены. */
-.pdp-feats__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* ---------- 2. «Что умеет» ----------
+   Белая секция. Шесть плиток по три в ряд: снимок съемки на белом (--edge: крупный план заполняет окно), заголовок, строка текста.
+   --list: плитка со списком вместо снимка. У ES-19 сверху широкая плитка с настоящим фото (.pdp-feat--photo), текст белый. */
+.pdp-feats__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 16px clamp(24px, 4vw, 72px); margin-bottom: clamp(28px, 3vw, 48px); }
+.pdp-feats__how { max-width: 46ch; justify-self: end; font-size: 17px; line-height: 1.5; color: var(--text-2); text-wrap: pretty; }
+.pdp-feats__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(32px, 3.2vw, 56px) clamp(16px, 1.6vw, 28px); }
 .pdp-feats__cell--wide { grid-column: 1 / -1; }
-.pdp-feat { position: relative; display: flex; flex-direction: column; height: 100%; min-height: clamp(460px, 36vw, 640px); overflow: hidden; isolation: isolate; }
-.pdp-feat__body { position: relative; z-index: 1; padding: clamp(22px, 2.1vw, 36px) clamp(22px, 2.1vw, 36px) 0; }
-.pdp-feat__title { max-width: 17em; font-size: clamp(20px, 1.6vw, 24px); font-weight: 600; line-height: 1.18; letter-spacing: -.02em; text-wrap: balance; }
-.pdp-feat__title::first-letter { text-transform: uppercase; }
-.pdp-feat__text { max-width: 40em; margin-top: 12px; font-size: 15px; line-height: 1.5; color: var(--text-2); text-wrap: pretty; }
-/* широкая плитка */
-.pdp-feats__cell--wide .pdp-feat { justify-content: flex-end; min-height: clamp(420px, 37vw, 660px); }
-.pdp-feats__cell--wide .pdp-feat__body { max-width: min(46%, 640px); padding-bottom: clamp(26px, 2.6vw, 48px); }
-.pdp-feats__cell--wide .pdp-feat__title { font-size: clamp(26px, 2.3vw, 36px); line-height: 1.1; }
-.pdp-feats__cell--wide .pdp-feat__text { margin-top: 16px; font-size: 16px; color: var(--text); }
-.pdp-feat--photo .pdp-feat__img, .pdp-feat--scene .pdp-feat__img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
-.pdp-feat--photo .pdp-feat__img { object-position: 50% 46%; filter: brightness(1.12) contrast(1.04); }
-.pdp-feat--photo::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(0, 0, 0, .92) 0, rgba(0, 0, 0, .62) 30%, rgba(0, 0, 0, 0) 60%), linear-gradient(0deg, rgba(0, 0, 0, .7) 0, rgba(0, 0, 0, 0) 46%); pointer-events: none; }
-.pdp-feat--scene .pdp-feat__img {
-  object-position: 100% 50%;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent 22%, #000 56%, #000 94%, transparent 100%), linear-gradient(180deg, transparent 0, #000 8%, #000 90%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0, transparent 22%, #000 56%, #000 94%, transparent 100%), linear-gradient(180deg, transparent 0, #000 8%, #000 90%, transparent 100%);
-  -webkit-mask-composite: source-in; mask-composite: intersect;
-}
-/* вырезка: внизу плитки по центру, под ней светлое пятно */
-.pdp-feat--cut::before { content: ""; position: absolute; left: 6%; right: 6%; bottom: -4%; height: 64%; z-index: -1; background: radial-gradient(closest-side, rgba(255, 255, 255, .09), rgba(255, 255, 255, 0)); pointer-events: none; }
-.pdp-feat--cut .pdp-feat__img { align-self: center; width: auto; max-width: 84%; height: clamp(210px, 18vw, 330px); margin: auto 0 clamp(20px, 2vw, 36px); padding-top: 20px; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 20px 24px rgba(0, 0, 0, .5)); }
-/* вертикальный кадр серии: нижняя часть кадра занимает низ плитки, края растворены */
-.pdp-feat--shot .pdp-feat__img {
-  position: absolute; left: 0; right: 0; bottom: 0; z-index: -1; width: 100%; height: 64%; object-fit: cover; object-position: 50% 100%;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10%, #000 90%, transparent 100%), linear-gradient(180deg, transparent 0, #000 30%, #000 94%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 10%, #000 90%, transparent 100%), linear-gradient(180deg, transparent 0, #000 30%, #000 94%, transparent 100%);
-  -webkit-mask-composite: source-in; mask-composite: intersect;
-}
+.pdp-feat { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: clamp(420px, 37vw, 660px); overflow: hidden; isolation: isolate; border-radius: var(--r); background: #000; color: #F5F5F5; }
+.pdp-feat__img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 46%; filter: brightness(1.12) contrast(1.04); }
+.pdp-feat::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(0, 0, 0, .92) 0, rgba(0, 0, 0, .62) 30%, rgba(0, 0, 0, 0) 60%), linear-gradient(0deg, rgba(0, 0, 0, .7) 0, rgba(0, 0, 0, 0) 46%); pointer-events: none; }
+.pdp-feat__body { max-width: min(46%, 640px); padding: clamp(22px, 2.1vw, 36px); padding-bottom: clamp(26px, 2.6vw, 48px); }
+.pdp-feat__title { font-size: clamp(26px, 2.3vw, 36px); font-weight: 600; line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+.pdp-feat__text { margin-top: 16px; font-size: 16px; line-height: 1.5; text-wrap: pretty; }
+.pdp-pro { display: flex; flex-direction: column; height: 100%; }
+.pdp-pro__pic { aspect-ratio: 4 / 3; border: 1px solid var(--line); border-radius: var(--r); background: #fff; overflow: hidden; }
+.pdp-pro__pic img { display: block; width: 100%; height: 100%; padding: 2%; object-fit: contain; }
+.pdp-pro__pic--edge img { padding: 0; object-fit: cover; }
+.pdp-pro__title { margin-top: 20px; font-size: clamp(20px, 1.55vw, 24px); font-weight: 600; line-height: 1.2; letter-spacing: -.02em; text-wrap: balance; }
+.pdp-pro__text { max-width: 44ch; margin-top: 8px; font-size: 16px; line-height: 1.5; color: var(--text-2); text-wrap: pretty; }
+.pdp-pro--list { justify-content: space-between; padding: clamp(20px, 1.8vw, 32px); border-radius: var(--r); background: #000; color: #F5F5F5; }
+.pdp-pro__big b { display: block; font-size: clamp(88px, 8.4vw, 148px); font-weight: 600; line-height: .86; letter-spacing: -.05em; }
+.pdp-pro__big span { display: block; margin-top: 14px; font-size: clamp(20px, 1.55vw, 24px); font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
+.pdp-pro__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; margin-top: 24px; font-size: 15px; line-height: 1.35; }
+.pdp-pro__list li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 8px; }
+.pdp-pro__list .icon { width: 18px; height: 18px; margin-top: 1px; color: #A6FF00; stroke-width: 2; }
+
+/* ---------- 2а. Сравнение «JOIM и другие устройства» ----------
+   Таблица на линиях, колонка JOIM на графитовой плашке. До 767 px строка складывается: признак сверху, под ним две ячейки. */
 
 /* ---------- 3. Комплектация: светлая вставка ----------
    Карточка внутри контейнера: слева крупно комплект на прозрачном фоне, справа список. Токены «для светлого» подменяет класс .paper
-   на текстовой половине; левая половина красится тем же --paper. У моделей, где комплект снят на тёмной сцене
-   (pdp-kit__card--dark), кадр стоит прямо на странице, светлой остаётся только половина со списком. */
+   на текстовой половине; левая половина красится тем же --paper. Фото комплекта у всех моделей на светлой карточке. */
 .pdp-kit__card { display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr); min-height: clamp(440px, 37vw, 660px); background: var(--paper); border-radius: var(--r); }
 .pdp-kit__media { display: grid; place-items: center; min-width: 0; padding: clamp(24px, 3.4vw, 64px); }
 .pdp-kit__img { width: 100%; height: auto; max-height: clamp(340px, 33vw, 620px); object-fit: contain; filter: drop-shadow(0 26px 26px rgba(0, 0, 0, .3)); }
@@ -326,22 +357,14 @@ html:has(.pdp-nav) { scroll-padding-top: calc(var(--sticky-top) + 56px + 16px); 
   .pdp-kit__list:has(li:nth-child(6)) { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(20px, 2.4vw, 40px); }
 }
 .pdp-kit__note { max-width: 34em; margin-top: 20px; font-size: 14.5px; line-height: 1.45; color: var(--text-2); }
-/* комплект на тёмной сцене */
-.pdp-kit__card--dark { background: none; }
-.pdp-kit__card--dark .pdp-kit__media { padding: 0 clamp(16px, 2.4vw, 48px) 0 0; }
-.pdp-kit__card--dark .pdp-kit__body { padding-left: clamp(24px, 4vw, 80px); }
-.pdp-kit__img--dark {
-  max-height: clamp(360px, 36vw, 640px); filter: none; mix-blend-mode: lighten;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10%, #000 90%, transparent 100%), linear-gradient(180deg, transparent 0, #000 14%, #000 90%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 10%, #000 90%, transparent 100%), linear-gradient(180deg, transparent 0, #000 14%, #000 90%, transparent 100%);
-  -webkit-mask-composite: source-in; mask-composite: intersect;
-}
+/* настоящее фото комплекта на белом: белый фон растворяется в светлой карточке, тени под предметами остаются */
+.pdp-kit__img--studio { filter: none; mix-blend-mode: multiply; }
 
 /* ---------- 2. Характеристики (по образцу страницы specs у no.co): главные цифры крупно, ниже таблица на той же сетке.
    Колонки цифр и строки таблицы делят ширину одинаково (--cols, без промежутков), поэтому название стоит под первой
    цифрой, а значение начинается ровно под второй. «до» и «около» перед числом мелко, как единицы. ---------- */
 .pdp-specs__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 32px; margin-bottom: clamp(28px, 3vw, 48px); }
-.pdp-specs__sub { font-size: clamp(16px, 1.2vw, 19px); color: var(--text-2); }
+.pdp-specs__sub { text-wrap: balance; font-size: clamp(16px, 1.2vw, 19px); color: var(--text-2); }
 .pdp-specs { --cols: 4; --cell: clamp(16px, 2vw, 36px); }
 .pdp-specs:has(.pdp-specs__keys--3) { --cols: 3; }
 .pdp-specs__keys { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); margin-bottom: clamp(48px, 5vw, 88px); }
@@ -349,8 +372,8 @@ html:has(.pdp-nav) { scroll-padding-top: calc(var(--sticky-top) + 56px + 16px); 
 .pdp-specs__keys .stat:first-child { padding-left: 0; }
 .pdp-specs__keys .stat + .stat { border-left: 1px solid var(--line); }
 .pdp-specs__keys .stat__value { font-size: clamp(40px, 4.4vw, 80px); letter-spacing: -.045em; }
-.pdp-specs__keys .stat__unit { margin-left: .2em; font-size: .3em; color: var(--text-2); }
-.pdp-specs__keys .stat__pre { margin-right: .2em; font-size: .3em; font-weight: 500; letter-spacing: 0; color: var(--text-2); }
+.pdp-specs__keys .stat__unit { margin-left: .2em; font-size: max(13px, .3em); color: var(--text-2); }
+.pdp-specs__keys .stat__pre { margin-right: .2em; font-size: max(13px, .3em); font-weight: 500; letter-spacing: 0; color: var(--text-2); }
 .pdp-specs__keys .stat__label { max-width: 24ch; margin-top: 14px; font-size: clamp(14px, 1vw, 16px); line-height: 1.4; color: var(--text-2); }
 .pdp-specs__list { margin: 0; font-size: clamp(15px, 1.05vw, 17px); line-height: 1.45; border-bottom: 1px solid var(--line); }
 .pdp-specs__row { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); border-top: 1px solid var(--line); }
@@ -368,6 +391,7 @@ html:has(.pdp-nav) { scroll-padding-top: calc(var(--sticky-top) + 56px + 16px); 
   .pdp-specs__row dt { padding: 12px var(--cell) 12px 0; }
   .pdp-specs__row dd { padding: 12px 0 12px var(--cell); }
 }
+@media (max-width: 359px) { .pdp-specs, .pdp-specs:has(.pdp-specs__keys--3) { --cell: 10px; } .pdp-specs__list { font-size: 14.5px; } } /* «72 000 мВт·ч» целиком в своей колонке */
 
 /* ---------- 5. Как пользоваться: шаги в ряд с крупными номерами ---------- */
 .pdp-howto__head { align-items: flex-end; }
@@ -443,7 +467,6 @@ html:has(.pdp-nav) { scroll-padding-top: calc(var(--sticky-top) + 56px + 16px); 
 /* очень широкое окно: правая колонка шире, плитки мозаики не выше экрана */
 @media (min-width: 2000px) {
   .pdp__in { grid-template-columns: minmax(0, 1fr) minmax(0, 720px); }
-  .pdp-feat { min-height: 640px; }
   .pdp-related .tile { aspect-ratio: 1 / 1; } /* четыре плитки на 2560 px не выше экрана */
 }
 /* планшет в альбоме и узкий ноутбук: миниатюры строкой под окном, мозаика и ряды в столбик */
@@ -455,18 +478,6 @@ html:has(.pdp-nav) { scroll-padding-top: calc(var(--sticky-top) + 56px + 16px); 
   .pdp-gallery__thumbs.has-more { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent); }
   .pdp-thumb { width: 60px; height: 60px; }
   /* мозаика: плитки одна под другой, у плиток с вырезкой текст слева, картинка справа */
-  .pdp-feats__grid { grid-template-columns: minmax(0, 1fr); }
-  .pdp-feat { min-height: 340px; }
-  .pdp-feats__cell--wide .pdp-feat { min-height: 440px; }
-  .pdp-feats__cell--wide .pdp-feat__body { max-width: min(60%, 560px); }
-  .pdp-feat--cut { flex-direction: row; align-items: center; }
-  .pdp-feat--cut .pdp-feat__body { flex: 1 1 52%; padding-bottom: clamp(22px, 2.1vw, 36px); align-self: flex-start; }
-  .pdp-feat--cut .pdp-feat__img { flex: 0 1 44%; min-width: 0; max-width: 44%; height: 260px; margin: 0 2% 0 0; padding: 0; object-position: 50% 50%; }
-  .pdp-feat--cut::before { left: 50%; right: 0; bottom: 6%; height: 88%; }
-  .pdp-feat--shot .pdp-feat__body { max-width: 50%; }
-  .pdp-feat--shot .pdp-feat__img { left: auto; width: 52%; height: 100%; object-position: 50% 78%;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 26%, #000 92%, transparent 100%), linear-gradient(180deg, transparent 0, #000 12%, #000 90%, transparent 100%);
-    mask-image: linear-gradient(90deg, transparent 0, #000 26%, #000 92%, transparent 100%), linear-gradient(180deg, transparent 0, #000 12%, #000 90%, transparent 100%); }
   /* шаги и условия доставки: строки */
   .pdp-steps { grid-template-columns: minmax(0, 1fr); }
   .pdp-step { display: grid; grid-template-columns: clamp(72px, 12vw, 120px) minmax(0, 1fr); align-items: center; gap: 0 16px; padding: 18px 0; }
@@ -500,8 +511,7 @@ html:has(.pdp-nav) { scroll-padding-top: calc(var(--sticky-top) + 56px + 16px); 
   .pdp-kit__card { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .pdp-kit__media { padding: 32px 24px 8px; }
   .pdp-kit__img { max-height: 420px; }
-  .pdp-kit__body, .pdp-kit__card--dark .pdp-kit__body { padding: 28px 32px 36px; }
-  .pdp-kit__card--dark .pdp-kit__media { padding: 0 0 12px; }
+  .pdp-kit__body { padding: 28px 32px 36px; }
   .pdp-faq__in { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "list" "more"; gap: 24px; }
   .pdp-faq__title { max-width: none; }
   .pdp-faq__more { margin-top: 8px; }
@@ -525,7 +535,7 @@ html:has(.pdp-nav) { scroll-padding-top: calc(var(--sticky-top) + 56px + 16px); 
   .page-product .crumbs__item[aria-current] { display: none; }
   .pdp-gallery__thumbs { margin: 0 calc(-1 * var(--gutter)); padding: 2px var(--gutter); scroll-padding-inline: var(--gutter); }
   .pdp-thumb { width: 56px; height: 56px; }
-  .pdp-gallery__count { left: 0; bottom: 0; }
+  .pdp-gallery__count { left: 10px; bottom: 10px; }
   .pdp__side { margin-top: 22px; }
   .pdp__title { margin-top: 14px; font-size: 30px; }
   .pdp__keys { font-size: 15px; }
@@ -535,31 +545,8 @@ html:has(.pdp-nav) { scroll-padding-top: calc(var(--sticky-top) + 56px + 16px); 
   .pdp-buy__mp .btn { min-height: 42px; }
   .pdp__links { gap: 0 20px; }
   /* мозаика: текст сверху, картинка под ним */
-  .pdp-feat, .pdp-feats__cell--wide .pdp-feat { min-height: 0; }
-  .pdp-feat__body, .pdp-feats__cell--wide .pdp-feat__body { max-width: none; padding: 20px 16px 0; }
-  .pdp-feat__title { font-size: 20px; }
-  .pdp-feats__cell--wide .pdp-feat { justify-content: flex-start; }
-  .pdp-feats__cell--wide .pdp-feat__title { font-size: 24px; }
-  .pdp-feats__cell--wide .pdp-feat__text { margin-top: 12px; font-size: 15px; color: var(--text-2); }
-  .pdp-feat--photo, .pdp-feat--scene { flex-direction: column-reverse; justify-content: flex-end; }
-  .pdp-feat--photo .pdp-feat__body, .pdp-feat--scene .pdp-feat__body { padding: 18px 16px 22px; }
-  .pdp-feat--photo .pdp-feat__img, .pdp-feat--scene .pdp-feat__img { position: relative; inset: auto; z-index: 0; height: auto; aspect-ratio: 4 / 3; }
-  .pdp-feat--photo::after { display: none; }
-  .pdp-feat--scene .pdp-feat__img {
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 30%, #000 94%, transparent 100%), linear-gradient(180deg, transparent 0, #000 8%, #000 90%, transparent 100%);
-    mask-image: linear-gradient(90deg, transparent 0, #000 30%, #000 94%, transparent 100%), linear-gradient(180deg, transparent 0, #000 8%, #000 90%, transparent 100%);
-  }
-  .pdp-feat--cut { flex-direction: column; align-items: stretch; }
-  .pdp-feat--cut .pdp-feat__body { flex: none; padding-bottom: 0; }
-  .pdp-feat--cut .pdp-feat__img { flex: none; align-self: center; max-width: 86%; height: 220px; margin: 16px 0 24px; object-position: 50% 100%; }
-  .pdp-feat--cut::before { left: 6%; right: 6%; bottom: 0; height: 60%; }
-  .pdp-feat--shot { min-height: 0; }
-  .pdp-feat--shot .pdp-feat__body { max-width: none; }
-  .pdp-feat--shot .pdp-feat__img { position: relative; left: auto; z-index: 0; width: 100%; height: auto; aspect-ratio: 4 / 3; margin-top: 4px; object-position: 50% 86%;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%), linear-gradient(180deg, transparent 0, #000 22%, #000 94%, transparent 100%);
-    mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%), linear-gradient(180deg, transparent 0, #000 22%, #000 94%, transparent 100%); }
   .pdp-kit__media { padding: 24px 12px 0; }
-  .pdp-kit__body, .pdp-kit__card--dark .pdp-kit__body { padding: 24px 20px 28px; }
+  .pdp-kit__body { padding: 24px 20px 28px; }
   .pdp-kit__list li { grid-template-columns: 38px minmax(0, 1fr); padding: 12px 0; }
   .pdp-howto__foot { margin-top: 20px; }
   .pdp-ship__list { grid-template-columns: minmax(0, 1fr); }
@@ -588,3 +575,33 @@ html:has(.pdp-nav) { scroll-padding-top: calc(var(--sticky-top) + 56px + 16px); 
 .main:has(.pdp-hero) .crumbs { padding-bottom: 8px; }
 
 /* «В деле»: общая лента reels.css, как на главной */
+
+/* «Что умеет» и сравнение на узких экранах */
+@media (max-width: 1099px) {
+  .pdp-feats__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pdp-feat { min-height: 440px; }
+  .pdp-feat__body { max-width: min(60%, 560px); }
+}
+@media (max-width: 767px) {
+  .pdp-feats__head { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-bottom: 24px; }
+  .pdp-feats__how { justify-self: start; font-size: 16px; }
+  .pdp-feat { min-height: 0; justify-content: flex-start; }
+  .pdp-feat__img { position: static; height: auto; aspect-ratio: 4 / 3; }
+  .pdp-feat::after { display: none; }
+  .pdp-feat__body { max-width: none; padding: 18px 16px 22px; }
+  .pdp-feat__title { font-size: 24px; }
+  .pdp-feat__text { margin-top: 10px; }
+}
+@media (max-width: 559px) {
+  .pdp-feats__grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .pdp-pro__title { margin-top: 16px; font-size: 20px; }
+  .pdp-pro--list { padding: 22px 18px; }
+}
+
+/* ---------- Текст о модели перед подвалом (src/data/product-seo.mjs) ---------- */
+.pdp-seo { padding-block: clamp(48px, 4.6vw, 88px); border-top: 1px solid var(--line); }
+.pdp-seo__title { max-width: 30ch; font: 600 clamp(22px, 1.9vw, 32px)/1.15 var(--font); letter-spacing: -.025em; text-wrap: balance; }
+.pdp-seo__text { columns: 2 420px; column-gap: clamp(32px, 4vw, 80px); margin-top: 24px; font-size: 15px; line-height: 1.6; color: var(--text-2); }
+.pdp-seo__text p { break-inside: avoid; margin-bottom: 14px; text-wrap: pretty; }
+.pdp-seo__text a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.pdp-seo__text a:hover { text-decoration-color: currentColor; }

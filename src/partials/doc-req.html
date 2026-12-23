@@ -1,0 +1,14 @@
+<!-- Реквизиты в документах: одна карточка на все юридические страницы. Данные из src/routes.json (seller, contacts).
+     Вызов: doc-req role=Оператор (или Продавец, Рекламораспространитель). -->
+<p class="doc__date">Редакция от&nbsp;{{site.docsDate}}</p>
+<div class="doc__card">
+  <dl>
+    <dt>{{role}}</dt><dd>{{site.seller.name}}</dd>
+    <dt>ИНН</dt><dd>{{site.seller.inn}}</dd>
+    <dt>ОГРНИП</dt><dd>{{site.seller.ogrnip}}</dd>
+    <dt>Адрес</dt><dd>{{site.seller.address}}</dd>
+    <dt>E-mail</dt><dd><a href="mailto:{{site.contacts.email}}">{{site.contacts.email}}</a></dd>
+{{#if site.contacts.phone}}    <dt>Телефон</dt><dd><a href="{{site.contacts.phoneHref}}">{{{site.contacts.phoneHtml}}}</a></dd>
+{{/if}}    <dt>Telegram</dt><dd><a href="{{site.contacts.telegram}}" target="_blank" rel="noopener">@joim_support_bot</a></dd>
+  </dl>
+</div>

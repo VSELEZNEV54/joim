@@ -12,7 +12,7 @@
 {{/each}}    </dl>
     <div class="col-best__buy">
       <p class="col-best__price{{#if soon}} col-best__price--soon{{/if}}">{{{priceHtml}}}</p>
-      {{#if inStock}}<button class="btn btn--accent" type="button" data-add-to-cart="{{id}}" aria-label="В корзину: {{short}}">В&nbsp;корзину</button>{{else}}<button class="btn btn--outline" type="button" data-notify="{{id}}" aria-haspopup="dialog" aria-label="Сообщить о поступлении: {{short}}">Сообщить о&nbsp;поступлении</button>{{/if}}
+      {{#if inStock}}<button class="btn btn--accent" type="button" data-add-to-cart="{{id}}" aria-label="Добавить в&nbsp;корзину: {{short}}">Добавить в&nbsp;корзину</button>{{else}}<button class="btn btn--outline" type="button" data-notify="{{id}}" aria-haspopup="dialog" aria-label="Сообщить о поступлении: {{short}}">Сообщить о&nbsp;поступлении</button>{{/if}}
       <a class="btn btn--soft" href="{{url}}">О&nbsp;модели<span class="visually-hidden">: {{short}}</span></a>
     </div>
   </div>

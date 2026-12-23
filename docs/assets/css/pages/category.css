@@ -1,49 +1,63 @@
-/* category: каталог и категории (шаблон src/templates/category.html, пять адресов). Тёмная страница, контент от поля до поля.
-   Порядок как на странице: заголовок и чипы · панель (счётчик, «В продаже», поиск по списку, порядок) · товары строками ·
-   полоса-ссылка · «Какую модель выбрать» (хаб пусковых) · тёмная панель с чертежом · вопросы (хаб пусковых) · блок с формой.
-   Светлая здесь одна карточка: форма вопроса (.bracket-card). Общие компоненты в main.css, карточка товара там же (раздел 9). */
+/* category: каталог и категории (шаблон src/templates/category.html, пять адресов).
+   Порядок как на странице: светлый первый экран с заголовком и рядом моделей · чипы и панель (счетчик, «В продаже», поиск) ·
+   карточки с параметрами (.mcards в models.css) · «Какую модель выбрать» (хаб пусковых) · темная панель с чертежом ·
+   вопросы (хаб пусковых) · форма вопроса на зеленом фоне со знаком JOIM. */
 .page-category {
-  --cat-pad: clamp(28px, 2.6vw, 44px);     /* отступ сверху и снизу внутри строки */
-  --cat-gap: clamp(24px, 2.8vw, 56px);     /* поля между колонками строки */
-  --cat-in: clamp(8px, 1.4vw, 28px);       /* отступ текста от рендера */
-  --cat-media: 42%;                        /* колонка рендера */
-  --cat-buy: clamp(256px, 20vw, 384px);    /* колонка покупки */
   --cat-split: clamp(32px, 5vw, 96px);     /* между колонками «заголовок слева, содержимое справа» */
-  --cat-card-pad: clamp(28px, 3vw, 56px);  /* поля тёмной панели */
+  --cat-card-pad: clamp(28px, 3vw, 56px);  /* поля темной панели */
 }
 
-/* ---------- 1. Заголовок и чипы категорий ---------- */
-/* ---------- 0. Первый экран раздела в духе no.co ----------
-   Черный фон, по центру крупный заголовок и одна строка. Ниже линейка кадров товаров раздела (до пяти): кадры одной высоты стоят
-   вплотную, края каждого растворены в черный, поэтому прямоугольников снимков не видно. На телефоне видны три кадра. */
-.main:has(.cat-hero) { background: linear-gradient(#000, #000) top / 100% 900px no-repeat, var(--bg); }
-.cat-hero { position: relative; padding: clamp(32px, 4vw, 72px) 0 clamp(24px, 3vw, 48px); background: #000; overflow: hidden; text-align: center; }
-.cat-hero__copy { position: relative; z-index: 1; padding: 0 var(--gutter); }
-.cat-hero__title { max-width: 18ch; margin: 0 auto; font-size: clamp(40px, 5.6vw, 104px); font-weight: 700; line-height: .98; letter-spacing: -.035em; }
-.cat-hero__lead { max-width: 46ch; margin: clamp(16px, 1.4vw, 24px) auto 0; color: var(--text-2); font-size: clamp(16px, 1.25vw, 20px); line-height: 1.45; }
-.cat-hero__line { display: flex; justify-content: center; align-items: flex-end; gap: 0; height: clamp(220px, 30vw, 520px); margin: clamp(24px, 3vw, 48px) 0 0; padding: 0 var(--gutter); list-style: none; }
-.cat-hero__item { flex: 0 1 auto; height: 100%; margin: 0 -1.6%; animation: cat-rise .9s var(--ease) both; }
-.cat-hero__item:nth-child(2) { animation-delay: .08s; }
-.cat-hero__item:nth-child(3) { animation-delay: .16s; }
-.cat-hero__item:nth-child(4) { animation-delay: .24s; }
-.cat-hero__item:nth-child(5) { animation-delay: .32s; }
-.cat-hero__item:nth-child(n+6) { display: none; }
-.cat-hero__item img {
-  width: auto; height: 100%; max-width: none;
-  filter: contrast(1.25) brightness(.96);
-  -webkit-mask-image: radial-gradient(ellipse 46% 50% at 50% 52%, #000 34%, rgba(0, 0, 0, .6) 62%, transparent 92%);
-  mask-image: radial-gradient(ellipse 46% 50% at 50% 52%, #000 34%, rgba(0, 0, 0, .6) 62%, transparent 92%);
+/* ---------- 1. Первый экран: заголовок и ряд моделей ----------
+   Как на странице Mac у Apple: по центру заголовок, ниже все модели в один ряд, под каждой название и цена или «Новинка».
+   Картинки в /assets/img/lineup/ сделаны из студийных фото, фон прозрачный: стоят на любом светлом фоне, на темный не ставить.
+   Низ у всех устройств на одной линии. Высота картинки: --lh умножить на высоту файла к 340 px (высота пускового). */
+.cat-hero { --lh: clamp(112px, 11.4vw, 184px); padding: clamp(40px, 4.2vw, 76px) 0 clamp(28px, 3vw, 52px); text-align: center; }
+.cat-hero__title { max-width: 20ch; margin: 0 auto; font-size: clamp(min(38px, 10.6vw), 4.9vw, 88px); font-weight: 700; line-height: 1; letter-spacing: -.04em; text-wrap: balance; }
+.cat-hero__lead { max-width: 46ch; margin: clamp(14px, 1.3vw, 22px) auto 0; color: var(--text-2); font-size: clamp(16px, 1.25vw, 20px); line-height: 1.45; text-wrap: balance; }
+.lineup { position: relative; margin-top: clamp(28px, 3vw, 52px); }
+.lineup__scroll { display: flex; overflow-x: auto; padding: 0 var(--gutter); scroll-padding-inline: var(--gutter); scroll-snap-type: x proximity; scrollbar-width: none; -ms-overflow-style: none; }
+.lineup__scroll::-webkit-scrollbar { display: none; }
+.lineup__group { flex: none; }
+.lineup__group:first-child { margin-left: auto; }
+.lineup__group:last-child { margin-right: auto; }
+.lineup__name { margin-bottom: 10px; font-size: 15px; line-height: 1.3; color: var(--text-2); }
+.lineup__list { display: flex; justify-content: center; gap: clamp(4px, .6vw, 12px); }
+.lineup__list > li { flex: none; scroll-snap-align: start; }
+.lineup__item { display: grid; justify-items: center; align-content: start; width: clamp(136px, 13.6vw, 212px); padding: 16px 8px 18px; border-radius: var(--r-lg); transition: background-color .25s; }
+.lineup__item:hover { background: #fff; }
+.lineup__item:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.lineup__img { display: grid; place-items: end center; height: calc(var(--lh) * 1.1); margin-bottom: 18px; }
+.lineup__img img { width: auto; height: calc(var(--lh) * var(--h) / 340); max-width: none; transition: transform .5s var(--ease); }
+.lineup__item:hover .lineup__img img { transform: translateY(-4px); }
+.lineup__item b { max-width: 8.4em; font-size: clamp(15px, 1.15vw, 18px); font-weight: 600; line-height: 1.22; letter-spacing: -.015em; text-wrap: balance; }
+.lineup__item small { margin-top: 6px; font-size: 14px; line-height: 1.3; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.lineup__item small.is-new { color: var(--accent-ink); font-weight: 500; }
+/* все товары: восемь моделей и разделитель помещаются в ширину окна */
+.lineup--all { --lh: clamp(96px, 8.8vw, 150px); }
+.lineup--all .lineup__item { width: clamp(102px, 10.2vw, 172px); padding-inline: 2px; }
+.lineup--all .lineup__group + .lineup__group { position: relative; margin-left: clamp(16px, 2vw, 40px); padding-left: clamp(16px, 2vw, 40px); }
+.lineup--all .lineup__group + .lineup__group::before { content: ""; position: absolute; left: 0; top: 8%; bottom: 8%; width: 1px; background: var(--line-strong); opacity: .5; }
+/* стрелки: появляются, когда ряд длиннее окна (category.js) */
+.lineup__arrow { position: absolute; top: calc(50% - 40px); z-index: 2; }
+.lineup__arrow--prev { left: 12px; }
+.lineup__arrow--next { right: 12px; }
+@media (max-width: 1023px) {
+  /* планшет и телефон: пусковые и пылесосы двумя рядами, между ними линия */
+  .lineup--all .lineup__scroll { display: block; overflow: visible; padding: 0; }
+  .lineup--all .lineup__list { justify-content: safe center; overflow-x: auto; padding: 0 var(--gutter); scroll-padding-inline: var(--gutter); scroll-snap-type: x proximity; scrollbar-width: none; -ms-overflow-style: none; }
+  .lineup--all .lineup__list::-webkit-scrollbar { display: none; }
+  .lineup--all .lineup__group + .lineup__group { margin: 20px 0 0; padding: 22px 0 0; }
+  .lineup--all .lineup__group + .lineup__group::before { inset: 0 var(--gutter) auto; width: auto; height: 1px; }
+  .lineup--all .lineup__item { width: clamp(112px, 17vw, 150px); }
 }
-@keyframes cat-rise { from { opacity: 0; transform: translateY(24px); } }
-@media (max-width: 767px) {
-  .cat-hero__line { height: clamp(180px, 56vw, 300px); }
-  .cat-hero__item:nth-child(n+4) { display: none; }
+@media (max-width: 599px) {
+  .cat-hero { --lh: 112px; padding: 32px 0 24px; }
+  .lineup__arrow { display: none; } /* на телефоне ряд листают пальцем, край следующей модели виден */
+  .lineup__item, .lineup--all .lineup__item { width: 106px; padding-inline: 4px; } /* четвертая модель выглядывает из-за края: видно, что ряд листается */
+  .cat-group__head .btn { display: none; } /* раздел открывается чипом выше */
 }
-@media (prefers-reduced-motion: reduce) { .cat-hero__item { animation: none; } }
-.cat-hero + .cat { padding-top: clamp(24px, 2.4vw, 40px); }
-
-.cat-head { padding-bottom: 24px; }
-.cat-chips { margin-bottom: clamp(28px, 2.6vw, 40px); }
+.cat-hero + .cat { padding-top: clamp(32px, 3vw, 52px); }
+.cat-chips { margin-bottom: clamp(20px, 2vw, 32px); }
 
 /* ---------- 2. Панель над списком ---------- */
 .cat-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 20px; min-height: 44px; padding-bottom: 20px; }
@@ -86,93 +100,22 @@
 .cat-sort__select:hover { color: var(--accent); }
 .cat-sort__select option { background: var(--surface); color: var(--text); }
 
-/* ---------- 3. Товары строками ----------
-   Карточка-строка общая (main.css, раздел 9). Здесь её раскладка для каталога на десктопе: три зоны в одну строку высотой
-   около 400–450 px: рендер · название, «для чего» и поля 2 × 2 · колонка покупки за тонкой линией. Название и цена стоят
-   на верхней линии, поля и кнопки на нижней: у всех строк списка они на одних местах, список читается сверху вниз. */
-.cat-rows.is-swap > li, .cat-models.is-swap > li { animation: cat-in .32s var(--ease) both; } /* смена порядка или отбора: строки проявляются на новых местах */
-/* плитки каталога: на всю ширину окна, как на главной (models.css) */
-.cat-models { margin-bottom: clamp(48px, 5vw, 96px); }
+/* ---------- 3. Карточки моделей ---------- */
+[data-cat-group]:first-of-type { padding-top: clamp(8px, 1.2vw, 20px); }
+.cat-group { margin-bottom: clamp(48px, 5vw, 96px); }
+.cat-group + .cat-group { padding-top: clamp(36px, 3.6vw, 64px); border-top: 1px solid var(--line-strong); }
+.cat-group__head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; margin-bottom: clamp(20px, 2vw, 32px); }
+.cat-group__title { font-size: clamp(28px, 2.8vw, 48px); font-weight: 700; line-height: 1.05; letter-spacing: -.035em; }
+.cat-group:not(:has(~ .cat-group)) { margin-bottom: clamp(8px, 1vw, 20px); }
+.cat-group[hidden] { display: none; }
+.cat-group.is-swap .mcards > li { animation: cat-in .32s var(--ease) both; } /* после отбора и поиска карточки проявляются на новых местах */
 @keyframes cat-in { from { opacity: 0; transform: translateY(8px); } }
 
-/* PVC-1: в невысокой строке пара пылесосов упиралась в верхнюю линию; кадр чуть меньше и ниже */
-.cat-rows .product-card[data-product="pvc1"] .stage__img { top: 52%; height: 101%; }
-
-/* у товара с тремя полями последнее занимает всю ширину: длинное значение не рвётся на три строки */
-.cat-rows .product-card--row .fields__item:last-child:nth-child(odd) { grid-column: 1 / -1; }
-
-@media (min-width: 1024px) {
-  .cat-rows .product-card--row { grid-template-columns: minmax(0, var(--cat-media)) minmax(0, 1fr); min-height: clamp(392px, 29vw, 448px); }
-  .cat-rows .product-card--row .product-card__media { min-height: 0; }
-  .cat-rows .product-card--row .product-card__badge { top: var(--cat-pad); left: 0; }
-  .cat-rows .product-card--row .fav-btn { top: calc(var(--cat-pad) - 8px); right: clamp(4px, 1vw, 20px); }
-  .cat-rows .product-card--row .product-card__body {
-    display: grid; grid-template-columns: minmax(0, 1fr) var(--cat-buy); grid-template-rows: auto auto minmax(20px, 1fr) auto auto;
-    align-content: stretch; justify-content: stretch; padding: var(--cat-pad) 0;
-  }
-  /* линия между описанием и колонкой покупки: на всю высоту строки */
-  .cat-rows .product-card--row .product-card__body::after { content: ""; grid-area: 1 / 2 / 6 / 3; justify-self: start; width: 1px; margin-block: calc(-1 * var(--cat-pad)); background: var(--line); pointer-events: none; }
-  .cat-rows .product-card--row .product-card__title { grid-area: 1 / 1; width: auto; max-width: 22em; margin: 0 var(--cat-gap) 0 var(--cat-in); }
-  .cat-rows .product-card--row .product-card__for { grid-area: 2 / 1; width: auto; max-width: 36em; margin: 10px var(--cat-gap) 0 var(--cat-in); }
-  .cat-rows .product-card--row .product-card__fields { grid-area: 4 / 1 / 6 / 2; align-self: end; grid-template-columns: repeat(2, minmax(0, 1fr)); width: auto; max-width: none; margin: 0 var(--cat-gap) 0 var(--cat-in); }
-  .cat-rows .product-card--row .fields__item { padding-bottom: 14px; }
-  .cat-rows .product-card--row .product-card__buy { display: contents; }
-  .cat-rows .product-card--row .product-card__offer { grid-area: 1 / 2 / 4 / 3; align-self: start; gap: 8px; padding-left: var(--cat-gap); }
-  .cat-rows .product-card--row .product-card__price { order: -1; line-height: 1; } /* цена на линии названия, оценка под ней */
-  .cat-rows .product-card--row .product-card__price--soon { line-height: 1.6; }
-  .cat-rows .product-card--row .product-card__actions { grid-area: 4 / 2; align-self: end; padding-left: var(--cat-gap); }
-  .cat-rows .product-card--row .product-card__more { grid-area: 5 / 2; justify-self: start; align-self: end; margin: 4px 0 0 var(--cat-gap); }
-}
-/* очень широкое окно: поля в ряд из четырёх */
-@container (min-width: 2100px) {
-  .cat-rows .product-card--row .product-card__fields { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .cat-rows .product-card--row .fields__item:last-child:nth-child(odd) { grid-column: auto; }
-}
-@media (min-width: 2100px) {
-  .page-category { --cat-media: 46%; }
-  .cat-rows .product-card--row .stage { --ax: 58%; } /* товар ближе к тексту */
-}
-/* небольшой ноутбук: колонка рендера уже */
-@media (min-width: 1024px) and (max-width: 1179px) {
-  .page-category { --cat-media: 34%; }
-  .cat-rows .product-card--row .product-card__btn { font-size: 15px; }
-}
-
-/* планшет в альбоме: цена и кнопки в одну линию, строка ниже */
-@media (min-width: 860px) and (max-width: 1023px) {
-  .cat-rows .product-card--row .product-card__actions { flex: 1 1 220px; max-width: 280px; margin-left: auto; }
-}
-
 /* ничего не нашлось */
-.cat-empty { display: grid; justify-items: start; gap: 10px; padding: clamp(40px, 4vw, 64px) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.cat-empty { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 10px; padding: clamp(40px, 4vw, 64px) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .cat-empty__title { font-size: clamp(22px, 1.9vw, 28px); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; }
-.cat-empty__text { max-width: 34em; font-size: 15px; color: var(--text-2); }
+.cat-empty__text { max-width: min(34em, 100%); overflow-wrap: anywhere; font-size: 15px; color: var(--text-2); }
 .cat-empty__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-
-/* ---------- 4. Полоса-ссылка под списком ----------
-   Стоит в той же сетке, что строки: слева кадр, справа название и подпись, в колонке покупки круглая кнопка со стрелкой. */
-.cat-promo { position: relative; display: grid; grid-template-columns: minmax(0, var(--cat-media)) minmax(0, 1fr) var(--cat-buy); align-items: center; min-height: clamp(240px, 18.5vw, 340px); border-bottom: 1px solid var(--line); color: var(--text); }
-.cat-promo__img { grid-area: 1 / 1; align-self: stretch; width: 100%; height: 100%; min-height: 0; }
-.cat-promo__text { grid-area: 1 / 2; display: grid; gap: 10px; padding: var(--cat-pad) var(--cat-gap) var(--cat-pad) var(--cat-in); }
-.cat-promo__title { font-size: clamp(24px, 1.9vw, 28px); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; transition: color .2s; }
-.cat-promo__note { font-size: 15.5px; line-height: 1.4; color: var(--text-2); }
-.cat-promo__arrow { grid-area: 1 / 3; justify-self: start; width: 56px; height: 56px; margin-left: var(--cat-gap); transition: background-color .2s, color .2s; }
-.cat-promo::after { content: ""; grid-area: 1 / 3; justify-self: start; align-self: stretch; width: 1px; background: var(--line); pointer-events: none; }
-.cat-promo__arrow .icon { width: 22px; height: 22px; transition: transform .3s var(--ease); }
-.cat-promo:hover .cat-promo__arrow, .cat-promo:focus-visible .cat-promo__arrow { background: var(--accent); color: var(--on-accent); }
-.cat-promo:hover .cat-promo__arrow .icon { transform: translate(2px, -2px); }
-.cat-promo:hover .cat-promo__title { color: var(--accent); }
-/* фотография остаётся прямоугольным кадром со скруглением */
-.cat-promo--photo .cat-promo__img { position: absolute; inset: clamp(24px, 2.2vw, 36px) auto clamp(24px, 2.2vw, 36px) 0; width: calc(var(--cat-media) - var(--cat-in)); height: calc(100% - 2 * clamp(24px, 2.2vw, 36px)); object-fit: cover; object-position: 46% 56%; border-radius: var(--r); filter: brightness(1.12); }
-/* кадр серии стоит на странице без подложки: целиком по высоте полосы, товар (77 % ширины кадра) по центру колонки рендера,
-   края кадра растворены */
-.cat-promo--stage { overflow: hidden; }
-.cat-promo--stage .cat-promo__img {
-  position: absolute; top: 0; left: calc(var(--cat-media) / 2); width: auto; max-width: none; height: 100%; translate: -77% 0;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 34%, #000 89%, transparent 100%), linear-gradient(180deg, transparent 0, #000 11%, #000 92%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 34%, #000 89%, transparent 100%), linear-gradient(180deg, transparent 0, #000 11%, #000 92%, transparent 100%);
-  -webkit-mask-composite: source-in; mask-composite: intersect;
-}
 
 /* ---------- 5. Хаб пусковых: какую модель выбрать ----------
    Общий каркас трёх блоков хаба: заголовок слева (5 долей), содержимое справа (7 долей): таблица, текст и аккордеон
@@ -198,7 +141,7 @@
    Панель цвета --surface с тонким контуром; чертёж светлыми линиями прижат к нижнему краю и обрезан им. */
 .cat-about { padding-block: var(--section); }
 .cat-choose + .cat-about { padding-top: 0; }
-.cat-about__card { position: relative; min-height: 340px; padding: var(--cat-card-pad); background: var(--surface); border-radius: var(--r); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; isolation: isolate; --bp-paper: var(--surface); }
+.cat-about__card { --bp-paper: var(--surface); position: relative; min-height: 340px; padding: var(--cat-card-pad); background: var(--surface); border-radius: var(--r); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; isolation: isolate; --bp-paper: var(--surface); }
 .cat-about__body { max-width: min(660px, 56%); }
 .cat-about__title { font-size: clamp(24px, 1.9vw, 28px); line-height: 1.15; }
 .cat-about__lead { max-width: 36em; margin-top: 18px; font-size: 16px; line-height: 1.5; text-wrap: pretty; }
@@ -233,16 +176,10 @@
 .cat-faq__more .btn { min-width: 220px; }
 .cat-faq__all { padding: 12px 0; margin-top: -6px; font-size: 14px; color: var(--text-2); }
 
-/* ---------- 8. Вопрос по выбору: кадр серии справа, слева светлая карточка-форма ----------
-   Кадр стоит на странице без подложки: левый, правый и верхний края растворены. Высота кадра не больше 640 px: исходники серии
-   не выше 1000 px, крупнее они заметно мылят на экранах с двойной плотностью. */
-.cat-ask { position: relative; padding: var(--section) 0; border-top: 1px solid var(--line); overflow: hidden; isolation: isolate; --gridline-y: 64%; }
-.cat-ask__bg {
-  position: absolute; bottom: 0; right: 0; z-index: -2; width: auto; max-width: 62%; height: min(100%, 640px); object-fit: cover; object-position: 100% 50%;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 34%, #000 90%, transparent 100%), linear-gradient(180deg, transparent 0, #000 22%, #000 90%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 34%, #000 90%, transparent 100%), linear-gradient(180deg, transparent 0, #000 22%, #000 90%, transparent 100%);
-  -webkit-mask-composite: source-in; mask-composite: intersect;
-}
+/* ---------- 8. Вопрос по выбору: зеленый фон со знаком JOIM (тот же градиент, что у .c-cta), слева светлая карточка-форма ---------- */
+.cat-ask { position: relative; isolation: isolate; overflow: hidden; padding: var(--section) 0; background: radial-gradient(80% 120% at 88% 108%, #2F6400 0%, #123006 34%, #050A03 66%, #000 100%); }
+.cat-ask__mark { position: absolute; z-index: -1; top: 50%; right: max(3vw, var(--gutter)); height: min(112%, 46vw); aspect-ratio: 1; translate: 0 -50%; color: rgba(166, 255, 0, .2); pointer-events: none; }
+.cat-ask__mark .icon { display: block; width: 100%; height: 100%; }
 .cat-ask__card { width: min(100%, 624px); }
 .cat-ask__lead { max-width: 27em; margin-top: 8px; font-size: 15px; line-height: 1.45; }
 .cat-ask__tel { margin-bottom: 14px; font-size: 14.5px; color: var(--text-2); }
@@ -261,27 +198,13 @@
   .cat-puskovye .cat-about__body { display: block; max-width: 680px; }
   .cat-puskovye .cat-about__text { margin-top: 18px; }
   .cat-puskovye .cat-about__art { position: absolute; right: 24px; bottom: -124px; width: 320px; margin: 0; }
-  /* блок с формой в столбик: кадр сверху, карточка наезжает на его низ */
-  .cat-ask { padding: 300px 0 64px; --gridline-y: 190px; }
-  .cat-ask__bg { top: 0; bottom: auto; right: 0; width: 100%; max-width: none; height: 400px; object-position: 82% 50%; -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 100%); mask-image: linear-gradient(180deg, #000 62%, transparent 100%); -webkit-mask-composite: source-over; mask-composite: add; }
-  .cat-ask__bg--wide { object-position: 74% 50%; }
-  .cat-ask__card { width: 100%; }
-  .cat-ask .gridlines { bottom: auto; height: 400px; }
-}
-@media (max-width: 1023px) {
-  .cat-promo { grid-template-columns: minmax(0, 44%) minmax(0, 1fr) auto; }
-  .cat-promo::after { display: none; }
-  .cat-promo__arrow { margin-left: 0; }
-  .cat-promo__text { padding-left: 24px; }
-  .cat-promo--photo .cat-promo__img { width: calc(44% - 0px); }
-  .cat-promo--stage .cat-promo__img { left: 22%; }
+  .cat-ask__card { width: min(100%, 624px); }
 }
 @media (max-width: 767px) {
   /* чипы категорий одной строкой с прокруткой: активный чип скрипт ставит в поле зрения */
   .cat-chips { flex-wrap: nowrap; overflow-x: auto; margin: -4px calc(-1 * var(--gutter)) 16px; padding: 4px var(--gutter); scroll-padding-inline: var(--gutter); scrollbar-width: none; -ms-overflow-style: none; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 16px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 16px), transparent); }
   .cat-chips::-webkit-scrollbar { display: none; }
   .cat-chips .chip { flex: none; }
-  .cat-head { padding-bottom: 20px; }
   .cat-bar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "find find stock" "count sort sort"; gap: 6px 8px; padding-bottom: 12px; }
   .cat-bar--plain { grid-template-areas: "find find find" "count sort sort" "note note note"; }
   .cat-find { grid-area: find; min-width: 0; margin: 0; }
@@ -314,20 +237,15 @@
   .cat-about__art, .cat-puskovye .cat-about__art { right: -12px; bottom: -150px; width: 270px; }
   .cat-kompressor .cat-about__art { right: -34px; bottom: -84px; width: 300px; }
   .cat-about__art--vac { right: 0; bottom: -118px; width: 280px; }
-  .cat-ask { padding: 228px 0 48px; --gridline-y: 150px; }
-  .cat-ask__bg, .cat-ask .gridlines { height: 320px; }
+  .cat-ask { padding: 48px 0; }
+  .cat-ask__mark { top: 0; right: -22vw; height: 92vw; translate: 0 -34%; }
 }
-/* телефон: полоса-ссылка в столбик: кадр, под ним название с подписью и стрелка */
-@media (max-width: 640px) {
-  .cat-promo { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; gap: 0 12px; min-height: 0; padding: 20px 0 24px; }
-  .cat-promo__img, .cat-promo--photo .cat-promo__img { position: relative; inset: auto; grid-area: 1 / 1 / 2 / 3; width: 100%; height: auto; aspect-ratio: 16 / 9; }
-  .cat-promo--stage .cat-promo__img { position: relative; left: auto; grid-area: 1 / 1 / 2 / 3; justify-self: center; height: 240px; translate: -27% 0; }
-  .cat-promo__text { grid-area: 2 / 1; padding: 16px 0 0; gap: 6px; }
-  .cat-promo__title { font-size: 21px; }
-  .cat-promo__note { font-size: 14.5px; }
-  .cat-promo__arrow { grid-area: 2 / 2; align-self: end; width: 48px; height: 48px; }
-}
+@media (max-width: 599px) { .cat-dizel .cat-hero__title { font-size: clamp(27px, 8.7vw, 36px); line-height: 1.04; } }
 @media (max-width: 359px) {
+  .cat-choose .table { font-size: 13px; }
+  .cat-choose .table th, .cat-choose .table td { padding-inline: 5px; }
+  .cat-choose .table th:first-child { padding-left: 8px; }
+  .cat-choose__model { font-size: 13.5px; }
   .cat-find__icon { display: none; }
   .cat-find__input { padding: 0 8px 0 14px; }
   /* на самых узких экранах подпись «Порядок» заменяет значок */

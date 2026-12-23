@@ -1,8 +1,8 @@
 <div class="topbar">
   <div class="container topbar__in">
-    <a class="topbar__item topbar__addr" href="/contacts/">{{icon pin}}<span>Москва, ул.&nbsp;Автозаводская, 23к2</span><span class="topbar__muted">самовывоз ежедневно 9:00–21:00</span></a>
+    {{#if site.contacts.pickup}}<a class="topbar__item topbar__addr" href="/contacts/">{{icon pin}}<span>{{{site.contacts.pickup.short}}}</span><span class="topbar__muted">самовывоз {{{site.contacts.pickup.hours}}}</span></a>{{else}}<a class="topbar__item topbar__addr" href="/delivery/">{{icon pin}}<span>Доставка по&nbsp;всей России</span><span class="topbar__muted">от&nbsp;15&nbsp;000&nbsp;₽ бесплатно</span></a>{{/if}}
     <div class="topbar__end">
-      <a class="topbar__item topbar__tel" href="tel:+74951201140">{{icon phone}}<span>+7&nbsp;495&nbsp;120-11-40</span></a>
+      {{#if site.contacts.phone}}<a class="topbar__item topbar__tel" href="{{site.contacts.phoneHref}}">{{icon phone}}<span>{{{site.contacts.phoneHtml}}}</span></a>{{/if}}
       <a class="topbar__item topbar__mail" href="mailto:hello@joim-store.ru">{{icon mail}}<span>hello@joim-store.ru</span></a>
       <a class="topbar__item topbar__tg" href="https://t.me/joim_support_bot" rel="noopener" aria-label="Поддержка в Telegram">{{icon chat}}<span>Поддержка<span class="topbar__long"> в&nbsp;Telegram</span></span></a>
       <div class="topbar__social">{{> social-row}}</div>

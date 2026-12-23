@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<yml_catalog date="2026-12-23T18:49+03:00">
+  <shop>
+    <name>JOIM</name>
+    <company>ИП Харгиянов Максим Георгиевич</company>
+    <url>https://joim-store.ru/</url>
+    <currencies>
+      <currency id="RUR" rate="1"/>
+    </currencies>
+    <categories>
+      <category id="2">Пусковые устройства</category>
+      <category id="5">Автомобильные пылесосы</category>
+    </categories>
+    <delivery-options>
+      <option cost="490" days="0" order-before="15"/>
+    </delivery-options>
+    <offers>
+      <offer id="es19" available="true">
+        <name>Пусковое устройство JOIM ES-19 на 3 300 А</name>
+        <vendor>JOIM</vendor>
+        <vendorCode>ES-19</vendorCode>
+        <url>https://joim-store.ru/product/joim-easy-start-es19/</url>
+        <price>5837</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>2</categoryId>
+        <picture>https://joim-store.ru/assets/img/studio/es19-1.webp</picture>
+        <picture>https://joim-store.ru/assets/img/studio/es19-2.webp</picture>
+        <picture>https://joim-store.ru/assets/img/studio/es19-3.webp</picture>
+        <picture>https://joim-store.ru/assets/img/studio/es19-4.webp</picture>
+        <picture>https://joim-store.ru/assets/img/studio/es19-5.webp</picture>
+        <picture>https://joim-store.ru/assets/img/deck/photo-hood.jpg</picture>
+        <description>Пусковое устройство 12 В для автомобиля: пусковой ток 3 300 А, емкость 29 600 мВт·ч, более 20 запусков на одном заряде. Заводит бензиновый мотор до 8 л и дизель до 7 л с полностью севшим аккумулятором. Фонарь 700 лм, два USB и быстрая зарядка Type-C, есть экстренная подзарядка телефона.</description>
+        <delivery>true</delivery>
+        <param name="Пусковой ток">3 300 А</param>
+        <param name="Напряжение">12 В</param>
+        <param name="Двигатели">бензин до 8 л, дизель до 7 л</param>
+        <param name="Запусков на заряде">более 20</param>
+        <param name="Емкость">29 600 мВт·ч</param>
+        <param name="Батарея">литий-полимерная</param>
+        <param name="Работает на морозе">до −30 °C</param>
+        <param name="Фонарь">700 лм, стробоскоп и SOS</param>
+        <param name="Разъемы">2 × USB, Type-C</param>
+        <param name="Габариты">190 × 95 × 40 мм</param>
+        <param name="Кейс">220 × 120 × 90 мм</param>
+        <param name="Клеммы">260 мм</param>
+        <param name="Гарантия">12 месяцев</param>
+      </offer>
+      <offer id="es29" available="true">
+        <name>Пусковое устройство JOIM ES-29 на 5 000 А</name>
+        <vendor>JOIM</vendor>
+        <vendorCode>ES-29</vendorCode>
+        <url>https://joim-store.ru/product/joim-easy-start-es29/</url>
+        <price>7604</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>2</categoryId>
+        <picture>https://joim-store.ru/assets/img/studio/es29-1.webp</picture>
+        <picture>https://joim-store.ru/assets/img/studio/es29-2.webp</picture>
+        <picture>https://joim-store.ru/assets/img/studio/es29-3.webp</picture>
+        <picture>https://joim-store.ru/assets/img/studio/es29-4.webp</picture>
+        <picture>https://joim-store.ru/assets/img/studio/es29-5.webp</picture>
+        <picture>https://joim-store.ru/assets/img/studio/es29-6.webp</picture>
+        <picture>https://joim-store.ru/assets/img/studio/es29-7.webp</picture>
+        <picture>https://joim-store.ru/assets/img/studio/photo-es29-hood-1.jpg</picture>
+        <picture>https://joim-store.ru/assets/img/studio/photo-es29-hood-2.jpg</picture>
+        <picture>https://joim-store.ru/assets/img/studio/photo-es29-salon.jpg</picture>
+        <description>Старшая модель для больших моторов и грузовой техники: пиковый ток 5 000 А, емкость 59 000 мВт·ч, более 40 запусков на одном заряде. Берет дизель от 7 л и бензин от 8 л. Фонарь 1 000 лм, клеммы со световым индикатором подключения, адаптер с Type-C, Lightning и Micro-USB.</description>
+        <delivery>true</delivery>
+        <param name="Пиковый ток">5 000 А</param>
+        <param name="Напряжение">12 В</param>
+        <param name="Двигатели">дизель от 7 л, бензин от 8 л</param>
+        <param name="Запусков на заряде">более 40</param>
+        <param name="Емкость">59 000 мВт·ч</param>
+        <param name="Батарея">литий-полимерная</param>
+        <param name="Работает на морозе">до −30 °C</param>
+        <param name="Фонарь">1 000 лм, стробоскоп и SOS</param>
+        <param name="Разъемы">2 × USB, Type-C, 2 × DC</param>
+        <param name="Адаптер">Type-C, Lightning и Micro-USB</param>
+        <param name="Габариты">190 × 95 × 40 мм</param>
+        <param name="Гарантия">12 месяцев</param>
+      </offer>
+      <offer id="pvc1" available="true">
+        <name>Беспроводной автопылесос JOIM PVC-1 с HEPA-фильтром</name>
+        <vendor>JOIM</vendor>
+        <vendorCode>PVC-1</vendorCode>
+        <url>https://joim-store.ru/product/joim-pvc1/</url>
+        <price>7281</price>
+        <currencyId>RUR</currencyId>
+        <categoryId>5</categoryId>
+        <picture>https://joim-store.ru/assets/img/studio/pvc1-1.webp</picture>
+        <picture>https://joim-store.ru/assets/img/studio/pvc1-2.webp</picture>
+        <picture>https://joim-store.ru/assets/img/studio/pvc1-3.webp</picture>
+        <picture>https://joim-store.ru/assets/img/studio/pvc1-4.webp</picture>
+        <picture>https://joim-store.ru/assets/img/studio/pvc1-5.webp</picture>
+        <picture>https://joim-store.ru/assets/img/studio/pvc1-6.webp</picture>
+        <picture>https://joim-store.ru/assets/img/studio/pvc1-7.webp</picture>
+        <picture>https://joim-store.ru/assets/img/studio/pvc1-8.webp</picture>
+        <description>Беспроводной автомобильный пылесос с бесщеточным двигателем: до 40 минут работы, зарядка 2,5 часа по USB Type-C. Циклон, фильтр грубой очистки и HEPA: фильтры моются под краном, расходников нет. Два режима: всасывание и обдув. Три сопла продувают дефлекторы и накачивают матрас, мяч или круг. Корпус из алюминия, два цвета: черный и оранжевый.</description>
+        <delivery>true</delivery>
+        <param name="Двигатель">бесщеточный</param>
+        <param name="Время работы">до 40 минут</param>
+        <param name="Зарядка">2,5 часа по USB Type-C</param>
+        <param name="Фильтрация">циклон, фильтр грубой очистки и HEPA</param>
+        <param name="Режимы">всасывание и обдув</param>
+        <param name="Корпус">алюминий, черный или оранжевый</param>
+        <param name="Длина">352 мм</param>
+        <param name="Гибкий шланг">445 мм</param>
+        <param name="Гарантия">12 месяцев</param>
+      </offer>
+    </offers>
+  </shop>
+</yml_catalog>

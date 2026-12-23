@@ -24,7 +24,7 @@
 .home-opt__card {
   color-scheme: dark;
   --text: #F5F5F5; --text-2: #A8A8A8; --line: rgba(255, 255, 255, .1); --line-strong: rgba(255, 255, 255, .22); --focus: var(--accent);
-  --field: #161616; --field-hover: #1C1C1C; --field-line: rgba(255, 255, 255, .1); --placeholder: #6E6E6E;
+  --field: #161616; --field-hover: #1C1C1C; --field-line: rgba(255, 255, 255, .1); --placeholder: #8F8F8F;
   padding: clamp(28px, 2.8vw, 48px); border-radius: 20px; background: #000000; color: var(--text);
   box-shadow: 0 40px 80px -30px rgba(10, 30, 0, .45);
 }
@@ -32,7 +32,7 @@
 .home-opt__hint { margin: -4px 0 8px; font-size: 15px; line-height: 1.45; color: var(--text-2); }
 .home-opt__card .form__main { gap: 16px; }
 .home-opt__card .field__label { font-size: 14px; color: var(--text-2); }
-.home-opt__opt { color: #6E6E6E; }
+.home-opt__opt { color: #8F8F8F; }
 .home-opt__card .textarea { min-height: 96px; }
 .home-opt__card .check { margin-top: 4px; }
 .home-opt__card .btn--block { margin-top: 4px; }

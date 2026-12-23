@@ -83,10 +83,10 @@
 
 ## 5. Как выглядят типы страниц
 
-- **Статья**: как образец. Первый экран, обложка (фото или чертеж), содержание + текст 700–1200 слов + модель сбоку, `{{> c-cta}}`, вопросы (3–5), «Еще по теме» (3 карточки).
-- **Подборка** (`/collections/…`): отдельный тип страницы, не статья. Свой набор блоков `pages/collection.css` (подключать вместе с `content.css` и `pages/collection.js`): `.col-hero`, `.col-pick` с `{{> col-best id}}`, `c-terms`, `.col-rule` или `c-row-steps`, `.col-diff`, `.col-band` или `.col-story`, `.col-tips`, `{{> c-cta}}`, вопросы, «Еще по теме». Без `.prose` и обложки. Порядок и ритм в `design-rules.md`, раздел 10.
-- **Подарки** (`/gifts/…`): первый экран по центру, идеи по бюджету и задаче (`c-models` с подписью над каждой), «Почему это хороший подарок» (`c-terms`: жесткий кейс, заряжено с завода, гарантия, доставка к сроку), как выбрать без знания мотора (ссылка на подбор), вопросы, связь.
-- **Хаб раздела** (`/blog/`, `/gifts/`, `/zima/`): первый экран по центру, карточки тем `c-cards` (крупные для главных материалов), подбор.
+- **Статья**: как `/blog/akkumulyator/`. Первый экран `c-hero a-hero` со знаком, датами и минутами, обложка `/assets/img/blog/<адрес>.jpg`, `c-layout a-layout` (содержание, текст 700–1200 слов, `{{> art-aside-…}}`), схема `{{> flow-…}}` после первого абзаца нужного раздела, стили `pages/content.css` и `pages/article.css`, `{{> c-cta}}`, вопросы (3–5), «Еще по теме» (3 карточки).
+- **Подборки и подарки** (`/collections/…`, `/gifts/…`): посадочные по одному шаблону. Страница состоит из меты с полем `landing` и строки `{{> landing}}`, тексты, ролики и модели лежат в `src/data/landings.mjs` (в начале файла описаны поля). Порядок блоков в `design-rules.md`, раздел 10. Тексты там обычные: неразрывные пробелы и названия моделей расставляет сборка. Старые блоки `pages/collection.css`, `pages/collection.js`, `partials/col-best.html` и `partials/pick-alt.html` больше нигде не подключены.
+- **Раздел `/blog/`**: темы строками `.c-theme` (название и пояснение слева, карточки справа). Новая тема: секция в `blog.html` и строка в `TOPICS` (`src/articles.mjs`).
+- **Хаб раздела** (`/gifts/`): первый экран по центру, карточки тем `c-cards` (крупные для главных материалов), подбор.
 - **Документ**: первый экран без лида или с одной строкой, `c-layout c-layout--wide` с содержанием и `.doc`.
 
 ## 6. Все адреса сайта
@@ -102,10 +102,11 @@
 /blog/ /blog/akkumulyator/ /blog/zavesti-mashinu-odnomu/ /blog/akkumulyator-posle-prostoya/ /blog/vybor/ /blog/puskovoe-ili-zaryadnoe/
 /blog/kak-zaryadit-puskovoe-ustroystvo/ /blog/kak-vybrat-avtopylesos/ /blog/salon/ /blog/kak-ubrat-sherst-iz-salona/
 /blog/kak-ubrat-pesok-iz-salona/ /blog/uborka-shcheley-salona/ /blog/kak-podkachat-koleso/ /zima/ /blog/zapusk-v-moroz/
-/blog/sovety-na-leto/ /blog/poezdki-s-sobakoy/ /blog/chto-vzyat-v-dalnyuyu-poezdku/ /blog/chto-kupit-v-pervuyu-mashinu/
-/collections/puskovoe-dlya-malolitrazhki/ /collections/puskovoe-dlya-bolshogo-dvigatelya/ /collections/kakoy-avtopylesos-joim/
+/blog/sovety-na-leto/ /blog/poezdki-v-dozhd/ /blog/obsluzhivanie-avtomobilya/ /blog/poezdki-s-sobakoy/ /blog/chto-vzyat-v-dalnyuyu-poezdku/ /blog/chto-kupit-v-pervuyu-mashinu/
+/collections/puskovoe-dlya-malolitrazhki/ /collections/puskovoe-dlya-bolshogo-dvigatelya/ /collections/puskovoe-dlya-dizelya/
+/collections/puskovoe-dlya-benzina/ /collections/puskovoe-dlya-gruzovika/ /collections/puskovoe-dlya-spectehniki/ /collections/kakoy-avtopylesos-joim/
 /gifts/ /gifts/23-fevralya/ /gifts/novyy-god/ /gifts/den-rozhdeniya/ /gifts/voditelyu-so-stazhem/ /gifts/nachinayushchemu-voditelyu/ /gifts/den-avtomobilista/
-/delivery/ /warranty/ /faq/ /instructions/ /reviews/ /contacts/ /about/ /corporate/ /cart/ /favorites/ /oplata-chastyami/
+/delivery/ /faq/ /instructions/ /instructions/es19/ … /instructions/pvc8/ /reviews/ /contacts/ /about/ /corporate/ /cart/ /favorites/
 /offer/ /privacy/ /personal-data/ /cookies/ /personal-data-consent/ /marketing-consent/
 ```
 

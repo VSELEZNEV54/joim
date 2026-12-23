@@ -3,13 +3,15 @@
   "path": "/blog/kak-podkachat-koleso/",
   "title": "Как накачать колесо автомобиля компрессором в дороге",
   "description": "Как накачать колесо автомобиля компрессором: где узнать нужное давление, как подкачать шину по шагам и когда компрессор не поможет. JOIM ES-55 и ES-99.",
-  "h1": "Как подкачать колесо в дороге",
+  "h1": "Как накачать колесо автомобиля компрессором",
   "crumb": "Как подкачать колесо",
   "parents": [{ "name": "Решения и советы", "path": "/blog/" }],
   "nav": "blog",
-  "css": ["pages/content.css"],
+  "css": ["pages/content.css", "pages/article.css"],
   "js": ["pages/content.js"],
   "ogType": "article",
+  "published": "2026-12-15",
+  "updated": "2026-12-22",
   "ogImage": "/assets/img/deck/es99-stage.jpg"
 }
 -->
@@ -18,24 +20,26 @@
      ES-55 и ES-99 пока «скоро в продаже»: время подкачки и размеры шин в справочнике не указаны, не обещаем.
      Цифры моделей из src/data/products.json. -->
 
-<header class="c-hero">
+<header class="c-hero a-hero">
+  <span class="a-hero__mark" aria-hidden="true">{{icon mark}}</span>
   <div class="container c-hero__in">
     <p class="c-hero__kicker"><a href="/blog/">Решения и&nbsp;советы</a><span aria-hidden="true">·</span><span>В&nbsp;дороге</span></p>
-    <h1 class="c-hero__title">Как подкачать колесо в&nbsp;дороге</h1>
+    <h1 class="c-hero__title">Как накачать колесо автомобиля компрессором</h1>
     <p class="c-hero__lead">Шина потеряла давление, а&nbsp;до&nbsp;шиномонтажа далеко. Разберем, как накачать колесо автомобиля компрессором, где узнать нужное давление и&nbsp;когда подкачка не&nbsp;поможет.</p>
     <ul class="c-hero__meta">
       <li>{{icon clock}}7&nbsp;минут</li>
-      <li>Обновлено 15&nbsp;декабря 2026</li>
+      <li>Опубликовано <time datetime="2026-12-15">15&nbsp;декабря 2026</time></li>
+      <li>Обновлено {{updatedFmt}}</li>
     </ul>
   </div>
 </header>
 
 <div class="container">
   <figure class="c-cover">
-    <div class="c-cover__frame"><img src="/assets/img/deck/es99-stage.jpg" alt="Пусковое устройство JOIM ES-99 со&nbsp;шлангом встроенного компрессора" width="1258" height="941" fetchpriority="high" decoding="async"></div>
+    <div class="c-cover__frame"><img src="/assets/img/blog/kak-podkachat-koleso.jpg" alt="Пусковое устройство JOIM ES-99 со шлангом встроенного компрессора" width="1258" height="708" fetchpriority="high" decoding="async"></div>
   </figure>
 
-  <div class="c-layout">
+  <div class="c-layout a-layout">
     <nav class="c-toc" aria-label="Содержание">
       <p class="c-toc__title">Содержание</p>
       <ol>
@@ -80,6 +84,7 @@
       <p>Тогда ставьте запаску или вызывайте помощь. Ехать на&nbsp;спущенном колесе опасно. Шина разрушится, а&nbsp;машина станет хуже слушаться руля.</p>
 
       <h2 id="shagi">Подкачка по&nbsp;шагам</h2>
+      {{> flow-koleso}}
       <ol class="c-steps">
         <li><b>Остановитесь безопасно</b><p>Съезжайте на&nbsp;обочину или парковку подальше от&nbsp;потока и&nbsp;включите аварийную сигнализацию. Знак аварийной остановки выставьте не&nbsp;ближе 15&nbsp;м от&nbsp;машины в&nbsp;населенном пункте и&nbsp;не&nbsp;ближе 30&nbsp;м вне его.</p></li>
         <li><b>Узнайте нужное давление</b><p>По&nbsp;табличке на&nbsp;двери, на&nbsp;лючке бензобака или в&nbsp;руководстве.</p></li>
@@ -101,7 +106,7 @@
       <h2 id="posle">После подкачки</h2>
       <ul>
         <li>Проверьте давление в&nbsp;остальных колесах, раз уж компрессор под&nbsp;рукой.</li>
-        <li>Через 10–20&nbsp;км снова проверьте подкачанное колесо. Если давление опять упало, шина спускает.</li>
+        <li>Через <span class="nowrap">10–20</span>&nbsp;км снова проверьте подкачанное колесо. Если давление опять упало, шина спускает.</li>
         <li>Заедьте на&nbsp;шиномонтаж, даже если давление держится. Медленный прокол лучше найти и&nbsp;закрыть заранее.</li>
         <li>Если на&nbsp;панели горел датчик давления, после подкачки его может понадобиться сбросить по&nbsp;руководству к&nbsp;машине.</li>
       </ul>
@@ -120,10 +125,7 @@
       <p>Обе модели собраны в&nbsp;разделе <a href="/catalog/puskovye-ustroystva/s-kompressorom/">пусковых устройств с&nbsp;компрессором</a>. Автопылесос <span class="nowrap">PVC-1</span> тоже умеет дуть, но&nbsp;его сопла рассчитаны на&nbsp;матрас, мяч или круг, а&nbsp;не&nbsp;на&nbsp;автомобильные шины.</p>
     </div>
 
-    <aside class="c-aside" aria-label="Модели с компрессором">
-      <p class="c-aside__label">Бензин до&nbsp;8&nbsp;л и&nbsp;дизель до&nbsp;7&nbsp;л, скоро в&nbsp;продаже</p>
-      {{> product-card es99}}
-    </aside>
+    {{> art-aside-tire}}
   </div>
 </div>
 
@@ -165,9 +167,9 @@
       <a class="btn btn--soft btn--sm" href="/blog/">Все советы{{icon arrow-up-right icon--move}}</a>
     </div>
     <ul class="c-cards">
-      <li><a class="c-card" href="/blog/chto-vzyat-v-dalnyuyu-poezdku/"><span class="c-card__art" aria-hidden="true">{{> bp-map}}</span><p class="c-card__kicker">Памятка</p><h3 class="c-card__title">Что взять в&nbsp;дальнюю поездку на&nbsp;машине</h3><span class="c-card__foot">Читать<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
-      <li><a class="c-card" href="/blog/zapusk-v-moroz/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/deck/action-3-traktor.jpg" alt="" width="519" height="925" loading="lazy" decoding="async"></span><p class="c-card__kicker">Статья</p><h3 class="c-card__title">Как завести машину в&nbsp;сильный мороз</h3><span class="c-card__foot">7&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
-      <li><a class="c-card" href="/blog/vybor/"><span class="c-card__art" aria-hidden="true">{{> bp-gear}}</span><p class="c-card__kicker">Руководство</p><h3 class="c-card__title">Как выбрать пусковое устройство</h3><span class="c-card__foot">8&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/chto-vzyat-v-dalnyuyu-poezdku/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/blog/chto-vzyat-v-dalnyuyu-poezdku-s.jpg" alt="" width="800" height="450" loading="lazy" decoding="async"></span><p class="c-card__kicker">Памятка</p><h3 class="c-card__title">Что взять в&nbsp;дальнюю поездку на&nbsp;машине</h3><span class="c-card__foot">Читать<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/zapusk-v-moroz/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/blog/zapusk-v-moroz-s.jpg" alt="" width="800" height="450" loading="lazy" decoding="async"></span><p class="c-card__kicker">Статья</p><h3 class="c-card__title">Как завести машину в&nbsp;сильный мороз</h3><span class="c-card__foot">7&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/vybor/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/blog/vybor-s.jpg" alt="" width="800" height="450" loading="lazy" decoding="async"></span><p class="c-card__kicker">Руководство</p><h3 class="c-card__title">Как выбрать пусковое устройство</h3><span class="c-card__foot">8&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
     </ul>
   </div>
 </section>

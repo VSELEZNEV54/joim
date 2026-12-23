@@ -22,6 +22,10 @@
         <ul class="menu__sub">
           <li><a href="/collections/puskovoe-dlya-malolitrazhki/">Пусковое для малолитражки</a></li>
           <li><a href="/collections/puskovoe-dlya-bolshogo-dvigatelya/">Пусковое для большого двигателя</a></li>
+          <li><a href="/collections/puskovoe-dlya-benzina/">Пусковое для бензинового двигателя</a></li>
+          <li><a href="/collections/puskovoe-dlya-dizelya/">Пусковое для дизеля</a></li>
+          <li><a href="/collections/puskovoe-dlya-gruzovika/">Пусковое для грузовика и&nbsp;самосвала</a></li>
+          <li><a href="/collections/puskovoe-dlya-spectehniki/">Пусковое для спецтехники</a></li>
           <li><a href="/collections/kakoy-avtopylesos-joim/">Какой автопылесос JOIM выбрать</a></li>
           <li><a class="menu__all" href="/gifts/">Все идеи подарков{{icon arrow-right}}</a></li>
         </ul>
@@ -40,8 +44,7 @@
       <details class="menu__group">
         <summary class="menu__link">Покупателям{{icon chevron-down}}</summary>
         <ul class="menu__sub">
-          <li><a href="/delivery/">Доставка и&nbsp;оплата</a></li>
-          <li><a href="/warranty/">Гарантия и&nbsp;возврат</a></li>
+          <li><a href="/delivery/">Доставка, оплата и&nbsp;гарантия</a></li>
           <li><a href="/faq/">Вопросы и&nbsp;ответы</a></li>
           <li><a href="/instructions/">Инструкции по&nbsp;моделям</a></li>
           <li><a href="/contacts/">Контакты и&nbsp;помощь</a></li>
@@ -57,11 +60,12 @@
       <a class="menu__link" href="/reviews/" data-nav-key="reviews">Отзывы покупателей</a>
     </nav>
     <div class="menu__contact">
-      <a class="menu__tel" href="tel:+74951201140">+7&nbsp;495&nbsp;120-11-40</a>
+      {{#if site.contacts.phone}}<a class="menu__tel" href="{{site.contacts.phoneHref}}">{{{site.contacts.phoneHtml}}}</a>{{/if}}
       <a class="menu__mail" href="mailto:hello@joim-store.ru">hello@joim-store.ru</a>
-      <p class="menu__hours">Самовывоз: Москва, ул.&nbsp;Автозаводская, 23к2, ежедневно 9:00–21:00</p>
+      {{#if site.contacts.pickup}}<p class="menu__hours">Самовывоз: {{{site.contacts.pickup.full}}}, {{{site.contacts.pickup.hours}}}</p>{{/if}}
       <div class="menu__msg">{{> msg-row}}</div>
       <div class="menu__social">{{> social-row}}</div>
+      {{> mp-row small=1 cls=mp-row--duo}}
     </div>
   </div>
 </dialog>

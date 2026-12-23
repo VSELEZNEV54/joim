@@ -1,6 +1,32 @@
 {
   "origin": "https://joim-store.ru",
   "ogImage": "/assets/img/deck/photo-hood.jpg",
+  "seller": {
+    "name": "Индивидуальный предприниматель Харгиянов Максим Георгиевич",
+    "short": "ИП Харгиянов Максим Георгиевич",
+    "inn": "772791665203",
+    "ogrnip": "319774600034826",
+    "address": "427847, Удмуртская Республика, муниципальный округ Киясовский район, село Ермолаево, улица Заречная, дом\u00a034"
+  },
+  "docsDate": "22 декабря 2026 года",
+  "contacts": {
+    "phone": "",
+    "email": "hello@joim-store.ru",
+    "hours": "",
+    "whatsapp": "",
+    "max": "",
+    "telegram": "https://t.me/joim_support_bot",
+    "pickup": null
+  },
+  "metrika": "99692151",
+  "seo": {
+    "yandexVerification": "",
+    "googleVerification": "",
+    "indexNowKey": "19b899e43da81f95194b7f35e0dddc44",
+    "reviewsInMarkup": false,
+    "sameAs": ["https://t.me/joim_ru", "https://vk.com/joim_store"],
+    "feedDelivery": { "cost": 490, "days": 0, "before": 15 }
+  },
   "marketplaces": {
     "ozon": "https://www.ozon.ru/seller/gruppa-brendov-joim-gfy-goods-for-you/",
     "wb": "https://www.wildberries.ru/brands/19841883-joim"
@@ -44,7 +70,7 @@
     },
     "/podbor/": {
       "name": "Подбор по&nbsp;машине",
-      "text": "Три вопроса про мотор и&nbsp;ответ с&nbsp;ценой"
+      "text": "Пять вопросов и&nbsp;подходящие модели"
     },
     "/compare/es19-vs-es29/": {
       "name": "Сравнение <span class='nowrap'>ES-19</span> и&nbsp;<span class='nowrap'>ES-29</span>",
@@ -83,12 +109,8 @@
       "text": "Опт и&nbsp;корпоративные подарки"
     },
     "/delivery/": {
-      "name": "Доставка и&nbsp;оплата",
+      "name": "Доставка, оплата и&nbsp;гарантия",
       "text": "Москва в&nbsp;день заказа, по&nbsp;России <span class='nowrap'>2–7&nbsp;дней</span>"
-    },
-    "/warranty/": {
-      "name": "Гарантия и&nbsp;возврат",
-      "text": "12&nbsp;месяцев, брак меняем без экспертизы"
     },
     "/blog/akkumulyator/": {
       "name": "Аккумулятор и&nbsp;запуск двигателя",
@@ -112,7 +134,7 @@
     },
     "/contacts/": {
       "name": "Контакты",
-      "text": "Телефон, почта и&nbsp;адрес самовывоза"
+      "text": "Чат, мессенджеры, почта и&nbsp;реквизиты"
     },
     "/catalog/puskovye-ustroystva/s-kompressorom/": {
       "name": "Пусковые с&nbsp;компрессором",

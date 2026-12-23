@@ -1,0 +1,92 @@
+<!--template
+{
+  "nav": "delivery",
+  "css": ["secnav.css", "manual.css"],
+  "js": ["secnav.js", "manual.js"]
+}
+-->
+
+<!-- Электронная инструкция одной модели. Данные: src/data/manuals.mjs, адреса /instructions/<модель>/.
+     Заголовок с выбором модели · липкая строка разделов · схема устройства · разделы модели · карточка товара. -->
+
+<div class="container">
+  <div class="page-head man-head">
+    <div class="man-head__text">
+      <h1 class="man-head__title">Инструкция <span class="nowrap">JOIM {{manual.model}}</span></h1>
+      <p class="man-head__lead">{{{manual.lead}}}</p>
+    </div>
+    <div class="man-pick" role="navigation" aria-label="Инструкции к&nbsp;другим моделям">
+{{#each switcher}}      <div class="man-pick__row"><p>{{name}}</p><ul class="chips">{{#each this.items}}<li><a class="chip" href="{{this.url}}"{{#if active}} aria-current="page"{{/if}}>{{this.model}}</a></li>{{/each}}</ul></div>
+{{/each}}    </div>
+  </div>
+</div>
+
+<div class="man-wrap">
+<nav class="secnav" aria-label="Разделы инструкции" data-secnav>
+  <div class="container">
+    <ul class="chips secnav__list">
+      <li><a class="chip" href="#parts" aria-current="true">Устройство</a></li>
+{{#each manual.sections}}      <li><a class="chip" href="#{{id}}">{{{nav}}}</a></li>
+{{/each}}    </ul>
+  </div>
+</nav>
+
+<section class="man-sec man-sec--first secnav-target" id="parts" aria-labelledby="parts-title">
+  <div class="container">
+    <h2 class="visually-hidden" id="parts-title">Устройство {{manual.model}}</h2>
+    {{> manual-scheme}}
+  </div>
+</section>
+
+{{#each manual.sections}}<section class="man-sec secnav-target{{#if this.paper}} paper{{/if}}" id="{{id}}" aria-labelledby="{{id}}-title">
+  <div class="container">
+    <div class="man-sec__head">
+      <h2 class="man-sec__title" id="{{id}}-title">{{{this.title}}}</h2>
+{{#if this.lead}}      <p class="man-sec__lead">{{{this.lead}}}</p>
+{{/if}}    </div>
+{{#each this.blocks}}    <div class="man-block man-block--{{this.type}}">
+{{#if this.type != "boost"}}{{#if this.title}}      <h3 class="man-block__title">{{{this.title}}}</h3>
+{{/if}}{{/if}}{{#if this.note}}      <p class="man-block__note">{{{this.note}}}</p>
+{{/if}}{{#if this.type == "steps"}}      <ol class="man-steps{{#if this.cols}} man-steps--{{this.cols}}{{/if}}">
+{{#each this.items}}        <li class="man-step"><span class="man-step__pic"><img src="{{this.img}}" alt="" width="{{w}}" height="{{h}}" loading="lazy" decoding="async"></span><span class="man-step__n" aria-hidden="true">{{number}}</span><div class="man-step__text"><b>{{{this.t}}}</b><p>{{{this.p}}}</p></div></li>
+{{/each}}      </ol>
+{{/if}}{{#if this.type == "tools"}}      <ul class="man-tools{{#if this.cols}} man-tools--{{this.cols}}{{/if}}{{#if this.side}} man-tools--side{{/if}}">
+{{#each this.items}}        <li class="man-tool"><span class="man-step__pic"><img src="{{this.img}}" alt="" width="{{w}}" height="{{h}}" loading="lazy" decoding="async"></span><div class="man-step__text"><b>{{{this.t}}}</b><p>{{{this.p}}}</p></div></li>
+{{/each}}      </ul>
+{{/if}}{{#if this.type == "text"}}      <ul class="man-text">
+{{#each this.items}}        <li><b>{{{this.t}}}</b><p>{{{this.p}}}</p></li>
+{{/each}}      </ul>
+{{/if}}{{#if this.type == "seq"}}      <ol class="man-seq">
+{{#each this.items}}        <li><span class="man-seq__k">{{{this.k}}}</span><span class="man-seq__u">{{{this.u}}}</span><b>{{{this.t}}}</b></li>
+{{/each}}      </ol>
+{{/if}}{{#if this.type == "keys"}}      <ul class="man-keys">
+{{#each this.items}}        <li><span class="man-key man-key--{{i}}">{{> manual-key}}</span><b>{{{this.t}}}</b><p>{{{this.p}}}</p></li>
+{{/each}}      </ul>
+{{/if}}{{#if this.type == "leds"}}      <ul class="man-leds">
+{{#each this.items}}        <li>{{> manual-leds}}</li>
+{{/each}}      </ul>
+{{/if}}{{#if this.type == "boost"}}      <div class="man-boost">
+        <span class="man-step__pic"><img src="{{this.img}}" alt="Кнопка на&nbsp;модуле зажимов" width="{{w}}" height="{{h}}" loading="lazy" decoding="async"></span>
+        <div class="man-boost__text"><h3>{{{this.title}}}</h3><p>{{{this.p}}}</p></div>
+        <ul class="man-leds">
+{{#each this.leds}}          <li>{{> manual-leds}}</li>
+{{/each}}        </ul>
+      </div>
+{{/if}}{{#if this.type == "stops"}}      <ul class="man-stops">
+{{#each this.items}}        <li>{{{value}}}</li>
+{{/each}}      </ul>
+{{/if}}{{#if this.type == "checks"}}      <ul class="man-stops man-stops--ok">
+{{#each this.items}}        <li>{{{value}}}</li>
+{{/each}}      </ul>
+{{/if}}    </div>
+{{/each}}  </div>
+</section>
+
+{{/each}}</div>
+
+<section class="man-end">
+  <div class="container">
+    {{> ask-row about=guide}}
+    <a class="man-end__buy" href="{{manual.product.url}}"><img src="{{manual.product.img}}" alt="" width="200" height="200" loading="lazy" decoding="async"><span><b>JOIM {{manual.model}}</b><span>Характеристики, комплект и&nbsp;цена</span></span>{{icon arrow-up-right}}</a>
+  </div>
+</section>

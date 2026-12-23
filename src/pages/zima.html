@@ -1,13 +1,16 @@
 <!--page
 {
   "path": "/zima/",
-  "title": "Подготовка машины к зиме: что нужно в машину зимой",
+  "title": "Что нужно в машину зимой: список вещей и подготовка к холодам",
   "description": "Что нужно в машину зимой и что проверить до морозов: аккумулятор, шины, щетки, омыватель и свет. Чек-лист, советы по запуску в холод и модели JOIM.",
-  "h1": "Советы по подготовке машины к зиме",
+  "h1": "Что нужно в машину зимой",
   "crumb": "Подготовка к зиме",
   "parents": [{ "name": "Решения и советы", "path": "/blog/" }],
   "nav": "blog",
-  "css": ["pages/content.css"],
+  "ogType": "article",
+  "published": "2026-12-15",
+  "updated": "2026-12-22",
+  "css": ["pages/content.css", "pages/article.css"],
   "js": ["pages/content.js"],
   "ogImage": "/assets/img/deck/es19-stage.jpg"
 }
@@ -17,14 +20,16 @@
      чек-лист перед холодами и что возить зимой · памятка по бустеру · модели для зимы · подбор · вопросы.
      Цифры моделей из src/data/products.json. -->
 
-<header class="c-hero c-hero--center">
+<header class="c-hero a-hero">
+  <span class="a-hero__mark" aria-hidden="true">{{icon mark}}</span>
   <div class="container c-hero__in">
     <p class="c-hero__kicker"><a href="/blog/">Решения и&nbsp;советы</a><span aria-hidden="true">·</span><span>Сезон</span></p>
-    <h1 class="c-hero__title">Советы по&nbsp;подготовке машины к&nbsp;зиме</h1>
+    <h1 class="c-hero__title">Что нужно в&nbsp;машину зимой</h1>
     <p class="c-hero__lead">Что нужно в&nbsp;машину зимой и&nbsp;что проверить до&nbsp;первых морозов. Короткий чек-лист, советы по&nbsp;запуску в&nbsp;холод и&nbsp;уходу за&nbsp;пусковым устройством.</p>
     <ul class="c-hero__meta">
       <li>{{icon clock}}5&nbsp;минут</li>
-      <li>Обновлено 15&nbsp;декабря 2026</li>
+      <li>Опубликовано <time datetime="2026-12-15">15&nbsp;декабря 2026</time></li>
+      <li>Обновлено {{updatedFmt}}</li>
     </ul>
     <div class="c-hero__actions">
       <a class="btn btn--accent btn--lg" href="#chek-list">Открыть чек-лист</a>
@@ -32,6 +37,12 @@
     </div>
   </div>
 </header>
+
+<div class="container">
+  <figure class="c-cover">
+    <div class="c-cover__frame"><img src="/assets/img/blog/zima.jpg" alt="Открытый багажник машины зимой: пусковое устройство JOIM ES-19, щетка для&nbsp;снега и&nbsp;перчатки" width="1920" height="1080" fetchpriority="high" decoding="async"></div>
+  </figure>
+</div>
 
 <section class="c-section c-section--alt" id="chek-list" aria-labelledby="zima-check-title">
   <div class="container c-split">
@@ -42,6 +53,7 @@
         <b>Зимние шины</b>
         <p>По&nbsp;техническому регламенту зимние шины обязательны в&nbsp;декабре, январе и&nbsp;феврале. Остаточная глубина протектора у&nbsp;них должна быть не&nbsp;меньше 4&nbsp;мм.</p>
       </div>
+      {{> flow-zima}}
     </div>
     <div class="prose">
       <h3>Проверить до&nbsp;морозов</h3>
@@ -73,21 +85,21 @@
     <div class="section-head"><h2 class="section-title" id="zima-main-title">Главное зимой</h2></div>
     <ul class="c-cards">
       <li><a class="c-card c-card--big" href="/blog/zapusk-v-moroz/">
-        <span class="c-card__art c-card__art--photo"><img src="/assets/img/deck/action-3-traktor.jpg" alt="" width="519" height="925" loading="lazy" decoding="async"></span>
+        <span class="c-card__art c-card__art--photo"><img src="/assets/img/blog/zapusk-v-moroz-s.jpg" alt="" width="800" height="450" loading="lazy" decoding="async"></span>
         <p class="c-card__kicker">Руководство</p>
         <h3 class="c-card__title">Как завести машину в&nbsp;сильный мороз</h3>
         <p class="c-card__text">Почему зимой не&nbsp;заводится, проверки перед запуском и&nbsp;что делать ниже −30&nbsp;°C.</p>
         <span class="c-card__foot">7&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span>
       </a></li>
       <li><a class="c-card c-card--big" href="/blog/akkumulyator/">
-        <span class="c-card__art c-card__art--photo"><img src="/assets/img/deck/photo-hood.jpg" alt="" width="1672" height="940" loading="lazy" decoding="async"></span>
+        <span class="c-card__art c-card__art--photo"><img src="/assets/img/blog/akkumulyator-s.jpg" alt="" width="800" height="450" loading="lazy" decoding="async"></span>
         <p class="c-card__kicker">Руководство</p>
         <h3 class="c-card__title">Как завести машину, если сел аккумулятор</h3>
         <p class="c-card__text">Признаки, три способа запуска и&nbsp;порядок подключения клемм.</p>
         <span class="c-card__foot">7&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span>
       </a></li>
       <li><a class="c-card c-card--big" href="/blog/kak-zaryadit-puskovoe-ustroystvo/">
-        <span class="c-card__art c-card__art--photo"><img src="/assets/img/deck/es19-kit.png" alt="" width="1280" height="853" loading="lazy" decoding="async"></span>
+        <span class="c-card__art c-card__art--photo"><img src="/assets/img/blog/kak-zaryadit-puskovoe-ustroystvo-s.jpg" alt="" width="800" height="450" loading="lazy" decoding="async"></span>
         <p class="c-card__kicker">Уход</p>
         <h3 class="c-card__title">Как зарядить пусковое устройство</h3>
         <p class="c-card__text">Когда заряжать, как читать индикатор и&nbsp;где хранить бустер в&nbsp;холод.</p>
@@ -104,9 +116,9 @@
       <a class="btn btn--soft btn--sm" href="/blog/">Все советы{{icon arrow-up-right icon--move}}</a>
     </div>
     <ul class="c-cards">
-      <li><a class="c-card" href="/blog/vybor/"><span class="c-card__art" aria-hidden="true">{{> bp-gear}}</span><p class="c-card__kicker">Руководство</p><h3 class="c-card__title">Как выбрать пусковое устройство</h3><p class="c-card__text">Ток, объем и&nbsp;тип мотора, емкость и&nbsp;работа в&nbsp;мороз.</p><span class="c-card__foot">8&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
-      <li><a class="c-card" href="/blog/akkumulyator-posle-prostoya/"><span class="c-card__art" aria-hidden="true">{{> bp-battery}}</span><p class="c-card__kicker">Статья</p><h3 class="c-card__title">Сел аккумулятор после простоя</h3><p class="c-card__text">Если машина зимует на&nbsp;даче или в&nbsp;холодном гараже.</p><span class="c-card__foot">7&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
-      <li><a class="c-card" href="/blog/kak-podkachat-koleso/"><span class="c-card__art" aria-hidden="true">{{> bp-device}}</span><p class="c-card__kicker">Статья</p><h3 class="c-card__title">Как подкачать колесо в&nbsp;дороге</h3><p class="c-card__text">В&nbsp;мороз давление в&nbsp;шинах падает, проверьте его заранее.</p><span class="c-card__foot">7&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/vybor/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/blog/vybor-s.jpg" alt="" width="800" height="450" loading="lazy" decoding="async"></span><p class="c-card__kicker">Руководство</p><h3 class="c-card__title">Как выбрать пусковое устройство</h3><p class="c-card__text">Ток, объем и&nbsp;тип мотора, емкость и&nbsp;работа в&nbsp;мороз.</p><span class="c-card__foot">8&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/akkumulyator-posle-prostoya/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/blog/akkumulyator-posle-prostoya-s.jpg" alt="" width="800" height="450" loading="lazy" decoding="async"></span><p class="c-card__kicker">Статья</p><h3 class="c-card__title">Сел аккумулятор после простоя</h3><p class="c-card__text">Если машина зимует на&nbsp;даче или в&nbsp;холодном гараже.</p><span class="c-card__foot">7&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/kak-podkachat-koleso/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/blog/kak-podkachat-koleso-s.jpg" alt="" width="800" height="450" loading="lazy" decoding="async"></span><p class="c-card__kicker">Статья</p><h3 class="c-card__title">Как подкачать колесо в&nbsp;дороге</h3><p class="c-card__text">В&nbsp;мороз давление в&nbsp;шинах падает, проверьте его заранее.</p><span class="c-card__foot">7&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
     </ul>
   </div>
 </section>

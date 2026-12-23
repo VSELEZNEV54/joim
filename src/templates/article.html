@@ -1,0 +1,83 @@
+<!--template
+{
+  "nav": "blog",
+  "css": ["pages/content.css", "pages/article.css"],
+  "js": ["pages/content.js"],
+  "ogType": "article",
+  "parents": [{ "name": "Решения и советы", "path": "/blog/" }]
+}
+-->
+
+<!-- Статья из блоков (панель, раздел «Блог», или src/data/articles.json). Поля готовит src/articles.mjs.
+     Строение как у сверстанных статей src/pages/blog-*.html: первый экран · обложка · содержание, текст, модель · подбор · вопросы · еще по теме. -->
+
+<header class="c-hero a-hero" id="article-hero">
+  <span class="a-hero__mark" aria-hidden="true">{{icon mark}}</span>
+  <div class="container c-hero__in">
+    <p class="c-hero__kicker"><a href="/blog/">Решения и&nbsp;советы</a><span aria-hidden="true">·</span><span>{{{topicHtml}}}</span></p>
+    <h1 class="c-hero__title">{{{titleHtml}}}</h1>
+    <p class="c-hero__lead">{{{leadHtml}}}</p>
+    <ul class="c-hero__meta">
+      <li>{{icon clock}}{{{minutesHtml}}}</li>
+      <li>Опубликовано <time datetime="{{published}}">{{{publishedHtml}}}</time></li>
+      {{#if updatedHtml}}<li>Обновлено <time datetime="{{updated}}">{{{updatedHtml}}}</time></li>{{/if}}
+    </ul>
+  </div>
+</header>
+
+<div class="container" id="article-body">
+  <figure class="c-cover">
+    <div class="c-cover__frame"><img src="{{cover.src}}" alt="{{cover_alt}}" width="{{cover.width}}" height="{{cover.height}}" fetchpriority="high" decoding="async"></div>
+  </figure>
+
+  <div class="c-layout a-layout{{layoutMod}}">
+{{#if toc}}    <nav class="c-toc" aria-label="Содержание">
+      <p class="c-toc__title">Содержание</p>
+      <ol>
+{{#each toc}}        <li><a href="#{{id}}">{{{html}}}</a></li>
+{{/each}}      </ol>
+    </nav>
+{{/if}}
+    <div class="prose">
+{{#each body}}{{#if pickId}}      <div class="c-pick">
+        <p class="c-pick__label">{{{labelHtml}}}</p>
+        {{> c-mini pickId}}
+      </div>
+{{else}}      {{{html}}}
+{{/if}}{{/each}}    </div>
+    {{#if asideKind == "clean"}}{{> art-aside-clean}}{{/if}}{{#if asideKind == "start"}}{{> art-aside-start}}{{/if}}{{#if asideKind == "road"}}{{> art-aside-road}}{{/if}}
+  </div>
+</div>
+
+<section class="c-section c-section--line" id="article-cta" aria-label="Подбор модели">
+  <div class="container">{{#if topic == "uborka"}}{{> c-cta ask=1}}{{else}}{{> c-cta}}{{/if}}</div>
+</section>
+{{#if faq}}
+<section class="c-section c-section--alt" id="article-faq" aria-labelledby="art-faq-title">
+  <div class="container c-faq">
+    <div class="c-faq__head">
+      <h2 class="section-title" id="art-faq-title">Частые вопросы</h2>
+      <p>Еще больше ответов в&nbsp;разделе <a href="/faq/">вопросов и&nbsp;ответов</a>.</p>
+    </div>
+    <div class="accordion">
+{{#each faq}}      <div class="accordion__item{{#if open}} is-open{{/if}}">
+        <h3 class="accordion__head"><button class="accordion__btn" type="button">{{{qHtml}}}</button></h3>
+        <div class="accordion__panel"><div class="accordion__body"><p>{{{aHtml}}}</p></div></div>
+      </div>
+{{/each}}    </div>
+  </div>
+</section>
+{{/if}}
+{{#if more}}
+<section class="c-section" id="article-more" aria-labelledby="art-more-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title" id="art-more-title">Еще по&nbsp;теме</h2>
+      <a class="btn btn--soft btn--sm" href="/blog/">Все советы{{icon arrow-up-right icon--move}}</a>
+    </div>
+    <ul class="c-cards">
+{{#each more}}      {{> article-card}}
+{{/each}}    </ul>
+  </div>
+</section>
+{{/if}}

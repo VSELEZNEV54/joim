@@ -1,0 +1,386 @@
+/* =========================================================================
+   Посадочная: подборки (/collections/…) и подарки (/gifts/…). Разметка src/partials/landing.html, содержание src/data/landings.mjs.
+   Подключается после content.css (вопросы, карточка подбора), models.css и reels.css.
+   Ритм: фото · темный по центру · светлый · светлый · темный по центру · лента · фото · темный · светлый · темный · светлый.
+   1 .lp-hero   2 .lp-big   3 .lp-safe   4 .lp-vs   5 .lp-adv   6 .reels   7 .lp-spot   8 .lp-cat   9 .lp-kit   10 .lp-faq, .lp-cta, .lp-more
+   ========================================================================= */
+.page-landing { --ug: 12px; --lp-pad: clamp(64px, 7vw, 132px); background: #000; }
+/* соседние светлые секции: без нахлеста на стыке видна черная нитка от дробной высоты */
+.page-landing .paper + .paper { margin-top: -1px; }
+.lp-head { display: grid; gap: 16px; margin-bottom: clamp(28px, 3.2vw, 56px); }
+.lp-head__title { max-width: 20ch; font: 700 clamp(32px, 3.9vw, 66px)/1.03 var(--font); letter-spacing: -.035em; text-wrap: balance; }
+@media (max-width: 599px) { .lp-head__title { font-size: clamp(27px, 8.6vw, 40px); } } /* «для автомобилистов» целиком в строке на 320 px */
+.lp-head__sub { max-width: 56ch; font-size: clamp(16px, 1.15vw, 19px); line-height: 1.5; color: var(--text-2); text-wrap: pretty; }
+
+/* ---------- 1. Первый экран ----------
+   --from сдвигает кадр вправо: устройство не попадает под заголовок. --split: вертикальное фото на правой половине. */
+.lp-hero { position: relative; isolation: isolate; overflow: hidden; display: grid; min-height: clamp(600px, calc(100svh - var(--sticky-top)), 940px); background: #000; color: #fff; }
+.lp-hero__media { position: absolute; inset: 0 0 0 var(--from, 0%); z-index: -1; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%); mask-image: linear-gradient(90deg, transparent 0, #000 7%); }
+.lp-hero__img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 70% 50%); animation: lp-zoom 1.6s var(--ease) both; }
+.lp-hero__media::after { content: ""; position: absolute; inset: -1px; background: linear-gradient(90deg, #000 1%, rgba(0, 0, 0, .72) 26%, rgba(0, 0, 0, 0) 58%), linear-gradient(0deg, rgba(0, 0, 0, .94) 0%, rgba(0, 0, 0, .5) 20%, rgba(0, 0, 0, 0) 44%); }
+.lp-hero--dim .lp-hero__img { filter: brightness(.82); }
+.lp-hero--dim .lp-hero__media::after { background: linear-gradient(90deg, #000 1%, rgba(0, 0, 0, .8) 32%, rgba(0, 0, 0, .05) 66%), linear-gradient(0deg, #000 0%, rgba(0, 0, 0, .88) 16%, rgba(0, 0, 0, .5) 28%, rgba(0, 0, 0, 0) 50%); }
+.lp-hero--split .lp-hero__media { inset: 0 0 0 48%; }
+.lp-hero--split .lp-hero__media::after { background: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0) 34%), linear-gradient(0deg, rgba(0, 0, 0, .94) 0%, rgba(0, 0, 0, .5) 20%, rgba(0, 0, 0, 0) 44%); }
+/* --contain: предмет целиком на черном, над строкой цифр */
+.lp-hero--contain .lp-hero__media { inset: 2% 1% 168px 46%; }
+.lp-hero--contain .lp-hero__img { object-fit: contain; filter: brightness(.95) contrast(1.16); } /* фон снимка почти черный: дотягиваем до черного, чтобы не было видно рамки */
+.lp-hero--contain .lp-hero__media::after { display: none; }
+.lp-hero__in { display: grid; grid-template-rows: 1fr auto; padding-block: clamp(32px, 4vw, 72px) clamp(28px, 3vw, 48px); }
+.lp-hero__text { align-self: center; display: grid; justify-items: start; gap: 20px; max-width: min(680px, 50%); }
+.lp-hero__kicker { font-size: 15px; color: rgba(255, 255, 255, .66); }
+.lp-hero__kicker a { transition: color .2s; }
+.lp-hero__kicker a:hover { color: #fff; }
+.lp-hero__title { font: 600 clamp(40px, 4.7vw, 80px)/1.02 var(--font); letter-spacing: -.035em; text-wrap: balance; }
+.lp-hero__lead { max-width: 44ch; font-size: clamp(16px, 1.15vw, 19px); line-height: 1.55; color: rgba(255, 255, 255, .78); text-wrap: pretty; }
+.lp-hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.lp-hero__facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: clamp(32px, 4vw, 56px); padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .2); }
+.lp-hero__fact b { display: block; font-size: clamp(28px, 2.6vw, 44px); font-weight: 600; line-height: 1; letter-spacing: -.03em; white-space: nowrap; }
+.lp-hero__fact > span { display: block; max-width: 28ch; margin-top: 10px; font-size: 14px; line-height: 1.45; color: rgba(255, 255, 255, .7); }
+@keyframes lp-zoom { from { scale: 1.06; opacity: .4; } to { scale: 1; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .lp-hero__img { animation: none; } }
+@media (max-width: 899px) {
+  .lp-hero { display: block; min-height: 0; }
+  .lp-hero__media, .lp-hero--split .lp-hero__media { -webkit-mask-image: none; mask-image: none; position: relative; inset: auto; height: clamp(300px, 82vw, 520px); }
+  .lp-hero--split .lp-hero__media { height: clamp(340px, 100vw, 620px); }
+  .lp-hero--contain .lp-hero__media { inset: auto; height: clamp(260px, 72vw, 480px); margin-bottom: 64px; }
+  .lp-hero__media::after, .lp-hero--dim .lp-hero__media::after, .lp-hero--split .lp-hero__media::after { background: linear-gradient(0deg, #000 0%, rgba(0, 0, 0, .5) 26%, rgba(0, 0, 0, 0) 56%); }
+  .lp-hero__in { position: relative; grid-template-rows: auto; margin-top: -48px; padding-top: 0; }
+  .lp-hero__text { max-width: none; }
+}
+@media (max-width: 599px) {
+  /* вертикальный кадр (hero.phone) на весь первый экран, под строку пути; текст начинается там, где кончается устройство (--ptop) */
+  .main:has(.lp-hero) .crumbs { position: relative; z-index: 1; height: 60px; margin-bottom: -60px; padding-bottom: 0; }
+  .lp-hero { --ph: max(640px, calc(100svh - var(--sticky-top)), 185vw); }
+  .lp-hero .lp-hero__kicker { display: none; } /* раздел уже назван в строке пути */
+  .lp-hero .lp-hero__text { gap: 14px; }
+  .main:has(.lp-hero) .crumbs :is(a, span, li) { color: rgba(255, 255, 255, .86); }
+  .lp-hero .lp-hero__media { position: absolute; inset: 0 0 auto; height: var(--ph); margin: 0; }
+  .lp-hero .lp-hero__img { object-fit: cover; object-position: 50% 0%; filter: none; }
+  .lp-hero .lp-hero__media::after { display: block; background: linear-gradient(180deg, rgba(0, 0, 0, .72) 0%, rgba(0, 0, 0, .5) 7%, rgba(0, 0, 0, 0) 15%, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, .58) 54%, rgba(0, 0, 0, .7) 84%, #000 100%); }
+  .lp-hero .lp-hero__in { margin-top: 0; padding-top: calc(var(--ph) * var(--ptop, .51)); }
+  .lp-hero__title { font-size: clamp(30px, 9.2vw, 40px); } /* «малолитражки» целиком в строке на 320 px */
+  .lp-hero__actions .btn { flex: 1 1 100%; }
+  .lp-hero__facts { grid-template-columns: max-content minmax(0, 1fr); gap: 0 14px; padding-top: 0; }
+  .lp-hero__fact { grid-column: 1 / -1; display: grid; grid-template-columns: 46% minmax(0, 1fr); grid-template-columns: subgrid; align-items: baseline; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(255, 255, 255, .14); }
+  .lp-hero__fact b { font-size: clamp(20px, 6.2vw, 26px); }
+  .lp-hero__fact > span { max-width: none; margin: 0; }
+}
+
+/* ---------- 2. Главный ответ ----------
+   По центру на темном, как «О JOIM» на главной: знак и подпись, заголовок с серым хвостом, абзац. */
+.lp-kicker { display: inline-flex; align-items: center; gap: 10px; font: 500 clamp(15px, 1.15vw, 18px)/1.3 var(--font); color: var(--text-2); }
+.lp-kicker .icon { width: 22px; height: 22px; color: var(--accent); }
+.lp-big { padding-block: var(--lp-pad); background: #000; }
+.lp-big__in { display: grid; justify-items: center; text-align: center; }
+.lp-big__title, .lp-adv__title { max-width: 26ch; margin-top: 18px; font: 700 clamp(34px, 5vw, 88px)/1.02 var(--font); letter-spacing: -.04em; text-wrap: balance; }
+.lp-big__title > span { display: block; color: #737373; }
+.lp-big__text { max-width: 58ch; margin-top: 24px; font-size: clamp(16px, 1.3vw, 20px); line-height: 1.5; color: var(--text-2); text-wrap: pretty; }
+
+/* столбцы запаса: один блок равен мотору посетителя (высоту --u, --h, --b считает chartOf в build.mjs).
+   Нижний блок серый у всех, выше запас: кислотный у «Нашего выбора», белый у остальных, приглушенный у моделей «Скоро» */
+.lp-cols { --ph: clamp(240px, 28vw, 430px); width: 100%; max-width: 1180px; margin-top: clamp(48px, 5vw, 88px); }
+.lp-cols__list { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: clamp(6px, 1.4vw, 24px); }
+.lp-col { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 18px; min-width: 0; }
+.lp-col__plot { position: relative; display: flex; flex-direction: column; justify-content: flex-end; height: calc(var(--ph) + clamp(44px, 5vw, 84px)); }
+.lp-col__stack { position: relative; display: flex; flex-direction: column-reverse; flex: none; height: calc(var(--ph) * var(--h) / 100); }
+.lp-col__stack i { display: block; height: var(--b); border-top: 4px solid #000; background: #fff; background-clip: padding-box; border-radius: 0; }
+.lp-col__stack .is-own { background-color: #2E2E2E; }
+.lp-col--own .is-own { background-color: #6A6A6A; }
+.lp-col--soon .is-more { background-color: #8C8C8C; }
+.lp-col--pick .is-more { background-color: var(--accent); }
+.lp-col__stack .is-open { background: linear-gradient(0deg, #fff, rgba(255, 255, 255, 0)); background-clip: padding-box; }
+.lp-col--soon .is-open { background: linear-gradient(0deg, #8C8C8C, rgba(140, 140, 140, 0)); background-clip: padding-box; }
+.lp-col--pick .is-open { background: linear-gradient(0deg, #A6FF00, rgba(166, 255, 0, 0)); background-clip: padding-box; }
+.lp-col__x { margin-bottom: 10px; font-size: clamp(17px, 3.1vw, 54px); font-weight: 700; line-height: 1; letter-spacing: -.045em; white-space: nowrap; }
+.lp-col__x small { margin-right: .22em; font-size: .5em; font-weight: 500; letter-spacing: -.01em; color: var(--text-2); }
+.lp-col--own .lp-col__x { color: #737373; }
+.lp-col--pick .lp-col__x { color: var(--accent); }
+.lp-col__name { display: grid; align-content: start; justify-items: center; gap: 3px; font-size: clamp(12px, 1.15vw, 18px); line-height: 1.25; color: var(--text-2); }
+.lp-col__name a, .lp-col__name b { font-weight: 600; letter-spacing: -.015em; color: var(--text); }
+.lp-col__name a { white-space: nowrap; transition: color .2s; }
+.lp-col__name a:hover { color: var(--accent); }
+.lp-col__name span { white-space: nowrap; }
+.lp-col__name small { font-size: clamp(12px, .95vw, 14px); color: var(--text-3); }
+.lp-cols__note { display: inline-flex; align-items: center; gap: 12px; margin-top: clamp(28px, 3vw, 44px); font-size: 15px; line-height: 1.45; text-align: left; color: var(--text-2); text-wrap: pretty; }
+.lp-cols__note i { flex: none; width: 22px; height: 22px; background: #6A6A6A; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .lp-cols:not(.is-live) .lp-col__stack i { transform: translateY(18px); opacity: 0; }
+  .js .lp-cols:not(.is-live) .lp-col__x { opacity: 0; }
+  .lp-col__stack i { transition: transform .5s var(--ease), opacity .35s; transition-delay: calc(var(--i) * 110ms); }
+  .lp-col__x { transition: opacity .4s .5s; }
+}
+@media (max-width: 599px) {
+  .lp-cols { --ph: 230px; }
+  .lp-col__x { font-size: clamp(14px, 4.4vw, 20px); letter-spacing: -.03em; }
+  .lp-col__x small { display: block; margin: 0 0 3px; font-size: 12px; }
+  .lp-col { gap: 12px; }
+}
+
+/* два случая рядом: 12 и 24 В */
+.lp-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; margin-top: clamp(40px, 4.4vw, 76px); text-align: left; }
+.lp-duo__item { position: relative; display: grid; justify-items: start; align-content: start; gap: 12px; padding: clamp(24px, 3vw, 56px); border-radius: var(--r-lg); background: var(--surface); }
+.lp-duo__item .lp-art { position: absolute; top: clamp(16px, 2vw, 40px); right: clamp(16px, 2.4vw, 48px); width: clamp(130px, 20vw, 340px); }
+.lp-duo__big { font-size: clamp(56px, 7.4vw, 136px); font-weight: 700; line-height: .9; letter-spacing: -.055em; white-space: nowrap; }
+.lp-duo__item--acid .lp-duo__big { color: var(--accent); }
+.lp-duo__t { margin-top: clamp(64px, 9vw, 168px); font-size: clamp(22px, 1.9vw, 32px); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; }
+.lp-duo__p { max-width: 46ch; font-size: 17px; line-height: 1.5; color: var(--text-2); text-wrap: pretty; }
+.lp-duo__item .btn { margin-top: 12px; }
+@media (max-width: 767px) { .lp-duo { grid-template-columns: minmax(0, 1fr); gap: 8px; } .lp-duo__t { margin-top: 40px; } .lp-duo__item .lp-art { width: clamp(120px, 38vw, 220px); } }
+
+/* выбор модели: три карточки с товаром */
+.lp-choice { width: 100%; margin-top: clamp(40px, 4.4vw, 76px); }
+.lp-choice__title { margin-bottom: 20px; font-size: clamp(18px, 1.4vw, 22px); font-weight: 600; letter-spacing: -.015em; }
+.lp-choice__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; text-align: left; }
+.lp-choice__list > li { display: grid; min-width: 0; }
+.lp-choice__item { display: flex; flex-direction: column; padding: clamp(20px, 2vw, 36px); border-radius: var(--r-lg); }
+.lp-choice__img { position: relative; height: clamp(200px, 21vw, 360px); margin-bottom: clamp(20px, 2vw, 36px); }
+.lp-choice__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: transform .7s var(--ease); }
+.lp-choice__item:hover .lp-choice__img img { transform: scale(1.04); }
+.lp-choice__name { font-size: clamp(22px, 1.9vw, 32px); font-weight: 600; line-height: 1.12; letter-spacing: -.025em; }
+.lp-choice__why { margin: 8px 0 24px; font-size: 16px; line-height: 1.5; color: var(--text-2); text-wrap: pretty; }
+.lp-choice__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 18px; border-top: 1px solid var(--line); }
+.lp-choice__price { font-size: clamp(18px, 1.4vw, 22px); font-weight: 600; white-space: nowrap; }
+.lp-choice__foot .icon { width: 22px; height: 22px; }
+@media (max-width: 899px) {
+  .lp-choice__list { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .lp-choice__item { display: grid; grid-template-columns: minmax(96px, 30%) minmax(0, 1fr); column-gap: 18px; }
+  .lp-choice__img { grid-row: 1 / span 3; height: auto; min-height: 130px; margin: 0; }
+  .lp-choice__name { font-size: clamp(19px, 3.4vw, 26px); }
+  .lp-choice__why { margin-bottom: 14px; font-size: 15.5px; }
+  .lp-choice__foot { padding-top: 12px; }
+}
+
+/* подарки: в «Нашем выборе» над моделью стоит тип устройства, в каталоге карточки с параметрами (models.css) */
+.lp-spot__kind { display: block; margin-bottom: 8px; font-size: clamp(17px, 1.3vw, 21px); font-weight: 500; line-height: 1.25; letter-spacing: -.01em; }
+.lp-gifts { padding-bottom: var(--lp-pad); }
+@media (max-width: 639px) {
+  /* телефон: карточки листаются вбок, иначе страница вырастает втрое */
+  .lp-gifts .mcards { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(86%, 340px); overflow-x: auto; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); scroll-snap-type: x mandatory; scrollbar-width: none; -ms-overflow-style: none; }
+  .lp-gifts .mcards::-webkit-scrollbar { display: none; }
+  .lp-gifts .mcards > li { scroll-snap-align: start; }
+}
+.lp-gifts__head { display: grid; gap: 8px; margin-bottom: clamp(18px, 1.8vw, 28px); }
+.lp-gifts__head h3 { font-size: clamp(24px, 2.2vw, 38px); font-weight: 700; line-height: 1.08; letter-spacing: -.03em; }
+.lp-gifts__head p { max-width: 58ch; font-size: 17px; line-height: 1.5; color: var(--text-2); text-wrap: pretty; }
+.lp-gifts .mcards + .lp-gifts__head { margin-top: clamp(40px, 4.4vw, 76px); padding-top: clamp(32px, 3.4vw, 56px); border-top: 1px solid var(--line-strong); }
+
+/* ---------- Рисунки (src/data/lp-art.mjs) ---------- */
+.lp-art { display: block; height: auto; overflow: visible; fill: none; stroke: rgba(255, 255, 255, .5); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.lp-art .a { stroke: var(--accent); filter: drop-shadow(0 0 6px rgba(166, 255, 0, .55)); }
+.lp-art .on { fill: var(--accent); stroke: none; }
+.lp-art .t { fill: #fff; stroke: none; font: 600 22px/1 var(--font); letter-spacing: -.02em; text-anchor: middle; }
+.lp-art .t--s { font-size: 17px; }
+.lp-art .s, .lp-art .needle, .lp-art .piston { transform-box: view-box; }
+.lp-art .s { transform-origin: 80px 60px; }
+.lp-art .needle { transform-origin: 80px 92px; }
+@media (prefers-reduced-motion: no-preference) {
+  .is-live .lp-art .p { animation: lp-pulse 2.4s ease-in-out infinite; }
+  .is-live .lp-art .f { stroke-dasharray: 10 8; animation: lp-flow 1.1s linear infinite; }
+  .is-live .lp-art .f--r { animation-direction: reverse; }
+  .is-live .lp-art .s { animation: lp-spin 18s linear infinite; }
+  .is-live .lp-art .needle { animation: lp-needle 4s var(--ease) infinite alternate; }
+  .is-live .lp-art .piston { animation: lp-piston 1.8s ease-in-out infinite alternate; }
+  .is-live .lp-art .sweep { stroke-dasharray: 100; animation: lp-sweep 5s linear infinite; }
+}
+@keyframes lp-pulse { 50% { opacity: .35; } }
+@keyframes lp-flow { to { stroke-dashoffset: -18; } }
+@keyframes lp-spin { to { transform: rotate(360deg); } }
+@keyframes lp-needle { from { transform: rotate(-24deg); } to { transform: rotate(6deg); } }
+@keyframes lp-piston { from { transform: translateY(-6px); } to { transform: translateY(12px); } }
+@keyframes lp-sweep { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+
+/* ---------- 3. Подойдет ли, не вредно ли ---------- */
+.lp-safe { padding-block: var(--lp-pad); }
+.lp-safe__head { display: grid; justify-items: center; text-align: center; }
+.lp-safe__title { max-width: 32ch; font-size: clamp(18px, 1.6vw, 26px); font-weight: 500; line-height: 1.25; letter-spacing: -.015em; color: var(--text-2); text-wrap: balance; }
+.lp-safe__verdict { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .2em; margin-top: 16px; font: 700 clamp(38px, 7vw, 128px)/.98 var(--font); letter-spacing: -.05em; text-wrap: balance; }
+.lp-safe__mark { flex: none; display: grid; place-items: center; width: .78em; height: .78em; border-radius: 50%; background: var(--accent); color: #000; }
+.lp-safe__mark .icon { width: 56%; height: 56%; stroke-width: 2.4; }
+.lp-safe__lead { max-width: 52ch; margin-top: 22px; font-size: clamp(16px, 1.3vw, 20px); line-height: 1.5; color: var(--text-2); text-wrap: pretty; }
+.lp-safe__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: clamp(36px, 4.4vw, 76px); }
+.lp-safe__item { display: grid; grid-template-rows: auto auto 1fr; align-content: start; gap: 10px; padding: clamp(20px, 2vw, 36px); border-radius: var(--r-lg); background: #000; color: #fff; }
+.lp-safe__item .lp-art { width: min(100%, 250px); margin: clamp(4px, 1vw, 20px) auto clamp(20px, 2.4vw, 44px); }
+.lp-safe__item h3 { font-size: clamp(20px, 1.6vw, 28px); font-weight: 600; line-height: 1.15; letter-spacing: -.025em; text-wrap: balance; }
+.lp-safe__item p { font-size: 16px; line-height: 1.45; color: var(--text-2); text-wrap: pretty; }
+.lp-safe__item a { color: #fff; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+@media (max-width: 1099px) { .lp-safe__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 599px) {
+  .lp-safe__list { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .lp-safe__item { grid-template-columns: 96px minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 6px 18px; align-items: start; padding: 20px 18px; }
+  .lp-safe__item .lp-art { grid-row: 1 / span 2; width: 96px; margin: 0; align-self: center; }
+  .lp-safe__item h3 { align-self: end; font-size: 19px; }
+  .lp-safe__item p { font-size: 15px; }
+}
+@media (max-width: 359px) { .lp-safe__item { grid-template-columns: 72px minmax(0, 1fr); column-gap: 12px; padding: 18px 14px; } .lp-safe__item .lp-art { width: 72px; } }
+
+/* ---------- 4. В чем разница ---------- */
+.lp-vs { padding-block: 0 var(--lp-pad); }
+.lp-table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: 17px; line-height: 1.45; }
+.lp-table thead td, .lp-table tbody th { width: 24%; }
+.lp-table--3 thead td, .lp-table--3 tbody th { width: 19%; }
+.lp-table th, .lp-table td { padding: 22px clamp(14px, 1.8vw, 32px); text-align: left; vertical-align: top; }
+.lp-table thead td, .lp-table tbody th { padding-left: 0; }
+.lp-table thead th { padding-block: 28px 24px; font-size: clamp(22px, 2vw, 34px); font-weight: 600; line-height: 1.1; letter-spacing: -.025em; }
+.lp-table thead small { display: block; margin-top: 6px; font-size: 14px; font-weight: 400; line-height: 1.35; letter-spacing: 0; color: var(--text-2); }
+.lp-table tbody th { font-size: 15px; font-weight: 400; color: var(--text-2); }
+.lp-table tbody th, .lp-table tbody td { border-top: 1px solid var(--line); }
+.lp-table .is-pick { background: #fff; }
+.lp-table thead .is-pick { border-radius: var(--r-lg) var(--r-lg) 0 0; }
+.lp-table tbody tr:last-child .is-pick { border-radius: 0 0 var(--r-lg) var(--r-lg); }
+.lp-table tbody td.is-pick { font-weight: 500; }
+@media (max-width: 767px) {
+  /* на телефоне строка таблицы становится карточкой: подпись, ниже значения с названием колонки */
+  .lp-table, .lp-table tbody, .lp-table tr, .lp-table tbody th, .lp-table tbody td { display: block; width: auto; }
+  .lp-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .lp-table tbody { display: grid; gap: 8px; }
+  .lp-table tbody tr { padding: 18px; border-radius: var(--r-lg); background: #fff; }
+  .lp-table tbody th { padding: 0 0 10px; border: 0; font-size: 18px; font-weight: 600; letter-spacing: -.015em; color: var(--text); }
+  .lp-table tbody td { display: grid; grid-template-columns: minmax(104px, 40%) minmax(0, 1fr); gap: 14px; padding: 10px 0; font-size: 15.5px; }
+  .lp-table tbody td::before { content: attr(data-col); font-size: 14.5px; color: var(--text-2); font-weight: 400; }
+  .lp-table tbody td.is-pick::before { color: var(--accent-ink); font-weight: 600; }
+  .lp-table .is-pick, .lp-table tbody tr:last-child .is-pick { border-radius: 0; background: none; }
+}
+
+/* ---------- 5. Что вы получаете с JOIM ----------
+   По центру на темном: заголовок, цифры бренда (.joim-stats в main.css), ниже фото и две плитки. */
+.lp-adv { padding-block: var(--lp-pad); background: #000; }
+.lp-adv__in { display: grid; justify-items: center; text-align: center; }
+.lp-adv__grid { display: grid; grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; margin-top: clamp(48px, 5vw, 88px); text-align: left; }
+.lp-adv__grid > li { position: relative; overflow: hidden; border-radius: var(--r-lg); background: var(--surface); }
+.lp-adv__grid h3 { font-size: clamp(22px, 1.9vw, 32px); font-weight: 600; line-height: 1.12; letter-spacing: -.025em; text-wrap: balance; }
+.lp-adv__grid p { font-size: 16px; line-height: 1.5; color: var(--text-2); text-wrap: pretty; }
+.lp-adv__photo { display: grid; align-items: end; min-height: clamp(420px, 36vw, 620px); }
+.lp-adv__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); }
+.lp-adv__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0, 0, 0, .94) 0%, rgba(0, 0, 0, .74) 24%, rgba(0, 0, 0, 0) 58%); }
+.lp-adv__cap { position: relative; z-index: 1; display: grid; gap: 8px; max-width: 520px; padding: clamp(20px, 2.2vw, 40px); }
+.lp-adv__grid .lp-adv__cap p { color: rgba(255, 255, 255, .82); }
+.lp-adv__tile { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: clamp(20px, 2vw, 36px); }
+.lp-adv__tile .lp-art, .lp-adv__seal { width: min(100%, 220px); margin: auto; }
+.lp-adv__seal { display: block; width: min(100%, 176px); }
+.lp-adv__tile h3 { margin-top: 24px; }
+.lp-adv__tile .btn { margin-top: 10px; }
+@media (max-width: 1099px) {
+  .lp-adv__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lp-adv__photo { grid-column: 1 / -1; min-height: clamp(340px, 62vw, 560px); }
+}
+@media (max-width: 599px) {
+  .lp-adv__grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .lp-adv__tile .lp-art { margin: 4px auto 0; }
+  .lp-adv__photo::after { background: linear-gradient(0deg, rgba(0, 0, 0, .96) 0%, rgba(0, 0, 0, .86) 34%, rgba(0, 0, 0, 0) 74%); }
+}
+
+/* ---------- 6. Лента ---------- */
+.page-landing .reels { padding-bottom: var(--lp-pad); }
+.page-landing .reels__title { max-width: 18ch; text-wrap: balance; }
+
+/* ---------- 7. Наш выбор на фото ---------- */
+.lp-spot { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: center; min-height: clamp(640px, 54vw, 940px); background: #000; color: #fff; }
+.lp-spot__media { position: absolute; inset: 0; z-index: -1; }
+.lp-spot__img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 34% 50%); }
+.lp-spot__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(270deg, rgba(0, 0, 0, .94) 0%, rgba(0, 0, 0, .78) 34%, rgba(0, 0, 0, .1) 64%, rgba(0, 0, 0, 0) 100%); }
+.lp-spot--flip .lp-spot__media::after { background: linear-gradient(90deg, rgba(0, 0, 0, .94) 0%, rgba(0, 0, 0, .78) 34%, rgba(0, 0, 0, .1) 64%, rgba(0, 0, 0, 0) 100%); }
+.lp-spot__in { display: grid; justify-items: end; padding-block: clamp(48px, 5vw, 96px); }
+.lp-spot--flip .lp-spot__in { justify-items: start; }
+.lp-spot__card { display: grid; justify-items: start; gap: 18px; width: min(560px, 100%); }
+.lp-spot__kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; color: var(--accent); }
+.lp-spot__kicker .icon { width: 18px; height: 18px; }
+.lp-spot__title { font: 700 clamp(44px, 4.6vw, 84px)/.98 var(--font); letter-spacing: -.04em; }
+.lp-spot__text { max-width: 48ch; font-size: 17px; line-height: 1.6; color: rgba(255, 255, 255, .78); text-wrap: pretty; }
+.lp-spot__stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; margin-top: 8px; }
+.lp-spot__stats li { display: grid; align-content: start; gap: 6px; padding: 18px 0; border-top: 1px solid rgba(255, 255, 255, .16); }
+.lp-spot__stats li:nth-child(even) { padding-left: 24px; border-left: 1px solid rgba(255, 255, 255, .16); }
+.lp-spot__stats b { font-size: clamp(30px, 2.6vw, 44px); font-weight: 700; line-height: 1; letter-spacing: -.03em; white-space: nowrap; }
+.lp-spot__stats span { font-size: 14px; color: rgba(255, 255, 255, .66); }
+.lp-spot__buy { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; width: 100%; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .16); }
+.lp-spot__price { margin-right: auto; font-size: 30px; font-weight: 700; letter-spacing: -.02em; }
+.lp-spot__more { color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .36); }
+.lp-spot__more:hover { background: rgba(255, 255, 255, .12); }
+.lp-spot__cmp { width: 52px; height: 52px; }
+.lp-spot__cmp.is-active { background: var(--accent); color: var(--on-accent); }
+@media (max-width: 899px) {
+  .lp-spot { display: block; min-height: 0; }
+  .lp-spot__media { position: relative; height: clamp(300px, 72vw, 460px); }
+  .lp-spot__img { object-position: var(--mpos, var(--pos, 40% 50%)); }
+  .lp-spot__media::after, .lp-spot--flip .lp-spot__media::after { background: linear-gradient(0deg, #000 0%, rgba(0, 0, 0, .3) 30%, rgba(0, 0, 0, 0) 60%); }
+  .lp-spot__in { position: relative; justify-items: stretch; margin-top: -40px; padding-top: 0; }
+  .lp-spot__card { width: auto; }
+}
+@media (max-width: 479px) {
+  .lp-spot__price { flex: 1 1 auto; }
+  .lp-spot__buy .btn { order: 1; }
+  .lp-spot__buy .btn { flex: 1 1 auto; }
+  .lp-spot__stats li:nth-child(even) { padding-left: 16px; }
+}
+
+/* ---------- 8. Каталог: четыре плитки в ряд (или три) ---------- */
+.lp-cat { padding-block: var(--lp-pad) 0; background: #000; }
+.lp-cat__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 32px; margin-bottom: clamp(28px, 3.2vw, 56px); }
+.lp-cat__head .btn .icon { width: 18px; height: 18px; margin-right: 8px; }
+.lp-cat__list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.lp-cat__list--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lp-cat__list > li { display: grid; min-width: 0; }
+.lp-cat__list .model { --mh: clamp(520px, 41vw, 760px); padding: clamp(32px, 2.6vw, 52px) 16px 0; background: var(--surface); }
+.lp-cat__list .model.paper { background: var(--paper); }
+.lp-cat__list--3 .model { --mh: clamp(540px, 46vw, 840px); }
+.lp-cat__list .model__kicker { display: grid; align-content: end; min-height: 2.5em; font-size: clamp(15px, 1.05vw, 18px); }
+.lp-cat__list .model__title { font-size: clamp(28px, 2.35vw, 44px); }
+.lp-cat__list--3 .model__title { font-size: clamp(32px, 2.6vw, 48px); }
+.lp-cat__list .model__links { flex-direction: column; width: 100%; max-width: 250px; gap: 8px; }
+.lp-cat__list .model__btn { min-height: 44px; padding: 0 16px; font-size: 15px; }
+.lp-cat__list .model__art { margin-inline: -16px; }
+/* рендер снят на черном: плитка под ним тоже черная, граница видна тонкой линией */
+.lp-cat__list .model:not(.paper) { background: #000; box-shadow: inset 0 0 0 1px var(--line); }
+.lp-v24__big { position: absolute; left: 50%; bottom: 9%; translate: -50% 0; font: 700 clamp(84px, 8.6vw, 160px)/.8 var(--font); letter-spacing: -.06em; white-space: nowrap; color: var(--accent); }
+@media (max-width: 1199px) {
+  .lp-cat__list, .lp-cat__list--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lp-cat__list .model, .lp-cat__list--3 .model { --mh: clamp(520px, 62vw, 700px); }
+  .lp-cat__list .model__title, .lp-cat__list--3 .model__title { font-size: clamp(32px, 4.4vw, 48px); }
+  .lp-cat__list--3 > li:last-child { grid-column: 1 / -1; }
+  .lp-v24__big { font-size: clamp(110px, 16vw, 170px); }
+}
+@media (max-width: 599px) {
+  .lp-cat__list, .lp-cat__list--3 { grid-template-columns: minmax(0, 1fr); }
+  .lp-cat__list .model, .lp-cat__list--3 .model { --mh: 500px; padding-top: 32px; }
+  .lp-cat__list .model__kicker { min-height: 0; }
+  .lp-cat__list .model__title, .lp-cat__list--3 .model__title { font-size: clamp(32px, 10vw, 42px); }
+  .lp-cat__list .model__links { flex-direction: row; max-width: none; }
+  @media (max-width: 359px) { .lp-cat__list .model__links { flex-direction: column; max-width: 250px; } }
+  .lp-v24__big { font-size: clamp(110px, 38vw, 170px); }
+}
+
+/* ---------- 9. Комплектация ---------- */
+.lp-kit { padding-block: var(--lp-pad); }
+.lp-kit__head { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+.lp-kit__tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.lp-kit__tab { min-height: 48px; padding: 0 22px; border-radius: var(--pill); background: #fff; font-size: 16px; font-weight: 600; white-space: nowrap; transition: background-color .2s, color .2s; }
+.lp-kit__tab:hover { background: var(--paper-2); }
+.lp-kit__tab[aria-selected="true"] { background: var(--paper-ink); color: #fff; }
+.lp-kit__panel { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 72px); align-items: center; padding: clamp(20px, 3vw, 56px); border-radius: var(--r-lg); background: #fff; }
+.lp-kit__panel[hidden] { display: none; }
+.lp-kit__media { position: relative; height: clamp(300px, 34vw, 600px); }
+.lp-kit__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.lp-kit__list { counter-reset: kit; }
+.lp-kit__list li { counter-increment: kit; position: relative; padding: 16px 0 16px 40px; border-top: 1px solid var(--line); font-size: 17px; line-height: 1.4; }
+.lp-kit__list li::before { content: counter(kit); position: absolute; left: 0; color: var(--text-2); }
+@media (max-width: 899px) {
+  .lp-kit__head, .lp-kit__panel { grid-template-columns: minmax(0, 1fr); }
+  .lp-kit__media { height: clamp(220px, 58vw, 460px); }
+}
+
+/* ---------- 10. Вопросы, подбор, материалы ---------- */
+.lp-faq { padding-block: var(--lp-pad); background: #000; }
+.lp-faq .c-faq__head a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.lp-cta { padding-bottom: var(--lp-pad); background: #000; }
+.lp-more { padding-block: var(--lp-pad); }
+.lp-more .lp-head__title { max-width: 24ch; }
+.lp-more__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 1.6vw, 28px) 12px; }
+.lp-more__card { display: block; }
+.lp-more__img { display: block; overflow: hidden; margin-bottom: 18px; border-radius: var(--r-lg); background: #000; }
+.lp-more__img img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; transition: transform .7s var(--ease); }
+.lp-more__img--tall img { object-position: 50% 62%; }
+.lp-more__card:hover img { transform: scale(1.03); }
+.lp-more__kicker { font-size: 14px; color: var(--text-2); }
+.lp-more__card h3 { margin-top: 6px; font-size: clamp(20px, 1.6vw, 27px); font-weight: 600; line-height: 1.18; letter-spacing: -.02em; text-wrap: balance; }
+.lp-more__card p { margin-top: 8px; font-size: 16px; line-height: 1.5; color: var(--text-2); text-wrap: pretty; }
+@media (max-width: 767px) { .lp-more__list { grid-template-columns: minmax(0, 1fr); gap: 32px; } }

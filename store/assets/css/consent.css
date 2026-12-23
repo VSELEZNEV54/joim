@@ -1,0 +1,51 @@
+/* Уведомление о cookie: карточка слева внизу на компьютере, панель у нижнего края на телефоне. Разметка: src/partials/consent-banner.html */
+.cookie {
+  position: fixed; left: 14px; bottom: 14px; z-index: 95; display: grid; gap: 12px; width: min(316px, calc(100vw - 32px)); padding: 18px;
+  border-radius: 20px; background: #141414; color: #fff; box-shadow: 0 0 0 1px rgba(255, 255, 255, .12), 0 24px 60px rgba(0, 0, 0, .5);
+  animation: cookie-in .45s var(--ease) both;
+  max-height: calc(100vh - var(--sticky-top) - 24px); max-height: calc(100dvh - var(--sticky-top) - 24px - env(safe-area-inset-bottom, 0px)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+}
+.cookie[hidden], .cookie [hidden] { display: none !important; }
+.cookie:focus { outline: none; }
+@keyframes cookie-in { from { opacity: 0; translate: 0 24px; } }
+.cookie__title { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.2; letter-spacing: -.01em; }
+.cookie__text { margin: 0; font-size: 14px; line-height: 1.5; color: rgba(255, 255, 255, .76); text-wrap: pretty; }
+.cookie__text a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.cookie__text a:hover { color: var(--accent); }
+.cookie__btns { position: sticky; bottom: -18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: -6px 0 -18px; padding: 6px 0 18px; background: #141414; } /* окно выше экрана: листаются настройки, кнопки на месте */
+.cookie__btn { width: 100%; padding-inline: 8px; font-size: 14.5px; }
+.cookie__btn--save { grid-column: 1 / -1; }
+.cookie__more { grid-column: 1 / -1; min-height: 44px; font-size: 14.5px; color: rgba(255, 255, 255, .76); cursor: pointer; }
+.cookie__more:hover { color: #fff; }
+.cookie__set { display: grid; }
+.cookie__row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid rgba(255, 255, 255, .12); cursor: pointer; }
+.cookie__row b { display: block; font-size: 15px; font-weight: 600; }
+.cookie__row small { display: block; margin-top: 2px; font-size: 13px; line-height: 1.4; color: rgba(255, 255, 255, .66); }
+.cookie__switch { appearance: none; flex: none; position: relative; width: 44px; height: 26px; margin: 0; border-radius: 13px; background: rgba(255, 255, 255, .24); cursor: pointer; transition: background-color .2s; }
+.cookie__switch::before { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: translate .2s var(--ease); }
+.cookie__switch:checked { background: var(--accent); }
+.cookie__switch:checked::before { translate: 18px 0; background: #000; }
+.cookie__switch:disabled { opacity: .55; cursor: default; }
+.cookie__switch:focus-visible, .cookie__more:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+/* пока уведомление на экране, круг чата и «остров» его не перекрывают */
+html.has-cookie .chat-launch, html.has-cookie .chat-peek { visibility: hidden; }
+@media (max-width: 599px) {
+  .cookie { left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom)); width: auto; gap: 12px; padding: 18px; border-radius: 20px; }
+  .cookie__title { font-size: 17px; }
+  .cookie__text { font-size: 14px; }
+}
+/* телефон на боку: шире, настройки в две колонки, кнопки в ряд */
+@media (max-height: 480px) and (min-width: 560px) {
+  .cookie { left: 8px; right: auto; bottom: 8px; width: min(640px, calc(100vw - 16px)); gap: 10px; padding: 14px 16px; }
+  .cookie__set { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+  .cookie__btns { grid-template-columns: repeat(3, minmax(0, 1fr)); bottom: -14px; margin-bottom: -14px; padding-bottom: 14px; }
+  .cookie__btn--save, .cookie__more { grid-column: auto; }
+}
+/* совсем низкий экран: пояснения уже есть в тексте выше, остаются названия и переключатели */
+@media (max-height: 340px) and (min-width: 560px) { .cookie__row small { display: none; } }
+@media (max-width: 359px) { .cookie__btn { font-size: 14px; padding-inline: 6px; } }
+@media (prefers-reduced-motion: reduce) { .cookie { animation: none; } .cookie__switch, .cookie__switch::before { transition: none; } }
+@media print { .cookie { display: none; } }
+/* ссылка-кнопка в подвале и в документах */
+.cookie-link { padding: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.doc .cookie-link { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }

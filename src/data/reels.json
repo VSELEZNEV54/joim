@@ -1,0 +1,145 @@
+[
+  {
+    "id": "es19-vorotnikov-integration",
+    "model": "Easy Start ES-19",
+    "title": "Обзор Антона Воротникова",
+    "alt": "Антон Воротников показывает пусковое устройство JOIM ES-19"
+  },
+  {
+    "id": "pvc1-vorotnikov",
+    "model": "Автопылесос PVC-1",
+    "title": "Антон Воротников убирает багажник",
+    "alt": "Антон Воротников с автопылесосом JOIM PVC-1 у багажника",
+    "start": true
+  },
+  {
+    "id": "es19-mercedes-g-vorotnikov",
+    "model": "Easy Start ES-19",
+    "title": "Антон Воротников и Mercedes G",
+    "alt": "Пусковое устройство JOIM подключено к аккумулятору Mercedes G"
+  },
+  {
+    "id": "es29-ferrari-812",
+    "model": "Easy Start ES-29",
+    "title": "Ferrari 812 и мотор V12",
+    "alt": "Пусковое устройство JOIM ES-29 под капотом Ferrari 812 Superfast"
+  },
+  {
+    "id": "es19-traktor-t40",
+    "model": "Easy Start ES-19",
+    "title": "Старый Т-40 с мертвым аккумулятором",
+    "alt": "Синий трактор Т-40, который заводят пусковым устройством JOIM ES-19"
+  },
+  {
+    "id": "es19-traktor",
+    "model": "Easy Start ES-19",
+    "title": "Трактор в мороз",
+    "alt": "Владелец трактора показывает пусковое устройство JOIM ES-19"
+  },
+  {
+    "id": "es19-harley-vrod",
+    "model": "Easy Start ES-19",
+    "title": "Harley-Davidson V-Rod",
+    "alt": "Мотоцикл Harley-Davidson V-Rod с подключенным JOIM ES-19"
+  },
+  {
+    "id": "es99-skoda-dps",
+    "model": "Easy Start ES-99",
+    "title": "Заводим машину ДПС",
+    "alt": "JOIM ES-99 подключают к аккумулятору Skoda Octavia ДПС"
+  },
+  {
+    "id": "es19-gazelle",
+    "model": "Easy Start ES-19",
+    "title": "Фургон ГАЗель и Toyota",
+    "alt": "Белый фургон ГАЗель с открытым капотом"
+  },
+  {
+    "id": "es19-harley-iron",
+    "model": "Easy Start ES-19",
+    "title": "Harley-Davidson Iron",
+    "alt": "JOIM ES-19 подключен к мотоциклу Harley-Davidson"
+  },
+  {
+    "id": "es19-bmw-750",
+    "model": "Easy Start ES-19",
+    "title": "BMW 750 с мотором V12",
+    "alt": "Пусковое устройство JOIM на моторе V12 BMW 750"
+  },
+  {
+    "id": "es29-opel-astra",
+    "model": "Easy Start ES-29",
+    "title": "Opel Astra 1,6 с пустым аккумулятором",
+    "alt": "JOIM ES-29 лежит на моторе Opel Astra GTC"
+  },
+  {
+    "id": "es55-gac-gs8",
+    "model": "Easy Start ES-55",
+    "title": "GAC GS8 и Kia Sorento",
+    "alt": "Пусковое устройство JOIM ES-55 в руке"
+  },
+  {
+    "id": "es29-mercedes-glc",
+    "model": "Easy Start ES-29",
+    "title": "Mercedes GLC после снегопада",
+    "alt": "JOIM ES-29 с клеммами на моторе Mercedes GLC, вокруг снег"
+  },
+  {
+    "id": "es19-porsche-gt4",
+    "model": "Easy Start ES-19",
+    "title": "Оживляем Porsche 718 GT4",
+    "alt": "Porsche 718 GT4 после долгой стоянки"
+  },
+  {
+    "id": "es2-peugeot-308",
+    "model": "Easy Start ES-2",
+    "title": "Peugeot 308 во дворе",
+    "alt": "JOIM ES-2 перед Peugeot 308 с открытым капотом"
+  },
+  {
+    "id": "es2-lada-priora",
+    "model": "Easy Start ES-2",
+    "title": "Lada Priora на парковке",
+    "alt": "Пусковое устройство JOIM ES-2 у открытого капота Lada Priora"
+  },
+  {
+    "id": "es99-range-rover",
+    "model": "Easy Start ES-99",
+    "title": "Range Rover: ночной запуск одним кадром",
+    "alt": "JOIM ES-99 с клеммами под капотом Range Rover ночью"
+  },
+  {
+    "id": "es29-mercedes-g-sarkhan",
+    "model": "Easy Start ES-29",
+    "title": "Mercedes G завелся сразу",
+    "alt": "JOIM ES-29 под капотом Mercedes G"
+  },
+  {
+    "id": "pvc1-black",
+    "model": "Автопылесос PVC-1",
+    "title": "PVC-1 собирает крошки с сиденья",
+    "alt": "Черный автопылесос JOIM PVC-1 над сиденьем с крошками",
+    "home": false
+  },
+  {
+    "id": "pvc1-orange",
+    "model": "Автопылесос PVC-1",
+    "title": "Оранжевый PVC-1: насадки и уборка",
+    "alt": "Оранжевый автопылесос JOIM PVC-1 убирает сиденье",
+    "home": false
+  },
+  {
+    "id": "pvc7-obzor",
+    "model": "Автопылесос PVC-7",
+    "title": "PVC-7: что внутри и как убирает",
+    "alt": "Автопылесос JOIM PVC-7 убирает сиденье",
+    "home": false
+  },
+  {
+    "id": "pvc8-obzor",
+    "model": "Автопылесос PVC-8",
+    "title": "PVC-8: обзор и насадки",
+    "alt": "Автопылесос JOIM PVC-8 в руке рядом с кейсом и насадками",
+    "home": false
+  }
+]

@@ -6,10 +6,10 @@
         <p class="footer__lead">Пусковые устройства и&nbsp;автопылесосы. Электроника только для&nbsp;автомобиля с&nbsp;2019 года.</p>
       </div>
       <div class="footer__contact">
-        <a class="footer__tel" href="tel:+74951201140">+7&nbsp;495&nbsp;120-11-40</a>
-        <a class="footer__mail" href="mailto:hello@joim-store.ru">hello@joim-store.ru</a>
-        <p class="footer__text">Самовывоз: Москва, ул.&nbsp;Автозаводская, 23к2. Ежедневно с&nbsp;9:00 до&nbsp;21:00</p>
-        <div class="footer__actions">
+{{#if site.contacts.phone}}        <a class="footer__tel" href="{{site.contacts.phoneHref}}">{{{site.contacts.phoneHtml}}}</a>
+{{/if}}        <a class="footer__mail" href="mailto:hello@joim-store.ru">hello@joim-store.ru</a>
+{{#if site.contacts.pickup}}        <p class="footer__text">Самовывоз: {{{site.contacts.pickup.full}}}, {{{site.contacts.pickup.hours}}}</p>
+{{/if}}        <div class="footer__actions">
           <a class="btn btn--msg btn--msg-tg" href="https://t.me/joim_support_bot" target="_blank" rel="noopener" data-msg="tg">{{icon telegram}}<span>Поддержка в&nbsp;Telegram</span></a>
           {{> social-row}}
         </div>
@@ -19,6 +19,7 @@
       <div class="footer__col">
         <h2 class="footer__title"><a href="/catalog/">Каталог</a></h2>
         <ul class="footer__list">
+          <li class="footer__only-phone"><a href="/catalog/">Все товары</a></li>
           <li><a href="/catalog/puskovye-ustroystva/">Пусковые устройства</a></li>
           <li><a href="/catalog/puskovye-ustroystva/dlya-dizelya/">Для&nbsp;дизеля</a></li>
           <li><a href="/catalog/puskovye-ustroystva/s-kompressorom/">С&nbsp;компрессором</a></li>
@@ -33,6 +34,10 @@
         <ul class="footer__list">
           <li><a href="/collections/puskovoe-dlya-malolitrazhki/">Для малолитражки</a></li>
           <li><a href="/collections/puskovoe-dlya-bolshogo-dvigatelya/">Для большого двигателя</a></li>
+          <li><a href="/collections/puskovoe-dlya-dizelya/">Для дизеля</a></li>
+          <li><a href="/collections/puskovoe-dlya-benzina/">Для бензинового двигателя</a></li>
+          <li><a href="/collections/puskovoe-dlya-gruzovika/">Для грузовика и&nbsp;самосвала</a></li>
+          <li><a href="/collections/puskovoe-dlya-spectehniki/">Для спецтехники</a></li>
           <li><a href="/collections/kakoy-avtopylesos-joim/">Какой автопылесос выбрать</a></li>
           <li><a class="footer__all" href="/gifts/">Все идеи подарков{{icon arrow-right}}</a></li>
         </ul>
@@ -51,9 +56,7 @@
       <div class="footer__col">
         <h2 class="footer__title">Покупателям</h2>
         <ul class="footer__list">
-          <li><a href="/delivery/">Доставка и&nbsp;оплата</a></li>
-          <li><a href="/oplata-chastyami/">Оплата частями</a></li>
-          <li><a href="/warranty/">Гарантия и&nbsp;возврат</a></li>
+          <li><a href="/delivery/">Доставка, оплата и&nbsp;гарантия</a></li>
           <li><a href="/faq/">Вопросы и&nbsp;ответы</a></li>
           <li><a href="/instructions/">Инструкции</a></li>
           <li><a href="/contacts/">Контакты и&nbsp;помощь</a></li>
@@ -70,20 +73,27 @@
         <h2 class="footer__title"><a href="/reviews/">Отзывы</a></h2>
         <ul class="footer__list">
           <li><a href="/reviews/">Облако отзывов</a></li>
-          <li><a href="/reviews/#rev-action-title">Видео «JOIM в&nbsp;деле»</a></li>
+          <li><a href="/reviews/#reels-title">Видео «JOIM в&nbsp;деле»</a></li>
           <li><a href="{{site.marketplaces.wb}}" target="_blank" rel="nofollow noopener">Отзывы на&nbsp;Wildberries</a></li>
           <li><a href="{{site.marketplaces.ozon}}" target="_blank" rel="nofollow noopener">Отзывы на&nbsp;Ozon</a></li>
         </ul>
       </div>
     </div>
     <div class="footer__bottom">
-      <p class="footer__copy">© 2026 JOIM. Адрес, телефон и&nbsp;реквизиты демонстрационные</p>
-      <ul class="footer__legal">
+      <div class="footer__seller">
+        <p class="footer__copy">© {{year}} JOIM</p>
+        <p>{{site.seller.name}}</p>
+        <p>ИНН&nbsp;{{site.seller.inn}}, ОГРНИП&nbsp;{{site.seller.ogrnip}}</p>
+        <p>{{site.seller.address}}</p>
+      </div>
+      <ul class="footer__legal" aria-label="Документы">
         <li><a href="/offer/">Публичная оферта</a></li>
         <li><a href="/privacy/">Политика конфиденциальности</a></li>
         <li><a href="/personal-data/">Обработка персональных данных</a></li>
         <li><a href="/personal-data-consent/">Согласие на&nbsp;обработку данных</a></li>
-        <li><a href="/cookies/">Cookie</a></li>
+        <li><a href="/marketing-consent/">Согласие на&nbsp;рассылку</a></li>
+        <li><a href="/cookies/">Политика cookie</a></li>
+        <li><button class="cookie-link" type="button" data-cookie-open>Настройки cookie</button></li>
       </ul>
     </div>
   </div>

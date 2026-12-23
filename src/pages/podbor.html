@@ -2,234 +2,158 @@
 {
   "path": "/podbor/",
   "title": "Подбор пускового устройства по автомобилю: какое выбрать",
-  "description": "Подбор пускового устройства JOIM по автомобилю: три вопроса про топливо, объем двигателя и зимнюю стоянку. Покажем подходящую модель и цену от 5 837 ₽.",
+  "description": "Подбор пускового устройства JOIM по автомобилю: пять вопросов про машину, топливо, объем двигателя и зимовку. Покажем подходящие модели и цены.",
   "h1": "Подбор пускового устройства по&nbsp;автомобилю",
   "crumb": "Подбор по&nbsp;машине",
   "parents": [],
   "nav": "podbor",
-  "css": ["pages/podbor.css"],
-  "js": ["pages/podbor.js"],
-  "preloadImage": "/assets/img/deck/es19-stage.jpg",
-  "ogImage": "/assets/img/deck/es19-stage.jpg"
+  "css": ["pages/content.css", "models.css", "reels.css", "quiz.css", "pages/landing.css", "pages/podbor.css"],
+  "js": ["reels.js", "quiz.js", "pages/landing.js", "pages/podbor.js"],
+  "bodyClass": "page-landing",
+  "preloadImage": "/assets/img/quiz/car.jpg",
+  "ogImage": "/assets/img/deck/es19-stage.jpg",
+  "landing": "podbor"
 }
 -->
+<!-- Подбор по машине. Тексты шкалы, плиток, примеров, вопросов и список роликов: src/data/landings.mjs, ключ podbor.
+     Стили: quiz.css, landing.css (общие с посадочными), pages/podbor.css. Скрипты: quiz.js, pages/podbor.js (шкала моторов), reels.js. -->
 
-<!-- 1. Заголовок и одна строка -->
-<div class="container">
-  <div class="page-head pick-head">
-    <h1 class="page-title">Подбор пускового устройства по&nbsp;автомобилю</h1>
-    <p class="lead">Три вопроса про&nbsp;мотор: сразу покажем подходящую модель и&nbsp;цену.</p>
-  </div>
-</div>
-
-<!-- 2. Виджет: слева светлая карточка с тремя вопросами и чертежом устройства внизу, справа результат на темной странице:
-     рендер модели стоит прямо на ней (общая сцена .stage), вокруг тонкая линия.
-     Без скрипта показан ответ для значений по умолчанию (бензин, 1,6 л, гараж или паркинг).
-     Расчет ведет /assets/js/pages/podbor.js по пределам из справочника товаров. -->
-<section class="pick-tool" aria-labelledby="pick-title">
-  <div class="container">
-    <h2 class="visually-hidden" id="pick-title">Параметры автомобиля и&nbsp;подходящая модель</h2>
-    <div class="pick" data-pick>
-
-      <div class="paper pick__form">
-        <fieldset class="pick-q">
-          <legend class="pick-q__label">Топливо</legend>
-          <div class="pick-seg pick-q__control">
-            <label class="pick-seg__opt"><input type="radio" name="fuel" value="petrol" checked><span class="pick-seg__label">Бензин</span></label>
-            <label class="pick-seg__opt"><input type="radio" name="fuel" value="diesel"><span class="pick-seg__label">Дизель</span></label>
-          </div>
-        </fieldset>
-
-        <div class="pick-q pick-volume">
-          <div class="pick-volume__head">
-            <label class="pick-q__label" for="pick-volume">Объем двигателя</label>
-            <div class="qty pick-volume__stepper" role="group" aria-label="Объем двигателя с шагом 0,1 литра">
-              <button class="qty__btn" type="button" data-pick-step="-1" aria-label="Уменьшить объем на 0,1 литра">{{icon minus}}</button>
-              <output class="qty__val" for="pick-volume" aria-live="off" data-pick-out>1,6&nbsp;л</output>
-              <button class="qty__btn" type="button" data-pick-step="1" aria-label="Увеличить объем на 0,1 литра">{{icon plus}}</button>
-            </div>
-          </div>
-          <input class="range pick-range" type="range" id="pick-volume" min="0.8" max="8" step="0.1" value="1.6" aria-valuetext="1,6 литра" data-pick-volume>
-          <div class="pick-scale" aria-hidden="true">
-            <span style="--at: 0%">0,8</span>
-            <span style="--at: 16.667%">2</span>
-            <span style="--at: 44.444%">4</span>
-            <span style="--at: 72.222%">6</span>
-            <span style="--at: 100%">8&nbsp;л</span>
-          </div>
-        </div>
-
-        <fieldset class="pick-q">
-          <legend class="pick-q__label">Где зимует машина</legend>
-          <div class="pick-seg pick-q__control">
-            <label class="pick-seg__opt"><input type="radio" name="parking" value="garage" checked><span class="pick-seg__label">Гараж или паркинг</span></label>
-            <label class="pick-seg__opt"><input type="radio" name="parking" value="street"><span class="pick-seg__label">Улица</span></label>
-          </div>
-          <p class="pick-q__hint">Для&nbsp;улицы считаем с&nbsp;запасом в&nbsp;полтора раза.</p>
-        </fieldset>
-        <!-- низ карточки занят чертежом устройства: вопросы прижаты к верху, пустоты под ними нет (на планшете и телефоне чертежа нет) -->
-        {{> bp-device cls=pick__art}}
-      </div>
-
-      <div class="pick-result" id="result" data-pick-result data-model="es19">
-        <div class="pick-result__media stage">
-          <span class="stage__link">
-            <img class="stage__img is-active" style="{{products.es19.stageStyle}}" src="{{products.es19.stage.src}}" alt="{{products.es19.alt}}" width="{{products.es19.stage.w}}" height="{{products.es19.stage.h}}" fetchpriority="high" decoding="async" data-pick-img="es19">
-            <img class="stage__img" style="{{products.es29.stageStyle}}" src="{{products.es29.stage.src}}" alt="{{products.es29.alt}}" width="{{products.es29.stage.w}}" height="{{products.es29.stage.h}}" decoding="async" data-pick-img="es29">
-          </span>
-        </div>
-        <div class="pick-result__body">
-          <div class="pick-result__head">
-            <p class="label pick-result__label">Вам подойдет</p>
-            <div class="pick-model" data-pick-model="es19">
-              <h3 class="pick-model__name"><a href="{{products.es19.url}}"><span class="visually-hidden">Пусковое устройство JOIM </span>Easy&nbsp;Start <span class="nowrap">{{products.es19.model}}</span></a></h3>
-              <!-- средняя часть строки зависит от топлива: ее переключает podbor.js; цифры из справочника -->
-              <p class="pick-model__specs">{{{products.es19.specs.current}}}&nbsp;· <span data-pick-fuel="petrol">бензин до&nbsp;{{products.es19.limitPetrol}}&nbsp;л</span><span data-pick-fuel="diesel" hidden>дизель до&nbsp;{{products.es19.limitDiesel}}&nbsp;л</span>&nbsp;· {{{products.es19.specs.starts}}}&nbsp;запусков</p>
-            </div>
-            <div class="pick-model" data-pick-model="es29" hidden>
-              <h3 class="pick-model__name"><a href="{{products.es29.url}}"><span class="visually-hidden">Пусковое устройство JOIM </span>Easy&nbsp;Start <span class="nowrap">{{products.es29.model}}</span></a></h3>
-              <!-- у старшей модели нижней границы объема в строке нет: она спорила бы с рекомендацией для моторов меньше 7 л -->
-              <p class="pick-model__specs">{{{products.es29.specs.current}}}&nbsp;· {{{products.es29.specs.capacity}}}&nbsp;· {{{products.es29.specs.starts}}}&nbsp;запусков</p>
-            </div>
-          </div>
-
-          <div class="pick-why">
-            <div class="pick-meter">
-              <p class="pick-meter__scale"><span class="nowrap">Считаем как <b data-pick-need>1,6&nbsp;л</b></span> <span class="nowrap">Предел ES-19: <b data-pick-limit>{{products.es19.limitPetrol}}&nbsp;л</b></span></p>
-              <div class="pick-meter__track" aria-hidden="true"><span class="pick-meter__fill" data-pick-fill></span></div>
-            </div>
-            <p class="pick-why__text"><span data-pick-why>Бензин 1,6&nbsp;л, гараж или паркинг: считаем как есть. <span class="nowrap">ES-19</span> хватит с&nbsp;запасом.</span></p>
-          </div>
-
-          <div class="pick-buy" data-pick-buy>
-            <p class="pick-buy__price">
-              <span class="price" data-pick-price>{{price es19}}</span>
-              <span class="pick-buy__stock">{{icon check}}В&nbsp;наличии</span>
-            </p>
-            <div class="pick-buy__actions">
-              <button class="btn btn--accent btn--lg pick-buy__btn" type="button" data-add-to-cart="es19" data-pick-add>В&nbsp;корзину</button>
-              <a class="btn btn--outline btn--lg pick-buy__more" href="{{products.es19.url}}" data-pick-url>О&nbsp;модели{{icon arrow-up-right icon--move}}</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
+<!-- 1. Квиз: тот же, что на главной, в карточках цена и «В корзину» -->
+<section class="calc paper pick-quiz" aria-labelledby="calc-title" data-calc>
+  <div class="calc__in">
+    <div class="calc__head">
+      <h1 class="calc__title" id="calc-title" tabindex="-1" data-quiz-title>Подбор пускового устройства по&nbsp;автомобилю</h1>
+      <p class="calc__sub" data-quiz-sub>Ответьте на&nbsp;пять вопросов и&nbsp;положите подходящую модель в&nbsp;корзину.</p>
     </div>
-
-    <!-- «Тоже подойдут»: все остальные пусковые устройства, которые тянут нужный объем (podbor.js), основная рекомендация выше -->
-    <div class="pick-also" data-pick-also hidden>
-      <h3 class="pick-also__title">Тоже подойдут</h3>
-      <p class="pick-also__text">Модели, которые тоже заведут вашу машину: с&nbsp;компрессором для&nbsp;колес или с&nbsp;большим запасом.</p>
-      <ul class="pick-also__list">
-{{> pick-alt es2 petrol=7 diesel=4 comp=0}}
-{{> pick-alt es19 petrol=8 diesel=7 comp=0}}
-{{> pick-alt es99 petrol=8 diesel=7 comp=1}}
-{{> pick-alt es29 petrol= diesel= comp=0}}
-{{> pick-alt es55 petrol= diesel= comp=1}}
-      </ul>
-    </div>
+    {{> quiz buy=1}}
   </div>
 </section>
 
-<!-- 3. Как мы считаем: светлая карточка с правилом и чертежом, рядом шпаргалка. Строки таблицы пересчитывает тот же скрипт по той же формуле. -->
-<section class="section pick-how" aria-labelledby="how-title">
+<!-- 2. «JOIM в деле» сразу после квиза (просьба руководителя проекта 23.12.2026): один из главных блоков страницы -->
+{{> lp-reels}}
+
+<!-- 3. От минимума к максимуму: шкала из шести моторов, у каждого свой ролик -->
+<section class="pv" aria-labelledby="pv-title" data-pv>
   <div class="container">
-    <div class="section-head">
-      <h2 class="section-title" id="how-title">Как мы считаем</h2>
+    <div class="pv__head">
+      <h2 class="lp-head__title pv__title" id="pv-title">От&nbsp;1,2 до&nbsp;12&nbsp;литров</h2>
+      <p class="lp-head__sub">Заводим мотоциклы, городские машины, фургоны и&nbsp;спецтехнику. Выберите мотор на&nbsp;шкале.</p>
     </div>
-    <div class="pick-how__grid">
-      <div class="bp-card pick-how__card">
-        <h3 class="bp-card__title">Предел <span class="nowrap">ES-19</span> и&nbsp;запас на&nbsp;зиму</h3>
-        <p class="bp-card__text"><span class="nowrap">ES-19</span> рассчитан на&nbsp;бензиновые моторы до&nbsp;{{products.es19.limitPetrol}}&nbsp;л и&nbsp;дизельные до&nbsp;{{products.es19.limitDiesel}}&nbsp;л. Если машина зимует на&nbsp;улице, берем запас в&nbsp;полтора раза: литий на&nbsp;холоде отдает меньше.</p>
-        <p class="bp-card__text">Объем с&nbsp;запасом укладывается в&nbsp;предел: подойдет <a class="link nowrap" href="{{products.es19.url}}">ES-19</a>. Выходит за&nbsp;него: нужна <a class="link nowrap" href="{{products.es29.url}}">ES-29</a>.</p>
-        <dl class="pick-rule">
-          <div><dt>Предел <span class="nowrap">ES-19</span>, бензин</dt><dd>{{products.es19.limitPetrol}}&nbsp;л</dd></div>
-          <div><dt>Предел <span class="nowrap">ES-19</span>, дизель</dt><dd>{{products.es19.limitDiesel}}&nbsp;л</dd></div>
-          <div><dt>Запас, если зимует на&nbsp;улице</dt><dd>×&nbsp;1,5</dd></div>
-        </dl>
-        {{> bp-battery cls=bp-card__art}}
-      </div>
-      <div class="pick-how__sheet">
-        <table class="table pick-sheet">
-          <caption>Шесть примеров: мотор и&nbsp;подходящая модель</caption>
-          <thead>
-            <tr><th scope="col">Мотор</th><th class="pick-sheet__parking" scope="col">Зимует</th><th scope="col">Считаем как</th><th scope="col">Модель</th></tr>
-          </thead>
-          <tbody>
-            <tr data-pick-row data-fuel="petrol" data-volume="1.6" data-parking="garage">
-              <th scope="row">Бензин 1,6&nbsp;л <span class="pick-sheet__where">гараж</span></th><td class="pick-sheet__parking">гараж</td><td data-pick-row-need>1,6&nbsp;л</td>
-              <td data-pick-row-model><a class="link" href="{{products.es19.url}}">{{products.es19.model}}</a> <span class="pick-sheet__price">{{price es19}}</span></td>
-            </tr>
-            <tr data-pick-row data-fuel="petrol" data-volume="3.5" data-parking="garage">
-              <th scope="row">Бензин 3,5&nbsp;л <span class="pick-sheet__where">гараж</span></th><td class="pick-sheet__parking">гараж</td><td data-pick-row-need>3,5&nbsp;л</td>
-              <td data-pick-row-model><a class="link" href="{{products.es19.url}}">{{products.es19.model}}</a> <span class="pick-sheet__price">{{price es19}}</span></td>
-            </tr>
-            <tr data-pick-row data-fuel="diesel" data-volume="2.0" data-parking="garage">
-              <th scope="row">Дизель 2,0&nbsp;л <span class="pick-sheet__where">гараж</span></th><td class="pick-sheet__parking">гараж</td><td data-pick-row-need>2,0&nbsp;л</td>
-              <td data-pick-row-model><a class="link" href="{{products.es19.url}}">{{products.es19.model}}</a> <span class="pick-sheet__price">{{price es19}}</span></td>
-            </tr>
-            <tr data-pick-row data-fuel="diesel" data-volume="3.0" data-parking="street">
-              <th scope="row">Дизель 3,0&nbsp;л <span class="pick-sheet__where">улица</span></th><td class="pick-sheet__parking">улица</td><td data-pick-row-need>4,5&nbsp;л</td>
-              <td data-pick-row-model><a class="link" href="{{products.es19.url}}">{{products.es19.model}}</a> <span class="pick-sheet__price">{{price es19}}</span></td>
-            </tr>
-            <tr data-pick-row data-fuel="diesel" data-volume="5.0" data-parking="street">
-              <th scope="row">Дизель 5,0&nbsp;л <span class="pick-sheet__where">улица</span></th><td class="pick-sheet__parking">улица</td><td data-pick-row-need>7,5&nbsp;л</td>
-              <td data-pick-row-model><a class="link" href="{{products.es29.url}}">{{products.es29.model}}</a> <span class="pick-sheet__price">{{price es29}}</span></td>
-            </tr>
-            <tr data-pick-row data-fuel="petrol" data-volume="5.7" data-parking="street">
-              <th scope="row">Бензин 5,7&nbsp;л <span class="pick-sheet__where">улица</span></th><td class="pick-sheet__parking">улица</td><td data-pick-row-need>8,55&nbsp;л</td>
-              <td data-pick-row-model><a class="link" href="{{products.es29.url}}">{{products.es29.model}}</a> <span class="pick-sheet__price">{{price es29}}</span></td>
-            </tr>
-          </tbody>
-        </table>
-        <template data-pick-cell="es19"><a class="link" href="{{products.es19.url}}">{{products.es19.model}}</a> <span class="pick-sheet__price">{{price es19}}</span></template>
-        <template data-pick-cell="es29"><a class="link" href="{{products.es29.url}}">{{products.es29.model}}</a> <span class="pick-sheet__price">{{price es29}}</span></template>
-      </div>
-    </div>
+    <div class="pv__scale" role="tablist" aria-label="Объем двигателя" data-no-reveal>
+      <span class="pv__line" aria-hidden="true"><i data-pv-fill></i></span>
+{{#each l.stops}}      <button class="pv__stop" type="button" role="tab" id="pv-tab-{{number}}" aria-controls="pv-{{number}}" aria-selected="{{#if first}}true{{else}}false{{/if}}"{{#if first}}{{else}} tabindex="-1"{{/if}}><b class="nums">{{{tick}}}<span class="pv__l">&nbsp;л</span></b><span class="pv__name">{{{name}}}</span></button>
+{{/each}}    </div>
+    <div class="pv__stage">
+{{#each l.stops}}      <div class="pv__panel{{#if first}} is-on{{/if}}" role="tabpanel" id="pv-{{number}}" aria-labelledby="pv-tab-{{number}}">
+        <div class="pv__copy">
+          <p class="pv__big nums" aria-hidden="true">{{{big}}}</p>
+          <h3 class="pv__t">{{{t}}}</h3>
+          <p class="pv__p">{{{p}}}</p>
+          <div class="pv__go">
+{{#if v24}}            <button class="btn btn--accent btn--lg" type="button" data-chat-open="пусковое на 24 В">Спросить про&nbsp;24&nbsp;В</button>
+            <a class="btn btn--soft btn--lg" href="/collections/puskovoe-dlya-spectehniki/">Про&nbsp;спецтехнику</a>
+{{else}}            <a class="btn btn--accent btn--lg" href="{{item.url}}">Подойдет {{{item.model}}}</a>
+            <button class="btn btn--soft btn--lg" type="button" data-reel data-full="/assets/video/reels/{{reel.id}}.mp4" data-poster="/assets/img/reels/{{reel.id}}.jpg" data-title="{{reel.title}}">{{icon play}}Смотреть ролик</button>
+{{/if}}          </div>
+        </div>
+{{#if v24}}        <div class="pv__media pv__media--v24" aria-hidden="true">{{icon mark}}<b>24&nbsp;В</b></div>
+{{else}}        <div class="pv__media"><img src="/assets/img/reels/{{reel.id}}.jpg" alt="{{reel.alt}}" width="540" height="960" loading="lazy" decoding="async"><video muted loop playsinline preload="none" aria-hidden="true" data-src="/assets/video/reels/{{reel.id}}-loop.mp4"></video></div>
+{{/if}}      </div>
+{{/each}}    </div>
   </div>
 </section>
 
-<!-- 4. Ссылки: сравнение и каталог плитками с рендерами, телефон светлой карточкой с чертежом -->
-<section class="section section--line pick-more" aria-labelledby="more-title">
+<!-- 4. Какой мотор у вас: ссылки на подборки -->
+<section class="paper pt" aria-labelledby="pt-title">
   <div class="container">
-    <h2 class="visually-hidden" id="more-title">Сравнение, каталог и&nbsp;телефон</h2>
-    <ul class="pick-more__grid">
-      <li>
-        <a class="cat-tile pick-duo" href="/compare/es19-vs-es29/">
-          <span class="pick-duo__imgs" aria-hidden="true">
-            <img src="{{products.es19.img}}" alt="" width="{{products.es19.w}}" height="{{products.es19.h}}" loading="lazy" decoding="async">
-            <img src="{{products.es29.img}}" alt="" width="{{products.es29.w}}" height="{{products.es29.h}}" loading="lazy" decoding="async">
-          </span>
-          <span class="cat-tile__title">Сравнить <span class="nowrap">ES-19</span> и&nbsp;<span class="nowrap">ES-29</span><span class="cat-tile__note">Ток, емкость, запуски на&nbsp;заряде и&nbsp;цена в&nbsp;одной таблице</span></span>
-          <span class="round-btn round-btn--glass cat-tile__arrow" aria-hidden="true">{{icon arrow-up-right}}</span>
-        </a>
+    <div class="lp-head">
+      <h2 class="lp-head__title" id="pt-title">И&nbsp;маленький мотор, и&nbsp;большой</h2>
+      <p class="lp-head__sub">Собрали отдельные страницы: какой нужен запас, что взять и&nbsp;как это выглядит на&nbsp;видео.</p>
+    </div>
+    <ul class="pt__grid">
+{{#each l.types}}      <li class="pt__item{{#if wide}} pt__item--wide{{/if}}"><a class="pt__card" href="{{href}}" style="--pos: {{pos}}">
+        <img src="{{img}}" alt="" width="{{w}}" height="{{h}}" loading="lazy" decoding="async">
+        <span class="pt__text"><b>{{{t}}}</b><span>{{{p}}}</span></span>
+        <span class="round-btn round-btn--glass pt__arrow" aria-hidden="true">{{icon arrow-up-right}}</span>
+      </a></li>
+{{/each}}    </ul>
+  </div>
+</section>
+
+<!-- 5. 12 и 24 В: те же две плитки, что на странице грузовиков (landing.css, .lp-duo) -->
+<section class="lp-big pw" aria-labelledby="pw-title">
+  <div class="container lp-big__in">
+    <p class="lp-kicker">{{icon mark}}Напряжение сети</p>
+    <h2 class="lp-big__title" id="pw-title">12 или 24&nbsp;вольта? <span>Посчитайте аккумуляторы</span></h2>
+    <p class="lp-big__text">От&nbsp;того, сколько их&nbsp;в&nbsp;технике, зависит, какое пусковое подключать.</p>
+    <ul class="lp-duo" data-inview>
+      <li class="lp-duo__item">
+        {{{l.art.volt}}}
+        <b class="lp-duo__big">12&nbsp;В</b>
+        <h3 class="lp-duo__t">Один аккумулятор</h3>
+        <p class="lp-duo__p">Легковые, мотоциклы, кроссоверы, ГАЗель, легкие тракторы. Подходит вся линейка Easy&nbsp;Start.</p>
+        <a class="btn btn--soft" href="/catalog/puskovye-ustroystva/">Смотреть модели</a>
       </li>
-      <li>
-        <a class="cat-tile" href="/catalog/puskovye-ustroystva/" style="--pos: 92% 50%">
-          <img class="cat-tile__img" src="/assets/img/deck/es55-stage.jpg" alt="Пусковое устройство с&nbsp;компрессором JOIM Easy Start ES-55" width="1448" height="1082" loading="lazy" decoding="async">
-          <span class="cat-tile__title">Все пусковые устройства<span class="cat-tile__note">{{categoryById.puskovye.count}}&nbsp;моделей, от&nbsp;{{price es19}}</span></span>
-          <span class="round-btn round-btn--glass cat-tile__arrow" aria-hidden="true">{{icon arrow-up-right}}</span>
-        </a>
-      </li>
-      <li>
-        <a class="bp-card pick-call" href="tel:+74951201140">
-          <span class="bp-card__title pick-call__title">Или позвоните, подберем вместе</span>
-          <b class="pick-call__tel">+7&nbsp;495&nbsp;120-11-40</b>
-          <span class="round-btn pick-call__btn" aria-hidden="true">{{icon phone}}</span>
-          {{> bp-gear cls=bp-card__art}}
-        </a>
+      <li class="lp-duo__item lp-duo__item--acid">
+        {{{l.art.twobat}}}
+        <b class="lp-duo__big">24&nbsp;В</b>
+        <h3 class="lp-duo__t">Два аккумулятора</h3>
+        <p class="lp-duo__p">Самосвалы, тягачи, автобусы, экскаваторы, дизели на&nbsp;<span class="nowrap">10–12&nbsp;л</span>. Для&nbsp;них есть отдельная модель JOIM.</p>
+        <button class="btn btn--accent" type="button" data-chat-open="пусковое на 24 В">Спросить в&nbsp;чате</button>
       </li>
     </ul>
   </div>
 </section>
 
-<!-- Нижняя панель на телефоне и планшете: модель, цена и кнопка, пока блок результата не виден на экране -->
-<div class="pick-bar" data-pick-bar>
-  <div class="container pick-bar__in">
-    <a class="pick-bar__info" href="#result">
-      <span class="pick-bar__name"><span class="pick-bar__pre">Подойдет </span><b data-pick-short>{{products.es19.short}}</b></span>
-      <span class="price pick-bar__price" data-pick-price>{{price es19}}</span>
-    </a>
-    <button class="btn btn--accent btn--sm pick-bar__btn" type="button" data-add-to-cart="es19" data-pick-add>В&nbsp;корзину</button>
+<!-- 6. Как мы считаем -->
+<section class="paper ph" aria-labelledby="ph-title">
+  <div class="container ph__in">
+    <div class="ph__copy">
+      <h2 class="lp-head__title" id="ph-title">Как мы считаем</h2>
+      <p class="ph__rule nums" aria-hidden="true">л&nbsp;×&nbsp;1,5</p>
+      <p class="ph__p">Берем объем мотора из&nbsp;ПТС. Если машина зимует на&nbsp;улице, умножаем на&nbsp;1,5, потому что на&nbsp;холоде батарея отдает меньше.</p>
+      <p class="ph__p"><span class="nowrap">ES-19</span> хватает на&nbsp;бензин до&nbsp;{{products.es19.limitPetrol}}&nbsp;л и&nbsp;дизель до&nbsp;{{products.es19.limitDiesel}}&nbsp;л. Получилось больше? Берите <span class="nowrap">ES-29</span>.</p>
+    </div>
+    <table class="lp-table ph__table">
+      <caption class="visually-hidden">Пять примеров расчета: мотор, где зимует, объем с&nbsp;запасом и&nbsp;модель</caption>
+      <thead><tr><th scope="col">Мотор</th><th scope="col">Где зимует</th><th scope="col">Считаем как</th><th scope="col">Модель</th></tr></thead>
+      <tbody>
+{{#each l.rows}}        <tr><th scope="row">{{{m}}}</th><td data-col="Где зимует"><span>{{{where}}}</span></td><td data-col="Считаем как"><span>{{{need}}}</span></td><td data-col="Модель"><span>{{#if id == "es19"}}<a class="link" href="{{products.es19.url}}">ES&#8209;19</a>{{else}}<a class="link" href="{{products.es29.url}}">ES&#8209;29</a>{{/if}}</span></td></tr>
+{{/each}}      </tbody>
+    </table>
   </div>
-</div>
+</section>
+
+<!-- 7. Вопросы и консультант -->
+<section class="lp-faq" aria-labelledby="lp-faq">
+  <div class="container c-faq">
+    <div class="c-faq__head">
+      <h2 class="lp-head__title" id="lp-faq">Частые вопросы</h2>
+      <p>Еще больше ответов в&nbsp;разделе <a href="/faq/">вопросов и&nbsp;ответов</a>.</p>
+    </div>
+    <div class="accordion">
+{{#each l.faq}}      <div class="accordion__item{{#if first}} is-open{{/if}}">
+        <h3 class="accordion__head"><button class="accordion__btn" type="button">{{{q}}}</button></h3>
+        <div class="accordion__panel"><div class="accordion__body"><p>{{{a}}}</p></div></div>
+      </div>
+{{/each}}    </div>
+  </div>
+</section>
+<section class="lp-cta" aria-label="Консультант">
+  <div class="container">
+    <div class="c-cta">
+      <span class="c-cta__mark" aria-hidden="true">{{icon mark}}</span>
+      <h2 class="c-cta__title">Сомневаетесь? Подберем вместе</h2>
+      <p class="c-cta__text">Напишите марку, год и&nbsp;мотор. Ответим, какая модель подойдет, и&nbsp;покажем ролик с&nbsp;похожей машиной.</p>
+      <div class="c-cta__actions">
+        <button class="btn btn--accent btn--lg" type="button" data-chat-open="подбор по машине">{{icon chat}}Спросить в&nbsp;чате</button>
+        <a class="btn btn--soft btn--lg" href="/compare/puskovye-ustroystva/">Сравнить модели</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Полезные материалы -->
+{{> lp-more}}
+
+{{> reel-dialog}}

@@ -1,85 +1,85 @@
-/* delivery: страница «Доставка и оплата» (src/pages/delivery.html).
-   Порядок как на странице: заголовок · липкая строка чипов-якорей · три раздела · три ссылки.
-   Раздел: слева заголовок, текст и ссылка на тёмной странице, справа светлая карточка (условия строками, в правой части чертёж).
-   Страница тёмная; светлые здесь только три карточки с чертежами. Все классы страницы начинаются с dlv-. */
+/* delivery: «Доставка, оплата и гарантия» (src/pages/delivery.html), одна страница на все условия покупки.
+   Заголовок · липкая строка разделов · три раздела: темный, светлый, темный. Все классы страницы начинаются с dlv-.
+   Строка связи (.ask-row), знаки оплаты (.pay-marks) и знак Ozon лежат в brands.css, липкая строка разделов в secnav.css. */
 
-/* ---------- Заголовок и чипы ---------- */
-.dlv-head { padding-bottom: 18px; }
-.dlv-head .lead { max-width: 60em; text-wrap: pretty; }
-.dlv-nav { position: sticky; top: var(--sticky-top); z-index: var(--z-sticky); padding: 10px 0; background: var(--bg); border-bottom: 1px solid transparent; transition: border-color .2s; }
-.dlv-nav.is-stuck { border-bottom-color: var(--line); }
-.dlv-nav__list { flex-wrap: nowrap; }
-.dlv-nav__list > li { flex: none; }
+/* ---------- Заголовок ---------- */
+.dlv-head { padding: clamp(20px, 2.4vw, 44px) 0 clamp(28px, 2.6vw, 44px); }
+.dlv-head__title { max-width: none; font-size: clamp(min(36px, 9.9vw), 4.6vw, 84px); font-weight: 700; line-height: 1; letter-spacing: -.035em; text-wrap: balance; }
+.dlv-head__lead { margin-top: clamp(16px, 1.4vw, 24px); font-size: clamp(17px, 1.3vw, 21px); line-height: 1.5; color: var(--text-2); }
 
-/* ---------- Разделы ---------- */
-.dlv { padding-top: 14px; }
-.dlv-sec {
-  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 32px clamp(32px, 4.4vw, 88px); align-items: stretch;
-  padding-block: clamp(36px, 3.6vw, 60px); border-top: 1px solid var(--line);
-  scroll-margin-top: 52px; /* сверх scroll-padding-top страницы: высота строки чипов */
-}
-.dlv-sec:first-child { border-top-color: var(--line-strong); }
-/* последний раздел не упирается в белый блок «Остались вопросы?»: обычный отступ секции и линия, как между разделами */
-.dlv { padding-bottom: clamp(72px, 6vw, 112px); }
-.dlv-sec__main { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
-.dlv-sec__title { margin-bottom: clamp(18px, 1.8vw, 28px); }
-.dlv-sec__text { display: grid; align-content: start; gap: .9em; max-width: 34em; font-size: 16px; line-height: 1.55; color: var(--text-2); text-wrap: pretty; }
-.dlv-sec__foot { margin-top: auto; padding-top: 32px; }
+/* ---------- Раздел ---------- */
+.dlv-sec { padding-block: clamp(56px, 5.6vw, 104px); scroll-margin-top: 52px; /* сверх scroll-padding-top страницы: высота строки разделов */ }
+.dlv-sec__head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px clamp(32px, 4.4vw, 88px); align-items: start; margin-bottom: clamp(32px, 3.4vw, 60px); }
+.dlv-sec__title { font-size: clamp(34px, 3.6vw, 64px); font-weight: 700; line-height: 1.02; letter-spacing: -.035em; text-wrap: balance; }
+.dlv-sec__side { display: grid; gap: 22px; padding-top: .4em; }
+.dlv-sec__side > p { max-width: 36em; font-size: clamp(17px, 1.35vw, 21px); line-height: 1.45; color: var(--text-2); text-wrap: pretty; }
+.dlv-sub { margin: clamp(44px, 4.4vw, 76px) 0 clamp(18px, 1.6vw, 28px); font-size: clamp(22px, 1.8vw, 30px); font-weight: 600; line-height: 1.2; letter-spacing: -.025em; }
 
-/* светлая карточка: условия слева, правая часть отдана чертежу (низ срезан краем) */
-.dlv-card { display: block; min-height: clamp(300px, 23vw, 380px); padding: clamp(24px, 2.2vw, 36px); }
-.dlv-card__list { position: relative; width: min(100%, 440px, 54%); }
-.dlv-card__list.bp-card__list, .dlv-card__list .bp-card__list { gap: 10px; font-size: 15px; }
-.dlv-card__list li { padding-bottom: 10px; }
-.dlv-card__note { margin-top: 18px; font-size: 14px; line-height: 1.45; color: var(--text-2); }
-.dlv-card .bp-card__art { right: 6%; bottom: -92px; width: clamp(280px, 38%, 400px); max-width: none; }
-.dlv-sec--map .bp-card__art { right: 1.5%; bottom: 14px; width: clamp(320px, 45%, 520px); }
-.dlv-sec:last-child .bp-card__art { right: 4%; bottom: -84px; width: clamp(290px, 40%, 420px); }
+/* ---------- Оплата: четыре способа ---------- */
+.dlv-ways { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+.dlv-way { display: flex; flex-direction: column; padding: 24px 24px 28px; background: var(--surface); border-radius: var(--r-lg); box-shadow: inset 0 0 0 1px var(--line); }
+.dlv-way__ico { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--accent); color: var(--on-accent); }
+.dlv-way__ico svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.dlv-way h3 { margin-top: clamp(36px, 4.4vw, 76px); font-size: 20px; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
+.dlv-way p { margin-top: 8px; font-size: 15px; line-height: 1.45; color: var(--text-2); text-wrap: pretty; }
 
-/* ---------- Куда дальше ---------- */
-.dlv-more { padding-top: clamp(72px, 6vw, 104px); }
-.dlv-more__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
-.dlv-more__grid > li { display: flex; min-width: 0; }
-.dlv-more .link-card { flex: 1; }
-.dlv-more .link-card__arrow .icon { transition: transform .3s var(--ease); }
-.dlv-more .link-card:hover .link-card__arrow .icon { transform: translate(2px, -2px); }
+/* ---------- Доставка: строки с ценой и карта ---------- */
+.dlv-ship { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 4.4vw, 88px); align-items: center; }
+.dlv-ship__list { border-top: 1px solid var(--line-strong); }
+.dlv-ship__list > li { display: grid; grid-template-columns: minmax(0, 10fr) minmax(0, 13fr) minmax(112px, auto); gap: 6px 24px; align-items: center; min-height: 84px; padding: 18px 0; border-bottom: 1px solid var(--line-strong); }
+.dlv-ship__list h3 { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
+.dlv-ship__list p { font-size: 15px; line-height: 1.45; color: var(--text-2); text-wrap: pretty; }
+.dlv-ship__list b { justify-self: end; font-size: clamp(22px, 1.8vw, 30px); font-weight: 700; letter-spacing: -.03em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dlv-ship__list .blogo { --bh: 26px; }
+.dlv-ship__map { display: grid; gap: 20px; }
+.dlv-ship__map .bp { width: 100%; height: auto; color: #6F8078; }
+.dlv-ship__map p { max-width: 30em; font-size: 15px; line-height: 1.5; color: var(--text-2); text-wrap: pretty; }
+
+/* ---------- Гарантия: три цифры, шаги, подробности ---------- */
+.dlv-terms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line-strong); }
+.dlv-terms > li { padding: 26px clamp(16px, 2vw, 36px) 0 0; }
+.dlv-terms > li + li { padding-left: clamp(16px, 2vw, 36px); border-left: 1px solid var(--line-strong); }
+.dlv-terms b { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .14em; font-size: clamp(56px, 6.4vw, 116px); font-weight: 700; line-height: .95; letter-spacing: -.055em; }
+.dlv-terms b span { font-size: .3em; font-weight: 600; letter-spacing: -.03em; }
+.dlv-terms p { max-width: 26em; margin-top: 16px; font-size: 16px; line-height: 1.45; color: var(--text-2); text-wrap: pretty; }
+.dlv-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); counter-reset: s; }
+.dlv-steps > li { padding: 22px 24px 26px; background: var(--surface); border-radius: var(--r-lg); box-shadow: inset 0 0 0 1px var(--line); counter-increment: s; }
+.dlv-steps > li::before { content: counter(s); display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: 34px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font: 700 16px/1 var(--font); }
+.dlv-steps b { font-size: 18px; font-weight: 600; line-height: 1.25; letter-spacing: -.02em; }
+.dlv-steps p { margin-top: 8px; font-size: 15px; line-height: 1.45; color: var(--text-2); text-wrap: pretty; }
+.dlv-acc { max-width: none; }
+.dlv-acc .accordion__btn { font-size: 18px; }
+.dlv-acc .accordion__body > div > * + * { margin-top: 12px; }
+.dlv-acc .list-dot { display: grid; gap: 8px; }
 
 /* ---------- Адаптив ---------- */
-/* узкая карточка: условия занимают половину, чертёж меньше и срезан правым краем, со строками не пересекается */
-@media (max-width: 1280px) {
-  .dlv-sec { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); column-gap: 40px; }
-  .dlv-card__list { width: min(100%, 400px, 52%); }
-  .dlv-card .bp-card__art, .dlv-sec:last-child .bp-card__art { right: -4%; width: clamp(240px, 40%, 360px); }
-  .dlv-sec--map .bp-card__art { right: -6%; width: clamp(280px, 48%, 420px); }
-}
-/* планшет: текст над карточкой, ссылка под ней */
-@media (max-width: 1023px) {
-  .dlv-sec { grid-template-columns: minmax(0, 1fr); row-gap: 0; padding-block: 44px; }
-  .dlv-sec__main { display: contents; }
-  .dlv-sec__title { order: 1; margin-bottom: 16px; }
-  .dlv-sec__text { order: 2; margin-bottom: 28px; }
-  .dlv-card { order: 3; min-height: 300px; }
-  .dlv-sec__foot { order: 4; margin-top: 0; padding-top: 20px; }
-  .dlv-more { padding-top: 64px; }
+@media (max-width: 1100px) {
+  .dlv-ways, .dlv-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dlv-steps > li::before { margin-bottom: 22px; }
+  .dlv-ship { grid-template-columns: minmax(0, 1fr); }
+  .dlv-ship__map { max-width: 640px; }
 }
 @media (max-width: 767px) {
-  .dlv-head { padding-bottom: 10px; }
-  .dlv-nav { padding: 8px 0; }
-  .dlv-nav__list { margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }
-  .dlv-nav__list::-webkit-scrollbar { display: none; }
-  .dlv { padding-top: 8px; }
-  .dlv-sec { padding-block: 36px; scroll-margin-top: 48px; }
-  .dlv-sec__title { margin-bottom: 14px; }
-  .dlv-sec__text { margin-bottom: 22px; font-size: 15px; }
-  /* условия во всю ширину карточки, чертёж стоит под ними */
-  .dlv-card { min-height: 0; padding: 20px 20px 172px; }
-  .dlv-card__list { width: 100%; }
-  .dlv-card__list.bp-card__list, .dlv-card__list .bp-card__list { font-size: 14.5px; }
-  .dlv-card .bp-card__art, .dlv-sec:last-child .bp-card__art { right: -24px; bottom: -104px; width: 250px; }
-  .dlv-sec--map .bp-card__art { right: -110px; bottom: -30px; width: 400px; }
-  .dlv-sec__foot .btn { width: 100%; }
-  .dlv-more { padding-top: 52px; }
-  .dlv-more__grid { grid-template-columns: minmax(0, 1fr); }
-  .dlv-more .link-card { justify-content: center; min-height: 0; padding: 16px 76px 16px 18px; }
-  .dlv-more .link-card__arrow { left: auto; right: 18px; top: 50%; bottom: auto; margin-top: -22px; }
+  .dlv-sec { scroll-margin-top: 44px; }
+  .dlv-sec__head { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .dlv-sec__side { padding-top: 0; }
+  .dlv-way { padding: 20px 18px; }
+  .dlv-way h3 { margin-top: 24px; }
+  .dlv-way__ico { width: 46px; height: 46px; }
+  .dlv-ship__list > li { grid-template-columns: minmax(0, 1fr) auto; min-height: 0; padding: 16px 0; }
+  .dlv-ship__list h3 { grid-column: 1; font-size: 18px; }
+  .dlv-ship__list p { grid-column: 1 / -1; grid-row: 2; }
+  .dlv-ship__list b { grid-column: 2; grid-row: 1; }
+  .dlv-ship__list .blogo { --bh: 24px; }
+  .dlv-terms { grid-template-columns: minmax(0, 1fr); }
+  .dlv-terms > li, .dlv-terms > li + li { padding: 20px 0; border-left: 0; border-bottom: 1px solid var(--line-strong); }
+  .dlv-terms p { margin-top: 10px; }
+}
+@media (max-width: 519px) {
+  .dlv-ways, .dlv-steps { grid-template-columns: minmax(0, 1fr); }
+  .dlv-way { display: grid; grid-template-columns: 46px minmax(0, 1fr); column-gap: 16px; align-items: start; }
+  .dlv-way__ico { grid-row: 1 / span 2; margin: 0; }
+  .dlv-way h3 { margin-top: 2px; font-size: 18px; }
+  .dlv-steps > li { display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 16px; padding: 20px 18px; }
+  .dlv-steps > li::before { grid-row: 1 / span 2; margin: 0; }
 }

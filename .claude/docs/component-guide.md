@@ -339,7 +339,7 @@ JOIM.fav.sync(list);
   <h3 class="bp-card__title">Гарантия 12&nbsp;месяцев</h3>
   <p class="bp-card__text">Брак меняем без&nbsp;экспертизы…</p>
   <ul class="bp-card__list"><li><span>СДЭК по&nbsp;России, 2–7&nbsp;дней</span><b>от&nbsp;390&nbsp;₽</b></li></ul>
-  <a class="btn btn--sm bp-card__more" href="/warranty/">Подробнее{{icon arrow-up-right icon--move}}</a>
+  <a class="btn btn--sm bp-card__more" href="/delivery/#warranty">Подробнее{{icon arrow-up-right icon--move}}</a>
   {{> bp-seal cls=bp-card__art}}
 </li>
 ```
@@ -413,7 +413,7 @@ JOIM.fav.sync(list);
   </div>
 </form>
 ```
-- `data-form`: main.js проверяет поля при отправке (обязательные, `type="tel"` полный номер с маской `+7 000 000-00-00`, `type="email"`, поле с `data-contact` принимает телефон или почту), пишет ошибку в `.field__error` (создаёт сам), ставит `.is-invalid` и `aria-invalid`. После успеха: класс `.is-sent` (скрывает `.form__main`), показывает `[data-form-success]`, событие `form:sent` на форме (`detail` = данные формы). Ничего никуда не отправляет.
+- `data-form`: main.js проверяет поля при отправке (обязательные, `type="tel"` полный номер с маской `+7 000 000-00-00`, `type="email"`, поле с `data-contact` принимает телефон или почту), пишет ошибку в `.field__error` (создаёт сам), ставит `.is-invalid` и `aria-invalid`. После успеха: класс `.is-sent` (скрывает `.form__main`), показывает `[data-form-success]`, событие `form:sent` на форме (`detail` = данные формы и `response`). Перед этим форма уходит на сервер магазина: корзина на `/api/orders`, остальные на `/api/leads`. Если отправить не вышло, поля остаются, под кнопкой появляется `.form__error`. На GitHub Pages и в локальной папке без сервера форма ничего не отправляет и сразу показывает успех.
 - `data-form-reset`: форма в окне возвращается в исходное состояние при каждом открытии окна.
 - Поля: `.input`, `.textarea`, `.select` (48 px; на тёмном заливка `--surface-2` без контура, на светлой вставке белые с контуром); на телефоне кегль 16 px (иначе iOS увеличивает страницу). Фокус: контур цвета `--focus`.
 

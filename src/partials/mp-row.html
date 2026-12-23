@@ -1,0 +1,5 @@
+<!-- Кнопки площадок: официальные логотипы Wildberries и Ozon на их цвете (brands.css). small=1: только логотип. Ссылки: site.marketplaces -->
+<ul class="mp-row{{#if small}} mp-row--sm{{/if}}{{#if cls}} {{cls}}{{/if}}" aria-label="JOIM на&nbsp;маркетплейсах">
+  <li><a class="mp mp--wb" href="{{site.marketplaces.wb}}" target="_blank" rel="nofollow noopener"><span class="mp__text">{{> logo-wb}}<span class="visually-hidden">Wildberries</span>{{#if small}}{{else}}<span class="mp__note">4,9 и&nbsp;9&nbsp;700+ оценок</span>{{/if}}</span>{{icon arrow-up-right mp__go}}</a></li>
+  <li><a class="mp mp--ozon" href="{{site.marketplaces.ozon}}" target="_blank" rel="nofollow noopener"><span class="mp__text">{{> logo-ozon}}<span class="visually-hidden">Ozon</span>{{#if small}}{{else}}<span class="mp__note">4,9 и&nbsp;22&nbsp;500+ отзывов</span>{{/if}}</span>{{icon arrow-up-right mp__go}}</a></li>
+</ul>

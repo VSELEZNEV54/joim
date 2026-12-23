@@ -7,33 +7,37 @@
   "crumb": "Как выбрать автопылесос",
   "parents": [{ "name": "Решения и советы", "path": "/blog/" }],
   "nav": "blog",
-  "css": ["pages/content.css"],
+  "css": ["pages/content.css", "pages/article.css"],
   "js": ["pages/content.js"],
   "ogType": "article",
+  "published": "2026-12-15",
+  "updated": "2026-12-22",
   "ogImage": "/assets/img/deck/pvc8-stage.jpg"
 }
 -->
 
 <!-- Статья: какие характеристики смотреть при покупке автопылесоса. Факты о моделях из src/data/products.json -->
 
-<header class="c-hero">
+<header class="c-hero a-hero">
+  <span class="a-hero__mark" aria-hidden="true">{{icon mark}}</span>
   <div class="container c-hero__in">
     <p class="c-hero__kicker"><a href="/blog/">Решения и&nbsp;советы</a><span aria-hidden="true">·</span><span>Уборка салона</span></p>
     <h1 class="c-hero__title">Как выбрать автомобильный пылесос</h1>
     <p class="c-hero__lead">Разберем по&nbsp;порядку, какие характеристики смотреть при&nbsp;покупке. Питание и&nbsp;время работы, фильтры, контейнер, размер и&nbsp;насадки. В&nbsp;конце короткая памятка, чтобы сравнить модели за&nbsp;пару минут.</p>
     <ul class="c-hero__meta">
       <li>{{icon clock}}6&nbsp;минут</li>
-      <li>Обновлено 15&nbsp;декабря 2026</li>
+      <li>Опубликовано <time datetime="2026-12-15">15&nbsp;декабря 2026</time></li>
+      <li>Обновлено {{updatedFmt}}</li>
     </ul>
   </div>
 </header>
 
 <div class="container">
   <figure class="c-cover">
-    <div class="c-cover__frame"><img src="/assets/img/deck/pvc8-stage.jpg" alt="Автомобильный пылесос JOIM PVC-8 с&nbsp;кейсом, шлангом и&nbsp;насадками" width="1619" height="971" fetchpriority="high" decoding="async"></div>
+    <div class="c-cover__frame"><img src="/assets/img/blog/kak-vybrat-avtopylesos.jpg" alt="Автомобильный пылесос JOIM PVC-8 с кейсом, шлангом и насадками" width="1619" height="911" fetchpriority="high" decoding="async"></div>
   </figure>
 
-  <div class="c-layout">
+  <div class="c-layout a-layout">
     <nav class="c-toc" aria-label="Содержание">
       <p class="c-toc__title">Содержание</p>
       <ol>
@@ -66,7 +70,7 @@
         <li>время зарядки и&nbsp;разъем, удобнее всего USB Type-C, как у&nbsp;телефона;</li>
         <li>индикатор заряда, чтобы не&nbsp;начинать уборку с&nbsp;почти пустым аккумулятором.</li>
       </ul>
-      <p>На&nbsp;сухую уборку салона легковой машины обычно уходит 10–20&nbsp;минут. На&nbsp;максимальной мощности любой аккумулятор садится быстрее, поэтому запас по&nbsp;времени работы лишним не&nbsp;будет.</p>
+      <p>На&nbsp;сухую уборку салона легковой машины обычно уходит <span class="nowrap">10–20&nbsp;минут</span>. На&nbsp;максимальной мощности любой аккумулятор садится быстрее, поэтому запас по&nbsp;времени работы лишним не&nbsp;будет.</p>
 
       <h2 id="moshchnost">Мощность всасывания</h2>
       <p>Самая путаная характеристика. Ватты в&nbsp;карточке чаще означают потребляемую мощность мотора, а&nbsp;не&nbsp;силу тяги. Тягу показывает разрежение в&nbsp;паскалях, Па или кПа. Сравнивайте модели по&nbsp;одной и&nbsp;той же величине, иначе цифры ничего не&nbsp;скажут.</p>
@@ -75,6 +79,7 @@
 
       <h2 id="filtr">Фильтр и&nbsp;контейнер</h2>
       <p>В&nbsp;салоне много мелкой пыли, и&nbsp;пылесос без&nbsp;хорошего фильтра выдувает ее обратно. Удачная схема состоит из&nbsp;нескольких ступеней:</p>
+      {{> flow-pylesos}}
       <ul>
         <li>циклон закручивает поток, и&nbsp;тяжелый мусор вроде песка и&nbsp;крошек падает в&nbsp;контейнер, не&nbsp;забивая фильтр;</li>
         <li>фильтр грубой очистки задерживает волосы, шерсть и&nbsp;крупную пыль;</li>
@@ -131,10 +136,7 @@
       <p>Модели JOIM по&nbsp;задачам собраны в&nbsp;подборке <a href="/collections/kakoy-avtopylesos-joim/">какой автопылесос JOIM выбрать</a>, а&nbsp;характеристики рядом в&nbsp;<a href="/compare/avtopylesosy/">сравнении автопылесосов</a>. Порядок самой уборки разобран в&nbsp;руководстве <a href="/blog/salon/">как почистить салон автомобиля</a>.</p>
     </div>
 
-    <aside class="c-aside" aria-label="Еще одна модель">
-      <p class="c-aside__label">Скоро в&nbsp;продаже, ручной формат со&nbsp;съемным контейнером</p>
-      {{> product-card pvc8}}
-    </aside>
+    {{> art-aside-clean}}
   </div>
 </div>
 
@@ -151,7 +153,7 @@
     <div class="accordion">
       <div class="accordion__item is-open">
         <h3 class="accordion__head"><button class="accordion__btn" type="button">Сколько должен работать автопылесос на&nbsp;одном заряде?</button></h3>
-        <div class="accordion__panel"><div class="accordion__body"><p>На&nbsp;сухую уборку салона обычно уходит 10–20&nbsp;минут, поэтому берите модель с&nbsp;запасом. PVC-1 работает до&nbsp;40&nbsp;минут на&nbsp;одном заряде.</p></div></div>
+        <div class="accordion__panel"><div class="accordion__body"><p>На&nbsp;сухую уборку салона обычно уходит <span class="nowrap">10–20&nbsp;минут</span>, поэтому берите модель с&nbsp;запасом. PVC-1 работает до&nbsp;40&nbsp;минут на&nbsp;одном заряде.</p></div></div>
       </div>
       <div class="accordion__item">
         <h3 class="accordion__head"><button class="accordion__btn" type="button">Нужен ли HEPA-фильтр в&nbsp;машине?</button></h3>
@@ -176,9 +178,9 @@
       <a class="btn btn--soft btn--sm" href="/blog/">Все советы{{icon arrow-up-right icon--move}}</a>
     </div>
     <ul class="c-cards">
-      <li><a class="c-card" href="/blog/salon/"><span class="c-card__art c-card__art--photo" aria-hidden="true"><img src="/assets/img/deck/pvc1-detail-4.jpg" alt="" width="656" height="875" loading="lazy" decoding="async"></span><p class="c-card__kicker">Руководство</p><h3 class="c-card__title">Как почистить салон автомобиля</h3><p class="c-card__text">Порядок сухой уборки от&nbsp;ковриков до&nbsp;багажника.</p><span class="c-card__foot">7&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
-      <li><a class="c-card" href="/blog/kak-ubrat-sherst-iz-salona/"><span class="c-card__art c-card__art--photo" aria-hidden="true"><img src="/assets/img/deck/pvc1-detail-1.jpg" alt="" width="656" height="875" loading="lazy" decoding="async"></span><p class="c-card__kicker">Статья</p><h3 class="c-card__title">Как убрать шерсть из&nbsp;салона</h3><p class="c-card__text">Сиденья, ковролин и&nbsp;багажник после поездки с&nbsp;питомцем.</p><span class="c-card__foot">6&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
-      <li><a class="c-card" href="/blog/uborka-shcheley-salona/"><span class="c-card__art c-card__art--photo" aria-hidden="true"><img src="/assets/img/deck/pvc1-detail-3.jpg" alt="" width="656" height="875" loading="lazy" decoding="async"></span><p class="c-card__kicker">Статья</p><h3 class="c-card__title">Крошки и&nbsp;пыль из&nbsp;щелей салона</h3><p class="c-card__text">Между сиденьями, у&nbsp;рычага и&nbsp;в&nbsp;дефлекторах.</p><span class="c-card__foot">6&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/salon/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/blog/salon-s.jpg" alt="" width="800" height="450" loading="lazy" decoding="async"></span><p class="c-card__kicker">Руководство</p><h3 class="c-card__title">Как почистить салон автомобиля</h3><p class="c-card__text">Порядок сухой уборки от&nbsp;ковриков до&nbsp;багажника.</p><span class="c-card__foot">7&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/kak-ubrat-sherst-iz-salona/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/blog/kak-ubrat-sherst-iz-salona-s.jpg" alt="" width="800" height="450" loading="lazy" decoding="async"></span><p class="c-card__kicker">Статья</p><h3 class="c-card__title">Как убрать шерсть из&nbsp;салона</h3><p class="c-card__text">Сиденья, ковролин и&nbsp;багажник после поездки с&nbsp;питомцем.</p><span class="c-card__foot">6&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/uborka-shcheley-salona/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/blog/uborka-shcheley-salona-s.jpg" alt="" width="800" height="450" loading="lazy" decoding="async"></span><p class="c-card__kicker">Статья</p><h3 class="c-card__title">Крошки и&nbsp;пыль из&nbsp;щелей салона</h3><p class="c-card__text">Между сиденьями, у&nbsp;рычага и&nbsp;в&nbsp;дефлекторах.</p><span class="c-card__foot">6&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
     </ul>
   </div>
 </section>

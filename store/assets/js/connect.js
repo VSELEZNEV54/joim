@@ -1,7 +1,7 @@
 /* Связь с JOIM: «остров» внизу экрана, круг на телефоне, сообщение консультанта после прокрутки, окно способов связи и чат.
    Разметка: src/partials/connect.html. Тема разговора берется с кнопки data-chat-open="ES-19" или со страницы: [data-chat-topic]
    (карточка товара). С темой WhatsApp получает готовый текст, Telegram метку модели, чат приветствует вопросом о модели.
-   Ничего не отправляется: формы проверяет main.js (form[data-form]), здесь только переписка и подписи. */
+   Формы проверяет и отправляет main.js (form[data-form]), здесь только переписка и подписи. */
 (() => {
   'use strict';
   const root = document.querySelector('[data-connect]');
@@ -40,6 +40,7 @@
   }
   function syncLinks(scope = document) {
     scope.querySelectorAll('[data-msg]').forEach((a) => {
+      if (a.hasAttribute('data-msg-form')) return;
       const own = a.closest('[data-msg-topic]');
       const t = own ? { name: own.dataset.msgTopic, id: own.dataset.msgTopicId || '' } : topic;
       a.href = messengerHref(a.dataset.msg, t);
@@ -51,16 +52,30 @@
   let footerSeen = false;
   const footer = document.querySelector('.footer, footer');
   if (footer && 'IntersectionObserver' in window) {
-    new IntersectionObserver(([e]) => { footerSeen = e.isIntersecting; syncDock(); }, { rootMargin: '0px 0px -10% 0px' }).observe(footer);
+    new IntersectionObserver(([e]) => { footerSeen = e.isIntersecting; syncBoth(); }, { rootMargin: '0px 0px -10% 0px' }).observe(footer);
   }
   function syncDock() {
     const on = !quiet && (window.scrollY > innerHeight * 0.6 || dialog.open) && (!footerSeen || dialog.open);
     dock.classList.toggle('is-shown', on);
     dock.inert = !on;
   }
-  addEventListener('scroll', syncDock, { passive: true });
-  addEventListener('resize', syncDock);
-  syncDock();
+  /* круг на телефоне: на первом экране, над квизом и у подвала спрятан, при прокрутке вниз уезжает, при прокрутке вверх возвращается.
+     Пока открыто окно или видна подсказка консультанта, стоит на месте. */
+  let lastY = scrollY;
+  let goingUp = false;
+  const quizBox = document.querySelector('[data-quiz]');
+  function syncLaunch() {
+    const y = Math.max(0, scrollY);
+    if (Math.abs(y - lastY) > 6) { goingUp = y < lastY; lastY = y; }
+    const q = quizBox && quizBox.getBoundingClientRect();
+    const onQuiz = q && q.top < innerHeight - 60 && q.bottom > innerHeight * 0.5;
+    const held = dialog.open || (peek && !peek.hidden);
+    toggle.classList.toggle('is-away', !held && (!goingUp || y < innerHeight * 0.6 || footerSeen || onQuiz));
+  }
+  const syncBoth = () => { syncDock(); syncLaunch(); };
+  addEventListener('scroll', syncBoth, { passive: true });
+  addEventListener('resize', syncBoth);
+  syncBoth();
 
   /* ---------- круг: значки сменяются, пока окно закрыто ---------- */
   const faces = $$('.chat-launch__face', toggle);
@@ -117,7 +132,7 @@
     if (!dialog.open) dialog.show();
     show(name);
     [toggle, ...$$('[data-chat-open]', document)].forEach((b) => b.setAttribute('aria-expanded', String(b === opener || b === toggle)));
-    syncDock();
+    syncBoth();
     syncSpin();
     if (name === 'room') enterRoom();
     else if (name === 'call') $('#call-name').focus({ preventScroll: true });
@@ -128,6 +143,7 @@
     dialog.close();
   }
   dialog.addEventListener('close', () => {
+    if (dialog.open) return; // запоздавшее событие от syncMode(): окно уже открыто в другом режиме
     dialog.classList.remove('is-full');
     [toggle, ...$$('[data-chat-open]', document)].forEach((b) => b.setAttribute('aria-expanded', 'false'));
     toggle.setAttribute('aria-label', 'Связаться с нами');
@@ -144,6 +160,19 @@
   document.addEventListener('click', (e) => {
     const t = e.target instanceof Element ? e.target : null;
     if (!t) return;
+    // WhatsApp и MAX без указанного в src/routes.json аккаунта: просим номер и отвечаем в выбранном мессенджере
+    const via = t.closest('[data-msg-form]');
+    if (via) {
+      e.preventDefault();
+      const own = via.closest('[data-msg-topic]');
+      const name = { wa: 'WhatsApp', max: 'MAX' }[via.dataset.msg];
+      open('room', via, own ? { name: own.dataset.msgTopic, id: own.dataset.msgTopicId || '' } : undefined);
+      const radio = $(`input[name="via"][value="${name}"]`, lead);
+      if (radio) radio.checked = true;
+      if (!talked) { talked = true; bubble(`Оставьте имя и&nbsp;телефон, консультант напишет вам в&nbsp;${name}.`); quick.hidden = true; }
+      askContact();
+      return;
+    }
     const btn = t.closest('[data-chat-open]');
     if (btn) {
       e.preventDefault();
@@ -208,9 +237,9 @@
     target.focus({ preventScroll: true });
   }
   const answers = {
-    pick: ['Какая модель подойдет моей машине?', 'Подберу по&nbsp;типу и&nbsp;объему двигателя. Ответьте на&nbsp;три вопроса в&nbsp;<a href="/podbor/">подборе по&nbsp;машине</a> или напишите марку, модель и&nbsp;объем мотора, отвечу здесь.'],
+    pick: ['Какая модель подойдет моей машине?', 'Подберу по&nbsp;типу и&nbsp;объему двигателя. Ответьте на&nbsp;пять вопросов в&nbsp;<a href="/podbor/">подборе по&nbsp;машине</a> или напишите марку, модель и&nbsp;объем мотора, отвечу здесь.'],
     ship: ['Когда доставите?', 'По&nbsp;Москве курьер привезет в&nbsp;день заказа, если оформить до&nbsp;15:00. По&nbsp;России СДЭК за&nbsp;2–7&nbsp;дней, от&nbsp;390&nbsp;₽. От&nbsp;15&nbsp;000&nbsp;₽ доставка бесплатная. Подробнее на&nbsp;странице <a href="/delivery/">доставки</a>.'],
-    warranty: ['Как работает гарантия?', 'Гарантия 12&nbsp;месяцев. Если устройство пришло с&nbsp;браком, меняем без экспертизы. Все условия на&nbsp;странице <a href="/warranty/">гарантии</a>.'],
+    warranty: ['Как работает гарантия?', 'Гарантия 12&nbsp;месяцев. Если устройство пришло с&nbsp;браком, меняем без экспертизы. Все условия на&nbsp;странице <a href="/delivery/#warranty">гарантии</a>.'],
     opt: ['Нужно несколько штук для компании', 'Для компаний есть оптовые цены и&nbsp;корпоративные подарки с&nbsp;вашим логотипом. Оставьте контакты, пришлем условия.'],
   };
   const fixLinks = (html) => (location.pathname.startsWith('/joim/docs/') ? html.replace(/href="\//g, 'href="/joim/docs/') : html);
@@ -273,12 +302,17 @@
     clearTimeout(peekTimer);
     if (peek) peek.hidden = true;
     if (byUser) markRead();
+    syncLaunch();
   }
   function showPeek() {
-    if (!peek || dialog.open) return;
+    // квиз на экране: подсказка закрыла бы ответы, остается только точка на кнопке чата
+    const quiz = document.querySelector('[data-quiz]');
+    const box = quiz && quiz.getBoundingClientRect();
+    if (!peek || dialog.open || (box && box.top < innerHeight && box.bottom > 0)) return;
     if (topic) $('[data-chat-peek-text]', peek).textContent = `Есть вопросы по ${topic.name}? Напишите, отвечу здесь.`;
     peek.hidden = false;
-    peekTimer = setTimeout(() => { peek.hidden = true; }, 12000);
+    syncLaunch();
+    peekTimer = setTimeout(() => { peek.hidden = true; syncLaunch(); }, 12000);
   }
   const state = read();
   if (state === 'new') setUnread(true);

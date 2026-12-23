@@ -1,0 +1,11 @@
+<!-- Строка связи внутри раздела: вопрос слева, справа чат, мессенджеры и почта. about=pay|ship|warranty|guide|brand меняет текст и тему чата.
+     Стили .ask-row в brands.css -->
+<div class="ask-row">
+  <p class="ask-row__text">{{#if about == "pay"}}<b>Не&nbsp;проходит оплата или нужен счет?</b>{{/if}}{{#if about == "ship"}}<b>Нужно рассчитать доставку в&nbsp;ваш город?</b>{{/if}}{{#if about == "warranty"}}<b>Устройство сломалось или не&nbsp;подошло?</b>{{/if}}{{#if about == "guide"}}<b>Не&nbsp;получается? Поможем разобраться</b>{{/if}}{{#if about == "brand"}}<b>Остались вопросы?</b>{{/if}}<span>{{#if site.contacts.phone}}<a href="{{site.contacts.phoneHref}}">{{{site.contacts.phoneHtml}}}</a> или <a href="mailto:hello@joim-store.ru">hello@joim-store.ru</a>{{else}}Напишите в&nbsp;мессенджер, в&nbsp;чат или на&nbsp;<a href="mailto:hello@joim-store.ru">hello@joim-store.ru</a>{{/if}}</span></p>
+  <ul class="msg-icos ask-row__icos" aria-label="Написать нам">
+    <li><button class="msg-ico msg-ico--chat" type="button" data-chat-open="{{#if about == "pay"}}оплата{{/if}}{{#if about == "ship"}}доставка{{/if}}{{#if about == "warranty"}}гарантия{{/if}}{{#if about == "guide"}}инструкция{{/if}}" aria-label="Чат на&nbsp;сайте">{{icon chat}}</button></li>
+    <li><a class="msg-ico msg-ico--tg" href="https://t.me/joim_support_bot" target="_blank" rel="noopener" data-msg="tg" aria-label="Написать в&nbsp;Telegram">{{icon telegram}}</a></li>
+    <li><a class="msg-ico msg-ico--max" href="{{site.contacts.maxHref}}"{{{site.contacts.maxAttrs}}} data-msg="max" aria-label="Написать в&nbsp;MAX">{{icon max}}</a></li>
+    <li><a class="msg-ico msg-ico--wa" href="{{site.contacts.waHref}}"{{{site.contacts.waAttrs}}} data-msg="wa" aria-label="Написать в&nbsp;WhatsApp">{{icon whatsapp}}</a></li>
+  </ul>
+</div>

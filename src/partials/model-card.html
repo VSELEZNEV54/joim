@@ -1,0 +1,30 @@
+<!-- Карточка модели с параметрами: каталог (по 4 и по 3 в ряд) и подарки. Стили models.css (.mcard), данные product.card (cardOf в build.mjs).
+     Сверху вниз: студийное фото на белом, что это за устройство, название, чем отличается, главная цифра, параметры, цена и кнопки.
+     Строки соседних карточек стоят на одних линиях (subgrid). Вся карточка ведет в товар. why: своя строка вместо описания (подарки). -->
+<article class="mcard" aria-labelledby="mc-{{id}}" data-model="{{id}}">
+  <div class="mcard__photo">
+    <img src="{{card.img}}" alt="" width="1400" height="1400" loading="lazy" decoding="async">
+{{#if soon}}    <span class="mcard__badge mcard__badge--new">Новинка</span>
+{{else}}{{#if badge}}    <span class="mcard__badge">{{badge}}</span>
+{{/if}}{{/if}}  </div>
+  <p class="mcard__kind">{{{card.kindHtml}}}</p>
+  <h3 class="mcard__title" id="mc-{{id}}"><a class="mcard__hit" href="{{url}}">{{#if type == "vacuum"}}JOIM <span class="nowrap">{{model}}</span>{{else}}{{{shortHtml}}}{{/if}}</a></h3>
+  <p class="mcard__line">{{#if why}}{{{why}}}{{else}}{{{card.lineHtml}}}{{/if}}</p>
+  <p class="mcard__big"><b>{{{card.bigHtml}}}</b><span>{{{card.bigLabel}}}</span></p>
+  <dl class="mcard__specs">
+{{#each card.rows}}    <div><dt>{{{label}}}</dt><dd{{#if no}} class="is-no"{{/if}}>{{{html}}}</dd></div>
+{{/each}}  </dl>
+  <div class="mcard__foot">
+    <p class="mcard__price">{{#if inStock}}{{{priceHtml}}}{{else}}Скоро в&nbsp;продаже{{/if}}{{#if hasRating}}<span class="mcard__rate">{{icon star}}<span class="visually-hidden">Оценка </span>{{ratingFmt}}</span>{{/if}}</p>
+    <div class="mcard__btns">
+{{#if inStock}}      <button class="btn btn--accent" type="button" data-add-to-cart="{{id}}" data-qty="1" aria-label="Добавить в&nbsp;корзину: {{short}}">Добавить в&nbsp;корзину</button>
+{{else}}      <button class="btn btn--accent" type="button" data-notify="{{id}}" aria-haspopup="dialog" aria-label="Сообщить о поступлении: {{short}}">Сообщить</button>
+{{/if}}      <a class="btn btn--outline" href="{{url}}">Подробнее<span class="visually-hidden"> о&nbsp;{{{shortHtml}}}</span></a>
+    </div>
+  </div>
+  <div class="mcard__acts">
+    <button class="round-btn mcard__act" type="button" data-fav="{{id}}" aria-pressed="false" aria-label="В избранное: {{short}}">{{icon heart}}</button>
+    <button class="round-btn mcard__act" type="button" data-compare="{{id}}" aria-pressed="false" aria-label="Добавить к сравнению: {{short}}">{{icon compare}}</button>
+  </div>
+{{#if type == "vacuum"}}  {{> cert-chip set=vacuum cls=mcard__cert}}{{else}}  {{> cert-chip set=jump cls=mcard__cert}}{{/if}}
+</article>

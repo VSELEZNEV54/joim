@@ -3,118 +3,108 @@
   "path": "/about/",
   "title": "О бренде JOIM: пусковые устройства и автопылесосы с 2019 года",
   "description": "JOIM делает электронику для автомобиля с 2019 года: пусковые устройства Easy Start и автопылесосы. 700 000+ устройств продано, гарантия 12 месяцев на каждое.",
-  "h1": "О&nbsp;JOIM",
+  "h1": "О&nbsp;бренде JOIM",
+  "crumb": "О JOIM",
   "nav": "about",
-  "css": ["pages/content.css"],
-  "js": ["pages/content.js"],
-  "ogImage": "/assets/img/deck/mark-render-2.jpg"
+  "css": ["reels.css", "models.css", "versus.css", "pages/home.css", "pages/about.css"],
+  "js": ["reels.js"],
+  "ogImage": "/assets/img/deck/mark-render-1.jpg",
+  "preloadImage": "/assets/img/deck/mark-render-1.jpg",
+  "darkTop": true
 }
 -->
 
-<!-- О бренде в духе no.co: заявление на черном с крупной фотографией, две линейки, цифры, почему можно доверять, ссылки.
-     Цифры те же, что на главной: 700 000+ продаж на Wildberries и Ozon подтвердил клиент (30.11), 32 000+ отзывов и оценок и 4,7 сняты с площадок.
-     Про производство и заводы не пишем (бриф). Декларации ЕАЭС лежат в медиатеке JOIM (General/Сертификаты). -->
+<!-- О бренде собран из блоков главной (partials: joim-stats, reels-block, trust, cert-band; стили pages/home.css), своё только в pages/about.css:
+     первый экран со знаком · кто мы и цифры · JOIM в деле и отзывы · две линейки · путь с 2019 года · сравнение · декларация · где купить.
+     Цифры: 700 000+ продаж подтвердил клиент (30.11.2026), 32 000+ сняты с площадок, оценка везде 4,9 (решение заказчика 21.12.2026).
+     Товарный знак № 967852: свидетельство в медиатеке JOIM, зарегистрирован 14.09.2023. Даты деклараций в partials/cert-dialogs.html.
+     Про производство и заводы не пишем (бриф). -->
 
-<header class="c-hero c-hero--center">
-  <div class="container c-hero__in">
-    <p class="c-hero__kicker"><span>JOIM с&nbsp;2019 года</span></p>
-    <h1 class="c-hero__title">О&nbsp;JOIM</h1>
-    <p class="c-hero__lead">Выручаем, когда машина не&nbsp;заводится и&nbsp;рядом никого нет. Делаем электронику только для&nbsp;автомобиля: пусковые устройства Easy Start и&nbsp;автопылесосы.</p>
-  </div>
-</header>
-
-<div class="container">
-  <figure class="c-cover">
-    <div class="c-cover__frame"><img src="/assets/img/deck/mark-render-2.jpg" alt="Знак JOIM на&nbsp;корпусе пускового устройства крупным планом" width="1672" height="941" fetchpriority="high" decoding="async"></div>
-  </figure>
-</div>
-
-<section class="c-section" aria-labelledby="ab-facts-title">
-  <div class="container">
-    <h2 class="visually-hidden" id="ab-facts-title">JOIM в&nbsp;цифрах</h2>
-    <ul class="c-facts">
-      <li><b class="nums">2019</b><span>год, с&nbsp;которого JOIM делает автоэлектронику</span></li>
-      <li><b class="nums">700&nbsp;000+</b><span>устройств продано на&nbsp;Wildberries и&nbsp;Ozon</span></li>
-      <li><b class="nums">32&nbsp;000+</b><span>отзывов и&nbsp;оценок на&nbsp;Wildberries и&nbsp;Ozon</span></li>
-      <li><b class="nums">12&nbsp;мес</b><span>гарантии на&nbsp;каждое устройство</span></li>
-    </ul>
-  </div>
-</section>
-
-<section class="c-section c-section--line" aria-labelledby="ab-story-title">
-  <div class="container c-split c-split--media">
-    <div class="prose">
-      <h2 id="ab-story-title">Почему мы этим занимаемся</h2>
-      <p>Севший аккумулятор случается с&nbsp;каждым: морозное утро, свет, забытый на&nbsp;ночь, долгая стоянка в&nbsp;аэропорту. Раньше выход был один: искать вторую машину, провода и&nbsp;человека, который поможет.</p>
-      <p>Мы делаем так, чтобы помощь лежала в&nbsp;багажнике. Пусковое устройство JOIM размером со&nbsp;смартфон заводит мотор с&nbsp;полностью севшей батареей, без второй машины и&nbsp;эвакуатора. А&nbsp;пока оно ждет своего часа, заряжает телефон и&nbsp;светит фонарем.</p>
-      <p>Потом появились автопылесосы: чтобы салон после дачи, пляжа или поездки с&nbsp;собакой можно было убрать за&nbsp;десять минут, не&nbsp;заезжая на&nbsp;мойку.</p>
+<div class="ab">
+  <section class="ab-hero" aria-labelledby="ab-title">
+    <img class="ab-hero__img" src="/assets/img/deck/mark-render-1.jpg" alt="" width="1672" height="941" fetchpriority="high" decoding="async">
+    <div class="container ab-hero__in">
+      <h1 class="ab-hero__title" id="ab-title">О&nbsp;бренде JOIM</h1>
+      <p class="ab-hero__lead">Делаем электронику только для&nbsp;автомобиля: пусковые устройства и&nbsp;автопылесосы.</p>
+      <p class="ab-hero__btns"><a class="btn btn--accent btn--lg" href="/catalog/">Смотреть каталог</a><a class="btn btn--outline btn--lg" href="#reels-title">JOIM в&nbsp;деле</a></p>
     </div>
-    <div class="c-split__media"><img src="/assets/img/deck/photo-hood.jpg" alt="Пусковое устройство JOIM ES-19 с&nbsp;клеммами на&nbsp;аккумуляторе" width="1672" height="940" loading="lazy" decoding="async"></div>
-  </div>
-</section>
+  </section>
 
-<section class="c-section c-section--alt" aria-labelledby="ab-lines-title">
-  <div class="container">
-    <div class="section-head"><h2 class="section-title" id="ab-lines-title">Две линейки</h2></div>
-    <ul class="c-cards">
-      <li><a class="c-card c-card--big" href="/catalog/puskovye-ustroystva/">
-        <span class="c-card__art c-card__art--photo"><img src="/assets/img/deck/es19-stage.jpg" alt="" width="1258" height="941" loading="lazy" decoding="async"></span>
-        <p class="c-card__kicker">Easy Start</p>
-        <h3 class="c-card__title">Пусковые устройства</h3>
-        <p class="c-card__text">От&nbsp;компактной <span class="nowrap">ES-2</span> для&nbsp;малолитражки до&nbsp;<span class="nowrap">ES-55</span> с&nbsp;компрессором для&nbsp;любого мотора. Для&nbsp;сети 24&nbsp;В есть отдельная модель.</p>
-        <span class="c-card__foot">Смотреть линейку<span class="c-card__go">{{icon arrow-up-right}}</span></span>
-      </a></li>
-      <li><a class="c-card c-card--big" href="/catalog/avtopylesosy/">
-        <span class="c-card__art c-card__art--photo"><img src="/assets/img/deck/pvc1-stage.jpg" alt="" width="1672" height="941" loading="lazy" decoding="async"></span>
-        <p class="c-card__kicker">PVC</p>
-        <h3 class="c-card__title">Автопылесосы</h3>
-        <p class="c-card__text">Беспроводные пылесосы для&nbsp;салона и&nbsp;багажника: песок, крошки, шерсть. <span class="nowrap">PVC-1</span> в&nbsp;алюминиевом корпусе работает до&nbsp;40&nbsp;минут.</p>
-        <span class="c-card__foot">Смотреть линейку<span class="c-card__go">{{icon arrow-up-right}}</span></span>
-      </a></li>
-    </ul>
-  </div>
-</section>
+  <section class="about" aria-labelledby="about-title">
+    <h2 class="about__title" id="about-title">Спокойствие, <span>которое помещается в&nbsp;бардачок</span></h2>
+    <p class="about__text">Аккумулятор садится у&nbsp;каждого: морозное утро, забытый на&nbsp;ночь свет, долгая стоянка в&nbsp;аэропорту. Раньше приходилось искать вторую машину и&nbsp;провода. Пусковое JOIM размером со&nbsp;смартфон заводит мотор само. Потом появились автопылесосы: салон после дачи или собаки чистый за&nbsp;десять минут.</p>
+    {{> joim-stats}}
+  </section>
 
-<section class="c-section" aria-labelledby="ab-trust-title">
-  <div class="container">
-    <div class="section-head"><h2 class="section-title" id="ab-trust-title">Почему нам доверяют</h2></div>
-    <ul class="c-terms">
-      <li class="c-term">
-        <span class="c-term__icon">{{icon star}}</span>
-        <h3 class="c-term__title">Оценка 4,7 на&nbsp;площадках</h3>
-        <p class="c-term__text">На&nbsp;Wildberries и&nbsp;Ozon, где покупатели оставили больше 32&nbsp;000 отзывов и&nbsp;оценок. <a href="/reviews/">Почитать отзывы</a></p>
-      </li>
-      <li class="c-term">
-        <span class="c-term__icon">{{icon shield}}</span>
-        <h3 class="c-term__title">Гарантия 12&nbsp;месяцев</h3>
-        <p class="c-term__text">На&nbsp;каждое устройство, где&nbsp;бы вы его ни&nbsp;купили. Брак меняем без экспертизы. <a href="/warranty/">Условия</a></p>
-      </li>
-      <li class="c-term">
-        <span class="c-term__icon">{{icon check}}</span>
-        <h3 class="c-term__title">Декларации соответствия</h3>
-        <p class="c-term__text">Устройства продаются с&nbsp;декларациями соответствия ЕАЭС. Пришлем копию по&nbsp;запросу на&nbsp;<a href="mailto:hello@joim-store.ru">hello@joim-store.ru</a>.</p>
-      </li>
-      <li class="c-term">
-        <span class="c-term__icon">{{icon chat}}</span>
-        <h3 class="c-term__title">Живая поддержка</h3>
-        <p class="c-term__text">Отвечаем в&nbsp;чате, мессенджерах и&nbsp;по&nbsp;телефону. Поможем подобрать модель под&nbsp;вашу машину. <a href="/contacts/">Контакты</a></p>
-      </li>
-    </ul>
-  </div>
-</section>
+  <section class="reels" aria-labelledby="reels-title" data-reels>
+    {{> reels-block}}
+    {{> trust}}
+  </section>
 
-<section class="c-section c-section--line" aria-labelledby="ab-buy-title">
-  <div class="container">
-    <div class="section-head"><h2 class="section-title" id="ab-buy-title">Где купить JOIM</h2></div>
-    <ul class="c-cards">
-      <li><a class="c-card" href="/catalog/"><span class="c-card__art" aria-hidden="true">{{> bp-box}}</span><p class="c-card__kicker">Сайт</p><h3 class="c-card__title">Здесь, на&nbsp;сайте</h3><p class="c-card__text">Курьер по&nbsp;Москве в&nbsp;день заказа, СДЭК по&nbsp;России, самовывоз на&nbsp;Автозаводской.</p><span class="c-card__foot">В&nbsp;каталог<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
-      <li><a class="c-card" href="{{site.marketplaces.wb}}" target="_blank" rel="nofollow noopener"><span class="c-card__art" aria-hidden="true">{{> bp-crate}}</span><p class="c-card__kicker">Маркетплейс</p><h3 class="c-card__title">JOIM на&nbsp;Wildberries</h3><p class="c-card__text">Официальная витрина бренда.</p><span class="c-card__foot">Открыть<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
-      <li><a class="c-card" href="{{site.marketplaces.ozon}}" target="_blank" rel="nofollow noopener"><span class="c-card__art" aria-hidden="true">{{> bp-crate}}</span><p class="c-card__kicker">Маркетплейс</p><h3 class="c-card__title">JOIM на&nbsp;Ozon</h3><p class="c-card__text">Официальный магазин продавца.</p><span class="c-card__foot">Открыть<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
-      <li><a class="c-card" href="/corporate/"><span class="c-card__art" aria-hidden="true">{{> bp-seal}}</span><p class="c-card__kicker">Компаниям</p><h3 class="c-card__title">Опт и&nbsp;подарки</h3><p class="c-card__text">Поставки для&nbsp;автопарков, магазинов и&nbsp;подарков сотрудникам.</p><span class="c-card__foot">Условия<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
-    </ul>
-  </div>
-</section>
+  <section class="ab-lines" aria-labelledby="ab-lines-title">
+    <h2 class="visually-hidden" id="ab-lines-title">Что мы делаем</h2>
+    <div class="models__pair">
+      <article class="model model--half" aria-labelledby="ab-jump">
+        <div class="model__copy">
+          <p class="model__kicker">Пять моделей Easy Start</p>
+          <h3 class="model__title" id="ab-jump"><a class="model__hit" href="/catalog/puskovye-ustroystva/">Пусковые устройства</a></h3>
+          <p class="model__links"><a class="btn btn--accent model__btn" href="/catalog/puskovye-ustroystva/">Смотреть все</a><a class="btn btn--outline model__btn" href="/podbor/">Подобрать</a></p>
+        </div>
+        <div class="model__art" aria-hidden="true"><img class="model__render" src="{{products.es19.modelTile.dark.src}}" alt="" width="{{products.es19.modelTile.dark.w}}" height="{{products.es19.modelTile.dark.h}}" loading="lazy" decoding="async" style="{{products.es19.modelTile.dark.style}}"></div>
+      </article>
+      <article class="model model--half" aria-labelledby="ab-vac">
+        <div class="model__copy">
+          <p class="model__kicker">Три модели PVC</p>
+          <h3 class="model__title" id="ab-vac"><a class="model__hit" href="/catalog/avtopylesosy/">Автопылесосы</a></h3>
+          <p class="model__links"><a class="btn btn--accent model__btn" href="/catalog/avtopylesosy/">Смотреть все</a></p>
+        </div>
+        <div class="model__art" aria-hidden="true"><img class="model__render" src="{{products.pvc1.modelTile.dark.src}}" alt="" width="{{products.pvc1.modelTile.dark.w}}" height="{{products.pvc1.modelTile.dark.h}}" loading="lazy" decoding="async" style="{{products.pvc1.modelTile.dark.style}}"></div>
+      </article>
+    </div>
+  </section>
 
-<section class="c-section c-section--alt" aria-label="Подбор модели">
-  <div class="container">{{> c-cta}}</div>
-</section>
+  <section class="ab-way paper" aria-labelledby="ab-way-title">
+    <div class="container">
+      <h2 class="ab-title" id="ab-way-title">Семь лет в&nbsp;деле</h2>
+      <ol class="ab-way__list">
+        <li><b class="nums">2019</b><h3>Начали</h3><p>Выбрали одну тему: электроника для&nbsp;автомобиля.</p></li>
+        <li><b class="nums">2023</b><h3>Свой товарный знак</h3><p>JOIM в&nbsp;реестре Роспатента, №&nbsp;967852.</p></li>
+        <li><b class="nums">2025</b><h3>Декларация на&nbsp;пусковые</h3><p>Все пять моделей проверены по&nbsp;правилам ЕАЭС.</p></li>
+        <li><b class="nums">2026</b><h3>700&nbsp;000 устройств</h3><p>Столько продано на&nbsp;Wildberries и&nbsp;Ozon. Автопылесосы тоже получили декларацию.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="ab-vs" aria-labelledby="versus-title">
+    <div class="container">
+      <h2 class="ab-title" id="versus-title">JOIM и&nbsp;другие устройства</h2>
+      <!-- Справа не обвинения, а что проверить у другой марки: сравнение без доказательств закон о рекламе запрещает -->
+      <table class="pdp-versus__table" role="table" aria-labelledby="versus-title">
+        <thead role="rowgroup">
+          <tr role="row"><th role="columnheader" scope="col"><span class="visually-hidden">Признак</span></th><th role="columnheader" scope="col" class="pdp-versus__us">JOIM</th><th role="columnheader" scope="col">Другая марка</th></tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th role="rowheader" scope="row">Защита</th><td role="cell" class="pdp-versus__us">{{icon check}}<span>9&nbsp;защит в&nbsp;каждом пусковом, электроника машины в&nbsp;порядке</span></td><td role="cell">Проверьте, есть&nbsp;ли защита</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">Испытания</th><td role="cell" class="pdp-versus__us">{{icon check}}<span>Лабораторные тесты и&nbsp;более 100&nbsp;тестов запуска</span></td><td role="cell">Поищите подтверждение</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">Документы</th><td role="cell" class="pdp-versus__us">{{icon check}}<span>Декларация ЕАЭС на&nbsp;каждую модель</span></td><td role="cell">Запросите документ</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">Комплект</th><td role="cell" class="pdp-versus__us">{{icon check}}<span>Кабели, адаптер и&nbsp;кейс в&nbsp;коробке</span></td><td role="cell">Сравните, что внутри</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">Инструкция</th><td role="cell" class="pdp-versus__us">{{icon check}}<span>На&nbsp;русском, и&nbsp;<a href="/instructions/">электронная со&nbsp;схемами</a></span></td><td role="cell">Проверьте язык</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">Гарантия</th><td role="cell" class="pdp-versus__us">{{icon check}}<span>12&nbsp;месяцев, <a href="/delivery/#warranty">брак меняем без&nbsp;экспертизы</a></span></td><td role="cell">Уточните срок и&nbsp;условия</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  {{> cert-band}}
+
+  <section class="ab-buy paper" aria-labelledby="ab-buy-title">
+    <div class="container">
+      <h2 class="ab-title" id="ab-buy-title">Где купить JOIM</h2>
+      <div class="ab-buy__row">
+        <a class="ab-buy__site" href="/catalog/"><span class="ab-buy__mark">{{icon mark}}</span><span class="mp__text"><b>На&nbsp;сайте</b><span>Доставка по&nbsp;всей России</span></span>{{icon arrow-up-right mp__go}}</a>
+        {{> mp-row}}
+      </div>
+      {{> ask-row about=brand}}
+    </div>
+  </section>
+</div>

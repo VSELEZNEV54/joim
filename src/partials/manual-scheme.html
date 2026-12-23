@@ -1,0 +1,15 @@
+<!-- Интерактивная схема устройства: чертеж с номерами и список деталей. Нужен объект manual (src/data/manuals.mjs).
+     Номер и строка списка подсвечивают друг друга (manual.js), без скрипта это просто подписанный чертеж. Стили manual.css -->
+<div class="msch{{#if manual.views.0.tall}} msch--tall{{/if}}{{#if manual.views.0.big}} msch--big{{/if}}" data-scheme>
+  <div class="msch__stage">
+{{#each manual.views}}    <div class="msch__view{{#if this.wide}} msch__view--wide{{/if}}{{#if this.tall}} msch__view--tall{{/if}}">
+      <img src="{{src}}" alt="{{this.alt}}" width="{{w}}" height="{{h}}" loading="lazy" decoding="async">
+      <svg class="msch__lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">{{#each this.marks}}<path d="M{{x}} {{y}}L{{lx}} {{ly}}" data-line="{{n}}"/>{{/each}}</svg>
+{{#each this.marks}}      <span class="msch__dot" style="left:{{x}}%;top:{{y}}%" data-dot="{{n}}"></span>
+      <button class="msch__num" type="button" style="left:{{lx}}%;top:{{ly}}%" data-mark="{{n}}" aria-label="Деталь {{n}}">{{n}}</button>
+{{/each}}    </div>
+{{/each}}  </div>
+  <ol class="msch__list">
+{{#each manual.parts}}    <li class="msch__item" data-part="{{n}}"><span class="msch__n" aria-hidden="true">{{n}}</span><div><b>{{{this.t}}}</b>{{#if this.p}}<p>{{{this.p}}}</p>{{/if}}</div></li>
+{{/each}}  </ol>
+</div>

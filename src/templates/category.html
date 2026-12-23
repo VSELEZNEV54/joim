@@ -6,23 +6,37 @@
 -->
 
 <!-- Шаблон каталога: один файл на пять адресов (категории из src/data/products.json).
-     Сверху вниз: заголовок · чипы категорий · панель (счетчик, «В продаже», поиск по списку) · плитки моделей на всю ширину окна
-     (как на главной) · полоса-ссылка под списком · на хабе пусковых: «Какую модель выбрать» · темная панель с чертежом (описание
-     раздела) · на хабе пусковых: вопросы и ответы · блок с формой вопроса. Сортировку и поиск делает pages/category.js. -->
+     Сверху вниз: светлый первый экран с заголовком и рядом моделей (как на странице Mac у Apple) · чипы категорий · панель (счетчик,
+     «В продаже», поиск) · карточки моделей с параметрами (partials/model-card.html), пусковые по четыре в ряд, пылесосы по три ·
+     на хабе пусковых: «Какую модель выбрать» · темная панель с чертежом (описание раздела) · на хабе пусковых: вопросы и ответы ·
+     блок с формой вопроса на зеленом фоне со знаком JOIM. Поиск, отбор и стрелки ряда: pages/category.js. -->
 
-<!-- 1. Заголовок, чипы, панель и строки товаров -->
-<!-- 0. Первый экран в духе no.co: на черном крупный заголовок, одна строка о разделе и линейка моделей раздела (до пяти кадров,
-     края растворены в черный). Кадры: плитки товаров из справочника (img). -->
-<section class="cat-hero" aria-labelledby="cat-title">
-  <div class="cat-hero__copy">
+<!-- 1. Первый экран: заголовок по центру и ряд всех моделей раздела, каждая ведет в свою карточку товара. На странице всех товаров
+     между пусковыми и пылесосами тонкий разделитель. Если моделей больше, чем помещается, ряд листается, появляются стрелки. -->
+<section class="paper cat-hero" aria-labelledby="cat-title">
+  <div class="container cat-hero__copy">
     <h1 class="cat-hero__title" id="cat-title">{{{cat.h1}}}</h1>
     <p class="cat-hero__lead">{{{cat.heroLead}}}</p>
   </div>
-  <ul class="cat-hero__line" aria-hidden="true">
-{{#each items}}    <li class="cat-hero__item"><img src="{{img}}" alt="" width="{{w}}" height="{{h}}" decoding="async"{{#if first}} fetchpriority="high"{{/if}}></li>
-{{/each}}  </ul>
+  <nav class="lineup{{#if cat.isAll}} lineup--all{{/if}}" aria-label="Модели раздела" data-lineup>
+    <div class="lineup__scroll" data-lineup-scroll>
+{{#each cat.groups}}      <div class="lineup__group">
+{{#if titleHtml}}        <p class="lineup__name">{{{titleHtml}}}</p>
+{{/if}}        <ul class="lineup__list">
+{{#each items}}          <li><a class="lineup__item" href="{{url}}">
+            <span class="lineup__img"><img src="{{card.row.src}}" alt="" width="{{card.row.w}}" height="{{card.row.h}}" style="--h: {{card.row.h}}" decoding="async"></span>
+            <b>{{{shortHtml}}}</b>
+            <small{{#if soon}} class="is-new"{{/if}}>{{#if inStock}}{{{priceHtml}}}{{else}}Новинка{{/if}}</small>
+          </a></li>
+{{/each}}        </ul>
+      </div>
+{{/each}}    </div>
+    <button class="round-btn round-btn--solid lineup__arrow lineup__arrow--prev" type="button" aria-label="Предыдущие модели" data-lineup-prev hidden>{{icon arrow-left}}</button>
+    <button class="round-btn round-btn--solid lineup__arrow lineup__arrow--next" type="button" aria-label="Следующие модели" data-lineup-next hidden>{{icon arrow-right}}</button>
+  </nav>
 </section>
 
+<!-- 2. Чипы, панель и карточки товаров -->
 <section class="cat" aria-label="Товары раздела">
   <div class="container">
 
@@ -42,17 +56,27 @@
       </form>
     </div>
 
-  </div>
-
-  <!-- плитки моделей на всю ширину окна, как на главной (partials/model-tile.html): раскладку задает сборка (tileLayout в build.mjs),
-       после отбора и поиска ее повторяет category.js. В углу плитки сердце избранного и кнопка сравнения. -->
-  <h2 class="visually-hidden">Товары</h2>
-  <ul class="models models--grid cat-models" data-cat-grid>
-{{#each tiles}}    <li data-cat-item="{{id}}"{{#if inStock}} data-price="{{price}}"{{/if}}{{#if tileFull}} class="is-full"{{/if}}>{{> model-tile id size=tileSize tone=tileTone actions=1}}</li>
-{{/each}}  </ul>
-
-  <div class="container">
-
+    <!-- карточки моделей: параметры каждой модели видны сразу. Последней в группе может стоять плитка-ссылка (.mnext): она занимает
+         место до конца ряда при любом числе карточек -->
+{{#each cat.groups}}    <div class="cat-group" data-cat-group>
+{{#if titleHtml}}      <div class="cat-group__head"><h2 class="cat-group__title">{{{titleHtml}}}</h2><a class="btn btn--soft" href="{{path}}">Весь раздел</a></div>
+{{else}}      <h2 class="visually-hidden">Товары</h2>
+{{/if}}      <ul class="mcards mcards--{{cols}}" data-cat-grid>
+{{#each items}}        <li data-cat-item="{{id}}"{{#if inStock}} data-price="{{price}}"{{/if}}>{{> model-card}}</li>
+{{/each}}{{#if next == "podbor"}}        {{> next-podbor}}
+{{/if}}{{#if next == "kompressor"}}        <li class="mnext"><a class="mnext__in" href="/catalog/puskovye-ustroystva/">
+          <img src="/assets/img/deck/photo-hood.jpg" alt="Пусковое устройство JOIM ES-19 с&nbsp;клеммами под&nbsp;капотом автомобиля" width="1672" height="940" loading="lazy" decoding="async">
+          <span class="mnext__text"><b>Нужно уже сейчас?</b><span><span class="nowrap">ES-19</span> и&nbsp;<span class="nowrap">ES-29</span> есть в&nbsp;продаже, от&nbsp;{{price es19}}.</span></span>
+          <span class="btn btn--accent mnext__btn">Все пусковые</span>
+        </a></li>
+{{/if}}{{#if next == "pylesosy"}}        <li class="mnext"><a class="mnext__in" href="/catalog/puskovye-ustroystva/">
+          <img src="/assets/img/hero/es29-hero.jpg" alt="Пусковое устройство JOIM Easy Start ES-29 подключено к&nbsp;аккумулятору под&nbsp;капотом" width="2400" height="1339" loading="lazy" decoding="async">
+          <span class="mnext__text"><b>А&nbsp;если сядет аккумулятор?</b><span>Пусковое устройство заведет машину без&nbsp;второй машины и&nbsp;проводов. От&nbsp;{{price es19}}.</span></span>
+          <span class="btn btn--accent mnext__btn">Пусковые устройства</span>
+        </a></li>
+{{/if}}      </ul>
+    </div>
+{{/each}}
     <div class="cat-empty" data-cat-empty hidden>
       <p class="cat-empty__title">Ничего не&nbsp;нашлось</p>
       <p class="cat-empty__text" data-cat-empty-text>В&nbsp;этом разделе нет таких товаров.</p>
@@ -62,32 +86,7 @@
 {{/if}}      </div>
     </div>
 
-    <!-- полоса-ссылка под списком: подбор по машине, а в разделах без пусковых в продаже ссылка на них -->
-{{#if cat.id == "kompressor"}}    <a class="cat-promo cat-promo--stage" href="/catalog/puskovye-ustroystva/">
-      <span class="cat-promo__text">
-        <span class="cat-promo__title">Уже в&nbsp;продаже: <span class="nowrap">ES-19</span> и&nbsp;<span class="nowrap">ES-29</span></span>
-        <span class="cat-promo__note">Пусковые устройства от&nbsp;{{price es19}}</span>
-      </span>
-      <span class="round-btn cat-promo__arrow" aria-hidden="true">{{icon arrow-up-right}}</span>
-      <img class="cat-promo__img" src="/assets/img/deck/es19-stage.jpg" alt="Пусковое устройство JOIM Easy Start ES-19 на&nbsp;темной сцене" width="1258" height="941" loading="lazy" decoding="async">
-    </a>
-{{else}}{{#if cat.id == "pylesosy"}}    <a class="cat-promo cat-promo--stage" href="/catalog/puskovye-ustroystva/">
-      <span class="cat-promo__text">
-        <span class="cat-promo__title">Пусковые устройства</span>
-        <span class="cat-promo__note">Easy&nbsp;Start, от&nbsp;{{price es19}}</span>
-      </span>
-      <span class="round-btn cat-promo__arrow" aria-hidden="true">{{icon arrow-up-right}}</span>
-      <img class="cat-promo__img" src="/assets/img/deck/es19-stage.jpg" alt="Пусковое устройство JOIM Easy Start ES-19 на&nbsp;темной сцене" width="1258" height="941" loading="lazy" decoding="async">
-    </a>
-{{else}}    <a class="cat-promo cat-promo--photo" href="/podbor/">
-      <span class="cat-promo__text">
-        <span class="cat-promo__title">Подбор по&nbsp;машине</span>
-        <span class="cat-promo__note">Три вопроса про&nbsp;мотор и&nbsp;ответ с&nbsp;ценой</span>
-      </span>
-      <span class="round-btn cat-promo__arrow" aria-hidden="true">{{icon arrow-up-right}}</span>
-      <img class="cat-promo__img" src="/assets/img/deck/photo-hood.jpg" alt="Пусковое устройство JOIM ES-19 с&nbsp;клеммами под&nbsp;капотом автомобиля" width="1672" height="940" loading="lazy" decoding="async">
-    </a>
-{{/if}}{{/if}}  </div>
+  </div>
 </section>
 
 {{#if cat.id == "puskovye"}}<!-- 2. Хаб пусковых: какую модель выбрать (две модели в продаже) -->
@@ -136,10 +135,10 @@
       <div class="cat-about__body">
         <h2 class="cat-about__title" id="cat-about-title">{{#if cat.id == "puskovye"}}Как выбрать пусковое устройство{{else}}{{#if cat.id == "kompressor"}}О&nbsp;моделях с&nbsp;компрессором{{else}}{{#if cat.id == "dizel"}}О&nbsp;моделях для&nbsp;дизеля{{else}}{{#if cat.id == "pylesosy"}}Об&nbsp;автопылесосах JOIM{{else}}О&nbsp;каталоге JOIM{{/if}}{{/if}}{{/if}}{{/if}}</h2>
         <p class="cat-about__lead">{{{cat.intro}}}</p>
-{{#if cat.id == "puskovye"}}        <div class="cat-about__text">
+{{#if cat.id == "puskovye"}}        <div class="cat-about__text" data-clip>
           <p>Пусковое устройство, или бустер для&nbsp;автомобиля, выбирают по&nbsp;топливу и&nbsp;объему двигателя. Easy&nbsp;Start <span class="nowrap">ES-19</span> с&nbsp;пусковым током {{{products.es19.specs.current}}} рассчитан на&nbsp;такие моторы: {{{products.es19.specs.engines}}}. Этого хватает почти любой легковой машине. <span class="nowrap">ES-29</span> с&nbsp;пиковым током {{{products.es29.specs.current}}} берут под&nbsp;большие двигатели ({{{products.es29.specs.engines}}}), грузовую технику и&nbsp;когда в&nbsp;семье несколько машин.</p>
           <p>Если машина зимует на&nbsp;улице, закладывайте запас по&nbsp;объему в&nbsp;полтора раза: любой литий на&nbsp;холоде отдает меньше. Одна попытка запуска съедает от&nbsp;3&nbsp;до&nbsp;8&nbsp;процентов заряда. На&nbsp;одном заряде <span class="nowrap">ES-19</span> делает {{{products.es19.specs.starts}}} запусков, <span class="nowrap">ES-29</span> {{{products.es29.specs.starts}}}. Обе модели работают {{{products.es19.specs.temp}}} и&nbsp;подходят не&nbsp;только машине: ими заводят мотоциклы, лодки, гидроциклы и&nbsp;снегоходы.</p>
-          <p>Модель под&nbsp;свой мотор покажет <a href="/podbor/">подбор по&nbsp;машине</a>: три вопроса и&nbsp;ответ с&nbsp;ценой. Чем бустер отличается от&nbsp;зарядного, разбираем в&nbsp;статье <a href="/blog/vybor/">«Пусковое или <span class="nowrap">пуско-зарядное</span> устройство: в&nbsp;чем разница»</a>. Что делать на&nbsp;месте, читайте в&nbsp;статье <a href="/blog/akkumulyator/">«Сел аккумулятор: что делать и&nbsp;как завести машину без&nbsp;помощи»</a>.</p>
+          <p>Модель под&nbsp;свой мотор покажет <a href="/podbor/">подбор по&nbsp;машине</a>: пять вопросов и&nbsp;подходящие модели. Чем бустер отличается от&nbsp;зарядного, разбираем в&nbsp;статье <a href="/blog/vybor/">«Пусковое или <span class="nowrap">пуско-зарядное</span> устройство: в&nbsp;чем разница»</a>. Что делать на&nbsp;месте, читайте в&nbsp;статье <a href="/blog/akkumulyator/">«Сел аккумулятор: что делать и&nbsp;как завести машину без&nbsp;помощи»</a>.</p>
         </div>
 {{/if}}        <ul class="cat-about__links">
 {{#if cat.id != "pylesosy"}}          <li><a class="btn btn--outline btn--sm" href="/podbor/">Подбор по&nbsp;машине{{icon arrow-up-right icon--move}}</a></li>
@@ -149,10 +148,8 @@
 {{/if}}{{#if cat.id == "kompressor"}}          <li><a class="btn btn--outline btn--sm" href="/catalog/puskovye-ustroystva/">Все пусковые устройства{{icon arrow-up-right icon--move}}</a></li>
 {{/if}}{{#if cat.id == "dizel"}}          <li><a class="btn btn--outline btn--sm" href="/catalog/puskovye-ustroystva/">Все пусковые устройства{{icon arrow-up-right icon--move}}</a></li>
 {{/if}}{{#if cat.id == "pylesosy"}}          <li><a class="btn btn--outline btn--sm" href="/faq/">Частые вопросы{{icon arrow-up-right icon--move}}</a></li>
-{{/if}}{{#if cat.id == "all"}}          <li><a class="btn btn--outline btn--sm" href="/delivery/">Доставка и&nbsp;оплата{{icon arrow-up-right icon--move}}</a></li>
-          <li><a class="btn btn--outline btn--sm" href="/warranty/">Гарантия и&nbsp;возврат{{icon arrow-up-right icon--move}}</a></li>
-{{/if}}{{#if cat.id == "pylesosy"}}          <li><a class="btn btn--outline btn--sm" href="/warranty/">Гарантия и&nbsp;возврат{{icon arrow-up-right icon--move}}</a></li>
-          <li><a class="btn btn--outline btn--sm" href="/delivery/">Доставка и&nbsp;оплата{{icon arrow-up-right icon--move}}</a></li>
+{{/if}}{{#if cat.id == "all"}}          <li><a class="btn btn--outline btn--sm" href="/delivery/">Доставка, оплата и&nbsp;гарантия{{icon arrow-up-right icon--move}}</a></li>
+{{/if}}{{#if cat.id == "pylesosy"}}          <li><a class="btn btn--outline btn--sm" href="/delivery/">Доставка, оплата и&nbsp;гарантия{{icon arrow-up-right icon--move}}</a></li>
 {{/if}}        </ul>
       </div>
 {{#if cat.id == "pylesosy"}}      <!-- чертеж автопылесоса PVC-1: вид спереди и вид сверху -->
@@ -239,22 +236,17 @@
   </div>
 </section>
 
-{{/if}}<!-- 5. Вопрос по выбору: кадр из серии справа стоит прямо на странице, слева светлая карточка-форма с уголками -->
-<section class="cat-ask" id="cat-ask" aria-labelledby="cat-ask-title">
-{{#if cat.id == "all"}}  <img class="cat-ask__bg" src="/assets/img/deck/es19-stage.jpg" alt="Пусковое устройство JOIM Easy Start ES-19 на&nbsp;темной сцене" width="1258" height="941" loading="lazy" decoding="async">
-{{/if}}{{#if cat.id == "puskovye"}}  <img class="cat-ask__bg" src="/assets/img/deck/es29-stage.jpg" alt="Пусковое устройство JOIM Easy Start ES-29 на&nbsp;темной сцене" width="1258" height="941" loading="lazy" decoding="async">
-{{/if}}{{#if cat.id == "kompressor"}}  <img class="cat-ask__bg" src="/assets/img/deck/es99-stage.jpg" alt="Пусковое устройство с&nbsp;компрессором JOIM Easy Start ES-99 со&nbsp;шлангом" width="1258" height="941" loading="lazy" decoding="async">
-{{/if}}{{#if cat.id == "dizel"}}  <img class="cat-ask__bg" src="/assets/img/deck/es55-stage.jpg" alt="Пусковое устройство с&nbsp;компрессором JOIM Easy Start ES-55 со&nbsp;шлангом" width="1448" height="1082" loading="lazy" decoding="async">
-{{/if}}{{#if cat.id == "pylesosy"}}  <img class="cat-ask__bg cat-ask__bg--wide" src="/assets/img/deck/pvc1-stage.jpg" alt="Беспроводные автопылесосы JOIM PVC-1 в&nbsp;оранжевом и&nbsp;черном корпусе" width="1672" height="941" loading="lazy" decoding="async">
-{{/if}}  <div class="gridlines" aria-hidden="true"></div>
+{{/if}}<!-- 5. Вопрос по выбору: фирменный зеленый фон с крупным знаком JOIM (как у «Подберем модель под вашу машину»), слева светлая форма -->
+<section class="is-dark cat-ask" id="cat-ask" aria-labelledby="cat-ask-title">
+  <span class="cat-ask__mark" aria-hidden="true">{{icon mark}}</span>
   <div class="container cat-ask__in">
     <div class="bracket-card cat-ask__card">
       <form class="form" data-form novalidate>
         <div class="form__main">
           <h2 class="section-title" id="cat-ask-title">Остались вопросы?</h2>
           <p class="cat-ask__lead">{{#if cat.id == "pylesosy"}}Расскажем про&nbsp;насадки и&nbsp;фильтры, ответим про&nbsp;доставку и&nbsp;гарантию.{{else}}Подскажем модель под&nbsp;ваш мотор, ответим про&nbsp;доставку и&nbsp;гарантию.{{/if}} Отвечаем сами, без&nbsp;<span class="nowrap">колл-центра</span> подрядчика.</p>
-          <p class="cat-ask__tel">Или позвоните: <a href="tel:+74951201140">+7&nbsp;495&nbsp;120-11-40</a></p>
-          <div class="form__row">
+{{#if site.contacts.phone}}          <p class="cat-ask__tel">Или позвоните: <a href="{{site.contacts.phoneHref}}">{{{site.contacts.phoneHtml}}}</a></p>
+{{/if}}          <div class="form__row">
             <div class="field">
               <label class="visually-hidden" for="cat-ask-name">Ваше имя</label>
               <input class="input" id="cat-ask-name" type="text" name="name" placeholder="Ваше имя" autocomplete="name" required data-error="Напишите, как к вам обращаться">
@@ -268,11 +260,7 @@
             <label class="visually-hidden" for="cat-ask-msg">Ваш вопрос</label>
             <textarea class="textarea" id="cat-ask-msg" name="message" placeholder="{{#if cat.id == "pylesosy"}}Например: что убираете и&nbsp;как часто{{else}}Например: марка машины, топливо и&nbsp;объем двигателя{{/if}}" required data-error="Напишите вопрос"></textarea>
           </div>
-          <label class="check">
-            <input class="check__input" type="checkbox" name="agree" required data-error="Нужно согласие на обработку данных">
-            <span class="check__box" aria-hidden="true">{{icon check}}</span>
-            <span class="check__text">Согласен с&nbsp;<a href="/privacy/">политикой конфиденциальности</a> и&nbsp;<a href="/personal-data-consent/">обработкой персональных данных</a></span>
-          </label>
+          {{> consent}}
           <button class="btn btn--accent btn--lg btn--block" type="submit">Задать вопрос</button>
           {{> msg-alt}}
         </div>
@@ -286,30 +274,4 @@
   </div>
 </section>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  "name": {{json cat.h1}},
-  "url": "{{site.origin}}{{cat.path}}",
-  "numberOfItems": {{json cat.count}},
-  "itemListElement": [
-{{#each items}}    { "@type": "ListItem", "position": {{number}}, "item": { "@type": "Product", "name": {{json name}}, "image": "{{site.origin}}{{img}}", "description": {{json aboutText}}, "brand": { "@type": "Brand", "name": "JOIM" }, "url": "{{site.origin}}{{url}}"{{#if inStock}}, "offers": { "@type": "Offer", "price": {{json price}}, "priceCurrency": "RUB", "availability": "https://schema.org/InStock", "url": "{{site.origin}}{{url}}" }{{/if}}{{#if hasRating}}, "aggregateRating": { "@type": "AggregateRating", "ratingValue": {{json rating}}, "bestRating": 5, "reviewCount": {{json reviews}} }{{/if}} } }{{#if !last}},{{/if}}
-{{/each}}  ]
-}
-</script>
-{{#if cat.id == "puskovye"}}<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    { "@type": "Question", "name": "Пусковое и пуско-зарядное устройство: в чем разница?", "acceptedAnswer": { "@type": "Answer", "text": "Пуско-зарядное работает от розетки и стоит в гараже. Пусковое (бустер) работает от своей батареи и лежит в машине: заводит мотор там, где сел аккумулятор." } },
-    { "@type": "Question", "name": "Заведет, если аккумулятор сел полностью?", "acceptedAnswer": { "@type": "Answer", "text": "Да. Устройство не подзаряжает аккумулятор, а отдает ток прямо на стартер." } },
-    { "@type": "Question", "name": "Что будет, если перепутать клеммы?", "acceptedAnswer": { "@type": "Answer", "text": "Ничего. MCU-чип проверяет полярность до подачи тока и не запустит процесс, индикатор покажет ошибку." } },
-    { "@type": "Question", "name": "Работает на морозе?", "acceptedAnswer": { "@type": "Answer", "text": "Да. Встроенный датчик температуры следит за нагревом батареи и корректирует отдачу. На сильном морозе устройство лучше держать в салоне, а не в багажнике: любой литий на холоде отдает меньше." } },
-    { "@type": "Question", "name": "Сколько держит заряд без использования?", "acceptedAnswer": { "@type": "Answer", "text": "Несколько месяцев в режиме ожидания. Подзаряжать стоит раз в 3–4 месяца, индикатор 0–100 % покажет остаток." } },
-    { "@type": "Question", "name": "Чем ES-19 отличается от ES-29?", "acceptedAnswer": { "@type": "Answer", "text": "Запасом и моторами. ES-19: {{products.es19.specs.currentType}} ток {{{products.es19.specs.current}}}, {{{products.es19.specs.capacity}}}, {{{products.es19.specs.starts}}} запусков, {{{products.es19.specs.engines}}}. ES-29: {{products.es29.specs.currentType}} ток {{{products.es29.specs.current}}}, {{{products.es29.specs.capacity}}}, {{{products.es29.specs.starts}}} запусков, {{{products.es29.specs.engines}}}. Еще у ES-29 ярче фонарь и в комплекте адаптер с Lightning." } }
-  ]
-}
-</script>
-{{/if}}
+<!-- JSON-LD страницы (список товаров и вопросы) собирает src/seo.mjs из данных и видимого текста, здесь его не пишем -->

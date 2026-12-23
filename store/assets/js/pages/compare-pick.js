@@ -59,8 +59,9 @@
 
     const mixed = new Set(list.map((id) => J.catalog[id] && J.catalog[id].type)).size > 1;
     if (note) {
-      note.textContent = example
-        ? `Для примера ${short(EXAMPLE[0])} и ${short(EXAMPLE[1])}. Выберите свои модели выше`
+      const nb = (id) => `<span class="nowrap">${J.escapeHtml(short(id))}</span>`; // название модели не рвется по дефису
+      note.innerHTML = example
+        ? `Для примера ${nb(EXAMPLE[0])} и\u00a0${nb(EXAMPLE[1])}. Выберите свои модели выше`
         : n === 1
           ? 'Добавьте еще одну модель, чтобы сравнить'
           : `${n} ${plural(n, ['модель', 'модели', 'моделей'])} из ${cmp.max}${mixed ? '. У пусковых устройств и пылесосов разные характеристики' : ''}`;

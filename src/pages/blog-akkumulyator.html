@@ -7,9 +7,11 @@
   "crumb": "Сел аккумулятор",
   "parents": [{ "name": "Решения и советы", "path": "/blog/" }],
   "nav": "blog",
-  "css": ["pages/content.css"],
+  "css": ["pages/content.css", "pages/article.css"],
   "js": ["pages/content.js"],
   "ogType": "article",
+  "published": "2026-12-15",
+  "updated": "2026-12-22",
   "ogImage": "/assets/img/deck/photo-hood.jpg"
 }
 -->
@@ -18,24 +20,26 @@
      первый экран · обложка · содержание слева, текст, справа модель · подбор · вопросы · еще по теме.
      Факты о моделях из src/data/products.json, общие советы по эксплуатации без обещаний сверх паспорта устройства. -->
 
-<header class="c-hero">
+<header class="c-hero a-hero">
+  <span class="a-hero__mark" aria-hidden="true">{{icon mark}}</span>
   <div class="container c-hero__in">
     <p class="c-hero__kicker"><a href="/blog/">Решения и&nbsp;советы</a><span aria-hidden="true">·</span><span>Аккумулятор и&nbsp;запуск</span></p>
     <h1 class="c-hero__title">Как завести машину, если сел аккумулятор</h1>
     <p class="c-hero__lead">Стартер не&nbsp;крутит или щелкает, приборы гаснут. Разберем, как убедиться, что дело в&nbsp;аккумуляторе, завести мотор самому и&nbsp;не&nbsp;навредить электронике.</p>
     <ul class="c-hero__meta">
       <li>{{icon clock}}7&nbsp;минут</li>
-      <li>Обновлено 15&nbsp;декабря 2026</li>
+      <li>Опубликовано <time datetime="2026-12-15">15&nbsp;декабря 2026</time></li>
+      <li>Обновлено {{updatedFmt}}</li>
     </ul>
   </div>
 </header>
 
 <div class="container">
   <figure class="c-cover">
-    <div class="c-cover__frame"><img src="/assets/img/deck/photo-hood.jpg" alt="Пусковое устройство JOIM ES-19 подключено к&nbsp;аккумулятору под&nbsp;капотом" width="1672" height="940" fetchpriority="high" decoding="async"></div>
+    <div class="c-cover__frame"><img src="/assets/img/blog/akkumulyator.jpg" alt="Пусковое устройство JOIM ES-19 подключено к аккумулятору под капотом" width="1671" height="940" fetchpriority="high" decoding="async"></div>
   </figure>
 
-  <div class="c-layout">
+  <div class="c-layout a-layout">
     <nav class="c-toc" aria-label="Содержание">
       <p class="c-toc__title">Содержание</p>
       <ol>
@@ -74,6 +78,7 @@
 
       <h2 id="booster">Запуск от&nbsp;пускового устройства</h2>
       <p>Пусковое устройство не&nbsp;заряжает аккумулятор, а&nbsp;отдает ток прямо на&nbsp;стартер. Поэтому заводит даже с&nbsp;полностью севшей батареей, и&nbsp;вторая машина не&nbsp;нужна.</p>
+      {{> flow-booster}}
       <ol class="c-steps">
         <li><b>Выключите все потребители</b><p>Фары, печку, магнитолу и&nbsp;обогрев стекол. Ключ в&nbsp;положении «выключено».</p></li>
         <li><b>Подключите кабель и&nbsp;зажимы</b><p>Кабель с&nbsp;клеммами вставьте в&nbsp;пусковое устройство. Красный зажим на&nbsp;плюс аккумулятора, черный на&nbsp;минус. Модуль защиты не&nbsp;даст подать ток, если перепутать полярность.</p></li>
@@ -81,16 +86,6 @@
         <li><b>Выключите устройство</b><p>Когда мотор завелся, выключите бустер и&nbsp;выньте кабель из&nbsp;гнезда.</p></li>
         <li><b>Снимите зажимы</b><p>Сначала черный, потом красный. Уберите устройство из&nbsp;подкапотного пространства.</p></li>
       </ol>
-      <figure class="c-scheme paper">
-        <figcaption class="c-scheme__title">Схема подключения пускового устройства</figcaption>
-        {{> scheme-booster}}
-        <ol class="c-scheme__steps">
-          <li><b>Красный зажим на&nbsp;плюс</b> (+). Плюс обычно толще, с&nbsp;красной крышкой.</li>
-          <li><b>Черный зажим на&nbsp;минус</b> (−).</li>
-          <li><b>Включите устройство</b>, через 10&nbsp;секунд поверните ключ.</li>
-          <li><b>Снимайте в&nbsp;обратном порядке</b>: сначала черный, потом красный.</li>
-        </ol>
-      </figure>
       <div class="c-pick">
         <p class="c-pick__label">Подойдет для&nbsp;большинства легковых машин</p>
         {{> c-mini es19}}
@@ -102,21 +97,12 @@
 
       <h2 id="provoda">Прикуривание от&nbsp;другой машины</h2>
       <p>Понадобятся провода сечением не&nbsp;меньше 16&nbsp;мм² и&nbsp;машина с&nbsp;исправным аккумулятором того же напряжения, 12&nbsp;В. Поставьте машины рядом, заглушите обе и&nbsp;выключите потребители.</p>
-      <figure class="c-scheme paper">
-        <figcaption class="c-scheme__title">Схема прикуривания от&nbsp;другой машины</figcaption>
-        {{> scheme-jump}}
-        <ol class="c-scheme__steps">
-          <li><b>Красный провод на&nbsp;плюс</b> вашего аккумулятора.</li>
-          <li><b>Другой конец красного</b> на&nbsp;плюс донора.</li>
-          <li><b>Черный провод на&nbsp;минус</b> донора.</li>
-          <li><b>Другой конец черного</b> на&nbsp;голый металл двигателя вашей машины, подальше от&nbsp;аккумулятора.</li>
-        </ol>
-      </figure>
-      <p>Заведите донора и&nbsp;дайте поработать 3–5&nbsp;минут, потом заводите свою машину. Снимайте провода в&nbsp;обратном порядке: 4, 3, 2, 1.</p>
+      {{> flow-jump}}
+      <p>Заведите донора и&nbsp;дайте поработать <span class="nowrap">3–5&nbsp;минут</span>, потом заводите свою машину. Снимайте провода в&nbsp;обратном порядке: 4, 3, 2, 1.</p>
       <p>У&nbsp;современных машин с&nbsp;большим количеством электроники перепады напряжения при&nbsp;прикуривании нежелательны. Если в&nbsp;инструкции к&nbsp;вашей машине есть отдельные точки для запуска, используйте их.</p>
 
       <h2 id="posle">Что делать после запуска</h2>
-      <p>Не&nbsp;глушите мотор сразу. Проезд 30–40&nbsp;минут без пробок частично восстановит заряд. Короткие поездки по&nbsp;городу зимой аккумулятор не&nbsp;зарядят.</p>
+      <p>Не&nbsp;глушите мотор сразу. Проезд <span class="nowrap">30–40&nbsp;минут</span> без пробок частично восстановит заряд. Короткие поездки по&nbsp;городу зимой аккумулятор не&nbsp;зарядят.</p>
       <ul>
         <li>Если машина не&nbsp;заводится на&nbsp;следующее утро снова, проверьте аккумулятор на&nbsp;СТО: возможно, он выработал ресурс.</li>
         <li>Если аккумулятор новый, а&nbsp;садится регулярно, ищите утечку тока или неисправный генератор.</li>
@@ -130,14 +116,11 @@
       </ul>
       <div class="c-note c-note--tip">
         <b>Совет</b>
-        <p>Пусковое устройство JOIM работает и&nbsp;как повербанк: два USB для телефона, фонарь и&nbsp;режим SOS пригодятся, если вы застряли вечером.</p>
+        <p>В&nbsp;пусковом устройстве JOIM есть два USB для&nbsp;экстренной подзарядки телефона, фонарь и&nbsp;режим SOS. Они пригодятся, если вы застряли вечером.</p>
       </div>
     </div>
 
-    <aside class="c-aside" aria-label="Модели для запуска">
-      <p class="c-aside__label">Для&nbsp;дизеля и&nbsp;больших моторов</p>
-      {{> product-card es29}}
-    </aside>
+    {{> art-aside-start}}
   </div>
 </div>
 
@@ -179,9 +162,9 @@
       <a class="btn btn--soft btn--sm" href="/blog/">Все советы{{icon arrow-up-right icon--move}}</a>
     </div>
     <ul class="c-cards">
-      <li><a class="c-card" href="/blog/zavesti-mashinu-odnomu/"><span class="c-card__art" aria-hidden="true">{{> bp-device}}</span><p class="c-card__kicker">Статья</p><h3 class="c-card__title">Как завести машину одному</h3><span class="c-card__foot">4&nbsp;минуты<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
-      <li><a class="c-card" href="/blog/akkumulyator-posle-prostoya/"><span class="c-card__art" aria-hidden="true">{{> bp-battery}}</span><p class="c-card__kicker">Статья</p><h3 class="c-card__title">Сел аккумулятор после простоя</h3><span class="c-card__foot">4&nbsp;минуты<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
-      <li><a class="c-card" href="/blog/zapusk-v-moroz/"><span class="c-card__art" aria-hidden="true">{{> bp-gear}}</span><p class="c-card__kicker">Статья</p><h3 class="c-card__title">Как завести машину в&nbsp;сильный мороз</h3><span class="c-card__foot">5&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/zavesti-mashinu-odnomu/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/blog/zavesti-mashinu-odnomu-s.jpg" alt="" width="800" height="450" loading="lazy" decoding="async"></span><p class="c-card__kicker">Статья</p><h3 class="c-card__title">Как завести машину одному</h3><span class="c-card__foot">4&nbsp;минуты<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/akkumulyator-posle-prostoya/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/blog/akkumulyator-posle-prostoya-s.jpg" alt="" width="800" height="450" loading="lazy" decoding="async"></span><p class="c-card__kicker">Статья</p><h3 class="c-card__title">Сел аккумулятор после простоя</h3><span class="c-card__foot">4&nbsp;минуты<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/zapusk-v-moroz/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/blog/zapusk-v-moroz-s.jpg" alt="" width="800" height="450" loading="lazy" decoding="async"></span><p class="c-card__kicker">Статья</p><h3 class="c-card__title">Как завести машину в&nbsp;сильный мороз</h3><span class="c-card__foot">5&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
     </ul>
   </div>
 </section>

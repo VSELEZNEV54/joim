@@ -1,0 +1,228 @@
+/* Статьи «Решений и советов» (образец /blog/akkumulyator/): первый экран со знаком JOIM, три колонки, анимированные схемы.
+   Подключать после pages/content.css. Правила: .claude/docs/design-rules.md, раздел «Статьи». */
+
+/* ---------- 1. Первый экран: большой затемненный знак JOIM на фоне, только здесь ---------- */
+.a-hero { position: relative; isolation: isolate; overflow: visible; padding-bottom: clamp(32px, 3vw, 52px); }
+.a-hero .c-hero__in { max-width: none; } /* заголовок стоит по той же левой линии, что обложка и колонки */
+.a-hero .c-hero__title { max-width: 17ch; }
+/* знак заходит под крошки, а не поверх них */
+.crumbs { position: relative; z-index: 1; }
+.a-hero__mark { position: absolute; z-index: -1; inset: -64px 0 -70vh; overflow: hidden; pointer-events: none; } /* вверх под крошки, вниз за обложку */
+.a-hero__mark .icon { position: absolute; right: clamp(-120px, -3vw, -24px); top: -12px; width: clamp(560px, 60vw, 1120px); height: auto; aspect-ratio: 1; color: #1C1F1C; rotate: 8deg; -webkit-mask-image: linear-gradient(250deg, #000 30%, rgba(0, 0, 0, .35) 78%); mask-image: linear-gradient(250deg, #000 30%, rgba(0, 0, 0, .35) 78%); }
+.a-hero + .container { position: relative; }
+.a-hero .c-hero__meta li { background: rgba(28, 28, 28, .82); }
+@media (max-width: 767px) { .a-hero__mark { inset: -52px 0 -20vh; } .a-hero__mark .icon { right: -34vw; top: 0; width: 128vw; } }
+
+/* ---------- 2. Три колонки: содержание, текст, устройства ---------- */
+.a-layout { grid-template-columns: 200px minmax(0, 760px) minmax(320px, 440px); justify-content: space-between; gap: clamp(32px, 3.2vw, 72px); }
+.a-layout .prose { max-width: none; }
+.a-layout .prose > :is(p, ul, ol:not([class]), h2, h3) { max-width: 72ch; }
+/* устройства JOIM: четыре карточки в два ряда, на телефоне лента внутри текста (место в тексте выбирает content.js) */
+.a-models { position: sticky; top: calc(var(--sticky-top) + 24px); min-width: 0; }
+.a-models__title { margin: 0 0 14px; font-size: 13px; color: var(--text-3); }
+.a-models__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.a-models__grid > li { display: grid; min-width: 0; margin: 0; padding: 0; }
+.a-card { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 10px; border-radius: 16px; background: var(--surface); transition: background-color .25s; }
+.a-card:hover { background: #181818; }
+.a-card__media { display: grid; place-items: center; aspect-ratio: 1; border-radius: 10px; background: #000; overflow: hidden; }
+/* рендер снят на темном студийном фоне: края кадра растворяем, чтобы в плитке не было видно прямоугольника */
+.a-card__media img { width: 100%; height: 96%; align-self: end; object-fit: contain; object-position: 50% 100%; transition: scale .6s var(--ease); }
+.a-card__media img { -webkit-mask: radial-gradient(58% 72% at 50% 58%, #000 62%, transparent 100%); mask: radial-gradient(58% 72% at 50% 58%, #000 62%, transparent 100%); }
+.a-card:hover .a-card__media img { scale: 1.05; }
+.a-card__name { margin: 12px 4px 0; font-size: 16px; font-weight: 600; line-height: 1.2; letter-spacing: -.01em; }
+.a-card__name a { color: var(--text); text-decoration: none; }
+.a-card__name a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.a-card__text { margin: 4px 4px 0; font-size: 13px; line-height: 1.35; color: var(--text-3); }
+.a-card__price { margin: auto 4px 0; padding-top: 10px; font-size: 16px; font-weight: 600; line-height: 1.2; color: var(--text); font-variant-numeric: tabular-nums; }
+.a-card__price--soon { font-size: 13.5px; font-weight: 500; color: var(--text-2); }
+.a-card__btn { position: relative; z-index: 1; width: 100%; margin-top: 10px; padding-inline: 8px; }
+.a-models__all { display: flex; flex-direction: column; justify-content: space-between; padding: 16px; border-radius: 16px; background: var(--surface); color: var(--text); font-size: 16px; font-weight: 600; line-height: 1.25; text-decoration: none; transition: background-color .2s, color .2s; }
+.a-models__all .icon { width: 22px; height: 22px; align-self: flex-end; }
+.a-models__all:hover { background: var(--accent); color: var(--on-accent); }
+
+@media (max-width: 1279px) {
+  .a-layout { grid-template-columns: 200px minmax(0, 1fr); }
+  .a-layout > .a-models { position: static; grid-column: 2; }
+  .prose .a-models { position: static; max-width: none; margin: 2.4em 0; padding: 18px; border-radius: 20px; background: var(--surface); }
+  .prose .a-models .a-card, .prose .a-models .a-models__all { background: #000; }
+  .prose .a-models__title { font-size: 17px; font-weight: 600; color: var(--text); }
+  .prose .a-models__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .prose .a-models__grid > li { margin: 0; padding: 0; }
+  .prose .a-models__grid > li::before { content: none; }
+  .prose .a-models a { text-decoration: none; }
+}
+@media (max-width: 1023px) {
+  .a-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .a-layout > .a-models { grid-column: auto; }
+}
+@media (max-width: 767px) {
+  .prose .a-models { margin-inline: calc(var(--gutter) * -1); padding: 20px 0 20px; border-radius: 0; }
+  .prose .a-models__title { padding-inline: var(--gutter); }
+  .prose .a-models__grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(188px, 58vw); overflow-x: auto; padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .prose .a-models__grid::-webkit-scrollbar { display: none; }
+  .prose .a-models__grid > li { scroll-snap-align: start; }
+}
+
+/* ---------- 3. Анимированная схема (partials flow-*.html, собирает scripts/flows.mjs, шаги включает content.js) ---------- */
+.flow { --f-on: #A6FF00; --f-dur: 3200ms; margin: 2.2em 0; border-radius: 20px; background: #0A0B0A; box-shadow: inset 0 0 0 1px var(--line-strong); overflow: hidden; color: #F5F5F5; }
+.prose .flow { max-width: none; margin: 2.2em 0; }
+.prose .flow__head, .flow__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; margin: 0; padding: 16px 16px 0 22px; font-size: 17px; font-weight: 600; line-height: 1.3; letter-spacing: -.01em; color: #F5F5F5; }
+.flow__play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: #1C1C1C; color: #F5F5F5; cursor: pointer; transition: background-color .2s; }
+.flow__play[hidden] { display: none; }
+.flow__play:hover { background: #2A2A2A; }
+.flow__play .icon { grid-area: 1 / 1; width: 16px; height: 16px; }
+.flow__play .icon:last-child, .flow.is-paused .flow__play .icon:first-child { visibility: hidden; }
+.flow.is-paused .flow__play .icon:last-child { visibility: visible; }
+
+.flow__stage { position: relative; padding: 14px 18px 60px; background:
+  radial-gradient(60% 70% at 30% 45%, rgba(166, 255, 0, .06), transparent 70%); }
+/* фон: ряды плюсов и минусов, гаснут к краям */
+.flow__stage::before { content: ""; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' fill='none' stroke='%23fff' stroke-opacity='.09'%3E%3Cpath d='M8 11h6M11 8v6M30 33h6'/%3E%3C/svg%3E"); -webkit-mask-image: radial-gradient(75% 80% at 50% 45%, #000, transparent); mask-image: radial-gradient(75% 80% at 50% 45%, #000, transparent); pointer-events: none; }
+.flow__svg { position: relative; display: block; width: 100%; height: auto; overflow: visible; }
+.flow__svg--tall { display: none; }
+.flow__svg text { font-family: inherit; text-anchor: middle; }
+.flow__now { position: absolute; left: 50%; bottom: 16px; translate: -50% 0; display: flex; align-items: center; gap: 9px; width: max-content; max-width: calc(100% - 32px); margin: 0; padding: 7px 16px 7px 7px; border-radius: 100px; background: rgba(28, 28, 28, .94); font-size: 14.5px; font-weight: 500; line-height: 1.25; color: #F5F5F5; }
+.prose .flow__now[hidden], .flow__now[hidden] { display: none; }
+.flow__now i { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--f-on); color: #0A0B0A; font: 700 13px/1 var(--font); }
+.flow__stage:not(:has(.flow__now:not([hidden]))) { padding-bottom: 20px; }
+
+/* детали рисунка */
+.flow .f-label { font-size: 18px; font-weight: 600; fill: #9AA09C; transition: fill .4s; }
+.flow .f-note { font-size: 15px; fill: #7F8581; transition: fill .4s; }
+.flow .flow__svg--tall .f-label { font-size: 15px; }
+.flow .flow__svg--tall .f-note { font-size: 13px; }
+.flow__svg .f-left text { text-anchor: start; }
+.f-ico { fill: none; stroke: #8A908C; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; transition: stroke .4s; }
+.f-box { stroke: rgba(255, 255, 255, .14); stroke-width: 1.2; transition: stroke .4s; }
+.f-thin { fill: none; stroke: rgba(255, 255, 255, .16); stroke-width: 1.2; }
+.f-halo { opacity: 0; transition: opacity .7s; }
+.is-on > .f-ico { stroke: #F5F5F5; }
+.is-on > .f-label, .is-on > .f-left > .f-label { fill: #F5F5F5; }
+.is-on > .f-note, .is-on > .f-left > .f-note { fill: #B4BAB6; }
+.is-on > .f-box, .f-tyre > .f-box { stroke: rgba(255, 255, 255, .3); }
+.is-now > .f-box { stroke: var(--f-on); stroke-width: 1.8; }
+.is-now > .f-ico { stroke: var(--f-on); }
+.is-now > .f-halo, .f-node.is-full > .f-halo { opacity: 1; }
+.is-live .is-now > .f-halo { animation: f-breathe 1.8s ease-in-out infinite; }
+@keyframes f-breathe { 50% { opacity: .5; } }
+
+.f-disc { stroke: rgba(255, 255, 255, .14); stroke-width: 1.2; }
+.f-track { fill: none; stroke: rgba(255, 255, 255, .12); stroke-width: 2; }
+.f-arc { fill: none; stroke: var(--f-on); stroke-width: 3; stroke-linecap: round; stroke-dasharray: .22 .78; transition: stroke-dasharray .9s var(--ease); transform-origin: 0 0; }
+.f-node:not(.is-on) .f-arc { opacity: .35; }
+.is-live .f-arc { animation: f-spin 5s linear infinite; }
+.f-node.is-full .f-arc { stroke-dasharray: .999 .001; }
+@keyframes f-spin { to { transform: rotate(360deg); } }
+.f-mark { color: #A7ADA9; overflow: visible; transition: color .4s; }
+.is-on > .f-mark { color: var(--f-on); }
+
+.f-post rect { fill: #3B403D; transition: fill .4s; }
+.f-sign { font-size: 26px; font-weight: 600; fill: #8A908C; transition: fill .4s; }
+.f-post.is-on .f-sign { fill: #F5F5F5; }
+.f-post--plus.is-on rect { fill: #FF3B30; }
+.f-post--minus.is-on rect { fill: #0A0B0A; stroke: #C9CFCB; stroke-width: 1.6; }
+
+/* линия: тусклая основа, поверх нее прорисовка и бегущий свет */
+.f-cable path { fill: none; stroke-linecap: round; }
+.f-base { stroke: rgba(255, 255, 255, .15); stroke-width: 1.6; }
+.f-line, .f-rim, .f-blur { stroke-dasharray: 1 1.2; stroke-dashoffset: 1.1; opacity: 0; transition: stroke-dashoffset 1s var(--ease), opacity .3s; }
+.is-on > :is(.f-line, .f-rim) { stroke-dashoffset: 0; opacity: 1; }
+.is-on > .f-blur { stroke-dashoffset: 0; opacity: .22; }
+.f-cable--flow .f-line { stroke: var(--f-on); stroke-width: 2.4; }
+.f-cable--flow .f-blur { stroke: var(--f-on); stroke-width: 9; }
+.f-cable--plus .f-line { stroke: #FF3B30; stroke-width: 4; }
+.f-cable--plus .f-blur { stroke: #FF3B30; stroke-width: 12; }
+.f-cable--minus .f-rim { stroke: #AEB5B0; stroke-width: 6; }
+.f-cable--minus .f-line { stroke: #0A0B0A; stroke-width: 3.6; }
+.f-spark { stroke: #F4FFDD; stroke-width: 3; stroke-dasharray: .05 1.4; stroke-dashoffset: .05; opacity: 0; filter: drop-shadow(0 0 5px var(--f-on)) drop-shadow(0 0 2px var(--f-on)); }
+.is-live .is-on > .f-spark { animation: f-run 1.9s linear .7s infinite; }
+@keyframes f-run { 0% { stroke-dashoffset: .05; opacity: 0; } 8% { opacity: 1; } 90% { opacity: 1; } 100% { stroke-dashoffset: -1; opacity: 0; } }
+.f-plug { transition: opacity .5s; }
+.f-plug rect { stroke: rgba(255, 255, 255, .18); stroke-width: 1.2; transition: stroke .4s; }
+.f-plug circle { fill: #4A504C; transition: fill .4s; }
+.f-plug.is-on circle { fill: var(--f-on); }
+.f-plug.is-on rect { stroke: rgba(255, 255, 255, .4); }
+.f-plug.is-now rect { stroke: var(--f-on); }
+
+.f-num circle { fill: #2A2E2B; transition: fill .4s; }
+.f-num text { font-size: 13.5px; font-weight: 700; fill: #C4CAC6; transition: fill .4s; }
+.f-num.is-on circle { fill: var(--f-on); }
+.f-num.is-on text { fill: #0A0B0A; }
+.f-bars rect { fill: #2A2E2B; transition: fill .3s; }
+.f-bars.is-on rect { fill: var(--f-on); transition-delay: calc(var(--i) * .28s); }
+.f-pill rect { fill: #1C1F1C; stroke: rgba(255, 255, 255, .14); transition: fill .4s; }
+.f-pill text { font-size: 14px; font-weight: 600; fill: #9AA09C; transition: fill .4s; }
+.f-pill.is-on rect { fill: var(--f-on); }
+.f-pill.is-on text { fill: #0A0B0A; }
+.f-split { stroke: rgba(255, 255, 255, .12); stroke-dasharray: 3 7; }
+
+/* колесо и манометр */
+.f-spoke { fill: none; stroke: rgba(255, 255, 255, .26); stroke-width: 1.4; }
+.f-tyre { transform: scale(1, .93) translateY(4px); transition: transform 1.6s var(--ease); }
+.f-wheel.is-on .f-tyre { transform: none; }
+.f-wheel.is-now .f-tyre > .f-box { stroke: var(--f-on); stroke-width: 2; }
+.f-valve { fill: #3B403D; stroke: #0A0B0A; stroke-width: 2; transition: fill .4s; }
+.f-valve.is-on { fill: var(--f-on); }
+.f-scale { fill: none; stroke: rgba(255, 255, 255, .22); stroke-width: 6; stroke-linecap: round; }
+.f-norm { fill: none; stroke: var(--f-on); stroke-width: 6; stroke-linecap: round; opacity: .35; transition: opacity .4s; }
+.f-gauge.is-on .f-norm { opacity: 1; }
+.f-needle { transform: rotate(-86deg); transform-origin: 0 6px; transition: transform 1.8s var(--ease); }
+.f-needle.is-on { transform: rotate(38deg); }
+.f-needle path { fill: none; stroke: #F5F5F5; stroke-width: 2.6; stroke-linecap: round; }
+.f-needle circle { fill: #F5F5F5; }
+
+/* машина сверху */
+.f-car { fill: #101210; stroke: rgba(255, 255, 255, .46); stroke-width: 1.5; }
+.f-glass { fill: rgba(255, 255, 255, .07); stroke: rgba(255, 255, 255, .28); stroke-width: 1.2; }
+.f-tyres { fill: #1C1F1C; stroke: rgba(255, 255, 255, .24); stroke-width: 1.2; }
+.f-seat { fill: rgba(255, 255, 255, .04); stroke: rgba(255, 255, 255, .3); stroke-width: 1.2; stroke-linecap: round; }
+.f-dot { fill: #2A2E2B; stroke: #0A0B0A; stroke-width: 2; transition: fill .4s; }
+.f-pt text { font-size: 15px; font-weight: 700; fill: #C4CAC6; transition: fill .4s; }
+.f-pt.is-on .f-dot { fill: var(--f-on); }
+.f-pt.is-on text { fill: #0A0B0A; }
+.f-ping { fill: none; stroke: var(--f-on); stroke-width: 1.5; opacity: 0; }
+.is-live .f-pt.is-now .f-ping { animation: f-ping 1.8s ease-out infinite; }
+@keyframes f-ping { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(2.5); } }
+
+/* шаги под рисунком: номер, что сделать, пояснение; полоса сверху показывает ход */
+.prose .flow__steps, .flow__steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin: 0; padding: 0; list-style: none; counter-reset: fs; background: var(--line); border-top: 1px solid var(--line); }
+.prose .flow__steps--4, .flow__steps--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.prose .flow__steps--5, .flow__steps--5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.flow__steps--5 > li { grid-column: span 2; }
+.flow__steps--5 > li:nth-child(n + 4) { grid-column: span 3; }
+.prose .flow__steps > li, .flow__steps > li { position: relative; display: grid; margin: 0; padding: 0; counter-increment: fs; background: #0A0B0A; }
+.prose .flow__steps > li::before { content: none; }
+.flow__btn { position: relative; display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 3px 10px; align-content: start; width: 100%; padding: 16px 18px 18px; border: 0; background: none; color: #A8A8A8; font: inherit; font-size: 14px; line-height: 1.4; text-align: left; cursor: pointer; transition: background-color .2s; }
+.flow__btn::before { content: counter(fs); grid-row: 1 / span 2; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #2A2E2B; font: 700 13px/1 var(--font); color: #D5DAD7; transition: background-color .4s, color .4s; }
+.flow__btn::after { content: ""; position: absolute; left: 0; top: -1px; width: 100%; height: 2px; background: var(--f-on); transform: scaleX(0); transform-origin: 0 50%; }
+.prose .flow__btn b, .flow__btn b { align-self: center; font-size: 15px; font-weight: 600; line-height: 1.3; color: #F5F5F5; }
+.flow__btn span:not(.nowrap) { grid-column: 2; }
+.flow__btn:hover { background: #111311; }
+.flow__btn:focus-visible { outline: 2px solid var(--f-on); outline-offset: -3px; }
+.flow__step.is-done .flow__btn::before { background: var(--f-on); color: #0A0B0A; }
+.is-live .flow__step.is-current .flow__btn { background: #141714; }
+.is-live:not(.is-paused) .flow__step.is-current .flow__btn::after { animation: f-fill var(--f-dur) linear forwards; }
+.is-live.is-paused .flow__step.is-current .flow__btn::after { transform: none; }
+@keyframes f-fill { to { transform: none; } }
+.flow.is-reset .f-line, .flow.is-reset .f-rim, .flow.is-reset .f-blur { transition: opacity .4s; }
+
+@media (max-width: 767px) {
+  .flow, .prose .flow { border-radius: 16px; }
+  .prose .flow__head, .flow__head { padding: 14px 12px 0 16px; font-size: 16px; }
+  .flow__stage { padding: 14px 12px 62px; }
+  .flow__svg--wide { display: none; }
+  .flow__svg--tall { display: block; max-width: 420px; margin-inline: auto; }
+  .prose .flow__steps, .flow__steps { grid-template-columns: minmax(0, 1fr); }
+  .flow__steps--5 > li, .flow__steps--5 > li:nth-child(n + 4) { grid-column: auto; }
+  .flow__btn { padding: 13px 16px 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .is-live .is-on > .f-spark, .is-live .f-arc, .is-live .is-now > .f-halo, .is-live .f-ping { animation: none !important; } }
+
+/* статья без содержания (меньше двух разделов): текст и устройства */
+.a-layout--notoc { grid-template-columns: minmax(0, 760px) minmax(320px, 440px); }
+@media (max-width: 1279px) { .a-layout--notoc { grid-template-columns: minmax(0, 1fr); } .a-layout--notoc > .a-models { grid-column: auto; } }
+
+/* схема в узкой колонке (страница зимы): шаги по два в ряд, а не по три */
+.c-split .flow { container-type: inline-size; }
+@container (max-width: 560px) { .flow .flow__steps.flow__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (max-width: 380px) { .flow .flow__steps.flow__steps { grid-template-columns: minmax(0, 1fr); } }

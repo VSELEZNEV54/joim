@@ -147,12 +147,12 @@
 .col-story__media--reels img, .col-story__media--reels video { aspect-ratio: 9 / 16; }
 .col-story__cap { margin: 12px 0 0; font-size: 14px; line-height: 1.4; color: var(--text-2); }
 .col-story__text { display: grid; justify-items: start; gap: 18px; }
-.col-story__kicker { margin: 0; font-size: 15px; font-weight: 500; color: var(--accent-ink); }
+.col-story__kicker { margin: 0; font-size: 15px; font-weight: 500; color: var(--star); }
 .col-story__text > p:not(.col-story__kicker) { margin: 0; max-width: 50ch; font-size: 17px; line-height: 1.6; color: var(--text-2); text-wrap: pretty; }
 .col-story__list { display: grid; gap: 0; width: 100%; margin: 4px 0 0; padding: 0; list-style: none; }
 .col-story__list li { display: flex; gap: 14px; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--line); font-size: 16px; line-height: 1.45; }
 .col-story__list li:last-child { border-bottom: 1px solid var(--line); }
-.col-story__list .icon { flex: none; width: 18px; height: 18px; color: var(--accent-ink); translate: 0 3px; }
+.col-story__list .icon { flex: none; width: 18px; height: 18px; color: var(--star); translate: 0 3px; }
 .col-story--flip .col-story__media { order: 2; }
 /* ролик: петля без звука играет на экране, нажатие включает полный ролик со звуком (collection.js) */
 .col-reel__btn { position: absolute; inset: 0 0 auto; aspect-ratio: 9 / 16; display: grid; place-items: center; border-radius: 24px; cursor: pointer; }

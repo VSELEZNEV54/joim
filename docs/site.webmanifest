@@ -1,0 +1,13 @@
+{
+  "name": "JOIM: пусковые устройства и автопылесосы",
+  "short_name": "JOIM",
+  "lang": "ru",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    { "src": "assets/img/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/img/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

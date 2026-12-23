@@ -1,0 +1,8 @@
+<!-- Карточка ролика в ленте (reels.css, reels.js). Поля из src/data/reels.json: id, model, title, alt. Файлы: /assets/video/reels/<id>.mp4,
+     петля <id>-loop.mp4 (8 с без звука), обложка /assets/img/reels/<id>.jpg -->
+        <li{{#if start}} data-reels-start{{/if}}><button class="reel" type="button" data-reel data-video="/assets/video/reels/{{id}}-loop.mp4" data-full="/assets/video/reels/{{id}}.mp4" data-poster="/assets/img/reels/{{id}}.jpg" data-title="{{title}}">
+          <img src="/assets/img/reels/{{id}}.jpg" alt="{{alt}}" width="540" height="960" loading="lazy" decoding="async">
+          <span class="reel__shade" aria-hidden="true"></span>
+          <span class="reel__meta"><span class="reel__model">{{{modelHtml}}}</span><span class="reel__name">{{{titleHtml}}}</span></span>
+          <span class="reel__play" aria-hidden="true">{{icon play}}</span>
+        </button></li>

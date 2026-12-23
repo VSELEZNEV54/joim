@@ -1,0 +1,121 @@
+<!-- Уровень заголовков: на главной вопросы h3 под h2 блока, на /podbor/ (buy=1) h2 под h1 страницы.
+     Квиз «Какая модель подойдет именно вам»: главная и /podbor/. Стили quiz.css, логика quiz.js. Заголовок блока у каждой страницы свой:
+     элемент с data-quiz-title внутри [data-calc], в результате его текст меняется, второго заголовка нет.
+     Первый вопрос про вид техники: легковой (5 вопросов), мотоцикл (2), грузовик и спецтехника (5, вместо зимовки спрашиваем про
+     аккумуляторы: один 12 В, два 24 В). Напряжение у легковых не спрашиваем, у них всегда 12 В.
+     Пределы моторов в data-petrol и data-diesel карточек (из specs.engines в products.json), пустое значение значит «без предела».
+     Фото вариантов: кадры из роликов бренда (Opel Astra, Harley V-Rod, ГАЗель, трактор Т-40).
+     Вызов: quiz buy=0 (цен нет) или buy=1 (с ценой); кнопка «Добавить в корзину» в обоих случаях. Без скрипта видны карточки всех моделей. -->
+<div class="quiz" data-quiz data-view="play">
+  <div class="quiz__form">
+    <div class="quiz__progress">
+      <button class="quiz__back" type="button" data-quiz-back disabled>{{icon arrow-left}}<span>Назад</span></button>
+      <span class="quiz__bar" aria-hidden="true" data-quiz-bar><i class="is-on"></i><i></i><i></i><i></i><i></i></span>
+      <p class="quiz__num nums" data-quiz-num>1 из&nbsp;5</p>
+    </div>
+    <div class="quiz__steps">
+      <div class="quiz-step is-on quiz-step--wide" role="group" aria-labelledby="quiz-q-type" data-quiz-step="type">
+        <div class="quiz-step__head">
+          <{{#if buy == "1"}}h2{{else}}h3{{/if}} class="quiz-step__q" id="quiz-q-type" tabindex="-1">На&nbsp;чем вы ездите?</{{#if buy == "1"}}h2{{else}}h3{{/if}}>
+        </div>
+        <div class="quiz-step__opts quiz-step__opts--pic">
+          <button class="quiz-opt quiz-opt--pic" type="button" data-quiz-set="type" data-value="car" aria-pressed="false"><img class="quiz-opt__img" src="/assets/img/quiz/car.jpg" alt="" width="800" height="600" decoding="async"><span class="quiz-opt__text"><b>Легковой автомобиль</b><small>И&nbsp;кроссовер, внедорожник, пикап</small></span><span class="quiz-opt__ico" aria-hidden="true">{{icon arrow-right}}{{icon check}}</span></button>
+          <button class="quiz-opt quiz-opt--pic" type="button" data-quiz-set="type" data-value="moto" aria-pressed="false"><img class="quiz-opt__img" src="/assets/img/quiz/moto.jpg" alt="" width="800" height="600" decoding="async"><span class="quiz-opt__text"><b>Мотоцикл</b><small>И&nbsp;квадроцикл, снегоход</small></span><span class="quiz-opt__ico" aria-hidden="true">{{icon arrow-right}}{{icon check}}</span></button>
+          <button class="quiz-opt quiz-opt--pic" type="button" data-quiz-set="type" data-value="truck" aria-pressed="false"><img class="quiz-opt__img" src="/assets/img/quiz/truck.jpg" alt="" width="800" height="600" decoding="async"><span class="quiz-opt__text"><b>Грузовик или фургон</b><small>И&nbsp;автобус</small></span><span class="quiz-opt__ico" aria-hidden="true">{{icon arrow-right}}{{icon check}}</span></button>
+          <button class="quiz-opt quiz-opt--pic" type="button" data-quiz-set="type" data-value="spec" aria-pressed="false"><img class="quiz-opt__img" src="/assets/img/quiz/spec.jpg" alt="" width="800" height="600" decoding="async"><span class="quiz-opt__text"><b>Спецтехника</b><small>Трактор, погрузчик, экскаватор</small></span><span class="quiz-opt__ico" aria-hidden="true">{{icon arrow-right}}{{icon check}}</span></button>
+        </div>
+      </div>
+      <div class="quiz-step" role="group" aria-labelledby="quiz-q-batt" data-quiz-step="batt">
+        <div class="quiz-step__head">
+          <{{#if buy == "1"}}h2{{else}}h3{{/if}} class="quiz-step__q" id="quiz-q-batt" tabindex="-1">Сколько аккумуляторов стоит в&nbsp;технике?</{{#if buy == "1"}}h2{{else}}h3{{/if}}>
+          <p class="quiz-step__hint">От&nbsp;этого зависит напряжение. Один обычно дает 12&nbsp;В, два вместе 24&nbsp;В.</p>
+        </div>
+        <div class="quiz-step__opts">
+          <button class="quiz-opt" type="button" data-quiz-set="batt" data-value="12" aria-pressed="false"><span class="quiz-opt__text"><b>Один</b><small>Обычно это 12&nbsp;В</small></span><span class="quiz-opt__ico" aria-hidden="true">{{icon arrow-right}}{{icon check}}</span></button>
+          <button class="quiz-opt" type="button" data-quiz-set="batt" data-value="24" aria-pressed="false"><span class="quiz-opt__text"><b>Два</b><small>Обычно это 24&nbsp;В</small></span><span class="quiz-opt__ico" aria-hidden="true">{{icon arrow-right}}{{icon check}}</span></button>
+        </div>
+      </div>
+      <div class="quiz-step" role="group" aria-labelledby="quiz-q-fuel" data-quiz-step="fuel">
+        <div class="quiz-step__head">
+          <{{#if buy == "1"}}h2{{else}}h3{{/if}} class="quiz-step__q" id="quiz-q-fuel" tabindex="-1">На&nbsp;каком топливе мотор?</{{#if buy == "1"}}h2{{else}}h3{{/if}}>
+          <p class="quiz-step__hint">Дизель заводить тяжелее, ему нужен больший запас.</p>
+        </div>
+        <div class="quiz-step__opts">
+          <button class="quiz-opt" type="button" data-quiz-set="fuel" data-value="petrol" aria-pressed="false"><span class="quiz-opt__text"><b>Бензин</b></span><span class="quiz-opt__ico" aria-hidden="true">{{icon arrow-right}}{{icon check}}</span></button>
+          <button class="quiz-opt" type="button" data-quiz-set="fuel" data-value="diesel" aria-pressed="false"><span class="quiz-opt__text"><b>Дизель</b></span><span class="quiz-opt__ico" aria-hidden="true">{{icon arrow-right}}{{icon check}}</span></button>
+        </div>
+      </div>
+      <div class="quiz-step" role="group" aria-labelledby="quiz-q-vol" data-quiz-step="vol">
+        <div class="quiz-step__head">
+          <{{#if buy == "1"}}h2{{else}}h3{{/if}} class="quiz-step__q" id="quiz-q-vol" tabindex="-1">Какой объем двигателя?</{{#if buy == "1"}}h2{{else}}h3{{/if}}>
+          <p class="quiz-step__hint">Он записан в&nbsp;ПТС: 1&nbsp;598&nbsp;см³ это 1,6&nbsp;л.</p>
+        </div>
+        <div class="quiz-vol">
+          <div class="quiz-vol__head">
+            <output class="quiz-vol__val nums" for="quiz-volume" data-quiz-out>1,6&nbsp;л</output>
+            <div class="qty quiz-vol__stepper" role="group" aria-label="Объем двигателя с шагом 0,1 литра">
+              <button class="qty__btn" type="button" data-quiz-vol="-1" aria-label="Уменьшить объем на 0,1 литра">{{icon minus}}</button>
+              <button class="qty__btn" type="button" data-quiz-vol="1" aria-label="Увеличить объем на 0,1 литра">{{icon plus}}</button>
+            </div>
+          </div>
+          <input class="quiz-range" type="range" id="quiz-volume" min="0.8" max="8" step="0.1" value="1.6" aria-labelledby="quiz-q-vol" aria-valuetext="1,6 литра" data-quiz-volume>
+          <div class="quiz-scale" aria-hidden="true" data-quiz-scale><span>0,8&nbsp;л</span><span>8&nbsp;л</span></div>
+          <button class="btn btn--solid btn--lg quiz__next" type="button" data-quiz-next>Дальше{{icon arrow-right}}</button>
+        </div>
+      </div>
+      <div class="quiz-step" role="group" aria-labelledby="quiz-q-park" data-quiz-step="park">
+        <div class="quiz-step__head">
+          <{{#if buy == "1"}}h2{{else}}h3{{/if}} class="quiz-step__q" id="quiz-q-park" tabindex="-1">Где зимует машина?</{{#if buy == "1"}}h2{{else}}h3{{/if}}>
+          <p class="quiz-step__hint">На&nbsp;холоде батарея отдает меньше, для&nbsp;улицы берем запас в&nbsp;полтора раза.</p>
+        </div>
+        <div class="quiz-step__opts">
+          <button class="quiz-opt" type="button" data-quiz-set="park" data-value="garage" aria-pressed="false"><span class="quiz-opt__text"><b>В&nbsp;гараже или на&nbsp;паркинге</b></span><span class="quiz-opt__ico" aria-hidden="true">{{icon arrow-right}}{{icon check}}</span></button>
+          <button class="quiz-opt" type="button" data-quiz-set="park" data-value="street" aria-pressed="false"><span class="quiz-opt__text"><b>На&nbsp;улице</b></span><span class="quiz-opt__ico" aria-hidden="true">{{icon arrow-right}}{{icon check}}</span></button>
+        </div>
+      </div>
+      <div class="quiz-step" role="group" aria-labelledby="quiz-q-comp" data-quiz-step="comp">
+        <div class="quiz-step__head">
+          <{{#if buy == "1"}}h2{{else}}h3{{/if}} class="quiz-step__q" id="quiz-q-comp" tabindex="-1">Нужен компрессор для&nbsp;колес?</{{#if buy == "1"}}h2{{else}}h3{{/if}}>
+          <p class="quiz-step__hint">Одно устройство и&nbsp;заводит мотор, и&nbsp;подкачивает колеса.</p>
+        </div>
+        <div class="quiz-step__opts">
+          <button class="quiz-opt" type="button" data-quiz-set="comp" data-value="1" aria-pressed="false"><span class="quiz-opt__text"><b>Нужен</b></span><span class="quiz-opt__ico" aria-hidden="true">{{icon arrow-right}}{{icon check}}</span></button>
+          <button class="quiz-opt" type="button" data-quiz-set="comp" data-value="0" aria-pressed="false"><span class="quiz-opt__text"><b>Не&nbsp;нужен</b></span><span class="quiz-opt__ico" aria-hidden="true">{{icon arrow-right}}{{icon check}}</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quiz__result">
+    <div class="quiz__tools" data-quiz-tools hidden>
+      <div class="quiz__chips" role="group" aria-label="Ваши ответы, нажмите, чтобы изменить" data-quiz-chips></div>
+      <button class="btn btn--outline quiz__restart" type="button" data-quiz-restart>Пройти заново</button>
+    </div>
+    <ul class="quiz__cards" data-quiz-cards>
+{{#if buy == "1"}}
+{{> quiz-card es2 comp=0 petrol=7 diesel=4 buy=1}}
+{{> quiz-card es19 comp=0 petrol=8 diesel=7 buy=1}}
+{{> quiz-card es99 comp=1 petrol=8 diesel=7 buy=1}}
+{{> quiz-card es29 comp=0 petrol= diesel= buy=1}}
+{{> quiz-card es55 comp=1 petrol= diesel= buy=1}}
+{{else}}
+{{> quiz-card es2 comp=0 petrol=7 diesel=4 buy=0}}
+{{> quiz-card es19 comp=0 petrol=8 diesel=7 buy=0}}
+{{> quiz-card es99 comp=1 petrol=8 diesel=7 buy=0}}
+{{> quiz-card es29 comp=0 petrol= diesel= buy=0}}
+{{> quiz-card es55 comp=1 petrol= diesel= buy=0}}
+{{/if}}
+      <li class="quiz-card is-dark" data-quiz-card="v24">
+        <div class="quiz-card__in">
+          <p class="quiz-card__volt nums" aria-hidden="true">24&nbsp;В</p>
+          <div class="quiz-card__body">
+            <h3 class="quiz-card__name">Модель JOIM на&nbsp;24&nbsp;В</h3>
+            <p class="quiz-card__status is-soon">Наличие уточним в&nbsp;чате</p>
+            <p class="quiz-card__why">Отдельное пусковое для&nbsp;грузовиков, автобусов и&nbsp;спецтехники с&nbsp;сетью 24&nbsp;В. Напишите, какая у&nbsp;вас машина, подберем под&nbsp;нее.</p>
+            <p class="quiz-card__actions"><button class="btn btn--accent" type="button" data-chat-open="пусковое на 24 В">Спросить в&nbsp;чате</button><a class="btn btn--outline" href="/corporate/">Для&nbsp;автопарка</a></p>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>

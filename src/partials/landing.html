@@ -1,0 +1,210 @@
+<!-- Посадочная: подборка или подарок. Содержание в src/data/landings.mjs (там же описан порядок блоков), сюда приходит как l.
+     Стили pages/landing.css, скрипт pages/landing.js, лента reels.css и reels.js, плитки моделей models.css. -->
+<header class="lp-hero{{#if l.hero.split}} lp-hero--split{{/if}}{{#if l.hero.contain}} lp-hero--contain{{/if}}{{#if l.hero.dim}} lp-hero--dim{{/if}}" aria-labelledby="lp-title" style="--pos: {{l.hero.pos}}{{#if l.hero.phoneTop}}; --ptop: {{l.hero.phoneTop}}{{/if}}{{#if l.hero.from}}; --from: {{l.hero.from}}{{/if}}">
+  <div class="lp-hero__media" aria-hidden="true">
+    <picture><source media="(max-width: 599px)" srcset="{{l.hero.phone}}-780.jpg 780w, {{l.hero.phone}}.jpg 1290w" sizes="100vw" width="1290" height="2480"><img class="lp-hero__img" src="{{l.hero.img}}" alt="" width="{{l.hero.w}}" height="{{l.hero.h}}" fetchpriority="high" decoding="async"></picture>
+  </div>
+  <div class="container lp-hero__in">
+    <div class="lp-hero__text">
+      <p class="lp-hero__kicker"><a href="{{l.section.href}}">{{{l.section.name}}}</a></p>
+      <h1 class="lp-hero__title" id="lp-title">{{{h1}}}</h1>
+      <p class="lp-hero__lead">{{{l.hero.lead}}}</p>
+      <div class="lp-hero__actions">
+        <a class="btn btn--accent btn--lg" href="#lp-spot">Наш выбор</a>
+        <a class="btn btn--glass btn--lg" href="#reels-title">Смотреть в&nbsp;деле</a>
+      </div>
+    </div>
+    <ul class="lp-hero__facts">
+{{#each l.hero.facts}}      <li class="lp-hero__fact"><b>{{{big}}}</b><span>{{{p}}}</span></li>
+{{/each}}    </ul>
+  </div>
+</header>
+
+<!-- Главный ответ: по центру на темном, как «О JOIM» на главной. Ниже столбцы запаса, два случая или выбор модели -->
+<section class="lp-big" aria-labelledby="lp-big">
+  <div class="container lp-big__in">
+    <p class="lp-kicker">{{icon mark}}{{{l.big.kicker}}}</p>
+    <h2 class="lp-big__title" id="lp-big">{{{l.big.head}}} <span>{{{l.big.tail}}}</span></h2>
+    <p class="lp-big__text">{{{l.big.text}}}</p>
+{{#if l.big.cols}}    <div class="lp-cols" style="--u: {{l.big.unit}}%; --n: {{l.big.count}}" data-inview>
+      <ul class="lp-cols__list">
+{{#each l.big.cols}}        <li class="lp-col{{#if own}} lp-col--own{{/if}}{{#if pick}} lp-col--pick{{/if}}{{#if soon}} lp-col--soon{{/if}}">
+          <div class="lp-col__plot" aria-hidden="true">
+            <b class="lp-col__x">{{#if from}}<small>от</small>{{/if}}{{{x}}}</b>
+            <span class="lp-col__stack" style="--h: {{h}}">{{#each blocks}}<i class="{{cls}}" style="--b: {{b}}%; --i: {{i}}"></i>{{/each}}</span>
+          </div>
+          <p class="lp-col__name">{{#if own}}<b>{{{name}}}</b>{{else}}<a href="{{url}}">{{{name}}}</a>{{/if}}{{#if val}}<span>{{{val}}}</span>{{/if}}{{#if soon}}<small>Скоро</small>{{/if}}{{#if spoken}}<span class="visually-hidden">, {{{spoken}}}</span>{{/if}}</p>
+        </li>
+{{/each}}      </ul>
+      <p class="lp-cols__note"><i aria-hidden="true"></i>{{{l.big.note}}}</p>
+    </div>
+{{/if}}{{#if l.big.pair}}    <ul class="lp-duo" data-inview>
+{{#each l.big.pair}}      <li class="lp-duo__item{{#if last}} lp-duo__item--acid{{/if}}">
+        {{{art}}}
+        <b class="lp-duo__big">{{{big}}}</b>
+        <h3 class="lp-duo__t">{{{t}}}</h3>
+        <p class="lp-duo__p">{{{p}}}</p>
+{{#if chat}}        <button class="btn btn--accent" type="button" data-chat-open="{{chat}}">{{{go}}}</button>
+{{else}}        <a class="btn btn--soft" href="{{href}}"><span>{{{go}}}</span></a>
+{{/if}}      </li>
+{{/each}}    </ul>
+{{/if}}{{#if l.big.list}}{{#if l.gift}}    <div class="lp-choice">
+      <h3 class="lp-choice__title">{{{l.big.listTitle}}}</h3>
+      <ul class="gcards">
+{{#each l.big.list}}        <li>{{> gift-card}}</li>
+{{/each}}      </ul>
+    </div>
+{{else}}    <div class="lp-choice">
+      <h3 class="lp-choice__title">{{{l.big.listTitle}}}</h3>
+      <ul class="lp-choice__list">
+{{#each l.big.list}}        <li><a class="lp-choice__item paper" href="{{url}}">
+          <span class="lp-choice__img" aria-hidden="true"><img src="{{modelTile.light.src}}" alt="" width="{{modelTile.light.w}}" height="{{modelTile.light.h}}" loading="lazy" decoding="async"></span>
+          <b class="lp-choice__name">{{{shortHtml}}}</b>
+          <span class="lp-choice__why">{{{why}}}</span>
+          <span class="lp-choice__foot"><span class="lp-choice__price">{{#if inStock}}{{{priceHtml}}}{{else}}Скоро{{/if}}</span>{{icon arrow-up-right}}</span>
+        </a></li>
+{{/each}}      </ul>
+    </div>
+{{/if}}{{/if}}  </div>
+</section>
+
+<!-- Подойдет ли, не вредно ли: вердикт и четыре плитки с рисунками (src/data/lp-art.mjs) -->
+<section class="paper lp-safe" aria-labelledby="lp-safe">
+  <div class="container">
+    <div class="lp-safe__head">
+      <h2 class="lp-safe__title" id="lp-safe">{{{l.safe.title}}}</h2>
+      <p class="lp-safe__verdict"><span class="lp-safe__mark" aria-hidden="true">{{#if l.safe.no}}{{icon close}}{{else}}{{icon check}}{{/if}}</span>{{{l.safe.verdict}}}</p>
+      <p class="lp-safe__lead">{{{l.safe.lead}}}</p>
+    </div>
+    <ul class="lp-safe__list" data-inview>
+{{#each l.safe.items}}      <li class="lp-safe__item is-dark">{{{art}}}<h3>{{{t}}}</h3><p>{{{p}}}</p></li>
+{{/each}}    </ul>
+  </div>
+</section>
+
+<!-- В чем разница -->
+<section class="paper lp-vs" aria-labelledby="lp-vs">
+  <div class="container">
+    <div class="lp-head">
+      <h2 class="lp-head__title" id="lp-vs">{{{l.vs.title}}}</h2>
+{{#if l.vs.lead}}      <p class="lp-head__sub">{{{l.vs.lead}}}</p>
+{{/if}}    </div>
+    <table class="lp-table{{#if l.vs.wide}} lp-table--3{{/if}}">
+      <thead><tr><td></td>{{#each l.vs.cols}}<th scope="col"{{#if pick}} class="is-pick"{{/if}}>{{{name}}}<small>{{{note}}}</small></th>{{/each}}</tr></thead>
+      <tbody>
+{{#each l.vs.rows}}        <tr><th scope="row">{{{name}}}</th>{{#each cells}}<td{{#if pick}} class="is-pick"{{/if}} data-col="{{col}}"><span>{{{html}}}</span></td>{{/each}}</tr>
+{{/each}}      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Что вы получаете с JOIM: цифры бренда, как на главной, фото, плашка с рисунком и печать ЕАЭС -->
+<section class="lp-adv" aria-labelledby="lp-adv">
+  <div class="container lp-adv__in">
+    <p class="lp-kicker">{{icon mark}}Официальный магазин</p>
+    <h2 class="lp-adv__title" id="lp-adv">{{{l.adv.title}}}</h2>
+    {{> joim-stats}}
+    <ul class="lp-adv__grid" data-inview>
+      <li class="lp-adv__photo" style="--pos: {{l.adv.photo.pos}}">
+        <img src="{{l.adv.photo.img}}" alt="" width="{{l.adv.photo.w}}" height="{{l.adv.photo.h}}" loading="lazy" decoding="async">
+        <div class="lp-adv__cap"><h3>{{{l.adv.photo.t}}}</h3><p>{{{l.adv.photo.p}}}</p></div>
+      </li>
+      <li class="lp-adv__tile">{{{l.adv.wide.art}}}<h3>{{{l.adv.wide.t}}}</h3><p>{{{l.adv.wide.p}}}</p>{{#if l.adv.wide.href}}<a class="btn btn--soft" href="{{l.adv.wide.href}}">{{{l.adv.wide.go}}}</a>{{/if}}</li>
+      <li class="lp-adv__tile"><span class="lp-adv__seal">{{> cert-seal sid=adv}}</span><h3>Есть декларация ЕАЭС</h3><p>Электроника JOIM проверена по&nbsp;правилам Союза, документ открыт на&nbsp;сайте.</p><button class="btn btn--soft" type="button" data-dialog-open="{{l.cert}}" aria-haspopup="dialog">Посмотреть</button></li>
+    </ul>
+  </div>
+</section>
+
+<!-- В деле: та же лента, что на главной -->
+{{> lp-reels}}
+
+<!-- Наш выбор -->
+<section class="lp-spot{{#if l.spot.flip}} lp-spot--flip{{/if}}" aria-labelledby="lp-spot" style="--pos: {{l.spot.pos}}; --mpos: {{l.spot.mpos}}">
+  <div class="lp-spot__media" aria-hidden="true">
+    <img class="lp-spot__img" src="{{l.spot.img}}" alt="" width="{{l.spot.w}}" height="{{l.spot.h}}" loading="lazy" decoding="async">
+  </div>
+  <div class="container lp-spot__in">
+    <div class="lp-spot__card">
+      <p class="lp-spot__kicker">{{icon mark}}Наш выбор</p>
+      <h2 class="lp-spot__title" id="lp-spot">{{#if l.gift}}<span class="lp-spot__kind">{{{l.spot.item.card.kindHtml}}} </span>{{/if}}{{{l.spot.item.shortHtml}}}</h2>
+      <p class="lp-spot__text">{{{l.spot.text}}}</p>
+      <ul class="lp-spot__stats">
+{{#each l.spot.stats}}        <li><b>{{{big}}}</b><span>{{{p}}}</span></li>
+{{/each}}      </ul>
+      {{#if l.spot.item.type == "vacuum"}}{{> cert-chip set=vacuum cls=lp-spot__cert}}{{else}}{{> cert-chip set=jump cls=lp-spot__cert}}{{/if}}
+      <div class="lp-spot__buy">
+        <p class="lp-spot__price">{{{l.spot.item.priceHtml}}}</p>
+        <button class="btn btn--accent btn--lg" type="button" data-add-to-cart="{{l.spot.item.id}}" data-qty="1" aria-label="Добавить в&nbsp;корзину: {{l.spot.item.short}}">Добавить в&nbsp;корзину</button>
+        <a class="btn btn--outline btn--lg lp-spot__more" href="{{l.spot.item.url}}">Подробнее<span class="visually-hidden"> о&nbsp;{{{l.spot.item.shortHtml}}}</span></a>
+        <button class="round-btn round-btn--glass lp-spot__cmp" type="button" data-compare="{{l.spot.item.id}}" aria-pressed="false" aria-label="Добавить к сравнению: {{l.spot.item.short}}">{{icon compare}}</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Каталог: до четырех плиток в ряд; на страницах подарков карточки с параметрами, как в каталоге -->
+<section class="lp-cat" aria-labelledby="lp-cat">
+  <div class="container lp-cat__head">
+    <h2 class="lp-head__title" id="lp-cat">{{{l.cat.title}}}</h2>
+    <button class="btn btn--soft" type="button" data-compare-set="{{l.cat.compare}}">{{icon compare}}Сравнить модели</button>
+  </div>
+{{#if l.gift}}  <div class="container lp-gifts">
+{{#each l.cat.groups}}{{#if title}}    <div class="lp-gifts__head"><h3>{{{title}}}</h3><p>{{{sub}}}</p></div>
+{{/if}}    <ul class="mcards mcards--{{cols}}">
+{{#each items}}      <li>{{> model-card}}</li>
+{{/each}}{{#if next == "podbor"}}      {{> next-podbor}}
+{{/if}}    </ul>
+{{/each}}  </div>
+{{else}}  <ul class="models lp-cat__list lp-cat__list--{{l.cat.count}}">
+{{#each l.cat.items}}    <li>{{> model-tile id size=half tone=tone}}</li>
+{{/each}}{{#if l.cat.v24}}    <li><article class="model model--half lp-v24" aria-labelledby="m-v24">
+      <div class="model__copy">
+        <p class="model__kicker">Пусковое для&nbsp;сети 24&nbsp;В</p>
+        <h3 class="model__title" id="m-v24">Отдельная модель JOIM</h3>
+        <p class="model__links"><button class="btn btn--accent model__btn" type="button" data-chat-open="пусковое на 24 В">Спросить в&nbsp;чате</button><a class="btn btn--outline model__btn" href="/corporate/">Для&nbsp;компаний</a></p>
+      </div>
+      <p class="lp-v24__big" aria-hidden="true">24&nbsp;В</p>
+    </article></li>
+{{/if}}  </ul>
+{{/if}}</section>
+
+<!-- Комплектация: вкладки моделей (landing.js), без скрипта видна первая модель -->
+<section class="paper lp-kit" aria-labelledby="lp-kit" data-kit>
+  <div class="container">
+    <div class="lp-head lp-kit__head">
+      <h2 class="lp-head__title" id="lp-kit">Что в&nbsp;комплекте</h2>
+      <div class="lp-kit__tabs" role="tablist" aria-label="Модель">
+{{#each l.cat.kits}}        <button class="lp-kit__tab" type="button" role="tab" id="kit-tab-{{id}}" aria-controls="kit-{{id}}" aria-selected="{{#if first}}true{{else}}false{{/if}}"{{#if first}}{{else}} tabindex="-1"{{/if}}>{{{model}}}</button>
+{{/each}}      </div>
+    </div>
+{{#each l.cat.kits}}    <div class="lp-kit__panel" role="tabpanel" id="kit-{{id}}" aria-labelledby="kit-tab-{{id}}"{{#if first}}{{else}} hidden{{/if}}>
+      <div class="lp-kit__media"><img{{#if kitImg.studio}} class="is-studio"{{/if}} src="{{kitImg.src}}" alt="{{kitImg.alt}}" width="{{kitImg.w}}" height="{{kitImg.h}}" loading="lazy" decoding="async"></div>
+      <ol class="lp-kit__list">
+{{#each kit}}        <li>{{{this}}}</li>
+{{/each}}      </ol>
+    </div>
+{{/each}}  </div>
+</section>
+
+<section class="lp-faq" aria-labelledby="lp-faq">
+  <div class="container c-faq">
+    <div class="c-faq__head">
+      <h2 class="lp-head__title" id="lp-faq">Частые вопросы</h2>
+      <p>Еще больше ответов в&nbsp;разделе <a href="/faq/">вопросов и&nbsp;ответов</a>.</p>
+    </div>
+    <div class="accordion">
+{{#each l.faq}}      <div class="accordion__item{{#if first}} is-open{{/if}}">
+        <h3 class="accordion__head"><button class="accordion__btn" type="button">{{{q}}}</button></h3>
+        <div class="accordion__panel"><div class="accordion__body"><p>{{{a}}}</p></div></div>
+      </div>
+{{/each}}    </div>
+  </div>
+</section>
+
+<section class="lp-cta" aria-label="Подбор модели">
+  <div class="container">{{> c-cta ask=l.ask}}</div>
+</section>
+
+{{> lp-more}}
+
+{{> reel-dialog}}

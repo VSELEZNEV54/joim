@@ -1,0 +1,7 @@
+<li data-rev-item="{{product}}" data-rev-type="{{type}}"><article class="review-card rev-card">
+  <p class="rev-card__top"><b class="rev-card__name">{{name}}</b><span class="rev-stars" role="img" aria-label="Оценка {{rating}} из&nbsp;5" style="--r:{{rating}}"></span></p>
+{{#if text}}  <p class="review-card__text">{{text}}</p>
+{{/if}}{{#if pros}}  <p class="review-card__text"><b>Достоинства</b> {{pros}}</p>
+{{/if}}{{#if cons}}  <p class="review-card__text"><b>Недостатки</b> {{cons}}</p>
+{{/if}}  <p class="rev-card__foot"><a href="{{url}}">{{model}}</a><time datetime="{{dateIso}}">{{dateFmt}}</time>{{#if sourceName}}<span>{{sourceName}}</span>{{/if}}</p>
+</article></li>

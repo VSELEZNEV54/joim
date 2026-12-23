@@ -7,9 +7,11 @@
   "crumb": "Как зарядить пусковое устройство",
   "parents": [{ "name": "Решения и советы", "path": "/blog/" }],
   "nav": "blog",
-  "css": ["pages/content.css"],
+  "css": ["pages/content.css", "pages/article.css"],
   "js": ["pages/content.js"],
   "ogType": "article",
+  "published": "2026-12-15",
+  "updated": "2026-12-22",
   "ogImage": "/assets/img/deck/es19-kit.png"
 }
 -->
@@ -18,14 +20,16 @@
      Разъемы, комплект, индикатор и температура только из src/data/products.json.
      Вход для зарядки, время зарядки и температура зарядки в справочнике не указаны: отсылаем к инструкции модели. -->
 
-<header class="c-hero">
+<header class="c-hero a-hero">
+  <span class="a-hero__mark" aria-hidden="true">{{icon mark}}</span>
   <div class="container c-hero__in">
     <p class="c-hero__kicker"><a href="/blog/">Решения и&nbsp;советы</a><span aria-hidden="true">·</span><span>Уход за&nbsp;устройством</span></p>
     <h1 class="c-hero__title">Как зарядить пусковое устройство и&nbsp;хранить его</h1>
     <p class="c-hero__lead">Бустер выручит, только если он сам заряжен. Разберем, как зарядить пусковое устройство, когда это делать, как понять, что оно готово, и&nbsp;где хранить его зимой и&nbsp;летом.</p>
     <ul class="c-hero__meta">
       <li>{{icon clock}}6&nbsp;минут</li>
-      <li>Обновлено 15&nbsp;декабря 2026</li>
+      <li>Опубликовано <time datetime="2026-12-15">15&nbsp;декабря 2026</time></li>
+      <li>Обновлено {{updatedFmt}}</li>
     </ul>
     <div class="c-hero__actions">
       <a class="btn btn--soft btn--lg" href="/instructions/">Инструкции по&nbsp;моделям</a>
@@ -35,10 +39,10 @@
 
 <div class="container">
   <figure class="c-cover">
-    <div class="c-cover__frame"><img src="/assets/img/deck/es19-kit.png" alt="Комплект ES-19 в&nbsp;кейсе: устройство, клеммы, адаптер и&nbsp;кабель" width="1280" height="853" fetchpriority="high" decoding="async"></div>
+    <div class="c-cover__frame"><img src="/assets/img/blog/kak-zaryadit-puskovoe-ustroystvo.jpg" alt="Комплект JOIM ES-19: устройство, клеммы, адаптер и кабель" width="1280" height="720" fetchpriority="high" decoding="async"></div>
   </figure>
 
-  <div class="c-layout">
+  <div class="c-layout a-layout">
     <nav class="c-toc" aria-label="Содержание">
       <p class="c-toc__title">Содержание</p>
       <ol>
@@ -70,6 +74,7 @@
 
       <h2 id="poryadok">Порядок зарядки</h2>
       <p>Порядок общий для&nbsp;пусковых устройств. Детали для&nbsp;вашей модели, например какой разъем служит входом, уточните в&nbsp;инструкции.</p>
+      {{> flow-zaryadka}}
       <ol class="c-steps">
         <li><b>Дайте устройству согреться</b><p>Если бустер принесли с&nbsp;мороза, подержите его час-другой при&nbsp;комнатной температуре. Литиевые батареи принято заряжать в&nbsp;тепле.</p></li>
         <li><b>Отсоедините клеммы</b><p>Выньте кабель с&nbsp;клеммами из&nbsp;гнезда и&nbsp;уберите в&nbsp;кейс.</p></li>
@@ -132,13 +137,10 @@
         <li>Если устройство холодное, дайте ему согреться до&nbsp;комнатной температуры и&nbsp;подключите снова.</li>
         <li>Если индикатор по-прежнему не&nbsp;реагирует, напишите нам.</li>
       </ol>
-      <p>Как связаться с&nbsp;поддержкой, есть на&nbsp;странице <a href="/contacts/">контактов</a>. На&nbsp;устройства JOIM гарантия 12&nbsp;месяцев, брак меняем без&nbsp;экспертизы. Подробные условия в&nbsp;разделе <a href="/warranty/">гарантии</a>.</p>
+      <p>Как связаться с&nbsp;поддержкой, есть на&nbsp;странице <a href="/contacts/">контактов</a>. На&nbsp;устройства JOIM гарантия 12&nbsp;месяцев, брак меняем без&nbsp;экспертизы. Подробные условия в&nbsp;разделе <a href="/delivery/#warranty">гарантии</a>.</p>
     </div>
 
-    <aside class="c-aside" aria-label="Модели для запуска">
-      <p class="c-aside__label">Более&nbsp;40&nbsp;запусков на&nbsp;одном заряде</p>
-      {{> product-card es29}}
-    </aside>
+    {{> art-aside-start}}
   </div>
 </div>
 
@@ -180,9 +182,9 @@
       <a class="btn btn--soft btn--sm" href="/blog/">Все советы{{icon arrow-up-right icon--move}}</a>
     </div>
     <ul class="c-cards">
-      <li><a class="c-card" href="/blog/zapusk-v-moroz/"><span class="c-card__art" aria-hidden="true">{{> bp-gear}}</span><p class="c-card__kicker">Статья</p><h3 class="c-card__title">Как завести машину в&nbsp;сильный мороз</h3><span class="c-card__foot">7&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
-      <li><a class="c-card" href="/blog/akkumulyator-posle-prostoya/"><span class="c-card__art" aria-hidden="true">{{> bp-battery}}</span><p class="c-card__kicker">Статья</p><h3 class="c-card__title">Сел аккумулятор после простоя</h3><span class="c-card__foot">7&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
-      <li><a class="c-card" href="/blog/vybor/"><span class="c-card__art" aria-hidden="true">{{> bp-device}}</span><p class="c-card__kicker">Руководство</p><h3 class="c-card__title">Как выбрать пусковое устройство</h3><span class="c-card__foot">8&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/zapusk-v-moroz/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/blog/zapusk-v-moroz-s.jpg" alt="" width="800" height="450" loading="lazy" decoding="async"></span><p class="c-card__kicker">Статья</p><h3 class="c-card__title">Как завести машину в&nbsp;сильный мороз</h3><span class="c-card__foot">7&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/akkumulyator-posle-prostoya/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/blog/akkumulyator-posle-prostoya-s.jpg" alt="" width="800" height="450" loading="lazy" decoding="async"></span><p class="c-card__kicker">Статья</p><h3 class="c-card__title">Сел аккумулятор после простоя</h3><span class="c-card__foot">7&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/vybor/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/blog/vybor-s.jpg" alt="" width="800" height="450" loading="lazy" decoding="async"></span><p class="c-card__kicker">Руководство</p><h3 class="c-card__title">Как выбрать пусковое устройство</h3><span class="c-card__foot">8&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
     </ul>
   </div>
 </section>

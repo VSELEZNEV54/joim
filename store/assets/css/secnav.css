@@ -1,0 +1,14 @@
+/* secnav: липкая строка чипов-якорей под шапкой. Разметка: nav.secnav[data-secnav] > .container > ul.chips.secnav__list. Скрипт secnav.js.
+   Раздел, на который ведет чип, получает класс .secnav-target: отступ сверху под высоту строки. */
+.secnav { position: sticky; top: var(--sticky-top); z-index: var(--z-sticky); padding: 12px 0; background: var(--bg); border-bottom: 1px solid transparent; transition: border-color .2s; }
+.secnav.is-stuck { border-bottom-color: var(--line-strong); }
+.secnav__list { flex-wrap: nowrap; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }
+.secnav__list::-webkit-scrollbar { display: none; }
+.secnav__list > li { flex: none; }
+.secnav .chip { min-height: 44px; padding: 0 20px; font-size: 15.5px; }
+.secnav-target { scroll-margin-top: 80px; }
+@media (max-width: 767px) {
+  .secnav { padding: 8px 0; }
+  .secnav .chip { padding: 0 16px; font-size: 15px; }
+  .secnav-target { scroll-margin-top: 66px; }
+}

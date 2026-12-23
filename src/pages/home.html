@@ -4,24 +4,31 @@
   "title": "JOIM: пусковые устройства и автопылесосы, официальный магазин",
   "description": "Пусковые устройства Easy Start и автопылесосы JOIM в официальном магазине бренда. Подбор по машине, гарантия 12 месяцев, доставка по России за 2–7 дней.",
   "h1": "Пусковые устройства и&nbsp;автопылесосы JOIM",
-  "css": ["reels.css", "models.css", "pages/home.css", "pages/opt.css"],
-  "js": ["reels.js", "pages/home.js"],
-  "darkTop": true,
-  "preloadImage": ["/assets/img/deck/photo-hood.jpg"]
+  "css": ["reels.css", "models.css", "quiz.css", "pages/home.css", "pages/opt.css"],
+  "js": ["reels.js", "quiz.js", "pages/home.js"],
+  "darkTop": true
 }
 -->
 
 <!-- Главная по ориентиру no.co (.claude/docs/design-rules.md, раздел 7):
      1 первый экран с видео · 2 О JOIM с цифрами · 3 JOIM в деле: ролики и оценки площадок · 4 плитки моделей и «Весь каталог» ·
-     5 шкала объема двигателя · 6 оплата, доставка, гарантия · 7 вопросы и SEO-текст · 8 опт на кислотном фоне.
+     5 квиз «Какая модель вам подойдет» · 6 оплата, доставка, гарантия · 7 вопросы и SEO-текст · 8 опт на кислотном фоне.
      Цены на плитках не пишем: обе ссылки плитки ведут в карточку товара. Без капса и без «ё». -->
 <div class="home">
 
-  <!-- 1. Первый экран. Видео: положить файл в /assets/video/ и вписать адрес в data-video-src, постер остается.
-       Кнопки паузы нет (так решили), при «уменьшить движение» видео не запускается. -->
+  <!-- 1. Первый экран. Фон: промо-ролик ES-19 без звука из 4K-оригинала «JOIM Es-19 lite.mp4» (Яндекс Диск бренда).
+       Вырезана полоса с субтитрами (низ кадра), вшитый логотип в углу размыт, белая концовка отрезана: см. design-rules.md.
+       Видео стоит прямо в разметке и стартует сразу. До первого кадра под ним лежит этот же первый кадр картинкой
+       (home-video-first*.jpg, снят с ролика: venc poster … 0), поэтому подмены «фото, потом видео» не видно: никакого другого фото
+       сюда не ставить. Поменяли ролик: переснять оба первых кадра. Источники: 720×1280 для экранов в портрете, 1920×854 для остальных.
+       Кнопки паузы нет (так решили). При «уменьшить движение» и экономии трафика home.js останавливает ролик на первом кадре. -->
   <section class="hero" aria-labelledby="hero-title">
-    <div class="hero__media" data-hero-video data-video-src="">
-      <img class="hero__poster" src="/assets/img/deck/photo-hood.jpg" alt="" width="1672" height="940" fetchpriority="high" decoding="async">
+    <div class="hero__media" aria-hidden="true">
+      <picture><source media="(orientation: portrait)" srcset="/assets/img/hero/home-video-first-tall.jpg"><img class="hero__frame" src="/assets/img/hero/home-video-first.jpg" alt="" width="1920" height="854" fetchpriority="high" decoding="sync"></picture>
+      <video class="hero__video" autoplay muted loop playsinline disablepictureinpicture preload="auto" tabindex="-1" data-hero-video>
+        <source media="(orientation: portrait)" src="/assets/video/hero/es19-promo-bg-720x1280.mp4" type="video/mp4">
+        <source src="/assets/video/hero/es19-promo-bg.mp4" type="video/mp4">
+      </video>
     </div>
     <div class="hero__copy">
       <p class="hero__kicker">Электроника для&nbsp;автомобиля</p>
@@ -31,18 +38,12 @@
   </section>
 
   <!-- 2. О JOIM: компактно, по центру, на темном фоне (вариант, который выбрал клиент 15.12.2026).
-       Кислотный только в знаке и плюсах у цифр. 700 000+ продаж на WB и Ozon подтвердил клиент 30.11.2026,
-       32 000+ это оценки WB и отзывы Ozon (проверено на площадках). -->
+       Кислотный только в знаке и плюсах у цифр. Цифры: partials/joim-stats.html, тот же ряд на посадочных. -->
   <section class="about" aria-labelledby="about-title">
     <p class="about__kicker">{{icon mark}}О&nbsp;JOIM</p>
     <h2 class="about__title" id="about-title">Спокойствие, <span>которое помещается в&nbsp;бардачок</span></h2>
     <p class="about__text">С&nbsp;2019 года JOIM делает автомобильную электронику для&nbsp;тех, кто не&nbsp;хочет зависеть от&nbsp;случая. Пусковое устройство Easy Start лежит в&nbsp;бардачке и&nbsp;заводит мотор с&nbsp;севшим аккумулятором без второй машины и&nbsp;эвакуатора. Автопылесос держит салон в&nbsp;чистоте прямо на&nbsp;парковке.</p>
-    <ul class="about__stats" aria-label="JOIM в цифрах">
-      <li><b class="nums">700&nbsp;000<em>+</em></b><span>устройств продано на&nbsp;Wildberries и&nbsp;Ozon</span></li>
-      <li><b class="nums">32&nbsp;000<em>+</em></b><span>отзывов и&nbsp;оценок на&nbsp;Wildberries и&nbsp;Ozon</span></li>
-      <li><b class="nums">2019</b><span>год, с&nbsp;которого JOIM делает автоэлектронику</span></li>
-      <li><b class="nums">12&nbsp;мес</b><span>гарантии на&nbsp;каждое устройство</span></li>
-    </ul>
+    {{> joim-stats}}
     <a class="about__link" href="/about/">Подробнее о&nbsp;бренде{{icon chevron-right}}</a>
   </section>
 
@@ -62,30 +63,12 @@
     </div>
     <div class="reels__cursor" aria-hidden="true" data-reels-cursor><span data-reels-cursor-text>Смотреть полностью</span></div>
 
-    <!-- Отзывы: в центре оценки площадок (на 11.12.2026: WB, оценки товаров бренда; Ozon, магазин JOIM),
-         за ними настоящие отзывы с сайта в полумраке. Яндекс Маркет добавить, когда будут цифры. -->
-    <div class="trust">
-      <div class="trust__bg" inert>
-        <ul class="trust__cards">
-{{#each reviewsAll}}          <li><article class="review-card"><p class="review-card__product">{{productName}}</p><p class="review-card__name">{{name}}</p>{{> stars}}<p class="review-card__text">{{text}}</p><p class="review-card__date">{{dateFmt}}</p></article></li>
-{{/each}}      </ul>
-      </div>
-      <div class="trust__in">
-        <h3 class="trust__title">Отзывы покупателей</h3>
-        <p class="trust__total"><b class="nums">32&nbsp;000<em>+</em></b><span>отзывов и&nbsp;оценок на&nbsp;Wildberries и&nbsp;Ozon</span></p>
-        <ul class="trust__stores">
-          <li class="trust__store"><span class="trust__name">Wildberries</span><span class="trust__rate"><b class="nums">4,7</b>{{icon star}}</span><span class="trust__count">9&nbsp;700+ оценок товаров JOIM</span></li>
-          <li class="trust__store"><span class="trust__name">Ozon</span><span class="trust__rate"><b class="nums">4,7</b>{{icon star}}</span><span class="trust__count">22&nbsp;500+ отзывов о&nbsp;магазине JOIM</span></li>
-          <li class="trust__store"><span class="trust__name">Сайт JOIM</span><span class="trust__rate"><b class="nums">{{reviewStats.ratingFmt}}</b>{{icon star}}</span><span class="trust__count">{{{reviewStats.countByHtml}}} владельцев</span></li>
-        </ul>
-        <a class="btn btn--accent btn--lg trust__btn" href="/reviews/">Все отзывы в&nbsp;Облаке отзывов</a>
-        <p class="trust__note">Оценки площадок на&nbsp;декабрь 2026 года</p>
-      </div>
-    </div>
+    <!-- Отзывы: оценки площадок на фоне отзывов с сайта -->
+    {{> trust}}
   </section>
 
   <!-- 4. Плитки моделей в стиле no.co (partials/model-tile.html, тот же блок в каталоге): тип устройства, крупное название,
-       круглые кнопки «Купить» (заливка) и «Подробнее» (обводка).
+       круглые кнопки «Добавить в корзину» (заливка) и «Подробнее» (обводка).
        Обе кнопки и вся плитка ведут в карточку товара; у моделей «скоро в продаже» первая кнопка ведет к форме «Сообщить о поступлении».
        Шахматка: темная на всю ширину, светлая + темная, темная с зеленым свечением, темная + светлая. -->
   <section class="models" aria-labelledby="models-title">
@@ -105,85 +88,16 @@
     </div>
   </section>
 
-  <!-- 5. Калькулятор «Какая модель вам подойдет»: светлая секция. Слева вопросы, справа темная карточка с ответом,
-       ниже таблица «Чем отличаются модели», колонка выбранной модели подсвечена.
-       Пределы объема стоят в data-атрибутах заголовков таблицы (из specs.engines в products.json): ES-2 бензин 7 / дизель 4,
-       ES-19 и ES-99 8 / 7, у ES-29 и ES-55 предела нет. Для зимовки на улице запас в полтора раза, как в /podbor/.
-       24 В: отдельная модель, названия и характеристик пока нет, ответ ведет в чат. Расчет в /assets/js/pages/home.js (блок calc).
-       Без скрипта показан ответ для значений по умолчанию: 12 В, бензин 1,6 л, гараж, без компрессора, ES-19. -->
+  <!-- 5. Квиз «Какая модель подойдет именно вам»: светлая секция, один вопрос на всю ширину, в конце карточки подходящих моделей.
+       Общий блок partials/quiz.html (quiz.css, quiz.js), такой же на /podbor/. Ниже таблица «Чем отличаются модели»,
+       колонка рекомендованной модели подсвечена (.is-pick). -->
   <section class="calc paper" aria-labelledby="calc-title" data-calc>
     <div class="calc__in">
       <div class="calc__head">
-        <h2 class="calc__title" id="calc-title">Какая модель вам подойдет</h2>
-        <p class="calc__sub">Пять вопросов про&nbsp;машину. Посчитаем с&nbsp;запасом на&nbsp;мороз и&nbsp;покажем, чем модели отличаются друг от&nbsp;друга.</p>
+        <h2 class="calc__title" id="calc-title" tabindex="-1" data-quiz-title>Какая модель подойдет именно вам</h2>
+        <p class="calc__sub" data-quiz-sub>Пройдите тест из&nbsp;пяти вопросов.</p>
       </div>
-      <div class="calc__grid">
-        <form class="calc__form" data-calc-form>
-          <fieldset class="calc-q">
-            <legend class="calc-q__label">Бортовая сеть</legend>
-            <div class="calc-seg">
-              <label class="calc-seg__opt"><input type="radio" name="calc-volt" value="12" checked><span class="calc-seg__label">12&nbsp;В, легковые и&nbsp;мото</span></label>
-              <label class="calc-seg__opt"><input type="radio" name="calc-volt" value="24"><span class="calc-seg__label">24&nbsp;В, грузовики</span></label>
-            </div>
-          </fieldset>
-          <fieldset class="calc-q" data-calc-car>
-            <legend class="calc-q__label">Топливо</legend>
-            <div class="calc-seg">
-              <label class="calc-seg__opt"><input type="radio" name="calc-fuel" value="petrol" checked><span class="calc-seg__label">Бензин</span></label>
-              <label class="calc-seg__opt"><input type="radio" name="calc-fuel" value="diesel"><span class="calc-seg__label">Дизель</span></label>
-            </div>
-          </fieldset>
-          <div class="calc-q calc-vol" data-calc-car>
-            <div class="calc-vol__head">
-              <label class="calc-q__label" for="calc-volume">Объем двигателя</label>
-              <div class="qty calc-vol__stepper" role="group" aria-label="Объем двигателя с шагом 0,1 литра">
-                <button class="qty__btn" type="button" data-calc-step="-1" aria-label="Уменьшить объем на 0,1 литра">{{icon minus}}</button>
-                <output class="qty__val" for="calc-volume" data-calc-out>1,6&nbsp;л</output>
-                <button class="qty__btn" type="button" data-calc-step="1" aria-label="Увеличить объем на 0,1 литра">{{icon plus}}</button>
-              </div>
-            </div>
-            <input class="calc-range" type="range" id="calc-volume" min="0.8" max="10" step="0.1" value="1.6" aria-valuetext="1,6 литра" data-calc-volume>
-            <div class="calc-scale" aria-hidden="true"><span>0,8</span><span>4</span><span>7</span><span>10&nbsp;л</span></div>
-          </div>
-          <fieldset class="calc-q" data-calc-car>
-            <legend class="calc-q__label">Где зимует машина</legend>
-            <div class="calc-seg">
-              <label class="calc-seg__opt"><input type="radio" name="calc-park" value="garage" checked><span class="calc-seg__label">Гараж или&nbsp;паркинг</span></label>
-              <label class="calc-seg__opt"><input type="radio" name="calc-park" value="street"><span class="calc-seg__label">На&nbsp;улице</span></label>
-            </div>
-          </fieldset>
-          <fieldset class="calc-q" data-calc-car>
-            <legend class="calc-q__label">Компрессор для&nbsp;колес</legend>
-            <div class="calc-seg">
-              <label class="calc-seg__opt"><input type="radio" name="calc-comp" value="0" checked><span class="calc-seg__label">Не&nbsp;нужен</span></label>
-              <label class="calc-seg__opt"><input type="radio" name="calc-comp" value="1"><span class="calc-seg__label">Нужен</span></label>
-            </div>
-          </fieldset>
-        </form>
-        <div class="calc__result" data-calc-result>
-          <div class="calc__media stage" aria-hidden="true">
-            <span class="stage__link">
-              <img class="stage__img" style="{{products.es2.stageStyle}}" src="{{products.es2.stage.src}}" alt="{{products.es2.alt}}" width="{{products.es2.stage.w}}" height="{{products.es2.stage.h}}" loading="lazy" decoding="async" data-calc-img="es2">
-              <img class="stage__img is-active" style="{{products.es19.stageStyle}}" src="{{products.es19.stage.src}}" alt="{{products.es19.alt}}" width="{{products.es19.stage.w}}" height="{{products.es19.stage.h}}" loading="lazy" decoding="async" data-calc-img="es19">
-              <img class="stage__img" style="{{products.es99.stageStyle}}" src="{{products.es99.stage.src}}" alt="{{products.es99.alt}}" width="{{products.es99.stage.w}}" height="{{products.es99.stage.h}}" loading="lazy" decoding="async" data-calc-img="es99">
-              <img class="stage__img" style="{{products.es29.stageStyle}}" src="{{products.es29.stage.src}}" alt="{{products.es29.alt}}" width="{{products.es29.stage.w}}" height="{{products.es29.stage.h}}" loading="lazy" decoding="async" data-calc-img="es29">
-              <img class="stage__img" style="{{products.es55.stageStyle}}" src="{{products.es55.stage.src}}" alt="{{products.es55.alt}}" width="{{products.es55.stage.w}}" height="{{products.es55.stage.h}}" loading="lazy" decoding="async" data-calc-img="es55">
-            </span>
-            <p class="calc__volt nums" data-calc-volt hidden>24&nbsp;В</p>
-          </div>
-          <div class="calc__body" aria-live="polite">
-            <p class="calc__label">Вам подойдет</p>
-            <h3 class="calc__name" data-calc-name>Easy Start <span class="nowrap">ES-19</span></h3>
-            <p class="calc__status" data-calc-status>В&nbsp;наличии, хит продаж</p>
-            <p class="calc__why" data-calc-why>Бензин 1,6&nbsp;л, машина зимует в&nbsp;гараже или на&nbsp;паркинге. <span class="nowrap">ES-19</span> заводит бензин до&nbsp;8&nbsp;л, хватит с&nbsp;большим запасом.</p>
-            <div class="calc__actions">
-              <a class="btn btn--accent btn--lg" href="{{products.es19.url}}" data-calc-go>Перейти к&nbsp;модели</a>
-              <button class="btn btn--soft btn--lg" type="button" data-chat-open data-calc-chat>Спросить в&nbsp;чате</button>
-            </div>
-            <p class="calc__alt" data-calc-alt>Нужна и&nbsp;подкачка колес? Выберите «Компрессор: нужен».</p>
-          </div>
-        </div>
-      </div>
+      {{> quiz buy=0}}
 
       <div class="calc__diff">
         <h3 class="calc__diff-title">Чем отличаются модели</h3>
@@ -193,18 +107,18 @@
             <thead>
               <tr>
                 <td></td>
-                <th scope="col" class="calc-table__model" data-col="es2" data-petrol="7" data-diesel="4" data-comp="0" data-soon="1" data-url="{{products.es2.url}}" data-name="Easy Start ES-2"><a href="{{products.es2.url}}"><span class="nowrap">ES-2</span></a><small>скоро</small></th>
-                <th scope="col" class="calc-table__model is-pick" data-col="es19" data-petrol="8" data-diesel="7" data-comp="0" data-soon="0" data-url="{{products.es19.url}}" data-name="Easy Start ES-19"><a href="{{products.es19.url}}"><span class="nowrap">ES-19</span></a><small>в&nbsp;наличии</small></th>
-                <th scope="col" class="calc-table__model" data-col="es99" data-petrol="8" data-diesel="7" data-comp="1" data-soon="1" data-url="{{products.es99.url}}" data-name="Easy Start ES-99"><a href="{{products.es99.url}}"><span class="nowrap">ES-99</span></a><small>скоро</small></th>
-                <th scope="col" class="calc-table__model" data-col="es29" data-petrol="" data-diesel="" data-comp="0" data-soon="0" data-url="{{products.es29.url}}" data-name="Easy Start ES-29"><a href="{{products.es29.url}}"><span class="nowrap">ES-29</span></a><small>в&nbsp;наличии</small></th>
-                <th scope="col" class="calc-table__model" data-col="es55" data-petrol="" data-diesel="" data-comp="1" data-soon="1" data-url="{{products.es55.url}}" data-name="Easy Start ES-55"><a href="{{products.es55.url}}"><span class="nowrap">ES-55</span></a><small>скоро</small></th>
+                <th scope="col" class="calc-table__model" data-col="es2"><a href="{{products.es2.url}}"><span class="nowrap">ES-2</span></a><small>скоро</small></th>
+                <th scope="col" class="calc-table__model" data-col="es19"><a href="{{products.es19.url}}"><span class="nowrap">ES-19</span></a><small>в&nbsp;наличии</small></th>
+                <th scope="col" class="calc-table__model" data-col="es99"><a href="{{products.es99.url}}"><span class="nowrap">ES-99</span></a><small>скоро</small></th>
+                <th scope="col" class="calc-table__model" data-col="es29"><a href="{{products.es29.url}}"><span class="nowrap">ES-29</span></a><small>в&nbsp;наличии</small></th>
+                <th scope="col" class="calc-table__model" data-col="es55"><a href="{{products.es55.url}}"><span class="nowrap">ES-55</span></a><small>скоро</small></th>
               </tr>
             </thead>
             <tbody>
               <tr data-row="current">
                 <th scope="row">Пусковой ток</th>
                 <td data-col="es2">{{{products.es2.specs.current}}}</td>
-                <td class="is-pick" data-col="es19">{{{products.es19.specs.current}}}</td>
+                <td data-col="es19">{{{products.es19.specs.current}}}</td>
                 <td data-col="es99">{{{products.es99.specs.current}}}</td>
                 <td data-col="es29">{{{products.es29.specs.current}}}</td>
                 <td data-col="es55">{{{products.es55.specs.current}}}</td>
@@ -212,7 +126,7 @@
               <tr data-row="petrol">
                 <th scope="row">Бензиновый мотор</th>
                 <td data-col="es2">до&nbsp;7&nbsp;л</td>
-                <td class="is-pick" data-col="es19">до&nbsp;8&nbsp;л</td>
+                <td data-col="es19">до&nbsp;8&nbsp;л</td>
                 <td data-col="es99">до&nbsp;8&nbsp;л</td>
                 <td data-col="es29">от&nbsp;8&nbsp;л и&nbsp;больше</td>
                 <td data-col="es55">любой</td>
@@ -220,7 +134,7 @@
               <tr data-row="diesel">
                 <th scope="row">Дизельный мотор</th>
                 <td data-col="es2">до&nbsp;4&nbsp;л</td>
-                <td class="is-pick" data-col="es19">до&nbsp;7&nbsp;л</td>
+                <td data-col="es19">до&nbsp;7&nbsp;л</td>
                 <td data-col="es99">до&nbsp;7&nbsp;л</td>
                 <td data-col="es29">от&nbsp;7&nbsp;л и&nbsp;больше</td>
                 <td data-col="es55">любой</td>
@@ -228,7 +142,7 @@
               <tr data-row="comp">
                 <th scope="row">Компрессор для&nbsp;колес</th>
                 <td data-col="es2">нет</td>
-                <td class="is-pick" data-col="es19">нет</td>
+                <td data-col="es19">нет</td>
                 <td data-col="es99">встроенный</td>
                 <td data-col="es29">нет</td>
                 <td data-col="es55">встроенный</td>
@@ -236,7 +150,7 @@
               <tr data-row="starts">
                 <th scope="row">Запусков на&nbsp;одном заряде</th>
                 <td data-col="es2">{{{products.es2.specs.starts}}}</td>
-                <td class="is-pick" data-col="es19">{{{products.es19.specs.starts}}}</td>
+                <td data-col="es19">{{{products.es19.specs.starts}}}</td>
                 <td data-col="es99">{{{products.es99.specs.starts}}}</td>
                 <td data-col="es29">{{{products.es29.specs.starts}}}</td>
                 <td data-col="es55">{{{products.es55.specs.starts}}}</td>
@@ -244,7 +158,7 @@
               <tr data-row="lamp">
                 <th scope="row">Фонарь</th>
                 <td data-col="es2">{{{products.es2.specs.lamp}}}</td>
-                <td class="is-pick" data-col="es19">{{{products.es19.specs.lamp}}}</td>
+                <td data-col="es19">{{{products.es19.specs.lamp}}}</td>
                 <td data-col="es99">{{{products.es99.specs.lamp}}}</td>
                 <td data-col="es29">{{{products.es29.specs.lamp}}}</td>
                 <td data-col="es55">{{{products.es55.specs.lamp}}}</td>
@@ -252,7 +166,7 @@
               <tr data-row="who">
                 <th scope="row">Кому подойдет</th>
                 <td data-col="es2">малолитражки и&nbsp;городские машины</td>
-                <td class="is-pick" data-col="es19">большинство легковых и&nbsp;кроссоверов</td>
+                <td data-col="es19">большинство легковых и&nbsp;кроссоверов</td>
                 <td data-col="es99">легковые, когда нужна и&nbsp;подкачка колес</td>
                 <td data-col="es29">большие дизели, внедорожники и&nbsp;пикапы</td>
                 <td data-col="es55">любой мотор плюс подкачка колес</td>
@@ -268,14 +182,18 @@
     </div>
   </section>
 
+
+  <!-- «Проверено»: печать с декларацией ЕАЭС и защиты батареи (решение заказчика 22.12.2026). Факты: поле pros в products.json и ответы ниже. -->
+  {{> cert-band}}
+
   <!-- 6. Оплата, доставка и гарантия: три плитки с чертежами, средняя темная -->
   <section class="units__grid units__grid--3" aria-labelledby="service-title">
     <h2 class="visually-hidden" id="service-title">Оплата, доставка и&nbsp;гарантия</h2>
     <div class="bp-card unit-bp">
       <h3 class="bp-card__title">Оплата</h3>
-      <p class="bp-card__text">Картой на&nbsp;сайте, наличными или картой при&nbsp;получении в&nbsp;Москве, по&nbsp;счету для&nbsp;юрлиц.</p>
-      <p class="bp-card__text">Рассрочка на&nbsp;6&nbsp;месяцев без&nbsp;переплаты при&nbsp;заказе от&nbsp;20&nbsp;000&nbsp;₽.</p>
-      <a class="btn btn--sm bp-card__more" href="/delivery/">Подробнее<span class="visually-hidden"> об&nbsp;оплате</span>{{icon arrow-up-right icon--move}}</a>
+      <p class="bp-card__text">Картой на&nbsp;сайте или по&nbsp;СБП, наличными или картой при&nbsp;получении в&nbsp;Москве, по&nbsp;счету для&nbsp;юрлиц.</p>
+      {{> pay-marks}}
+      <a class="btn btn--sm bp-card__more" href="/delivery/#pay">Подробнее<span class="visually-hidden"> об&nbsp;оплате</span>{{icon arrow-up-right icon--move}}</a>
       {{> bp-card cls=bp-card__art}}
     </div>
     <div class="bp-card bp-card--dark bp-card--map unit-bp">
@@ -283,17 +201,18 @@
       <ul class="bp-card__list">
         <li><span>СДЭК по&nbsp;России, 2–7&nbsp;дней</span><b>от&nbsp;390&nbsp;₽</b></li>
         <li><span>Курьер по&nbsp;Москве в&nbsp;день заказа</span><b>490&nbsp;₽</b></li>
-        <li><span>Самовывоз в&nbsp;Москве</span><b>бесплатно</b></li>
-      </ul>
+{{#if site.contacts.pickup}}        <li><span>Самовывоз в&nbsp;Москве</span><b>бесплатно</b></li>
+{{else}}        <li><span>Почта России, 5–14&nbsp;дней</span><b>от&nbsp;320&nbsp;₽</b></li>
+{{/if}}      </ul>
       <p class="bp-card__text bp-card__text--note">От&nbsp;15&nbsp;000&nbsp;₽ курьер и&nbsp;СДЭК бесплатно.</p>
-      <a class="btn btn--sm bp-card__more" href="/delivery/">Подробнее<span class="visually-hidden"> о&nbsp;доставке</span>{{icon arrow-up-right icon--move}}</a>
+      <a class="btn btn--sm bp-card__more" href="/delivery/#ship">Подробнее<span class="visually-hidden"> о&nbsp;доставке</span>{{icon arrow-up-right icon--move}}</a>
       {{> bp-map cls=bp-card__art}}
     </div>
     <div class="bp-card unit-bp">
       <h3 class="bp-card__title">Гарантия и&nbsp;возврат</h3>
       <p class="bp-card__text">12&nbsp;месяцев гарантии от&nbsp;производителя. Брак меняем без&nbsp;экспертизы, обратную отправку оплачиваем сами.</p>
       <p class="bp-card__text">Передумали? Вернуть товар можно в&nbsp;течение 14&nbsp;дней.</p>
-      <a class="btn btn--sm bp-card__more" href="/warranty/">Подробнее<span class="visually-hidden"> о&nbsp;гарантии и&nbsp;возврате</span>{{icon arrow-up-right icon--move}}</a>
+      <a class="btn btn--sm bp-card__more" href="/delivery/#warranty">Подробнее<span class="visually-hidden"> о&nbsp;гарантии и&nbsp;возврате</span>{{icon arrow-up-right icon--move}}</a>
       {{> bp-box cls=bp-card__art}}
     </div>
   </section>
@@ -349,11 +268,11 @@
         </div>
         <div class="accordion__item">
           <h3 class="accordion__head"><button class="accordion__btn" type="button">Как быстро привезете?</button></h3>
-          <div class="accordion__panel"><div class="accordion__body"><p>По&nbsp;Москве курьер привозит в&nbsp;день заказа, если оформить его до&nbsp;15:00, это стоит 490&nbsp;₽. По&nbsp;России отправляем СДЭК за&nbsp;2–7&nbsp;дней, от&nbsp;390&nbsp;₽. От&nbsp;15&nbsp;000&nbsp;₽ курьер и&nbsp;СДЭК бесплатно. Все способы на&nbsp;странице <a href="/delivery/">«Доставка и&nbsp;оплата»</a>.</p></div></div>
+          <div class="accordion__panel"><div class="accordion__body"><p>По&nbsp;Москве курьер привозит в&nbsp;день заказа, если оформить его до&nbsp;15:00, это стоит 490&nbsp;₽. По&nbsp;России отправляем СДЭК за&nbsp;2–7&nbsp;дней, от&nbsp;390&nbsp;₽. От&nbsp;15&nbsp;000&nbsp;₽ курьер и&nbsp;СДЭК бесплатно. Все способы на&nbsp;странице <a href="/delivery/#ship">доставки</a>.</p></div></div>
         </div>
         <div class="accordion__item">
           <h3 class="accordion__head"><button class="accordion__btn" type="button">Что с&nbsp;гарантией и&nbsp;возвратом?</button></h3>
-          <div class="accordion__panel"><div class="accordion__body"><p>12&nbsp;месяцев гарантии на&nbsp;каждое устройство. Брак меняем без&nbsp;экспертизы, обратную отправку оплачиваем сами. Если передумали, вернуть товар можно в&nbsp;течение 14&nbsp;дней. Условия на&nbsp;странице <a href="/warranty/">«Гарантия и&nbsp;возврат»</a>.</p></div></div>
+          <div class="accordion__panel"><div class="accordion__body"><p>12&nbsp;месяцев гарантии на&nbsp;каждое устройство. Брак меняем без&nbsp;экспертизы, обратную отправку оплачиваем сами. Если передумали, вернуть товар можно в&nbsp;течение 14&nbsp;дней. Условия в&nbsp;разделе <a href="/delivery/#warranty">«Гарантия и&nbsp;возврат»</a>.</p></div></div>
         </div>
         <div class="accordion__item">
           <h3 class="accordion__head"><button class="accordion__btn" type="button">Можно купить оптом или&nbsp;для&nbsp;компании?</button></h3>
@@ -368,8 +287,8 @@
     </div>
     <div class="home-seo">
       <h2 class="home-seo__title">Пусковые устройства и&nbsp;автопылесосы JOIM</h2>
-      <div class="home-seo__text">
-        <p>Пусковое устройство для&nbsp;автомобиля заводит двигатель, когда аккумулятор сел на&nbsp;морозе, после долгой стоянки или&nbsp;из&nbsp;за&nbsp;забытых фар. Не&nbsp;нужно искать вторую машину для&nbsp;прикуривания и&nbsp;ждать эвакуатор. Подключите клеммы к&nbsp;аккумулятору и&nbsp;заведите мотор. Компактный бустер JOIM лежит в&nbsp;бардачке или&nbsp;багажнике и&nbsp;держит заряд несколько месяцев.</p>
+      <div class="home-seo__text" data-clip>
+        <p>Пусковое устройство для&nbsp;автомобиля заводит двигатель, когда аккумулятор сел на&nbsp;морозе, после долгой стоянки или&nbsp;из-за&nbsp;забытых фар. Не&nbsp;нужно искать вторую машину для&nbsp;прикуривания и&nbsp;ждать эвакуатор. Подключите клеммы к&nbsp;аккумулятору и&nbsp;заведите мотор. Компактный бустер JOIM лежит в&nbsp;бардачке или&nbsp;багажнике и&nbsp;держит заряд несколько месяцев.</p>
         <p>Чтобы выбрать пусковое устройство, посмотрите на&nbsp;объем и&nbsp;тип двигателя. Для&nbsp;бензиновых моторов до&nbsp;8&nbsp;литров и&nbsp;дизелей до&nbsp;7&nbsp;литров подойдет Easy Start <span class="nowrap">ES-19</span> с&nbsp;пусковым током 3&nbsp;300&nbsp;А. Для&nbsp;больших дизелей, внедорожников и&nbsp;пикапов берите <span class="nowrap">ES-29</span> с&nbsp;пиковым током 5&nbsp;000&nbsp;А. Модели <span class="nowrap">ES-55</span> и&nbsp;<span class="nowrap">ES-99</span> со&nbsp;встроенным компрессором еще и&nbsp;подкачают колесо. Эти модели рассчитаны на&nbsp;бортовую сеть 12&nbsp;В и&nbsp;защищены от&nbsp;неправильного подключения клемм, а&nbsp;для&nbsp;грузовиков и&nbsp;спецтехники на&nbsp;24&nbsp;В у&nbsp;JOIM есть отдельная модель.</p>
         <p>Пусковое устройство не&nbsp;стоит путать с&nbsp;пуско-зарядным. Пуско-зарядное работает от&nbsp;розетки и&nbsp;нужно в&nbsp;гараже, а&nbsp;портативное пусковое устройство работает от&nbsp;своей литиевой батареи и&nbsp;выручает в&nbsp;дороге. Встроенный фонарь помогает ночью, а&nbsp;через разъем USB от&nbsp;бустера можно зарядить телефон.</p>
         <p>Беспроводной автопылесос JOIM <span class="nowrap">PVC-1</span> убирает салон без похода на&nbsp;мойку. Бесщеточный мотор, циклон и&nbsp;фильтр HEPA справляются с&nbsp;песком, крошками и&nbsp;шерстью, а&nbsp;заряда хватает до&nbsp;40&nbsp;минут работы.</p>
@@ -390,8 +309,8 @@
         <li>{{icon check}}Счет и&nbsp;оплата для&nbsp;юрлиц</li>
         <li>{{icon check}}Гарантия 12&nbsp;месяцев на&nbsp;каждое устройство</li>
       </ul>
-      <p class="home-opt__tel">Или позвоните <a href="tel:+74951201140">+7&nbsp;495&nbsp;120-11-40</a></p>
-    </div>
+{{#if site.contacts.phone}}      <p class="home-opt__tel">Или позвоните <a href="{{site.contacts.phoneHref}}">{{{site.contacts.phoneHtml}}}</a></p>
+{{/if}}    </div>
     <div class="home-opt__card">
       <form class="form" data-form novalidate>
         <div class="form__main">
@@ -415,11 +334,7 @@
             <label class="field__label" for="opt-msg">Что нужно</label>
             <textarea class="textarea" id="opt-msg" name="message" placeholder="Модели и&nbsp;примерное количество"></textarea>
           </div>
-          <label class="check">
-            <input class="check__input" type="checkbox" name="agree" required data-error="Нужно согласие на обработку данных">
-            <span class="check__box" aria-hidden="true">{{icon check}}</span>
-            <span class="check__text">Согласен с&nbsp;<a href="/privacy/">политикой конфиденциальности</a> и&nbsp;<a href="/personal-data-consent/">обработкой персональных данных</a></span>
-          </label>
+          {{> consent}}
           <button class="btn btn--accent btn--lg btn--block" type="submit">Отправить заявку</button>
           {{> msg-alt}}
         </div>
@@ -455,11 +370,7 @@
         <label class="visually-hidden" for="ask-msg">Ваш вопрос</label>
         <textarea class="textarea" id="ask-msg" name="message" placeholder="Ваш вопрос" required data-error="Напишите вопрос"></textarea>
       </div>
-      <label class="check">
-        <input class="check__input" type="checkbox" name="agree" required data-error="Нужно согласие на обработку данных">
-        <span class="check__box" aria-hidden="true">{{icon check}}</span>
-        <span class="check__text">Согласен с&nbsp;<a href="/privacy/">политикой конфиденциальности</a></span>
-      </label>
+      {{> consent}}
       <button class="btn btn--accent btn--lg btn--block" type="submit">Отправить вопрос</button>
       {{> msg-alt}}
     </div>
@@ -471,56 +382,4 @@
   </form>
 </dialog>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://joim-store.ru/#org",
-      "name": "JOIM",
-      "url": "https://joim-store.ru/",
-      "logo": "https://joim-store.ru/assets/img/deck/logo-on-light.png",
-      "slogan": "Надежные гаджеты для вас и вашего автомобиля",
-      "sameAs": ["https://t.me/joim_ru", "https://vk.com/joim_store"],
-      "contactPoint": { "@type": "ContactPoint", "telephone": "+7-495-120-11-40", "email": "hello@joim-store.ru", "contactType": "customer service", "areaServed": "RU", "availableLanguage": "Russian" }
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://joim-store.ru/#site",
-      "url": "https://joim-store.ru/",
-      "name": "JOIM",
-      "inLanguage": "ru-RU",
-      "publisher": { "@id": "https://joim-store.ru/#org" }
-    },
-    {
-      "@type": "ItemList",
-      "name": "Товары JOIM в продаже",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "item": { "@type": "Product", "name": {{json products.es19.name}}, "image": "https://joim-store.ru{{products.es19.img}}", "description": {{json products.es19.aboutText}}, "brand": { "@type": "Brand", "name": "JOIM" }, "url": "https://joim-store.ru{{products.es19.url}}", "offers": { "@type": "Offer", "price": {{json products.es19.price}}, "priceCurrency": "RUB", "availability": "https://schema.org/InStock", "url": "https://joim-store.ru{{products.es19.url}}" }, "aggregateRating": { "@type": "AggregateRating", "ratingValue": {{json products.es19.rating}}, "bestRating": 5, "reviewCount": {{json products.es19.reviews}} } } },
-        { "@type": "ListItem", "position": 2, "item": { "@type": "Product", "name": {{json products.es29.name}}, "image": "https://joim-store.ru{{products.es29.img}}", "description": {{json products.es29.aboutText}}, "brand": { "@type": "Brand", "name": "JOIM" }, "url": "https://joim-store.ru{{products.es29.url}}", "offers": { "@type": "Offer", "price": {{json products.es29.price}}, "priceCurrency": "RUB", "availability": "https://schema.org/InStock", "url": "https://joim-store.ru{{products.es29.url}}" }, "aggregateRating": { "@type": "AggregateRating", "ratingValue": {{json products.es29.rating}}, "bestRating": 5, "reviewCount": {{json products.es29.reviews}} } } },
-        { "@type": "ListItem", "position": 3, "item": { "@type": "Product", "name": {{json products.pvc1.name}}, "image": "https://joim-store.ru{{products.pvc1.img}}", "description": {{json products.pvc1.aboutText}}, "brand": { "@type": "Brand", "name": "JOIM" }, "url": "https://joim-store.ru{{products.pvc1.url}}", "offers": { "@type": "Offer", "price": {{json products.pvc1.price}}, "priceCurrency": "RUB", "availability": "https://schema.org/InStock", "url": "https://joim-store.ru{{products.pvc1.url}}" }, "aggregateRating": { "@type": "AggregateRating", "ratingValue": {{json products.pvc1.rating}}, "bestRating": 5, "reviewCount": {{json products.pvc1.reviews}} } } }
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        { "@type": "Question", "name": "Какое пусковое устройство подойдет моей машине?", "acceptedAnswer": { "@type": "Answer", "text": "Смотрите на объем и тип двигателя. ES-2: бензин до 7 л, дизель до 4 л. ES-19: бензин до 8 л, дизель до 7 л. ES-29 рассчитан на большие моторы: дизель от 7 л, бензин от 8 л. Точнее модель подскажет подбор по машине." } },
-        { "@type": "Question", "name": "Подойдет для грузовика или спецтехники на 24 В?", "acceptedAnswer": { "@type": "Answer", "text": "Да, для грузовиков и спецтехники с сетью 24 В есть отдельная модель JOIM. Она работает только с 24 В. Остальные модели рассчитаны на 12 В, их не подключают к сети 24 В. Чтобы подобрать модель, оставьте заявку или позвоните." } },
-        { "@type": "Question", "name": "Заведет, если аккумулятор сел полностью?", "acceptedAnswer": { "@type": "Answer", "text": "Да. Устройство не подзаряжает аккумулятор, а отдает ток прямо на стартер." } },
-        { "@type": "Question", "name": "Что будет, если перепутать клеммы?", "acceptedAnswer": { "@type": "Answer", "text": "Ничего. MCU-чип проверяет полярность до подачи тока и не запустит процесс, индикатор покажет ошибку." } },
-        { "@type": "Question", "name": "Работает на морозе?", "acceptedAnswer": { "@type": "Answer", "text": "Да. Встроенный датчик температуры следит за нагревом батареи и корректирует отдачу. На сильном морозе устройство лучше держать в салоне, а не в багажнике. Любой литий на холоде отдает меньше." } },
-        { "@type": "Question", "name": "Сколько держит заряд без использования?", "acceptedAnswer": { "@type": "Answer", "text": "Несколько месяцев в режиме ожидания. Подзаряжать стоит раз в 3–4 месяца, индикатор 0–100 % покажет остаток." } },
-        { "@type": "Question", "name": "Чем ES-19 отличается от ES-29?", "acceptedAnswer": { "@type": "Answer", "text": "Запасом и моторами. ES-19: пусковой ток 3 300 А, 29 600 мВт·ч, более 20 запусков, бензин до 8 л, дизель до 7 л. ES-29: пиковый ток 5 000 А, 59 000 мВт·ч, более 40 запусков, дизель от 7 л, бензин от 8 л. Еще у ES-29 ярче фонарь и в комплекте адаптер с Lightning." } },
-        { "@type": "Question", "name": "Чем пусковое устройство отличается от пуско-зарядного?", "acceptedAnswer": { "@type": "Answer", "text": "Пуско-зарядное работает от розетки и стоит в гараже. Пусковое (бустер) работает от своей батареи и лежит в машине. Оно заводит мотор там, где сел аккумулятор." } },
-        { "@type": "Question", "name": "Пылесос справится с песком и шерстью?", "acceptedAnswer": { "@type": "Answer", "text": "Да. В циклонной схеме тяжелая фракция уходит в контейнер, не забивая фильтр. Фильтры промываются под водой и ставятся обратно." } },
-        { "@type": "Question", "name": "Сколько работает автопылесос PVC-1 на одном заряде?", "acceptedAnswer": { "@type": "Answer", "text": "До 40 минут. Полная зарядка занимает 2,5 часа по USB Type-C, от обычного адаптера телефона или от разъема USB в машине." } },
-        { "@type": "Question", "name": "Где купить JOIM?", "acceptedAnswer": { "@type": "Answer", "text": "В официальном магазине бренда на этом сайте, а еще на Wildberries и Ozon. На сайте можно оплатить картой, при получении в Москве или по счету для юрлиц." } },
-        { "@type": "Question", "name": "Как быстро привезете?", "acceptedAnswer": { "@type": "Answer", "text": "По Москве курьер привозит в день заказа, если оформить его до 15:00, это стоит 490 ₽. По России отправляем СДЭК за 2–7 дней, от 390 ₽. От 15 000 ₽ курьер и СДЭК бесплатно." } },
-        { "@type": "Question", "name": "Что с гарантией и возвратом?", "acceptedAnswer": { "@type": "Answer", "text": "12 месяцев гарантии на каждое устройство. Брак меняем без экспертизы, обратную отправку оплачиваем сами. Если передумали, вернуть товар можно в течение 14 дней." } },
-        { "@type": "Question", "name": "Можно купить оптом или для компании?", "acceptedAnswer": { "@type": "Answer", "text": "Да. Поставляем устройства оптом и для корпоративных подарков напрямую от бренда. Оставьте заявку на сайте, подберем модели и пришлем условия." } }
-      ]
-    }
-  ]
-}
-</script>
+<!-- JSON-LD страницы (организация, сайт, товары и вопросы) собирает src/seo.mjs из данных и видимого текста, здесь его не пишем -->

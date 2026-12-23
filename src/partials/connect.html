@@ -1,21 +1,20 @@
 <!-- Связь с JOIM на каждой странице (connect.css, connect.js). Ссылки мессенджеров только здесь: data-атрибуты на .connect.
-     Компьютер: «остров» внизу по центру (подбор, Telegram, MAX, WhatsApp, чат, телефон), появляется после первого экрана и прячется у подвала.
+     Компьютер: «остров» внизу по центру (подбор, Telegram, MAX, WhatsApp, чат), появляется после первого экрана и прячется у подвала.
      Телефон: круг справа внизу, значки в нем сменяются; на карточке товара круг поднимается над панелью покупки.
      Окно: способы связи → чат с консультантом (быстрые вопросы, ответ, затем форма с выбором, куда ответить) или «Перезвоните мне».
      Через полторы прокрутки экрана один раз за визит приходит сообщение: «1» на чате и короткая подсказка у круга.
      Кнопки с data-chat-open="ES-19" на странице открывают чат сразу с вопросом по модели. Ничего не отправляется: это прототип. -->
 <div class="connect" data-connect
      data-tg="https://t.me/joim_support_bot"
-     data-wa="https://wa.me/74951201140"
-     data-max="https://max.ru/"
-     data-phone="+74951201140">
+     data-wa="{{site.contacts.whatsapp}}"
+     data-max="{{site.contacts.max}}">
 
   <div class="dock" data-dock aria-label="Связаться с JOIM" role="region" inert>
-    <a class="dock__cta" href="/podbor/">Подобрать по&nbsp;машине</a>
+{{#if nav == "podbor"}}{{else}}    <a class="dock__cta" href="/podbor/">Подобрать по&nbsp;машине</a>
     <span class="dock__sep" aria-hidden="true"></span>
-    <a class="dock__btn msg-ico msg-ico--wa" href="https://wa.me/74951201140" target="_blank" rel="noopener" data-msg="wa" aria-label="Написать в WhatsApp">{{icon whatsapp}}</a>
+{{/if}}    <a class="dock__btn msg-ico msg-ico--wa" href="{{site.contacts.waHref}}"{{{site.contacts.waAttrs}}} data-msg="wa" aria-label="Написать в WhatsApp">{{icon whatsapp}}</a>
     <a class="dock__btn msg-ico msg-ico--tg" href="https://t.me/joim_support_bot" target="_blank" rel="noopener" data-msg="tg" aria-label="Написать в Telegram">{{icon telegram}}</a>
-    <a class="dock__btn msg-ico msg-ico--max" href="https://max.ru/" target="_blank" rel="noopener" data-msg="max" aria-label="Написать в MAX">{{icon max}}</a>
+    <a class="dock__btn msg-ico msg-ico--max" href="{{site.contacts.maxHref}}"{{{site.contacts.maxAttrs}}} data-msg="max" aria-label="Написать в MAX">{{icon max}}</a>
     <span class="dock__sep" aria-hidden="true"></span>
     <button class="dock__chat" type="button" data-chat-open aria-haspopup="dialog" aria-controls="chat" aria-expanded="false">
       <span class="chat-face" aria-hidden="true">{{icon mark}}<span class="chat-badge" data-chat-badge hidden>1</span></span>
@@ -59,14 +58,14 @@
           <span class="chat-row__text"><b>Telegram</b><small>Поддержка @joim_support_bot</small></span>
           {{icon arrow-up-right chat-row__go}}
         </a>
-        <a class="chat-row" href="https://max.ru/" target="_blank" rel="noopener" data-msg="max">
+        <a class="chat-row" href="{{site.contacts.maxHref}}"{{{site.contacts.maxAttrs}}} data-msg="max">
           <span class="chat-row__icon msg-ico msg-ico--max" aria-hidden="true">{{icon max}}</span>
-          <span class="chat-row__text"><b>MAX</b><small>Напишите нам в&nbsp;мессенджере MAX</small></span>
+          <span class="chat-row__text"><b>MAX</b><small>{{#if site.contacts.max}}Напишите нам в&nbsp;мессенджере MAX{{else}}Оставьте номер, ответим в&nbsp;MAX{{/if}}</small></span>
           {{icon arrow-up-right chat-row__go}}
         </a>
-        <a class="chat-row" href="https://wa.me/74951201140" target="_blank" rel="noopener" data-msg="wa">
+        <a class="chat-row" href="{{site.contacts.waHref}}"{{{site.contacts.waAttrs}}} data-msg="wa">
           <span class="chat-row__icon msg-ico msg-ico--wa" aria-hidden="true">{{icon whatsapp}}</span>
-          <span class="chat-row__text"><b>WhatsApp</b><small>+7 495 120-11-40</small></span>
+          <span class="chat-row__text"><b>WhatsApp</b><small>{{#if site.contacts.whatsapp}}Напишите нам в&nbsp;WhatsApp{{else}}Оставьте номер, ответим в&nbsp;WhatsApp{{/if}}</small></span>
           {{icon arrow-up-right chat-row__go}}
         </a>
         <button class="chat-row" type="button" data-chat-call>
@@ -76,8 +75,8 @@
         </button>
       </div>
       <footer class="chat__foot">
-        <a class="chat__contact" href="tel:+74951201140">{{icon phone}}+7 495 120-11-40</a>
-        <a class="chat__contact" href="mailto:hello@joim-store.ru">{{icon mail}}hello@joim-store.ru</a>
+{{#if site.contacts.phone}}        <a class="chat__contact" href="{{site.contacts.phoneHref}}">{{icon phone}}{{{site.contacts.phoneHtml}}}</a>
+{{/if}}        <a class="chat__contact" href="mailto:hello@joim-store.ru">{{icon mail}}hello@joim-store.ru</a>
         <p class="chat__social">
           <a class="msg-ico msg-ico--tg" href="https://t.me/joim_ru" target="_blank" rel="noopener" aria-label="Канал JOIM в Telegram">{{icon telegram}}</a>
           <a class="msg-ico msg-ico--vk" href="https://vk.com/joim_store" target="_blank" rel="noopener" aria-label="JOIM во ВКонтакте">{{icon vk}}</a>
@@ -124,11 +123,7 @@
               <label class="via via--max"><input type="radio" name="via" value="MAX"><span>{{icon max}}MAX</span></label>
               <label class="via via--wa"><input type="radio" name="via" value="WhatsApp"><span>{{icon whatsapp}}WhatsApp</span></label>
             </fieldset>
-            <label class="check">
-              <input class="check__input" type="checkbox" name="agree" required data-error="Нужно согласие на обработку данных">
-              <span class="check__box" aria-hidden="true">{{icon check}}</span>
-              <span class="check__text">Согласен с&nbsp;<a href="/privacy/">политикой</a> и&nbsp;<a href="/personal-data-consent/">обработкой данных</a></span>
-            </label>
+            {{> consent}}
             <button class="btn btn--accent btn--block" type="submit">Отправить консультанту</button>
           </div>
           <div class="form__success chat__ok" data-form-success hidden>
@@ -168,11 +163,7 @@
             <label class="via"><input type="radio" name="when" value="До 14:00"><span>До&nbsp;14:00</span></label>
             <label class="via"><input type="radio" name="when" value="После 14:00"><span>После 14:00</span></label>
           </fieldset>
-          <label class="check">
-            <input class="check__input" type="checkbox" name="agree" required data-error="Нужно согласие на обработку данных">
-            <span class="check__box" aria-hidden="true">{{icon check}}</span>
-            <span class="check__text">Согласен с&nbsp;<a href="/privacy/">политикой</a> и&nbsp;<a href="/personal-data-consent/">обработкой данных</a></span>
-          </label>
+          {{> consent}}
           <button class="btn btn--accent btn--block" type="submit">Жду звонка</button>
         </div>
         <div class="form__success chat__ok" data-form-success hidden>

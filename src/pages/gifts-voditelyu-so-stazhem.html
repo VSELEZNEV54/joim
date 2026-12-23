@@ -5,137 +5,16 @@
   "description": "Что подарить опытному водителю, у которого все есть: что уточнить перед покупкой, пусковое для запуска без донора, подкачка колес и уборка салона в дороге.",
   "h1": "Что подарить автомобилисту со&nbsp;стажем",
   "crumb": "Водителю со стажем",
-  "parents": [{ "name": "Подарок автомобилисту", "path": "/gifts/" }],
+  "parents": [{"name": "Подарок автомобилисту", "path": "/gifts/"}],
   "nav": "gifts",
-  "css": ["pages/content.css"],
-  "ogImage": "/assets/img/deck/es29-stage.jpg"
+  "css": ["pages/content.css", "models.css", "reels.css", "pages/landing.css"],
+  "js": ["reels.js", "pages/landing.js"],
+  "bodyClass": "page-landing",
+  "ogImage": "/assets/img/hero/es55-hero.jpg",
+  "preloadImage": ["/assets/img/hero/es55-hero.jpg"],
+  "landing": "stazh"
 }
 -->
 
-<!-- Подарки (см. .claude/docs/content-kit.md, раздел 5): первый экран по центру · обложка-чертеж · что уточнить ·
-     подарки под задачу · сравнение функций · почему это хороший подарок · вопросы · связь · еще идеи.
-     ES-55 и ES-99 скоро в продаже: компрессор упоминаем как будущую модель, без цен и сроков. -->
-
-<header class="c-hero c-hero--center">
-  <div class="container c-hero__in">
-    <p class="c-hero__kicker"><a href="/gifts/">Подарок автомобилисту</a><span aria-hidden="true">·</span><span>Водителю со&nbsp;стажем</span></p>
-    <h1 class="c-hero__title">Что подарить автомобилисту со&nbsp;стажем</h1>
-    <p class="c-hero__lead">У&nbsp;опытного водителя багажник обычно уже собран. Чтобы подарок не&nbsp;повторил то, что там лежит, уточните пару вещей и&nbsp;выберите устройство под&nbsp;задачу.</p>
-    <div class="c-hero__actions">
-      <a class="btn btn--accent btn--lg" href="#idei">Смотреть идеи</a>
-      <a class="btn btn--soft btn--lg" href="/compare/puskovye-ustroystva/">Сравнить пусковые</a>
-    </div>
-  </div>
-</header>
-
-<div class="container">
-  <figure class="c-cover">
-    <div class="c-cover__frame c-cover__frame--art" aria-hidden="true">{{> bp-map}}</div>
-  </figure>
-</div>
-
-<section class="c-section c-section--flush" aria-labelledby="ask-title">
-  <div class="container">
-    <div class="section-head"><h2 class="section-title" id="ask-title">Что уточнить перед покупкой</h2></div>
-    <ol class="c-row-steps">
-      <li><b>Есть ли пусковое устройство</b><p>Провода для&nbsp;прикуривания не&nbsp;в&nbsp;счет, им нужна вторая машина. Если бустер уже есть, посмотрите на&nbsp;пылесос.</p></li>
-      <li><b>Какой мотор</b><p>Дизель от&nbsp;7&nbsp;л или&nbsp;бензин от&nbsp;8&nbsp;л требуют <span class="nowrap">ES-29</span>. Остальным легковым машинам хватит <span class="nowrap">ES-19</span>.</p></li>
-      <li><b>Чем подкачивает колеса</b><p>Если компрессора нет, присмотритесь к&nbsp;<span class="nowrap">ES-55</span> и&nbsp;<span class="nowrap">ES-99</span>. В&nbsp;них компрессор встроен в&nbsp;корпус, модели скоро появятся в&nbsp;продаже.</p></li>
-      <li><b>Как убирает салон</b><p>Если только на&nbsp;мойке, беспроводной <span class="nowrap">PVC-1</span> позволит убирать машину где угодно до&nbsp;40&nbsp;минут без&nbsp;провода.</p></li>
-    </ol>
-  </div>
-</section>
-
-<section class="c-section c-section--alt" id="idei" aria-labelledby="ideas-title">
-  <div class="container">
-    <div class="section-head"><h2 class="section-title" id="ideas-title">Подарки под&nbsp;задачу</h2></div>
-    <ul class="c-models">
-      <li><p class="c-pick__label">Запуск без&nbsp;донора и&nbsp;проводов</p>{{> product-card es19}}</li>
-      <li><p class="c-pick__label">Большой мотор и&nbsp;более 40&nbsp;запусков на&nbsp;заряде</p>{{> product-card es29}}</li>
-      <li><p class="c-pick__label">Скоро. Запуск и&nbsp;подкачка колес</p>{{> product-card es55}}</li>
-      <li><p class="c-pick__label">Уборка салона в&nbsp;дороге</p>{{> product-card pvc1}}</li>
-    </ul>
-  </div>
-</section>
-
-<div class="container">
-  <div class="c-layout c-layout--solo">
-    <div class="prose">
-      <h2 id="funkcii">Сравнение функций</h2>
-      <div class="c-table-wrap">
-        <table>
-          <thead><tr><th>Задача</th><th>Модель</th><th>Что важно знать</th></tr></thead>
-          <tbody>
-            <tr><td>Запуск без&nbsp;второй машины</td><td><span class="nowrap">ES-19</span>, <span class="nowrap">ES-29</span></td><td><span class="nowrap">ES-19</span> для&nbsp;бензина до&nbsp;8&nbsp;л и&nbsp;дизеля до&nbsp;7&nbsp;л, <span class="nowrap">ES-29</span> для&nbsp;дизеля от&nbsp;7&nbsp;л и&nbsp;бензина от&nbsp;8&nbsp;л</td></tr>
-            <tr><td>Подкачка колес</td><td><span class="nowrap">ES-55</span>, <span class="nowrap">ES-99</span></td><td>встроенный компрессор и&nbsp;шланг в&nbsp;комплекте, скоро в&nbsp;продаже</td></tr>
-            <tr><td>Свет и&nbsp;зарядка телефона</td><td><span class="nowrap">ES-19</span>, <span class="nowrap">ES-29</span></td><td>фонарь 700&nbsp;и&nbsp;1&nbsp;000&nbsp;лм, стробоскоп и&nbsp;SOS, USB и&nbsp;Type-C</td></tr>
-            <tr><td>Уборка салона</td><td><span class="nowrap">PVC-1</span></td><td>до&nbsp;40&nbsp;минут, циклон и&nbsp;HEPA, режим обдува</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p>Подробные таблицы есть в&nbsp;сравнении <a href="/compare/puskovye-ustroystva/">пусковых устройств</a> и&nbsp;<a href="/compare/avtopylesosy/">автопылесосов</a>. Что еще стоит возить с&nbsp;собой, собрали в&nbsp;чек-листе <a href="/blog/chto-vzyat-v-dalnyuyu-poezdku/">для&nbsp;дальней поездки</a>.</p>
-      <div class="c-pick">
-        <p class="c-pick__label">Для&nbsp;того, у&nbsp;кого большой мотор или&nbsp;несколько машин в&nbsp;семье</p>
-        {{> product-card es29 view=row}}
-      </div>
-      <p>Не&nbsp;знаете точный объем мотора? Пройдите <a href="/podbor/">подбор по&nbsp;машине</a> или&nbsp;напишите нам марку, подскажем модель.</p>
-    </div>
-  </div>
-</div>
-
-<section class="c-section c-section--alt" aria-labelledby="why-title">
-  <div class="container">
-    <div class="section-head"><h2 class="section-title" id="why-title">Почему это хороший подарок</h2></div>
-    <ul class="c-terms">
-      <li class="c-term"><span class="c-term__icon">{{icon shield}}</span><h3 class="c-term__title">Аккуратный кейс</h3><p class="c-term__text"><span class="nowrap">ES-19</span> приезжает в&nbsp;жестком кейсе на&nbsp;молнии, все провода и&nbsp;адаптеры лежат внутри.</p></li>
-      <li class="c-term"><span class="c-term__icon">{{icon check}}</span><h3 class="c-term__title">Заряжено с&nbsp;завода</h3><p class="c-term__text">Опытному водителю не&nbsp;придется ничего настраивать, бустер можно сразу положить в&nbsp;багажник.</p></li>
-      <li class="c-term"><span class="c-term__icon">{{icon return}}</span><h3 class="c-term__title">Гарантия 12&nbsp;месяцев</h3><p class="c-term__text">Чек не&nbsp;нужен. Клеммы и&nbsp;провода в&nbsp;первый год меняем бесплатно.</p></li>
-      <li class="c-term"><span class="c-term__icon">{{icon truck}}</span><h3 class="c-term__title">Доставка к&nbsp;сроку</h3><p class="c-term__text">По&nbsp;Москве в&nbsp;день заказа, по&nbsp;России СДЭК за&nbsp;2–7&nbsp;дней.</p></li>
-    </ul>
-  </div>
-</section>
-
-<section class="c-section" aria-labelledby="gift-faq-title">
-  <div class="container c-faq">
-    <div class="c-faq__head">
-      <h2 class="section-title" id="gift-faq-title">Частые вопросы</h2>
-      <p>Еще больше ответов в&nbsp;разделе <a href="/faq/">вопросов и&nbsp;ответов</a>.</p>
-    </div>
-    <div class="accordion">
-      <div class="accordion__item is-open">
-        <h3 class="accordion__head"><button class="accordion__btn" type="button">У&nbsp;него есть провода для&nbsp;прикуривания. Нужен ли бустер?</button></h3>
-        <div class="accordion__panel"><div class="accordion__body"><p>Провода работают только со&nbsp;второй машиной. Бустер заводит мотор сам, даже если рядом никого нет, а&nbsp;на&nbsp;морозе ждать донора не&nbsp;приходится.</p></div></div>
-      </div>
-      <div class="accordion__item">
-        <h3 class="accordion__head"><button class="accordion__btn" type="button">Подойдет ли бустер для&nbsp;лодки или&nbsp;мотоцикла?</button></h3>
-        <div class="accordion__panel"><div class="accordion__body"><p>Да. <span class="nowrap">ES-19</span> и&nbsp;<span class="nowrap">ES-29</span> заводят мотоциклы, лодки, катера и&nbsp;снегоходы с&nbsp;сетью 12&nbsp;В. Для&nbsp;техники на&nbsp;24&nbsp;В&nbsp;есть отдельная модель JOIM, напишите нам.</p></div></div>
-      </div>
-      <div class="accordion__item">
-        <h3 class="accordion__head"><button class="accordion__btn" type="button">Когда появятся модели с&nbsp;компрессором?</button></h3>
-        <div class="accordion__panel"><div class="accordion__body"><p>Точной даты пока нет. Нажмите «Сообщить о&nbsp;поступлении» на&nbsp;карточке <span class="nowrap">ES-55</span> или&nbsp;<span class="nowrap">ES-99</span>, и&nbsp;мы напишем.</p></div></div>
-      </div>
-      <div class="accordion__item">
-        <h3 class="accordion__head"><button class="accordion__btn" type="button">Что, если такое устройство у&nbsp;него уже есть?</button></h3>
-        <div class="accordion__panel"><div class="accordion__body"><p>Вернуть товар можно в&nbsp;течение 14&nbsp;дней. Условия на&nbsp;странице <a href="/warranty/">гарантии и&nbsp;возврата</a>.</p></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="c-section c-section--line" aria-label="Связаться с нами">
-  <div class="container">{{> c-ask}}</div>
-</section>
-
-<section class="c-section c-section--alt" aria-labelledby="gift-more-title">
-  <div class="container">
-    <div class="section-head">
-      <h2 class="section-title" id="gift-more-title">Еще идеи</h2>
-      <a class="btn btn--soft btn--sm" href="/gifts/">Все подарки{{icon arrow-up-right icon--move}}</a>
-    </div>
-    <ul class="c-cards">
-      <li><a class="c-card" href="/blog/chto-vzyat-v-dalnyuyu-poezdku/"><span class="c-card__art" aria-hidden="true">{{> bp-crate}}</span><p class="c-card__kicker">Чек-лист</p><h3 class="c-card__title">Что взять в&nbsp;дальнюю поездку</h3><p class="c-card__text">Документы, инструменты, электроника и&nbsp;аптечка.</p><span class="c-card__foot">Читать<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
-      <li><a class="c-card" href="/gifts/den-avtomobilista/"><span class="c-card__art" aria-hidden="true">{{> bp-device}}</span><p class="c-card__kicker">Повод</p><h3 class="c-card__title">Подарок на&nbsp;День автомобилиста</h3><p class="c-card__text">Водителю и&nbsp;коллегам к&nbsp;профессиональному празднику.</p><span class="c-card__foot">Смотреть идеи<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
-      <li><a class="c-card" href="/compare/puskovye-ustroystva/"><span class="c-card__art" aria-hidden="true">{{> bp-card}}</span><p class="c-card__kicker">Сравнение</p><h3 class="c-card__title">Сравнение пусковых устройств</h3><p class="c-card__text">Ток, моторы, запуски и&nbsp;комплект всех моделей.</p><span class="c-card__foot">Сравнить<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
-    </ul>
-  </div>
-</section>
+<!-- Посадочная. Тексты, ролики и модели: src/data/landings.mjs, ключ «stazh». Разметка: src/partials/landing.html -->
+{{> landing}}

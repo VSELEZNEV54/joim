@@ -1,0 +1,22 @@
+<!-- Карточка результата квиза (partials/quiz.html): id товара, comp=1 у моделей с компрессором, petrol и diesel: пределы моторов в литрах,
+     buy=1 добавляет цену (страница /podbor/), кнопка «Добавить в корзину» есть всегда. Какие карточки показать, в каком порядке, метку и строку «почему»
+     ставит quiz.js. Без скрипта видны все модели. Раскладка зависит от ширины самой карточки. -->
+<li class="quiz-card is-dark" data-quiz-card="{{id}}" data-name="{{model}}" data-petrol="{{petrol}}" data-diesel="{{diesel}}">
+  <div class="quiz-card__in">
+    <div class="quiz-card__media stage" aria-hidden="true"><span class="stage__link"><img class="stage__img" style="{{stageStyle}}" src="{{stage.src}}" alt="" width="{{stage.w}}" height="{{stage.h}}" loading="lazy" decoding="async"></span></div>
+    <div class="quiz-card__body">
+      <p class="quiz-card__role" data-quiz-role hidden></p>
+      <h3 class="quiz-card__name"><a class="quiz-card__link" href="{{url}}">Easy&nbsp;Start <span class="nowrap">{{model}}</span></a></h3>
+      <p class="quiz-card__status{{#if soon}} is-soon{{/if}}">{{#if inStock}}В&nbsp;наличии{{else}}Скоро в&nbsp;продаже{{/if}}</p>
+      <p class="quiz-card__why" data-quiz-why hidden></p>
+      <dl class="quiz-card__specs">
+        <div><dt>Ток</dt><dd>{{{specs.current}}}</dd></div>
+        <div><dt>Запусков на&nbsp;заряде</dt><dd>{{{specs.starts}}}</dd></div>
+        <div><dt>Компрессор</dt><dd>{{#if comp == "1"}}встроенный{{else}}нет{{/if}}</dd></div>
+      </dl>
+      {{> cert-chip set=jump cls=quiz-card__cert}}
+{{#if buy == "1"}}{{#if inStock}}      <p class="quiz-card__price">{{price id}}</p>
+{{/if}}{{/if}}      <p class="quiz-card__actions">{{#if inStock}}<button class="btn btn--accent" type="button" data-add-to-cart="{{id}}" data-qty="1">Добавить в&nbsp;корзину<span class="visually-hidden">: {{{shortHtml}}}</span></button>{{else}}<a class="btn btn--accent" href="{{url}}#ask-title">Сообщить о&nbsp;поступлении<span class="visually-hidden"> {{{shortHtml}}}</span></a>{{/if}}<a class="btn btn--outline" href="{{url}}">Подробнее<span class="visually-hidden"> о&nbsp;{{{shortHtml}}}</span></a></p>
+    </div>
+  </div>
+</li>

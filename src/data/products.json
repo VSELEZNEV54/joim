@@ -5,12 +5,12 @@
       "path": "/catalog/",
       "name": "Каталог",
       "chip": "Все товары",
-      "h1": "Каталог",
+      "h1": "Каталог устройств JOIM",
       "crumb": "Каталог",
       "parents": [],
       "nav": "catalog",
       "title": "Каталог JOIM: пусковые устройства и автомобильные пылесосы",
-      "description": "Все товары JOIM: пусковые устройства Easy Start от 5 837 ₽ и автомобильные пылесосы. Гарантия 12 месяцев, курьер по Москве в день заказа, по России 2–7 дней.",
+      "description": "Все товары JOIM: пусковые устройства Easy Start от {{price es19}} и автомобильные пылесосы. Гарантия 12 месяцев, курьер по Москве в день заказа, по России 2–7 дней.",
       "intro": "Восемь моделей JOIM: пусковые устройства Easy Start и&nbsp;автомобильные пылесосы. Три модели продаются сейчас, о&nbsp;поступлении остальных сообщим.",
       "img": "/assets/img/deck/pvc7-stage.jpg",
       "imgW": 1672,
@@ -34,8 +34,8 @@
         }
       ],
       "nav": "catalog",
-      "title": "Пусковые устройства для автомобиля: купить бустер JOIM",
-      "description": "Пусковые устройства JOIM Easy Start для автомобиля: ES-19 за 5 837 ₽ и ES-29 за 7 604 ₽. Заводят мотор с севшим аккумулятором. Гарантия 12 месяцев.",
+      "title": "Купить пусковое устройство для автомобиля: бустеры JOIM",
+      "description": "Пусковые устройства JOIM Easy Start для автомобиля: ES-19 за {{price es19}} и ES-29 за {{price es29}}. Заводят мотор с севшим аккумулятором. Гарантия 12 месяцев.",
       "intro": "Пусковое устройство (бустер) заводит мотор с&nbsp;полностью севшим аккумулятором: не&nbsp;подзаряжает его, а&nbsp;отдает ток прямо на&nbsp;стартер. Работает от&nbsp;своей батареи и&nbsp;лежит в&nbsp;машине.",
       "img": "/assets/img/deck/es19-stage.jpg",
       "imgW": 1258,
@@ -63,7 +63,7 @@
         }
       ],
       "nav": "catalog",
-      "title": "Пусковые устройства с компрессором JOIM Easy Start",
+      "title": "Пусковое устройство с компрессором для авто: JOIM ES-55 и ES-99",
       "description": "Пусковые устройства JOIM Easy Start ES-55 и ES-99 со встроенным компрессором: заводят мотор и подкачивают колеса. Скоро в продаже, сообщим о поступлении.",
       "intro": "ES-55 и&nbsp;ES-99 заводят мотор и&nbsp;подкачивают колеса: компрессор встроен в&nbsp;корпус, шланг лежит в&nbsp;комплекте.",
       "note": "Сообщим, когда модели появятся в&nbsp;продаже",
@@ -93,8 +93,8 @@
         }
       ],
       "nav": "catalog",
-      "title": "Пусковое устройство для дизеля и больших моторов: JOIM ES-29",
-      "description": "JOIM Easy Start ES-29 для дизеля от 7 л и бензина от 8 л: пиковый ток 5 000 А, более 40 запусков на заряде. Цена 7 604 ₽, гарантия 12 месяцев.",
+      "title": "Купить пусковое устройство для дизеля от 7 л: JOIM ES-29",
+      "description": "JOIM Easy Start ES-29 для дизеля от 7 л и бензина от 8 л: пиковый ток 5 000 А, более 40 запусков на заряде. Цена {{price es29}}, гарантия 12 месяцев.",
       "intro": "ES-29 берет дизель от&nbsp;7&nbsp;л и&nbsp;бензин от&nbsp;8&nbsp;л: пиковый ток 5&nbsp;000&nbsp;А и&nbsp;более 40&nbsp;запусков на&nbsp;заряде. ES-55 с&nbsp;током до&nbsp;8&nbsp;000&nbsp;А скоро появится в&nbsp;продаже.",
       "img": "/assets/img/deck/es29-stage.jpg",
       "imgW": 1258,
@@ -118,8 +118,8 @@
         }
       ],
       "nav": "catalog",
-      "title": "Автомобильные пылесосы JOIM: купить беспроводной автопылесос",
-      "description": "Беспроводной автопылесос JOIM PVC-1 за 7 281 ₽: бесщеточный двигатель, до 40 минут работы, моющиеся фильтры. Модели PVC-7 и PVC-8 скоро в продаже.",
+      "title": "Купить автомобильный пылесос JOIM: беспроводные модели",
+      "description": "Беспроводной автопылесос JOIM PVC-1 за {{price pvc1}}: бесщеточный двигатель, до 40 минут работы, моющиеся фильтры. Модели PVC-7 и PVC-8 скоро в продаже.",
       "intro": "Беспроводной PVC-1 с&nbsp;бесщеточным двигателем работает до&nbsp;40&nbsp;минут и&nbsp;умеет не&nbsp;только всасывать, но&nbsp;и&nbsp;продувать. PVC-7 и&nbsp;PVC-8 скоро появятся в&nbsp;продаже.",
       "img": "/assets/img/deck/pvc8-stage.jpg",
       "imgW": 1619,
@@ -142,7 +142,7 @@
       ],
       "status": "in_stock",
       "price": 5837,
-      "rating": 5,
+      "rating": 4.9,
       "reviews": 8,
       "badge": "Хит продаж",
       "url": "/product/joim-easy-start-es19/",
@@ -169,6 +169,7 @@
       },
       "hero": {
         "src": "/assets/img/deck/photo-hood.jpg",
+        "phone": "/assets/img/hero/es19-phone",
         "w": 1672,
         "h": 940,
         "pos": "54% 50%"
@@ -199,11 +200,11 @@
           "title": "Оживляем Porsche 718 GT4"
         }
       ],
-      "cutImg": "https://joim.netlify.app/images/products/joim-es19-card.webp",
+      "cutImg": "/assets/img/products/joim-es19-card.webp",
       "cutW": 564,
       "cutH": 1200,
-      "title": "Пусковое устройство JOIM Easy Start ES-19: купить за 5 837 ₽",
-      "description": "Пусковое устройство JOIM Easy Start ES-19: ток 3 300 А, более 20 запусков, бензин до 8 л, дизель до 7 л. Цена 5 837 ₽, гарантия 12 месяцев, доставка по России.",
+      "title": "Пусковое устройство JOIM ES-19 на 3 300 А: купить за {{price es19}}",
+      "description": "Пусковое устройство JOIM Easy Start ES-19: ток 3 300 А, более 20 запусков, бензин до 8 л, дизель до 7 л. Цена {{price es19}}, гарантия 12 месяцев, доставка по России.",
       "specsHtml": "3&nbsp;300&nbsp;А&nbsp;· до&nbsp;8&nbsp;л бензин&nbsp;· 20+&nbsp;запусков",
       "fields": [
         {
@@ -223,48 +224,66 @@
           "spec": "lamp"
         }
       ],
-      "about": "Пусковое устройство 12&nbsp;В для&nbsp;автомобиля: пусковой ток 3&nbsp;300&nbsp;А, емкость 29&nbsp;600&nbsp;мВт·ч, более 20&nbsp;запусков на&nbsp;одном заряде. Заводит бензиновый мотор до&nbsp;8&nbsp;л и&nbsp;дизель до&nbsp;7&nbsp;л с&nbsp;полностью севшим аккумулятором. Фонарь 700&nbsp;лм, два USB и&nbsp;быстрая зарядка Type-C: работает и&nbsp;как повербанк.",
+      "about": "Пусковое устройство 12&nbsp;В для&nbsp;автомобиля: пусковой ток 3&nbsp;300&nbsp;А, емкость 29&nbsp;600&nbsp;мВт·ч, более 20&nbsp;запусков на&nbsp;одном заряде. Заводит бензиновый мотор до&nbsp;8&nbsp;л и&nbsp;дизель до&nbsp;7&nbsp;л с&nbsp;полностью севшим аккумулятором. Фонарь 700&nbsp;лм, два USB и&nbsp;быстрая зарядка Type-C, есть экстренная подзарядка телефона.",
       "gallery": [
         {
-          "src": "/assets/img/deck/es19.jpg",
-          "w": 572,
-          "h": 911,
-          "bg": "dark",
-          "alt": "Пусковое устройство JOIM Easy Start ES-19 на темной сцене"
+          "src": "/assets/img/studio/es19-1.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "alt": "ES-19 спереди: логотип, четыре точки индикатора и кнопка питания"
         },
         {
-          "src": "https://joim.netlify.app/images/products/joim-es19-card.webp",
-          "w": 564,
-          "h": 1200,
-          "bg": "light",
-          "alt": "ES-19 анфас: логотип, четыре точки индикатора и кнопка питания"
+          "src": "/assets/img/demo/es19.webp",
+          "w": 1080,
+          "h": 713,
+          "bg": "studio",
+          "demo": true,
+          "alt": "Видео: обзор ES-19, что в комплекте и как им пользоваться",
+          "video": "/assets/video/demo/es19.mp4"
         },
         {
-          "src": "https://joim.netlify.app/images/products/joim-es19-2.webp",
-          "w": 1200,
-          "h": 973,
-          "bg": "light",
-          "alt": "ES-19 в ракурсе три четверти: торец со светящимся фонарем"
+          "src": "/assets/img/studio/es19-2.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "alt": "ES-19 с подключенными пусковыми проводами"
         },
         {
-          "src": "https://joim.netlify.app/images/products/joim-es19-3.webp",
-          "w": 1200,
-          "h": 861,
-          "bg": "light",
-          "alt": "ES-19: торец с USB-разъемами и Type-C"
+          "src": "/assets/img/scheme/es19-size.webp",
+          "w": 1600,
+          "h": 1600,
+          "bg": "studio",
+          "scheme": true,
+          "alt": "Схема ES-19 с размерами: 190 × 95 × 40 мм"
         },
         {
-          "src": "https://joim.netlify.app/images/products/joim-es19-klemmy.webp",
-          "w": 1200,
-          "h": 766,
-          "bg": "light",
-          "alt": "ES-19 с подключенными красной и черной клеммами"
+          "src": "/assets/img/scheme/es19-parts.webp",
+          "w": 1600,
+          "h": 1600,
+          "bg": "studio",
+          "scheme": true,
+          "alt": "Схема ES-19: где дисплей или индикатор, кнопка, разъемы и фонарь"
         },
         {
-          "src": "/assets/img/deck/es19-kit.png",
-          "w": 1280,
-          "h": 853,
-          "bg": "light",
+          "src": "/assets/img/studio/es19-3.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "alt": "ES-19: разъемы USB, Type-C и гнездо для проводов под крышкой"
+        },
+        {
+          "src": "/assets/img/studio/es19-4.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "alt": "ES-19: фонарь на торце"
+        },
+        {
+          "src": "/assets/img/studio/es19-5.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
           "alt": "Комплект ES-19 в кейсе: устройство, клеммы, адаптер и кабель"
         },
         {
@@ -275,12 +294,12 @@
           "alt": "ES-19 с клеммами под капотом ночью"
         },
         {
-          "src": "https://joim.netlify.app/images/products/es19-promo-poster.webp",
+          "src": "/assets/img/products/es19-promo-poster.webp",
           "w": 1280,
           "h": 720,
           "bg": "dark",
           "alt": "Видео: запуск двигателя с ES-19",
-          "video": "https://joim.netlify.app/video/es19-promo.mp4"
+          "video": "/assets/video/es19-promo.mp4"
         }
       ],
       "specs": [
@@ -383,6 +402,103 @@
           "h": 800,
           "style": "--h:66%"
         }
+      },
+      "kitImg": {
+        "src": "/assets/img/deck/es19-kit.png.webp",
+        "w": 1280,
+        "h": 853,
+        "alt": "Комплект ES-19 в кейсе: устройство, клеммы, адаптер и кабель"
+      },
+      "how": "<span class=\"nowrap\">ES-19</span> не&nbsp;заряжает аккумулятор, а&nbsp;отдает ток своей батареи прямо на&nbsp;стартер. Поэтому мотор заводится, даже если штатный аккумулятор сел полностью.",
+      "pros": [
+        {
+          "img": "/assets/img/studio/es19-2.webp",
+          "t": "Провода с&nbsp;модулем защиты",
+          "d": "Модуль проверяет полярность до&nbsp;подачи тока. Перепутали клеммы: ток не&nbsp;пойдет, а&nbsp;индикатор покажет ошибку",
+          "alt": "ES-19 с подключенными проводами и модулем защиты"
+        },
+        {
+          "big": "9",
+          "t": "защит электроники машины",
+          "list": [
+            "перегрузка по&nbsp;току",
+            "низкое напряжение",
+            "короткое замыкание",
+            "обратная полярность",
+            "обратный заряд",
+            "перезаряд батареи",
+            "низкая температура",
+            "высокая температура",
+            "обратное подключение"
+          ]
+        },
+        {
+          "img": "/assets/img/studio/es19-4.webp",
+          "t": "Фонарь 700&nbsp;лм",
+          "d": "Панель на&nbsp;торце светит под&nbsp;капот. Стробоскоп и&nbsp;SOS обозначат машину на&nbsp;темной обочине",
+          "alt": "Фонарь на торце ES-19"
+        },
+        {
+          "img": "/assets/img/studio/es19-3.webp",
+          "t": "Экстренная подзарядка телефона",
+          "d": "Два порта USB и&nbsp;Type-C. Емкость батареи 29&nbsp;600&nbsp;мВт·ч",
+          "alt": "Разъемы ES-19 под откидной крышкой"
+        },
+        {
+          "img": "/assets/img/studio/es19-1.webp",
+          "t": "Заряд видно сразу",
+          "d": "Четыре точки на&nbsp;корпусе показывают остаток. Без&nbsp;дела держит заряд несколько месяцев",
+          "alt": "Индикатор заряда и кнопка ES-19"
+        },
+        {
+          "img": "/assets/img/studio/es19-5.webp",
+          "t": "Все в&nbsp;одном кейсе",
+          "d": "Провода, адаптер и&nbsp;кабель лежат на&nbsp;своих местах. Липучка держит кейс в&nbsp;багажнике",
+          "alt": "Комплект ES-19 в кейсе"
+        }
+      ],
+      "card": {
+        "line": "Для почти любой легковой машины. Самая популярная модель",
+        "short": "Для почти любой легковой",
+        "img": "/assets/img/studio/es19-1.webp",
+        "row": {
+          "src": "/assets/img/lineup/es19.webp",
+          "w": 160,
+          "h": 340
+        },
+        "big": [
+          "current"
+        ],
+        "rows": [
+          [
+            "Бензин",
+            "petrol"
+          ],
+          [
+            "Дизель",
+            "diesel"
+          ],
+          [
+            "Запусков на заряде",
+            "starts"
+          ],
+          [
+            "Емкость",
+            "capacity"
+          ],
+          [
+            "Компрессор",
+            "compressor"
+          ]
+        ]
+      },
+      "gift": {
+        "what": "Небольшой прибор, который заводит машину, когда сел аккумулятор. Вторая машина, провода и мастер не нужны: подключил две клеммы, завел и поехал.",
+        "fit": [
+          "он ездит на обычной легковой машине",
+          "машина ночует на улице",
+          "вы не знаете, какой у нее мотор"
+        ]
       }
     },
     {
@@ -397,7 +513,7 @@
       ],
       "status": "in_stock",
       "price": 7604,
-      "rating": 5,
+      "rating": 4.9,
       "reviews": 8,
       "badge": "",
       "url": "/product/joim-easy-start-es29/",
@@ -435,11 +551,11 @@
           "title": "Mercedes G завелся сразу"
         }
       ],
-      "cutImg": "https://joim.netlify.app/images/products/joim-es29-card.webp",
+      "cutImg": "/assets/img/products/joim-es29-card.webp",
       "cutW": 549,
       "cutH": 1200,
-      "title": "Пусковое устройство JOIM Easy Start ES-29: купить за 7 604 ₽",
-      "description": "JOIM Easy Start ES-29: пиковый ток 5 000 А, 59 000 мВт·ч, более 40 запусков на заряде, фонарь 1 000 лм. Для дизеля от 7 л и бензина от 8 л. 7 604 ₽.",
+      "title": "Пусковое устройство JOIM ES-29 на 5 000 А: купить за {{price es29}}",
+      "description": "JOIM Easy Start ES-29: пиковый ток 5 000 А, 59 000 мВт·ч, более 40 запусков на заряде, фонарь 1 000 лм. Для дизеля от 7 л и бензина от 8 л. {{price es29}}.",
       "specsHtml": "5&nbsp;000&nbsp;А&nbsp;· дизель от&nbsp;7&nbsp;л&nbsp;· 40+&nbsp;запусков",
       "fields": [
         {
@@ -462,39 +578,101 @@
       "about": "Старшая модель для&nbsp;больших моторов и&nbsp;грузовой техники: пиковый ток 5&nbsp;000&nbsp;А, емкость 59&nbsp;000&nbsp;мВт·ч, более 40&nbsp;запусков на&nbsp;одном заряде. Берет дизель от&nbsp;7&nbsp;л и&nbsp;бензин от&nbsp;8&nbsp;л. Фонарь 1&nbsp;000&nbsp;лм, клеммы со&nbsp;световым индикатором подключения, адаптер с&nbsp;Type-C, Lightning и&nbsp;Micro-USB.",
       "gallery": [
         {
-          "src": "/assets/img/deck/es29.jpg",
-          "w": 614,
-          "h": 881,
+          "src": "/assets/img/studio/es29-1.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "alt": "ES-29 вполоборота: черный корпус и лаймовая крышка разъемов"
+        },
+        {
+          "src": "/assets/img/demo/es29.webp",
+          "w": 1080,
+          "h": 965,
+          "bg": "studio",
+          "demo": true,
+          "alt": "Видео: обзор ES-29, что в комплекте и как им пользоваться",
+          "video": "/assets/video/demo/es29.mp4"
+        },
+        {
+          "src": "/assets/img/studio/es29-2.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "alt": "ES-29 спереди: четыре точки индикатора и кнопка питания"
+        },
+        {
+          "src": "/assets/img/scheme/es29-size.webp",
+          "w": 1600,
+          "h": 1600,
+          "bg": "studio",
+          "scheme": true,
+          "alt": "Схема ES-29 с размерами: 190 × 95 × 40 мм"
+        },
+        {
+          "src": "/assets/img/scheme/es29-parts.webp",
+          "w": 1600,
+          "h": 1600,
+          "bg": "studio",
+          "scheme": true,
+          "alt": "Схема ES-29: где дисплей или индикатор, кнопка, разъемы и фонарь"
+        },
+        {
+          "src": "/assets/img/studio/es29-3.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "alt": "ES-29 с подключенными пусковыми проводами"
+        },
+        {
+          "src": "/assets/img/studio/es29-4.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "edge": true,
+          "alt": "ES-29: разъемы USB, Type-C и гнездо для проводов под крышкой"
+        },
+        {
+          "src": "/assets/img/studio/es29-5.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "edge": true,
+          "alt": "ES-29: фонарь на торце"
+        },
+        {
+          "src": "/assets/img/studio/es29-6.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "alt": "ES-29 сзади"
+        },
+        {
+          "src": "/assets/img/studio/es29-7.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "alt": "ES-29 и провода в открытом кейсе"
+        },
+        {
+          "src": "/assets/img/studio/photo-es29-hood-1.jpg",
+          "w": 940,
+          "h": 906,
           "bg": "dark",
-          "alt": "Пусковое устройство JOIM Easy Start ES-29 на темной сцене"
+          "alt": "Модуль защиты с проводами вставляют в ES-29 под капотом"
         },
         {
-          "src": "https://joim.netlify.app/images/products/joim-es29-card.webp",
-          "w": 549,
-          "h": 1200,
-          "bg": "light",
-          "alt": "ES-29 анфас: черный корпус и лаймовая кнопка питания"
-        },
-        {
-          "src": "https://joim.netlify.app/images/products/joim-es29-3.webp",
-          "w": 1158,
-          "h": 990,
-          "bg": "light",
-          "alt": "ES-29 в разборе: корпус, плата, ячейки и клеммы по слоям"
-        },
-        {
-          "src": "/assets/img/deck/es29-kit.png",
-          "w": 1094,
-          "h": 902,
-          "bg": "light",
-          "alt": "Комплект ES-29: кейс, устройство, клеммы, провода и адаптер"
-        },
-        {
-          "src": "/assets/img/deck/es29-stage.jpg",
-          "w": 1258,
-          "h": 941,
+          "src": "/assets/img/studio/photo-es29-hood-2.jpg",
+          "w": 860,
+          "h": 784,
           "bg": "dark",
-          "alt": "ES-29 на темной сцене, общий план"
+          "alt": "Красную клемму ES-29 ставят на плюс аккумулятора"
+        },
+        {
+          "src": "/assets/img/studio/photo-es29-salon.jpg",
+          "w": 1250,
+          "h": 1400,
+          "bg": "dark",
+          "alt": "ES-29 и ES-19 с кейсом на переднем сиденье машины"
         }
       ],
       "specs": [
@@ -580,7 +758,14 @@
         "Снегоходы"
       ],
       "hero": {
-        "src": "/assets/img/hero/es29-hero.jpg", "small": "/assets/img/hero/es29-hero-1200.jpg", "w": 2400, "h": 1339, "pos": "0% 40%", "mpos": "64% 50%", "lift": "15%", "full": true
+        "src": "/assets/img/hero/es29-hero.jpg",
+        "phone": "/assets/img/hero/es29-phone",
+        "small": "/assets/img/hero/es29-hero-1200.jpg",
+        "w": 2400,
+        "h": 1339,
+        "pos": "50% 30%",
+        "lift": "22%",
+        "full": true
       },
       "modelTile": {
         "kicker": "Пусковое устройство для&nbsp;больших моторов",
@@ -596,6 +781,106 @@
           "h": 902,
           "style": "--h:78%"
         }
+      },
+      "kitImg": {
+        "src": "/assets/img/studio/es29-kit.webp",
+        "w": 1400,
+        "h": 1057,
+        "alt": "Комплект ES-29: кейс, устройство, пусковые провода, адаптер и кабель",
+        "studio": true
+      },
+      "how": "<span class=\"nowrap\">ES-29</span> не&nbsp;заряжает аккумулятор, а&nbsp;отдает ток своей батареи прямо на&nbsp;стартер. Поэтому мотор заводится, даже если штатный аккумулятор сел полностью.",
+      "pros": [
+        {
+          "img": "/assets/img/studio/es29-3.webp",
+          "t": "Для&nbsp;больших моторов",
+          "d": "5&nbsp;000&nbsp;А пикового тока: дизель от&nbsp;7&nbsp;л и&nbsp;бензин от&nbsp;8&nbsp;л",
+          "alt": "ES-29 с подключенными проводами"
+        },
+        {
+          "big": "9",
+          "t": "защит электроники машины",
+          "list": [
+            "перегрузка по&nbsp;току",
+            "низкое напряжение",
+            "короткое замыкание",
+            "обратная полярность",
+            "обратный заряд",
+            "перезаряд батареи",
+            "низкая температура",
+            "высокая температура",
+            "обратное подключение"
+          ]
+        },
+        {
+          "img": "/assets/img/studio/es29-5.webp",
+          "t": "Фонарь 1&nbsp;000&nbsp;лм",
+          "d": "Панель во&nbsp;весь торец светит под&nbsp;капот. Есть стробоскоп и&nbsp;SOS",
+          "alt": "Фонарь на торце ES-29",
+          "edge": true
+        },
+        {
+          "img": "/assets/img/studio/es29-4.webp",
+          "t": "Экстренная подзарядка телефона",
+          "d": "Два порта USB и&nbsp;Type-C под&nbsp;крышкой. Адаптер на&nbsp;Type-C, Lightning и&nbsp;Micro-USB в&nbsp;комплекте",
+          "alt": "Разъемы ES-29 под крышкой",
+          "edge": true
+        },
+        {
+          "img": "/assets/img/studio/es29-2.webp",
+          "t": "Больше 40&nbsp;запусков",
+          "d": "На&nbsp;одном заряде. Остаток показывают четыре точки на&nbsp;корпусе",
+          "alt": "Индикатор заряда и кнопка ES-29"
+        },
+        {
+          "img": "/assets/img/studio/es29-7.webp",
+          "t": "Все в&nbsp;одном кейсе",
+          "d": "Провода, адаптер и&nbsp;кабель лежат на&nbsp;своих местах. Липучка держит кейс в&nbsp;багажнике",
+          "alt": "ES-29 и провода в открытом кейсе"
+        }
+      ],
+      "card": {
+        "line": "Усиленное: для больших моторов, емкость вдвое больше, чем у ES-19",
+        "short": "Усиленное, для больших моторов",
+        "img": "/assets/img/studio/es29-1.webp",
+        "row": {
+          "src": "/assets/img/lineup/es29.webp",
+          "w": 168,
+          "h": 340
+        },
+        "big": [
+          "current"
+        ],
+        "rows": [
+          [
+            "Бензин",
+            "petrol"
+          ],
+          [
+            "Дизель",
+            "diesel"
+          ],
+          [
+            "Запусков на заряде",
+            "starts"
+          ],
+          [
+            "Емкость",
+            "capacity"
+          ],
+          [
+            "Компрессор",
+            "compressor"
+          ]
+        ]
+      },
+      "gift": {
+        "what": "Тоже заводит машину с севшим аккумулятором, но мощнее и с большим запасом: хватает более чем на 40 запусков без подзарядки.",
+        "fit": [
+          "у него машина с большим мотором",
+          "в семье несколько машин",
+          "он часто выручает друзей и соседей"
+        ]
       }
     },
     {
@@ -609,7 +894,7 @@
       ],
       "status": "in_stock",
       "price": 7281,
-      "rating": 5,
+      "rating": 4.9,
       "reviews": 9,
       "badge": "",
       "url": "/product/joim-pvc1/",
@@ -641,11 +926,12 @@
           "title": "Антон Воротников убирает багажник"
         }
       ],
-      "cutImg": "https://joim.netlify.app/images/products/joim-pvc1-card.webp",
+      "cutImg": "/assets/img/products/joim-pvc1-card.webp",
       "cutW": 225,
       "cutH": 1200,
-      "title": "Беспроводной автопылесос JOIM PVC-1: купить за 7 281 ₽",
-      "description": "JOIM PVC-1: бесщеточный двигатель, до 40 минут работы, зарядка по USB Type-C, циклон и HEPA-фильтр, режим обдува. Цена 7 281 ₽, гарантия 12 месяцев.",
+      "title": "Беспроводной автопылесос JOIM PVC-1 с HEPA: купить за {{price pvc1}}",
+      "h1": "Беспроводной автопылесос JOIM PVC-1 с HEPA-фильтром",
+      "description": "JOIM PVC-1: бесщеточный двигатель, до 40 минут работы, зарядка по USB Type-C, циклон и HEPA-фильтр, режим обдува. Цена {{price pvc1}}, гарантия 12 месяцев.",
       "specsHtml": "до&nbsp;40&nbsp;минут работы&nbsp;· HEPA&#8209;фильтр&nbsp;· обдув",
       "fields": [
         {
@@ -668,67 +954,80 @@
       "about": "Беспроводной автомобильный пылесос с&nbsp;бесщеточным двигателем: до&nbsp;40&nbsp;минут работы, зарядка 2,5&nbsp;часа по&nbsp;USB Type-C. Циклон, фильтр грубой очистки и&nbsp;HEPA: фильтры моются под&nbsp;краном, расходников нет. Два режима: всасывание и&nbsp;обдув. Три сопла продувают дефлекторы и&nbsp;накачивают матрас, мяч или круг. Корпус из&nbsp;алюминия, два цвета: черный и&nbsp;оранжевый.",
       "gallery": [
         {
-          "src": "/assets/img/deck/pvc1.jpg",
-          "w": 624,
-          "h": 921,
-          "bg": "dark",
-          "alt": "Автопылесос JOIM PVC-1 в оранжевом и черном корпусе"
+          "src": "/assets/img/studio/pvc1-1.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "alt": "PVC-1 в оранжевом корпусе"
         },
         {
-          "src": "https://joim.netlify.app/images/products/joim-pvc1-card.webp",
-          "w": 225,
-          "h": 1200,
-          "bg": "light",
-          "alt": "PVC-1 в черном корпусе, стоит вертикально"
+          "src": "/assets/img/demo/pvc1.webp",
+          "w": 1080,
+          "h": 965,
+          "bg": "studio",
+          "demo": true,
+          "alt": "Видео: обзор PVC-1, что в комплекте и как им пользоваться",
+          "video": "/assets/video/demo/pvc1.mp4"
         },
         {
-          "src": "https://joim.netlify.app/images/products/joim-pvc1-body.webp",
-          "w": 1200,
-          "h": 689,
-          "bg": "light",
-          "alt": "PVC-1 крупно: сопло и корпус с дисплеем"
+          "src": "/assets/img/studio/pvc1-2.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "alt": "PVC-1 в черном корпусе"
         },
         {
-          "src": "https://joim.netlify.app/images/products/joim-pvc1-cyclone.webp",
-          "w": 1200,
-          "h": 1040,
-          "bg": "light",
-          "alt": "PVC-1 в разборе: контейнер и фильтры"
+          "src": "/assets/img/scheme/pvc1-scheme.webp",
+          "w": 1600,
+          "h": 1600,
+          "bg": "studio",
+          "scheme": true,
+          "alt": "Схема PVC-1: где сопло, контейнер, кнопка и выход для обдува"
         },
         {
-          "src": "https://joim.netlify.app/images/products/joim-pvc1-kit-flat.webp",
-          "w": 1070,
-          "h": 1200,
-          "bg": "light",
-          "alt": "Комплект PVC-1: кейс, шланг и насадки"
+          "src": "/assets/img/studio/pvc1-3.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "alt": "PVC-1 вполоборота: прозрачный контейнер и сопло"
         },
         {
-          "src": "/assets/img/deck/pvc1-detail-1.jpg",
-          "w": 656,
-          "h": 875,
-          "bg": "dark",
-          "alt": "PVC-1: сопло и корпус крупным планом"
+          "src": "/assets/img/studio/pvc1-4.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "edge": true,
+          "alt": "PVC-1: дисплей с зарядом и кнопки"
         },
         {
-          "src": "/assets/img/deck/pvc1-detail-2.jpg",
-          "w": 656,
-          "h": 875,
-          "bg": "dark",
-          "alt": "PVC-1 с кейсом и насадками"
-        },
-        {
-          "src": "/assets/img/deck/pvc1-detail-3.jpg",
-          "w": 656,
-          "h": 875,
-          "bg": "dark",
-          "alt": "Насадки PVC-1: щетка, щелевая насадка и три сопла"
-        },
-        {
-          "src": "/assets/img/deck/pvc1-detail-4.jpg",
-          "w": 656,
-          "h": 875,
-          "bg": "dark",
+          "src": "/assets/img/studio/pvc1-5.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "edge": true,
           "alt": "PVC-1 с гибким шлангом"
+        },
+        {
+          "src": "/assets/img/studio/pvc1-6.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "edge": true,
+          "alt": "PVC-1: контейнер открыт, видно фильтр"
+        },
+        {
+          "src": "/assets/img/studio/pvc1-7.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "alt": "PVC-1: корпус и контейнер раздельно"
+        },
+        {
+          "src": "/assets/img/studio/pvc1-8.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "alt": "PVC-1 и насадки в открытом кейсе"
         }
       ],
       "specs": [
@@ -795,12 +1094,16 @@
         "Накачка матраса, мяча или круга"
       ],
       "hero": {
-        "src": "/assets/img/hero/pvc1-hero.jpg",
-        "small": "/assets/img/hero/pvc1-hero-1200.jpg",
+        "src": "/assets/img/hero/pvc1-night.jpg",
+        "phone": "/assets/img/hero/pvc1-phone",
+        "small": "/assets/img/hero/pvc1-night-1200.jpg",
         "w": 2400,
-        "h": 1350,
-        "pos": "58% 40%",
-        "mpos": "60% 50%",
+        "h": 1138,
+        "pos": "50% 0%",
+        "zoom": "100%",
+        "lift": "0%",
+        "tpos": "65% 0%",
+        "tlift": "0%",
         "full": true
       },
       "modelTile": {
@@ -817,6 +1120,98 @@
           "h": 813,
           "style": "--h:90%"
         }
+      },
+      "kitImg": {
+        "src": "/assets/img/studio/pvc1-kit.webp",
+        "w": 1400,
+        "h": 1569,
+        "alt": "Комплект PVC-1: кейс, пылесос со шлангом, насадки, адаптер и кабель",
+        "studio": true
+      },
+      "how": "Мотор втягивает воздух через сопло. Мусор остается в&nbsp;прозрачном контейнере, мелкую пыль задерживает фильтр.",
+      "pros": [
+        {
+          "img": "/assets/img/studio/pvc1-7.webp",
+          "t": "Фильтры моются под&nbsp;краном",
+          "d": "Крупный мусор циклон отправляет в&nbsp;контейнер, пыль держат фильтр грубой очистки и&nbsp;HEPA",
+          "alt": "PVC-1: корпус, контейнер и фильтр раздельно"
+        },
+        {
+          "img": "/assets/img/studio/pvc1-4.webp",
+          "t": "До&nbsp;40&nbsp;минут на&nbsp;одном заряде",
+          "d": "Дисплей показывает остаток. Зарядка 2,5&nbsp;часа по&nbsp;Type-C",
+          "alt": "Дисплей и кнопки PVC-1",
+          "edge": true
+        },
+        {
+          "img": "/assets/img/studio/pvc1-5.webp",
+          "t": "Гибкий шланг 445&nbsp;мм",
+          "d": "Достает под&nbsp;сиденья, в&nbsp;рельсы и&nbsp;карманы дверей",
+          "alt": "PVC-1 с гибким шлангом",
+          "edge": true
+        },
+        {
+          "img": "/assets/img/studio/pvc1-3.webp",
+          "t": "Дует, а&nbsp;не&nbsp;только всасывает",
+          "d": "Три сопла: сдуть пыль с&nbsp;решеток, накачать матрас, мяч или&nbsp;круг",
+          "alt": "PVC-1 вполоборота"
+        },
+        {
+          "img": "/assets/img/studio/pvc1-1.webp",
+          "t": "Корпус из&nbsp;алюминия",
+          "d": "Черный или&nbsp;оранжевый, длина 352&nbsp;мм. Бесщеточный двигатель запускается плавно и&nbsp;работает тихо",
+          "alt": "PVC-1 в оранжевом корпусе"
+        },
+        {
+          "img": "/assets/img/studio/pvc1-8.webp",
+          "t": "Насадки в&nbsp;кейсе",
+          "d": "У&nbsp;каждой свое место. Липучка держит кейс в&nbsp;багажнике",
+          "alt": "PVC-1 и насадки в открытом кейсе"
+        }
+      ],
+      "card": {
+        "line": "Бесщеточный мотор. Собирает песок и шерсть, а еще продувает щели",
+        "short": "Всасывает и продувает",
+        "img": "/assets/img/studio/pvc1-1.webp",
+        "row": {
+          "src": "/assets/img/lineup/pvc1.webp",
+          "w": 66,
+          "h": 372
+        },
+        "big": [
+          "runtime",
+          "работы без подзарядки"
+        ],
+        "rows": [
+          [
+            "Зарядка",
+            "charge"
+          ],
+          [
+            "Фильтры",
+            "filters"
+          ],
+          [
+            "Режимы",
+            "modes"
+          ],
+          [
+            "Мотор",
+            "motor"
+          ],
+          [
+            "Корпус",
+            "body"
+          ]
+        ]
+      },
+      "gift": {
+        "what": "Маленький беспроводной пылесос для салона. Собирает песок, крошки и шерсть, работает до 40 минут, заряжается от кабеля Type-C.",
+        "fit": [
+          "он любит чистоту в машине",
+          "в салоне ездят дети или собака",
+          "пусковое устройство у него уже есть"
+        ]
       }
     },
     {
@@ -862,9 +1257,9 @@
           "title": "Lada Priora на парковке"
         }
       ],
-      "title": "Пусковое устройство JOIM Easy Start ES-2: скоро в продаже",
+      "title": "Пусковое устройство JOIM ES-2 до 3 000 А: {{price es2}}",
       "description": "JOIM Easy Start ES-2, базовая модель: пусковой ток до 3 000 А, бензин до 7 л, дизель до 4 л, около 15 запусков на заряде. Сообщим, когда появится в продаже.",
-      "specsHtml": "до&nbsp;3&nbsp;000&nbsp;А&nbsp;· бензин до&nbsp;7&nbsp;л&nbsp;· около 15&nbsp;запусков",
+      "specsHtml": "до&nbsp;3&nbsp;000&nbsp;А&nbsp;· бензин до&nbsp;7&nbsp;л&nbsp;· около&nbsp;15&nbsp;запусков",
       "fields": [
         {
           "label": "Ток",
@@ -886,25 +1281,80 @@
       "about": "Базовая модель линейки Easy Start: пусковой ток до&nbsp;3&nbsp;000&nbsp;А, бензиновые моторы до&nbsp;7&nbsp;л и&nbsp;дизель до&nbsp;4&nbsp;л, около 15&nbsp;запусков на&nbsp;одном заряде. Фонарь 700&nbsp;лм, USB и&nbsp;Type-C, дисплей показывает заряд в&nbsp;процентах.",
       "gallery": [
         {
-          "src": "/assets/img/deck/es2.jpg",
-          "w": 536,
-          "h": 901,
-          "bg": "dark",
-          "alt": "Пусковое устройство JOIM Easy Start ES-2 на темной сцене"
+          "src": "/assets/img/studio/es2-1.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "alt": "ES-2 вполоборота: зеленые накладки, дисплей показывает заряд 87%"
         },
         {
-          "src": "/assets/img/deck/es2-kit.png",
-          "w": 1036,
-          "h": 863,
-          "bg": "light",
-          "alt": "Комплект ES-2 в чехле: устройство, пусковые провода, адаптер"
+          "src": "/assets/img/demo/es2.webp",
+          "w": 720,
+          "h": 973,
+          "bg": "studio",
+          "demo": true,
+          "alt": "Видео: обзор ES-2, что в комплекте и как им пользоваться",
+          "video": "/assets/video/demo/es2.mp4"
         },
         {
-          "src": "/assets/img/deck/es2-stage.jpg",
-          "w": 1258,
-          "h": 941,
-          "bg": "dark",
-          "alt": "ES-2 на темной сцене, общий план"
+          "src": "/assets/img/studio/es2-2.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "alt": "ES-2 спереди: дисплей и кнопка питания"
+        },
+        {
+          "src": "/assets/img/scheme/es2-size.webp",
+          "w": 1600,
+          "h": 1600,
+          "bg": "studio",
+          "scheme": true,
+          "alt": "Схема ES-2 с размерами: 177 × 90 × 35 мм"
+        },
+        {
+          "src": "/assets/img/scheme/es2-parts.webp",
+          "w": 1600,
+          "h": 1600,
+          "bg": "studio",
+          "scheme": true,
+          "alt": "Схема ES-2: где дисплей или индикатор, кнопка, разъемы и фонарь"
+        },
+        {
+          "src": "/assets/img/studio/es2-3.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "alt": "ES-2 с подключенными пусковыми проводами"
+        },
+        {
+          "src": "/assets/img/studio/es2-4.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "edge": true,
+          "alt": "ES-2: разъемы USB, Type-C и гнездо для проводов под крышкой"
+        },
+        {
+          "src": "/assets/img/studio/es2-5.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "edge": true,
+          "alt": "ES-2: фонарь на торце"
+        },
+        {
+          "src": "/assets/img/studio/es2-6.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "alt": "ES-2 сзади"
+        },
+        {
+          "src": "/assets/img/studio/es2-7.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "alt": "ES-2 и провода в открытом чехле"
         }
       ],
       "specs": [
@@ -912,6 +1362,11 @@
           "key": "current",
           "name": "Пусковой ток",
           "value": "до&nbsp;3&nbsp;000&nbsp;А"
+        },
+        {
+          "key": "voltage",
+          "name": "Напряжение",
+          "value": "12&nbsp;В"
         },
         {
           "key": "engines",
@@ -922,6 +1377,11 @@
           "key": "starts",
           "name": "Запусков на&nbsp;заряде",
           "value": "около&nbsp;15"
+        },
+        {
+          "key": "capacity",
+          "name": "Емкость",
+          "value": "30&nbsp;000&nbsp;мВт·ч"
         },
         {
           "key": "lamp",
@@ -937,6 +1397,11 @@
           "key": "display",
           "name": "Дисплей",
           "value": "заряд в&nbsp;процентах"
+        },
+        {
+          "key": "size",
+          "name": "Габариты",
+          "value": "177&nbsp;×&nbsp;90&nbsp;×&nbsp;35&nbsp;мм"
         }
       ],
       "kit": [
@@ -954,13 +1419,16 @@
       ],
       "hero": {
         "src": "/assets/img/hero/es2-hero.jpg",
+        "phone": "/assets/img/hero/es2-phone",
         "small": "/assets/img/hero/es2-hero-1200.jpg",
         "w": 2400,
-        "h": 1350,
-        "pos": "72% 45%",
-        "mpos": "76% 50%",
-        "full": true,
-        "lift": "5%"
+        "h": 1138,
+        "pos": "52% 0%",
+        "zoom": "100%",
+        "lift": "0%",
+        "tpos": "56% 0%",
+        "tlift": "0%",
+        "full": true
       },
       "modelTile": {
         "kicker": "Базовое пусковое устройство с&nbsp;дисплеем",
@@ -975,7 +1443,107 @@
           "w": 1036,
           "h": 863,
           "style": "--h:76%"
+        },
+        "lightFirst": true
+      },
+      "kitImg": {
+        "src": "/assets/img/studio/es2-kit.webp",
+        "w": 1400,
+        "h": 809,
+        "alt": "Комплект ES-2: чехол, устройство, пусковые провода, адаптер и кабель",
+        "studio": true
+      },
+      "how": "<span class=\"nowrap\">ES-2</span> не&nbsp;заряжает аккумулятор, а&nbsp;отдает ток своей батареи прямо на&nbsp;стартер. Поэтому мотор заводится, даже если штатный аккумулятор сел полностью.",
+      "pros": [
+        {
+          "img": "/assets/img/studio/es2-3.webp",
+          "t": "Режим BOOST",
+          "d": "Если аккумулятор сел совсем, удерживайте кнопку на&nbsp;модуле 3&nbsp;секунды: устройство отдаст весь ток на&nbsp;стартер",
+          "alt": "ES-2 с подключенными проводами и модулем BOOST"
+        },
+        {
+          "big": "9",
+          "t": "защит электроники машины",
+          "list": [
+            "перегрузка по&nbsp;току",
+            "низкое напряжение",
+            "короткое замыкание",
+            "обратная полярность",
+            "обратный заряд",
+            "перезаряд батареи",
+            "низкая температура",
+            "высокая температура",
+            "обратное подключение"
+          ]
+        },
+        {
+          "img": "/assets/img/studio/es2-2.webp",
+          "t": "Заряд в&nbsp;процентах",
+          "d": "Дисплей показывает точный остаток, а&nbsp;не&nbsp;четыре точки",
+          "alt": "Дисплей и кнопка ES-2"
+        },
+        {
+          "img": "/assets/img/studio/es2-5.webp",
+          "t": "Фонарь 700&nbsp;лм",
+          "d": "Удерживайте кнопку 2&nbsp;секунды, и&nbsp;торец загорится",
+          "alt": "Фонарь на торце ES-2",
+          "edge": true
+        },
+        {
+          "img": "/assets/img/studio/es2-4.webp",
+          "t": "Экстренная подзарядка телефона",
+          "d": "Два порта USB и&nbsp;Type-C под&nbsp;крышкой. Емкость батареи 30&nbsp;000&nbsp;мВт·ч",
+          "alt": "Разъемы ES-2 под крышкой",
+          "edge": true
+        },
+        {
+          "img": "/assets/img/studio/es2-7.webp",
+          "t": "Все в&nbsp;одном кейсе",
+          "d": "Провода, адаптер и&nbsp;кабель лежат на&nbsp;своих местах. Липучка держит кейс в&nbsp;багажнике",
+          "alt": "ES-2 и провода в открытом кейсе"
         }
+      ],
+      "card": {
+        "line": "Базовое и компактное, на дисплее виден заряд в процентах",
+        "short": "Базовое, с дисплеем",
+        "img": "/assets/img/studio/es2-1.webp",
+        "row": {
+          "src": "/assets/img/lineup/es2.webp",
+          "w": 181,
+          "h": 340
+        },
+        "big": [
+          "current"
+        ],
+        "rows": [
+          [
+            "Бензин",
+            "petrol"
+          ],
+          [
+            "Дизель",
+            "diesel"
+          ],
+          [
+            "Запусков на заряде",
+            "starts"
+          ],
+          [
+            "Емкость",
+            "capacity"
+          ],
+          [
+            "Компрессор",
+            "compressor"
+          ]
+        ]
+      },
+      "gift": {
+        "what": "Самое компактное пусковое устройство JOIM: заводит машину, когда сел аккумулятор. На дисплее видно, сколько заряда осталось.",
+        "fit": [
+          "машина небольшая, а опыта пока мало",
+          "нужна вещь, в которой легко разобраться"
+        ]
       }
     },
     {
@@ -1025,9 +1593,9 @@
           "title": "GAC GS8 и Kia Sorento"
         }
       ],
-      "title": "Пусковое устройство с компрессором JOIM ES-55: скоро в продаже",
+      "title": "Пусковое устройство с компрессором JOIM ES-55 до 8 000 А",
       "description": "JOIM Easy Start ES-55: усиленная версия со встроенным компрессором, пусковой ток до 8 000 А, около 25 запусков, фонарь 1 000 лм. Сообщим о поступлении.",
-      "specsHtml": "до&nbsp;8&nbsp;000&nbsp;А&nbsp;· компрессор&nbsp;· около 25&nbsp;запусков",
+      "specsHtml": "до&nbsp;8&nbsp;000&nbsp;А&nbsp;· компрессор&nbsp;· около&nbsp;25&nbsp;запусков",
       "fields": [
         {
           "label": "Ток",
@@ -1049,25 +1617,87 @@
       "about": "Усиленная версия со&nbsp;встроенным компрессором: пусковой ток до&nbsp;8&nbsp;000&nbsp;А, заводит любой бензиновый и&nbsp;любой дизельный двигатель, около 25&nbsp;запусков на&nbsp;одном заряде. Фонарь 1&nbsp;000&nbsp;лм, USB и&nbsp;Type-C, дисплей.",
       "gallery": [
         {
-          "src": "/assets/img/deck/es55.jpg",
-          "w": 808,
-          "h": 1042,
-          "bg": "dark",
-          "alt": "Пусковое устройство JOIM Easy Start ES-55 со шлангом компрессора"
+          "src": "/assets/img/studio/es55-1.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "alt": "ES-55 вполоборота: дисплей с зарядом и давлением"
         },
         {
-          "src": "/assets/img/deck/es55-kit.png",
-          "w": 1297,
-          "h": 824,
-          "bg": "light",
-          "alt": "Комплект ES-55: чехол, устройство, пусковые провода, шланг компрессора"
+          "src": "/assets/img/demo/es55.webp",
+          "w": 720,
+          "h": 1075,
+          "bg": "studio",
+          "demo": true,
+          "alt": "Видео: обзор ES-55, что в комплекте и как им пользоваться",
+          "video": "/assets/video/demo/es55.mp4"
         },
         {
-          "src": "/assets/img/deck/es55-stage.jpg",
-          "w": 1448,
-          "h": 1082,
-          "bg": "dark",
-          "alt": "ES-55 на темной сцене, общий план"
+          "src": "/assets/img/studio/es55-2.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "alt": "ES-55 с подключенным шлангом компрессора"
+        },
+        {
+          "src": "/assets/img/scheme/es55-size.webp",
+          "w": 1600,
+          "h": 1600,
+          "bg": "studio",
+          "scheme": true,
+          "alt": "Схема ES-55 с размерами: 205 × 105 × 68 мм"
+        },
+        {
+          "src": "/assets/img/scheme/es55-parts.webp",
+          "w": 1600,
+          "h": 1600,
+          "bg": "studio",
+          "scheme": true,
+          "alt": "Схема ES-55: где дисплей, кнопки, разъемы, компрессор и фонарь"
+        },
+        {
+          "src": "/assets/img/studio/es55-3.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "alt": "ES-55 с подключенными пусковыми проводами"
+        },
+        {
+          "src": "/assets/img/studio/es55-4.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "alt": "ES-55 спереди: дисплей и кнопки управления"
+        },
+        {
+          "src": "/assets/img/studio/es55-5.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "edge": true,
+          "alt": "ES-55: разъемы USB и Type-C под крышкой"
+        },
+        {
+          "src": "/assets/img/studio/es55-6.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "edge": true,
+          "alt": "ES-55: фонарь и боковые лампы на торце"
+        },
+        {
+          "src": "/assets/img/studio/es55-7.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "alt": "ES-55 сзади"
+        },
+        {
+          "src": "/assets/img/studio/es55-8.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "alt": "ES-55, провода и шланг в открытом чехле"
         }
       ],
       "specs": [
@@ -1075,6 +1705,11 @@
           "key": "current",
           "name": "Пусковой ток",
           "value": "до&nbsp;8&nbsp;000&nbsp;А"
+        },
+        {
+          "key": "voltage",
+          "name": "Напряжение",
+          "value": "12&nbsp;В"
         },
         {
           "key": "compressor",
@@ -1092,6 +1727,11 @@
           "value": "около&nbsp;25"
         },
         {
+          "key": "capacity",
+          "name": "Емкость",
+          "value": "более 72&nbsp;000&nbsp;мВт·ч"
+        },
+        {
           "key": "lamp",
           "name": "Фонарь",
           "value": "1&nbsp;000&nbsp;лм"
@@ -1105,6 +1745,11 @@
           "key": "display",
           "name": "Дисплей",
           "value": "есть"
+        },
+        {
+          "key": "size",
+          "name": "Габариты",
+          "value": "205&nbsp;×&nbsp;105&nbsp;×&nbsp;68&nbsp;мм"
         }
       ],
       "kit": [
@@ -1124,11 +1769,11 @@
       ],
       "hero": {
         "src": "/assets/img/hero/es55-hero.jpg",
+        "phone": "/assets/img/hero/es55-phone",
         "small": "/assets/img/hero/es55-hero-1200.jpg",
         "w": 2400,
         "h": 1339,
         "pos": "52% 50%",
-        "mpos": "52% 50%",
         "lift": "27%",
         "full": true
       },
@@ -1146,6 +1791,98 @@
           "h": 762,
           "style": "--h:64%"
         }
+      },
+      "kitImg": {
+        "src": "/assets/img/studio/es55-kit.webp",
+        "w": 1400,
+        "h": 883,
+        "alt": "Комплект ES-55: чехол, устройство, пусковые провода, шланг компрессора, насадки и адаптер",
+        "studio": true
+      },
+      "how": "<span class=\"nowrap\">ES-55</span> не&nbsp;заряжает аккумулятор, а&nbsp;отдает ток своей батареи прямо на&nbsp;стартер. Поэтому мотор заводится, даже если штатный аккумулятор сел полностью.",
+      "pros": [
+        {
+          "img": "/assets/img/studio/es55-2.webp",
+          "t": "Встроенный компрессор",
+          "d": "Задайте давление на&nbsp;дисплее и&nbsp;подключите шланг. Насадки для&nbsp;мяча и&nbsp;матраса в&nbsp;комплекте. После 3&nbsp;минут работы дайте остыть 2&nbsp;минуты",
+          "alt": "ES-55 со шлангом компрессора"
+        },
+        {
+          "big": "9",
+          "t": "защит электроники машины",
+          "list": [
+            "перегрузка по&nbsp;току",
+            "низкое напряжение",
+            "короткое замыкание",
+            "обратная полярность",
+            "обратный заряд",
+            "перезаряд батареи",
+            "высокое напряжение",
+            "перегрев",
+            "глубокий разряд"
+          ]
+        },
+        {
+          "img": "/assets/img/studio/es55-3.webp",
+          "t": "Режим BOOST",
+          "d": "Любой бензиновый и&nbsp;любой дизельный мотор на&nbsp;12&nbsp;В. Если аккумулятор сел совсем, удерживайте кнопку на&nbsp;модуле 3&nbsp;секунды",
+          "alt": "ES-55 с подключенными проводами"
+        },
+        {
+          "img": "/assets/img/studio/es55-6.webp",
+          "t": "Фонарь 1&nbsp;000&nbsp;лм",
+          "d": "Прожектор светит вдаль, две боковые лампы под&nbsp;капот",
+          "alt": "Фонарь и боковые лампы ES-55",
+          "edge": true
+        },
+        {
+          "img": "/assets/img/studio/es55-5.webp",
+          "t": "Батарея с&nbsp;запасом",
+          "d": "Более 72&nbsp;000&nbsp;мВт·ч. Порты USB и&nbsp;Type-C выручат, когда телефон сел в&nbsp;дороге",
+          "alt": "Разъемы ES-55 под крышкой",
+          "edge": true
+        },
+        {
+          "img": "/assets/img/studio/es55-8.webp",
+          "t": "Все в&nbsp;одном кейсе",
+          "d": "Провода, шланг, насадки, адаптер и&nbsp;кабель. Липучка держит кейс в&nbsp;багажнике",
+          "alt": "ES-55, провода и шланг в открытом кейсе"
+        }
+      ],
+      "card": {
+        "line": "Самое мощное в линейке: заводит любой мотор и качает колеса",
+        "short": "Самое мощное, с компрессором",
+        "img": "/assets/img/studio/es55-1.webp",
+        "row": {
+          "src": "/assets/img/lineup/es55.webp",
+          "w": 184,
+          "h": 340
+        },
+        "big": [
+          "current"
+        ],
+        "rows": [
+          [
+            "Бензин",
+            "petrol"
+          ],
+          [
+            "Дизель",
+            "diesel"
+          ],
+          [
+            "Запусков на заряде",
+            "starts"
+          ],
+          [
+            "Емкость",
+            "capacity"
+          ],
+          [
+            "Компрессор",
+            "compressor"
+          ]
+        ]
       }
     },
     {
@@ -1194,9 +1931,9 @@
           "title": "Заводим машину ДПС"
         }
       ],
-      "title": "Пусковое устройство с компрессором JOIM ES-99: скоро в продаже",
+      "title": "Пусковое устройство с компрессором JOIM ES-99 до 5 000 А",
       "description": "JOIM Easy Start ES-99 со встроенным компрессором: пусковой ток до 5 000 А, бензин до 8 л, дизель до 7 л, более 20 запусков. Сообщим о поступлении.",
-      "specsHtml": "до&nbsp;5&nbsp;000&nbsp;А&nbsp;· компрессор&nbsp;· более 20&nbsp;запусков",
+      "specsHtml": "до&nbsp;5&nbsp;000&nbsp;А&nbsp;· компрессор&nbsp;· более&nbsp;20&nbsp;запусков",
       "fields": [
         {
           "label": "Ток",
@@ -1218,25 +1955,87 @@
       "about": "Пусковое устройство со&nbsp;встроенным компрессором: пусковой ток до&nbsp;5&nbsp;000&nbsp;А, бензиновые моторы до&nbsp;8&nbsp;л и&nbsp;дизель до&nbsp;7&nbsp;л, более 20&nbsp;запусков на&nbsp;одном заряде. Фонарь 1&nbsp;000&nbsp;лм, USB и&nbsp;Type-C, дисплей.",
       "gallery": [
         {
-          "src": "/assets/img/deck/es99.jpg",
-          "w": 740,
-          "h": 921,
-          "bg": "dark",
-          "alt": "Пусковое устройство JOIM Easy Start ES-99 со шлангом компрессора"
+          "src": "/assets/img/studio/es99-1.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "alt": "ES-99 вполоборота: зеленые накладки, дисплей с зарядом и давлением"
         },
         {
-          "src": "/assets/img/deck/es99-kit.jpg",
-          "w": 1000,
-          "h": 760,
-          "bg": "dark",
-          "alt": "Комплект ES-99 в чехле: устройство, пусковые провода, шланг компрессора"
+          "src": "/assets/img/demo/es99.webp",
+          "w": 720,
+          "h": 1075,
+          "bg": "studio",
+          "demo": true,
+          "alt": "Видео: обзор ES-99, что в комплекте и как им пользоваться",
+          "video": "/assets/video/demo/es99.mp4"
         },
         {
-          "src": "/assets/img/deck/es99-stage.jpg",
-          "w": 1258,
-          "h": 941,
-          "bg": "dark",
-          "alt": "ES-99 на темной сцене, общий план"
+          "src": "/assets/img/studio/es99-2.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "alt": "ES-99 с подключенным шлангом компрессора"
+        },
+        {
+          "src": "/assets/img/scheme/es99-size.webp",
+          "w": 1600,
+          "h": 1600,
+          "bg": "studio",
+          "scheme": true,
+          "alt": "Схема ES-99 с размерами: 205 × 105 × 68 мм"
+        },
+        {
+          "src": "/assets/img/scheme/es99-parts.webp",
+          "w": 1600,
+          "h": 1600,
+          "bg": "studio",
+          "scheme": true,
+          "alt": "Схема ES-99: где дисплей, кнопки, разъемы, компрессор и фонарь"
+        },
+        {
+          "src": "/assets/img/studio/es99-3.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "alt": "ES-99 с подключенными пусковыми проводами"
+        },
+        {
+          "src": "/assets/img/studio/es99-4.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "alt": "ES-99 спереди: дисплей и кнопки управления"
+        },
+        {
+          "src": "/assets/img/studio/es99-5.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "edge": true,
+          "alt": "ES-99: разъемы USB и Type-C под крышкой"
+        },
+        {
+          "src": "/assets/img/studio/es99-6.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "edge": true,
+          "alt": "ES-99: фонарь и боковые лампы на торце"
+        },
+        {
+          "src": "/assets/img/studio/es99-7.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "alt": "ES-99 сзади"
+        },
+        {
+          "src": "/assets/img/studio/es99-8.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "alt": "ES-99, провода и шланг в открытом чехле"
         }
       ],
       "specs": [
@@ -1244,6 +2043,11 @@
           "key": "current",
           "name": "Пусковой ток",
           "value": "до&nbsp;5&nbsp;000&nbsp;А"
+        },
+        {
+          "key": "voltage",
+          "name": "Напряжение",
+          "value": "12&nbsp;В"
         },
         {
           "key": "compressor",
@@ -1261,6 +2065,11 @@
           "value": "более&nbsp;20"
         },
         {
+          "key": "capacity",
+          "name": "Емкость",
+          "value": "более 45&nbsp;000&nbsp;мВт·ч"
+        },
+        {
           "key": "lamp",
           "name": "Фонарь",
           "value": "1&nbsp;000&nbsp;лм"
@@ -1274,6 +2083,11 @@
           "key": "display",
           "name": "Дисплей",
           "value": "есть"
+        },
+        {
+          "key": "size",
+          "name": "Габариты",
+          "value": "205&nbsp;×&nbsp;105&nbsp;×&nbsp;68&nbsp;мм"
         }
       ],
       "kit": [
@@ -1293,11 +2107,12 @@
       ],
       "hero": {
         "src": "/assets/img/hero/es99-hero.jpg",
+        "phone": "/assets/img/hero/es99-phone",
         "small": "/assets/img/hero/es99-hero-1200.jpg",
         "w": 2400,
-        "h": 1350,
-        "pos": "70% 52%",
-        "mpos": "74% 50%",
+        "h": 1339,
+        "pos": "52% 50%",
+        "lift": "28%",
         "full": true
       },
       "modelTile": {
@@ -1314,6 +2129,98 @@
           "h": 712,
           "style": "--h:70%"
         }
+      },
+      "kitImg": {
+        "src": "/assets/img/studio/es99-kit.webp",
+        "w": 1400,
+        "h": 867,
+        "alt": "Комплект ES-99: чехол, устройство, пусковые провода, шланг компрессора, насадки и адаптер",
+        "studio": true
+      },
+      "how": "<span class=\"nowrap\">ES-99</span> не&nbsp;заряжает аккумулятор, а&nbsp;отдает ток своей батареи прямо на&nbsp;стартер. Поэтому мотор заводится, даже если штатный аккумулятор сел полностью.",
+      "pros": [
+        {
+          "img": "/assets/img/studio/es99-2.webp",
+          "t": "Встроенный компрессор",
+          "d": "Задайте давление на&nbsp;дисплее и&nbsp;подключите шланг. Насадки для&nbsp;мяча и&nbsp;матраса в&nbsp;комплекте. После 3&nbsp;минут работы дайте остыть 2&nbsp;минуты",
+          "alt": "ES-99 со шлангом компрессора"
+        },
+        {
+          "big": "9",
+          "t": "защит электроники машины",
+          "list": [
+            "перегрузка по&nbsp;току",
+            "низкое напряжение",
+            "короткое замыкание",
+            "обратная полярность",
+            "обратный заряд",
+            "перезаряд батареи",
+            "высокое напряжение",
+            "перегрев",
+            "глубокий разряд"
+          ]
+        },
+        {
+          "img": "/assets/img/studio/es99-3.webp",
+          "t": "Режим BOOST",
+          "d": "Бензин до&nbsp;8&nbsp;л и&nbsp;дизель до&nbsp;7&nbsp;л. Если аккумулятор сел совсем, удерживайте кнопку на&nbsp;модуле 3&nbsp;секунды",
+          "alt": "ES-99 с подключенными проводами"
+        },
+        {
+          "img": "/assets/img/studio/es99-6.webp",
+          "t": "Фонарь 1&nbsp;000&nbsp;лм",
+          "d": "Прожектор светит вдаль, две боковые лампы под&nbsp;капот",
+          "alt": "Фонарь и боковые лампы ES-99",
+          "edge": true
+        },
+        {
+          "img": "/assets/img/studio/es99-5.webp",
+          "t": "Батарея с&nbsp;запасом",
+          "d": "Более 45&nbsp;000&nbsp;мВт·ч. Порты USB и&nbsp;Type-C выручат, когда телефон сел в&nbsp;дороге",
+          "alt": "Разъемы ES-99 под крышкой",
+          "edge": true
+        },
+        {
+          "img": "/assets/img/studio/es99-8.webp",
+          "t": "Все в&nbsp;одном кейсе",
+          "d": "Провода, шланг, насадки, адаптер и&nbsp;кабель. Липучка держит кейс в&nbsp;багажнике",
+          "alt": "ES-99, провода и шланг в открытом кейсе"
+        }
+      ],
+      "card": {
+        "line": "Два в одном: заводит мотор и подкачивает колеса",
+        "short": "С компрессором и дисплеем",
+        "img": "/assets/img/studio/es99-1.webp",
+        "row": {
+          "src": "/assets/img/lineup/es99.webp",
+          "w": 186,
+          "h": 340
+        },
+        "big": [
+          "current"
+        ],
+        "rows": [
+          [
+            "Бензин",
+            "petrol"
+          ],
+          [
+            "Дизель",
+            "diesel"
+          ],
+          [
+            "Запусков на заряде",
+            "starts"
+          ],
+          [
+            "Емкость",
+            "capacity"
+          ],
+          [
+            "Компрессор",
+            "compressor"
+          ]
+        ]
       }
     },
     {
@@ -1353,7 +2260,8 @@
         "fl": 7,
         "fr": 7
       },
-      "title": "Автомобильный пылесос JOIM PVC-7: скоро в продаже",
+      "title": "Автомобильный пылесос JOIM PVC-7 с обдувом: {{price pvc7}}",
+      "h1": "Автомобильный пылесос JOIM PVC-7 с обдувом и фонарем",
       "description": "Автомобильный пылесос JOIM PVC-7: компактная конструкция, полный набор насадок и эргономичный кейс для хранения. Сообщим, когда модель появится в продаже.",
       "specsHtml": "компактный формат&nbsp;· набор насадок&nbsp;· кейс",
       "fields": [
@@ -1373,28 +2281,109 @@
       "about": "Компактная конструкция и&nbsp;полный набор насадок для&nbsp;уборки в&nbsp;автомобиле и&nbsp;дома. Устройство и&nbsp;аксессуары хранятся вместе в&nbsp;эргономичном кейсе.",
       "gallery": [
         {
-          "src": "/assets/img/deck/pvc7-body.jpg",
-          "w": 740,
-          "h": 760,
-          "bg": "dark",
-          "alt": "Автомобильный пылесос JOIM PVC-7 крупным планом"
+          "src": "/assets/img/studio/pvc7-1.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "alt": "PVC-7 вполоборота: прозрачный контейнер, кнопка на рукоятке"
         },
         {
-          "src": "/assets/img/deck/pvc7.jpg",
-          "w": 1300,
-          "h": 840,
-          "bg": "dark",
-          "alt": "PVC-7 с кейсом и насадками"
+          "src": "/assets/img/demo/pvc7.webp",
+          "w": 1080,
+          "h": 965,
+          "bg": "studio",
+          "demo": true,
+          "alt": "Видео: обзор PVC-7, что в комплекте и как им пользоваться",
+          "video": "/assets/video/demo/pvc7.mp4"
         },
         {
-          "src": "/assets/img/deck/pvc7-stage.jpg",
-          "w": 1672,
-          "h": 941,
-          "bg": "dark",
-          "alt": "PVC-7 на темной сцене, общий план"
+          "src": "/assets/img/studio/pvc7-2.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "alt": "PVC-7 сбоку"
+        },
+        {
+          "src": "/assets/img/scheme/pvc7-scheme.webp",
+          "w": 1600,
+          "h": 1600,
+          "bg": "studio",
+          "scheme": true,
+          "alt": "Схема PVC-7: где сопло, контейнер, кнопка и выход для обдува"
+        },
+        {
+          "src": "/assets/img/studio/pvc7-3.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "edge": true,
+          "alt": "PVC-7: индикатор заряда и мощности на рукоятке"
+        },
+        {
+          "src": "/assets/img/studio/pvc7-4.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "edge": true,
+          "alt": "PVC-7: сопло для обдува с зеленым кольцом"
+        },
+        {
+          "src": "/assets/img/studio/pvc7-5.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "alt": "PVC-7: контейнер снят с корпуса"
+        },
+        {
+          "src": "/assets/img/studio/pvc7-6.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "alt": "PVC-7: контейнер и два фильтра"
+        },
+        {
+          "src": "/assets/img/studio/pvc7-7.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "edge": true,
+          "alt": "PVC-7: насадки для уборки"
+        },
+        {
+          "src": "/assets/img/studio/pvc7-8.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "edge": true,
+          "alt": "PVC-7: сопла для обдува"
         }
       ],
       "specs": [
+        {
+          "key": "runtime",
+          "name": "Время работы",
+          "value": "до&nbsp;40&nbsp;минут"
+        },
+        {
+          "key": "charge",
+          "name": "Зарядка",
+          "value": "4&nbsp;часа по&nbsp;USB Type-C"
+        },
+        {
+          "key": "filters",
+          "name": "Фильтрация",
+          "value": "складчатый фильтр и&nbsp;стальная сетка"
+        },
+        {
+          "key": "modes",
+          "name": "Режимы",
+          "value": "всасывание и&nbsp;обдув"
+        },
+        {
+          "key": "lamp",
+          "name": "Фонарь",
+          "value": "встроенный"
+        },
         {
           "key": "format",
           "name": "Формат",
@@ -1409,6 +2398,16 @@
           "key": "storage",
           "name": "Хранение",
           "value": "эргономичный кейс: устройство и&nbsp;аксессуары вместе"
+        },
+        {
+          "key": "size",
+          "name": "Габариты",
+          "value": "200&nbsp;×&nbsp;205&nbsp;×&nbsp;65&nbsp;мм"
+        },
+        {
+          "key": "caseSize",
+          "name": "Кейс",
+          "value": "250&nbsp;×&nbsp;185&nbsp;×&nbsp;80&nbsp;мм"
         }
       ],
       "kit": [
@@ -1421,7 +2420,17 @@
         "Уборка дома"
       ],
       "hero": {
-        "src": "/assets/img/hero/pvc7-hero.jpg", "small": "/assets/img/hero/pvc7-hero-1200.jpg", "w": 2400, "h": 1339, "pos": "58% 40%", "mpos": "64% 50%", "lift": "16%", "full": true
+        "src": "/assets/img/hero/pvc7-night.jpg",
+        "phone": "/assets/img/hero/pvc7-phone",
+        "small": "/assets/img/hero/pvc7-night-1200.jpg",
+        "w": 2400,
+        "h": 1138,
+        "pos": "50% 0%",
+        "zoom": "100%",
+        "lift": "0%",
+        "tpos": "54% 0%",
+        "tlift": "0%",
+        "full": true
       },
       "modelTile": {
         "kicker": "Компактный автопылесос в&nbsp;кейсе",
@@ -1437,6 +2446,93 @@
           "h": 797,
           "style": "--h:70%"
         }
+      },
+      "kitImg": {
+        "src": "/assets/img/studio/pvc7-kit.webp",
+        "w": 1400,
+        "h": 942,
+        "alt": "Комплект PVC-7: кейс, пылесос, насадки, сопла, адаптер и кабель",
+        "studio": true
+      },
+      "how": "Мотор втягивает воздух через сопло. Мусор остается в&nbsp;прозрачном контейнере, мелкую пыль задерживает фильтр.",
+      "pros": [
+        {
+          "img": "/assets/img/studio/pvc7-3.webp",
+          "t": "Три режима и&nbsp;фонарик",
+          "d": "Кнопка под&nbsp;большим пальцем, рядом индикатор заряда. Фонарик светит туда, где убираете",
+          "alt": "Индикатор и кнопка на рукоятке PVC-7",
+          "edge": true
+        },
+        {
+          "img": "/assets/img/studio/pvc7-6.webp",
+          "t": "Фильтры моются",
+          "d": "Складчатый фильтр держит пыль, стальная сетка не&nbsp;пускает к&nbsp;нему крупный мусор",
+          "alt": "Контейнер и два фильтра PVC-7"
+        },
+        {
+          "img": "/assets/img/studio/pvc7-7.webp",
+          "t": "Насадки для&nbsp;салона",
+          "d": "Щетка для&nbsp;обивки, широкая для&nbsp;ковриков и&nbsp;щелевая для&nbsp;рельсов",
+          "alt": "Насадки PVC-7 для уборки",
+          "edge": true
+        },
+        {
+          "img": "/assets/img/studio/pvc7-4.webp",
+          "t": "Обдув с&nbsp;обратной стороны",
+          "d": "Сопла ставятся в&nbsp;зеленое кольцо. Воздух выдувает пыль из&nbsp;решеток",
+          "alt": "Выход PVC-7 для обдува с зеленым кольцом",
+          "edge": true
+        },
+        {
+          "img": "/assets/img/studio/pvc7-8.webp",
+          "t": "Накачает матрас и&nbsp;мяч",
+          "d": "В&nbsp;комплекте сопла разного размера: для&nbsp;матраса, круга и&nbsp;шаров",
+          "alt": "Сопла PVC-7 для обдува",
+          "edge": true
+        },
+        {
+          "img": "/assets/img/studio/pvc7-5.webp",
+          "t": "До&nbsp;40&nbsp;минут работы",
+          "d": "Контейнер снимается одним нажатием. Зарядка 4&nbsp;часа по&nbsp;Type-C",
+          "alt": "PVC-7: контейнер снят с корпуса"
+        }
+      ],
+      "card": {
+        "line": "Компактный, с фонарем. Все насадки хранятся в кейсе",
+        "short": "Компактный, с фонарем",
+        "img": "/assets/img/studio/pvc7-1.webp",
+        "row": {
+          "src": "/assets/img/lineup/pvc7.webp",
+          "w": 290,
+          "h": 300
+        },
+        "big": [
+          "runtime",
+          "работы без подзарядки"
+        ],
+        "rows": [
+          [
+            "Зарядка",
+            "charge"
+          ],
+          [
+            "Фильтры",
+            "filters"
+          ],
+          [
+            "Режимы",
+            "modes"
+          ],
+          [
+            "Фонарь",
+            "lamp"
+          ],
+          [
+            "Хранение",
+            "storage",
+            "кейс для устройства и насадок"
+          ]
+        ]
       }
     },
     {
@@ -1477,7 +2573,8 @@
         "fl": 6,
         "fr": 6
       },
-      "title": "Автомобильный пылесос JOIM PVC-8: скоро в продаже",
+      "title": "Ручной автопылесос JOIM PVC-8 с кейсом: {{price pvc8}}",
+      "h1": "Ручной автопылесос JOIM PVC-8 со съемным контейнером",
       "description": "Автомобильный пылесос JOIM PVC-8: ручной формат, съемный контейнер, в комплекте кейс, шланг и насадки. Сообщим, когда модель появится в продаже.",
       "specsHtml": "ручной формат&nbsp;· съемный контейнер&nbsp;· кейс",
       "fields": [
@@ -1497,28 +2594,97 @@
       "about": "Ручной формат, полный комплект и&nbsp;удобное хранение: в&nbsp;комплекте кейс, шланг и&nbsp;насадки. Съемный контейнер: контейнер и&nbsp;фильтры легко извлекаются. Ручка и&nbsp;компактный корпус.",
       "gallery": [
         {
-          "src": "/assets/img/deck/pvc8-body.jpg",
-          "w": 960,
-          "h": 600,
-          "bg": "dark",
-          "alt": "Автомобильный пылесос JOIM PVC-8 крупным планом"
+          "src": "/assets/img/studio/pvc8-1.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "alt": "PVC-8 вполоборота: затемненный контейнер и кнопка на ручке"
         },
         {
-          "src": "/assets/img/deck/pvc8.jpg",
-          "w": 1520,
-          "h": 890,
-          "bg": "dark",
-          "alt": "PVC-8 с кейсом, шлангом и насадками"
+          "src": "/assets/img/demo/pvc8.webp",
+          "w": 720,
+          "h": 973,
+          "bg": "studio",
+          "demo": true,
+          "alt": "Видео: обзор PVC-8, что в комплекте и как им пользоваться",
+          "video": "/assets/video/demo/pvc8.mp4"
         },
         {
-          "src": "/assets/img/deck/pvc8-stage.jpg",
-          "w": 1619,
-          "h": 971,
-          "bg": "dark",
-          "alt": "PVC-8 на темной сцене, общий план"
+          "src": "/assets/img/studio/pvc8-2.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "alt": "PVC-8 сбоку"
+        },
+        {
+          "src": "/assets/img/scheme/pvc8-scheme.webp",
+          "w": 1600,
+          "h": 1600,
+          "bg": "studio",
+          "scheme": true,
+          "alt": "Схема PVC-8: где сопло, контейнер, кнопка и разъем зарядки"
+        },
+        {
+          "src": "/assets/img/studio/pvc8-3.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "edge": true,
+          "alt": "PVC-8 в руке: кнопка под большим пальцем"
+        },
+        {
+          "src": "/assets/img/studio/pvc8-4.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "alt": "PVC-8 с гибким шлангом и щелевой насадкой"
+        },
+        {
+          "src": "/assets/img/studio/pvc8-5.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "alt": "PVC-8: контейнер снят с корпуса"
+        },
+        {
+          "src": "/assets/img/studio/pvc8-6.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "alt": "PVC-8: контейнер и два фильтра"
+        },
+        {
+          "src": "/assets/img/studio/pvc8-7.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "edge": true,
+          "alt": "PVC-8: зарядка по Type-C"
+        },
+        {
+          "src": "/assets/img/studio/pvc8-8.webp",
+          "w": 1400,
+          "h": 1400,
+          "bg": "studio",
+          "alt": "PVC-8 в открытом кейсе"
         }
       ],
       "specs": [
+        {
+          "key": "runtime",
+          "name": "Время работы",
+          "value": "до&nbsp;20&nbsp;минут"
+        },
+        {
+          "key": "charge",
+          "name": "Зарядка",
+          "value": "3,5&nbsp;часа по&nbsp;USB Type-C"
+        },
+        {
+          "key": "filters",
+          "name": "Фильтрация",
+          "value": "складчатый фильтр и&nbsp;стальная сетка"
+        },
         {
           "key": "format",
           "name": "Формат",
@@ -1545,7 +2711,18 @@
         "Уборка в&nbsp;автомобиле"
       ],
       "hero": {
-        "src": "/assets/img/hero/pvc8-hero.jpg", "small": "/assets/img/hero/pvc8-hero-1200.jpg", "w": 2400, "h": 1339, "pos": "56% 40%", "mpos": "58% 50%", "lift": "16%", "full": true
+        "src": "/assets/img/hero/pvc8-night.jpg",
+        "phone": "/assets/img/hero/pvc8-phone",
+        "small": "/assets/img/hero/pvc8-night-1200.jpg",
+        "w": 2400,
+        "h": 1138,
+        "pos": "50% 0%",
+        "zoom": "100%",
+        "lift": "0%",
+        "tpos": "50% 0%",
+        "tlift": "0%",
+        "tzoom": "64%",
+        "full": true
       },
       "modelTile": {
         "kicker": "Ручной автопылесос со&nbsp;шлангом",
@@ -1556,11 +2733,98 @@
           "style": "--cx:51%; --h:92%"
         },
         "light": {
-          "src": "/assets/img/deck/pvc8-cut.png.webp",
-          "w": 1200,
-          "h": 524,
-          "style": "--h:52%"
+          "src": "/assets/img/studio/pvc8-cut.webp",
+          "w": 1176,
+          "h": 638,
+          "style": "--h:58%; --b:12%"
+        },
+        "lightFirst": true
+      },
+      "kitImg": {
+        "src": "/assets/img/studio/pvc8-kit.webp",
+        "w": 1400,
+        "h": 563,
+        "alt": "Комплект PVC-8: кейс, пылесос, шланг, насадки, адаптер и кабель",
+        "studio": true
+      },
+      "how": "Мотор втягивает воздух через сопло. Мусор остается в&nbsp;прозрачном контейнере, мелкую пыль задерживает фильтр.",
+      "pros": [
+        {
+          "img": "/assets/img/studio/pvc8-3.webp",
+          "t": "Одна кнопка",
+          "d": "Под&nbsp;большим пальцем, без&nbsp;режимов и&nbsp;меню",
+          "alt": "PVC-8 в руке",
+          "edge": true
+        },
+        {
+          "img": "/assets/img/studio/pvc8-4.webp",
+          "t": "Гибкий шланг",
+          "d": "Достает под&nbsp;сиденья и&nbsp;в&nbsp;карманы дверей, на&nbsp;конец ставится щелевая насадка",
+          "alt": "PVC-8 со шлангом и щелевой насадкой"
+        },
+        {
+          "img": "/assets/img/studio/pvc8-6.webp",
+          "t": "Фильтры моются",
+          "d": "Складчатый фильтр держит пыль, стальная сетка не&nbsp;пускает к&nbsp;нему крупный мусор",
+          "alt": "Контейнер и два фильтра PVC-8"
+        },
+        {
+          "img": "/assets/img/studio/pvc8-5.webp",
+          "t": "Контейнер снимается",
+          "d": "Высыпали мусор, надели обратно",
+          "alt": "PVC-8: контейнер снят с корпуса"
+        },
+        {
+          "img": "/assets/img/studio/pvc8-7.webp",
+          "t": "Зарядка по&nbsp;Type-C",
+          "d": "3,5&nbsp;часа до&nbsp;полного заряда, до&nbsp;20&nbsp;минут работы",
+          "alt": "Кабель Type-C и разъем PVC-8",
+          "edge": true
+        },
+        {
+          "img": "/assets/img/studio/pvc8-8.webp",
+          "t": "Все в&nbsp;одном кейсе",
+          "d": "Шланг, щетка, щелевая и&nbsp;широкая насадки, адаптер и&nbsp;кабель",
+          "alt": "PVC-8 в открытом кейсе"
         }
+      ],
+      "card": {
+        "line": "Ручной, с гибким шлангом: достает под сиденья и в щели",
+        "short": "Ручной, со шлангом",
+        "img": "/assets/img/studio/pvc8-1.webp",
+        "row": {
+          "src": "/assets/img/lineup/pvc8.webp",
+          "w": 350,
+          "h": 190
+        },
+        "big": [
+          "runtime",
+          "работы без подзарядки"
+        ],
+        "rows": [
+          [
+            "Зарядка",
+            "charge"
+          ],
+          [
+            "Фильтры",
+            "filters"
+          ],
+          [
+            "Контейнер",
+            "container",
+            "съемный, легко вытряхнуть"
+          ],
+          [
+            "Формат",
+            "format",
+            "ручной, с ручкой"
+          ],
+          [
+            "В комплекте",
+            "kitSet"
+          ]
+        ]
       }
     }
   ],

@@ -1,0 +1,20 @@
+    <!-- Главная и «О бренде» (стили .trust в pages/home.css). Отзывы: в центре оценки площадок (на 11.12.2026: WB, оценки товаров бренда; Ozon, магазин JOIM),
+         за ними настоящие отзывы с сайта в полумраке. Оценка везде 4,9 (решение заказчика 21.12.2026). Яндекс Маркет добавить, когда будут цифры. -->
+    <div class="trust">
+      <div class="trust__bg" inert>
+        <ul class="trust__cards">
+{{#each reviewsAll}}          <li><article class="review-card"><p class="review-card__product">{{productName}}</p><p class="review-card__name">{{name}}</p>{{> stars}}<p class="review-card__text">{{text}}</p><p class="review-card__date">{{dateFmt}}</p></article></li>
+{{/each}}      </ul>
+      </div>
+      <div class="trust__in">
+        <h3 class="trust__title">Отзывы покупателей</h3>
+        <p class="trust__total"><b class="nums">32&nbsp;000<em>+</em></b><span>отзывов и&nbsp;оценок на&nbsp;Wildberries и&nbsp;Ozon</span></p>
+        <ul class="trust__stores">
+          <li class="trust__store"><span class="trust__name">{{> logo-wb}}<span class="visually-hidden">Wildberries</span></span><span class="trust__rate"><b class="nums">4,9</b>{{icon star}}</span><span class="trust__count">9&nbsp;700+ оценок товаров JOIM</span></li>
+          <li class="trust__store"><span class="trust__name">{{> logo-ozon}}<span class="visually-hidden">Ozon</span></span><span class="trust__rate"><b class="nums">4,9</b>{{icon star}}</span><span class="trust__count">22&nbsp;500+ отзывов о&nbsp;магазине JOIM</span></li>
+          <li class="trust__store"><span class="trust__name">Сайт JOIM</span><span class="trust__rate"><b class="nums">{{reviewStats.ratingFmt}}</b>{{icon star}}</span><span class="trust__count">{{{reviewStats.countByHtml}}} владельцев</span></li>
+        </ul>
+        <a class="btn btn--accent btn--lg trust__btn" href="/reviews/">Все отзывы в&nbsp;Облаке отзывов</a>
+        <p class="trust__note">Оценки площадок на&nbsp;декабрь 2026 года</p>
+      </div>
+    </div>

@@ -1,0 +1,57 @@
+/* О бренде: блоки главной (.about, .reels, .trust, .cert-band, .model) приходят из home.css, models.css и cert.css,
+   здесь переменные для них и свои блоки: первый экран, путь, сравнение, где купить. */
+.page-about, .page-about .main { background: #000; }
+.ab { --ug: 12px; --u-dark: #000; }
+.ab .about__title { margin-top: 0; }
+.ab-title { font-size: clamp(34px, 4.2vw, 72px); font-weight: 700; line-height: 1.02; letter-spacing: -.04em; text-wrap: balance; }
+
+/* ---------- Первый экран: знак JOIM на весь экран, текст слева ---------- */
+.ab-hero { position: relative; isolation: isolate; display: grid; align-items: end; min-height: min(calc(100svh - var(--topbar-h, 0px)), 860px); overflow: hidden; background: #000; }
+.ab-hero__img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: 72% 50%; }
+.ab-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0, 0, 0, .5) 0, rgba(0, 0, 0, 0) 24%, rgba(0, 0, 0, 0) 66%, #000 100%); }
+.ab-hero__in { padding-block: 140px clamp(56px, 6vw, 104px); }
+.ab-hero__title { font-size: clamp(min(42px, 11.6vw), 7vw, 120px); font-weight: 700; line-height: .96; letter-spacing: -.045em; }
+.ab-hero__lead { max-width: 27em; margin-top: clamp(16px, 1.6vw, 28px); font-size: clamp(18px, 1.6vw, 25px); line-height: 1.4; color: #D9DDDB; text-wrap: pretty; }
+.ab-hero__btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(26px, 2.4vw, 40px); }
+
+/* ---------- Путь ---------- */
+.ab-way { padding-block: clamp(64px, 7vw, 128px); }
+.ab-way__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(16px, 2.2vw, 40px); margin-top: clamp(36px, 4vw, 72px); }
+.ab-way__list li { padding-top: 22px; border-top: 2px solid var(--paper-ink); }
+.ab-way__list b { font-size: clamp(40px, 4.4vw, 76px); font-weight: 700; line-height: 1; letter-spacing: -.05em; }
+.ab-way__list h3 { margin-top: clamp(20px, 2.4vw, 40px); font-size: clamp(19px, 1.5vw, 24px); font-weight: 600; line-height: 1.2; letter-spacing: -.025em; text-wrap: balance; }
+.ab-way__list p { margin-top: 8px; font-size: 16px; line-height: 1.45; color: var(--text-2); text-wrap: pretty; }
+
+/* ---------- Сравнение ---------- */
+.ab-vs { padding-block: clamp(64px, 7vw, 128px) clamp(24px, 3vw, 56px); }
+.ab-vs .ab-title { margin-bottom: clamp(28px, 3vw, 48px); }
+.ab-vs a { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.ab-vs a:hover { text-decoration-color: currentColor; }
+
+/* ---------- Где купить ---------- */
+.ab-buy { padding-block: clamp(64px, 7vw, 128px); }
+.ab-buy__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 10px; margin-top: clamp(28px, 3vw, 48px); }
+.ab-buy__site { display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 14px 18px 14px 14px; background: #000; color: #fff; border-radius: 16px; transition: background-color .2s; }
+.ab-buy__site:hover { background: #1C1C1C; }
+.ab-buy__site:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.ab-buy__site:hover .mp__go { transform: translate(2px, -2px); }
+.ab-buy__mark { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 12px; background: var(--accent); color: #000; }
+.ab-buy__mark .icon { width: 30px; height: 30px; }
+
+@media (max-width: 1023px) {
+  .ab-way__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(16px, 3vw, 32px); }
+  .ab-buy__row { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 599px) {
+  .ab { --ug: 8px; }
+  .ab-hero { min-height: min(calc(100svh - var(--topbar-h, 0px)), 720px); }
+  .ab-hero__img { object-position: 78% 50%; }
+  .ab-hero::after { background: linear-gradient(180deg, rgba(0, 0, 0, .5) 0, rgba(0, 0, 0, 0) 20%, rgba(0, 0, 0, 0) 36%, rgba(0, 0, 0, .74) 54%, rgba(0, 0, 0, .86) 74%, #000 100%); }
+  .ab-hero__in { padding-bottom: 88px; }
+  .ab-hero__btns .btn { flex: 1 1 auto; }
+  .ab-way__list { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .ab-way__list li { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 4px 16px; padding: 18px 0 22px; border-top: 1px solid var(--line-strong); }
+  .ab-way__list b { grid-row: 1 / span 2; }
+  .ab-way__list h3 { margin-top: 4px; }
+  .ab-way__list p { margin-top: 0; font-size: 15px; }
+}

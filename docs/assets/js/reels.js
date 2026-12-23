@@ -33,15 +33,20 @@
       if (seen.has(key)) li.remove(); else seen.add(key);
     });
 
-    // копия для бесконечной прокрутки: недоступна читалке и клавиатуре
+    // копии для бесконечной прокрутки: недоступны читалке и клавиатуре. Короткому списку на широком экране одной копии мало:
+    // добавляем круги, пока за первым кругом не наберется ширина экрана
     const originals = $$(':scope > li', list);
-    originals.forEach((li) => {
+    const addRound = () => originals.forEach((li) => {
       const c = li.cloneNode(true);
       c.setAttribute('aria-hidden', 'true');
       c.classList.add('is-clone');
+      c.removeAttribute('data-reels-start');
       $$('button, a', c).forEach((b) => b.setAttribute('tabindex', '-1'));
       list.appendChild(c);
     });
+    addRound();
+    const round = originals.length ? list.children[originals.length].offsetLeft - list.children[0].offsetLeft : 0;
+    for (let n = 1; round > 0 && n * round < Math.max(track.clientWidth, window.screen.width) && n < 5; n += 1) addRound();
 
     // ролики в карточках играют без звука, когда карточка видна (если адрес ролика уже есть)
     const cardVideos = () => $$('[data-reel]', list).forEach((btn) => {
@@ -63,7 +68,7 @@
         if (!v) return;
         if (e.isIntersecting) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause();
       });
-    }, { root: track, threshold: 0.2 }) : null;
+    }, { threshold: 0.2 }) : null; // видимость на экране, а не внутри ленты: иначе ролики качаются до прокрутки к ней
     if (cardIo) $$('[data-reel]', list).forEach((b) => cardIo.observe(b));
 
     let pos = track.scrollLeft;

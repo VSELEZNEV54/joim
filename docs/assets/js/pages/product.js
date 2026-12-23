@@ -69,6 +69,7 @@
         if (on) { btn.setAttribute('aria-current', 'true'); revealThumb(btn); }
         else btn.removeAttribute('aria-current');
       });
+      box.classList.toggle('no-count', /--(scheme|video)/.test(slides[i].className)); // счетчик закрывал подписи схемы и время ролика
       if (counter) counter.textContent = (i < 9 ? '0' : '') + String(i + 1);
       if (prev) prev.disabled = i === 0;
       if (next) next.disabled = i === slides.length - 1;
@@ -241,8 +242,11 @@
       var cur = links[active];
       if (cur && cur.parentElement && cur.parentElement.parentElement) {
         var box = cur.parentElement.parentElement;
-        var l = cur.offsetLeft, r = l + cur.offsetWidth;
-        if (l < box.scrollLeft || r > box.scrollLeft + box.clientWidth) box.scrollTo({ left: l - 16, behavior: 'smooth' });
+        // активный раздел встает в середину строки: слева и справа видны соседние
+        if (box.scrollWidth > box.clientWidth + 1) {
+          var c = cur.getBoundingClientRect(), row = box.getBoundingClientRect();
+          box.scrollTo({ left: box.scrollLeft + c.left - row.left - (row.width - c.width) / 2, behavior: 'smooth' });
+        }
       }
     }, { rootMargin: '-45% 0px -50% 0px' });
     targets.forEach(function (t) { if (t) io.observe(t); });
@@ -255,13 +259,20 @@
     var hero = $('.pdp-hero__buy');
     var state = { buy: !!buy, hero: !!hero, end: false };
     var apply = function () { bar.classList.toggle('is-visible', !state.buy && !state.hero && !state.end); };
-    // «на экране» значит видна хотя бы половина ряда с кнопкой, а не его краешек; кнопки первого экрана тоже считаются
+    // «на экране» значит видна хотя бы половина ряда с кнопкой, а не его краешек
     var buyIo = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) { state[entry.target === buy ? 'buy' : 'hero'] = entry.intersectionRatio >= 0.5; });
+      entries.forEach(function (entry) { state.buy = entry.intersectionRatio >= 0.5; });
       apply();
     }, { rootMargin: '-88px 0px 0px 0px', threshold: [0, 0.5, 1] });
     if (buy) buyIo.observe(buy);
-    if (hero) buyIo.observe(hero);
+    // первый экран: пока до его кнопок не долистали, панель тоже не нужна, она закрывала бы название модели.
+    // Нижняя граница отодвинута далеко вниз, поэтому «ниже экрана» считается как «видно»
+    if (hero) {
+      new IntersectionObserver(function (entries) {
+        state.hero = entries[entries.length - 1].intersectionRatio >= 0.5;
+        apply();
+      }, { rootMargin: '-88px 0px 100000px 0px', threshold: [0, 0.5, 1] }).observe(hero);
+    }
     var seen = [];
     var endIo = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {

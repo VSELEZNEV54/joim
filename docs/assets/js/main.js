@@ -194,8 +194,8 @@
     const el = doc.createElement('div');
     el.className = 'toast';
     el.setAttribute('data-toast', '');
-    el.innerHTML = `<span class="toast__icon" aria-hidden="true">${icon('check')}</span><span class="toast__text">${escapeHtml(text)}</span>`
-      + (href ? `<a class="toast__link" href="${escapeHtml(href)}">${escapeHtml(linkText || 'Открыть')}</a>` : '')
+    el.innerHTML = `<span class="toast__icon" aria-hidden="true">${icon('check')}</span><span class="toast__main"><span class="toast__text">${escapeHtml(text)}</span>`
+      + (href ? `<a class="toast__link" href="${escapeHtml(href)}">${escapeHtml(linkText || 'Открыть')}</a>` : '') + '</span>'
       + `<button class="toast__close" type="button" data-toast-close aria-label="Закрыть уведомление">${icon('close')}</button>`;
     doc.body.appendChild(el);
     toastEl = el;
@@ -560,6 +560,7 @@
     $$('[aria-invalid]', form).forEach((el) => el.removeAttribute('aria-invalid'));
     const ok = $('[data-form-success]', form);
     if (ok) ok.hidden = true;
+    formError(form, '');
   }
   function openNotify(id) {
     const dlg = $('#notify');
@@ -636,8 +637,11 @@
   });
 
   /* ---------- Формы: form[data-form] novalidate ----------
-     Проверяет обязательные поля, телефон и почту, показывает ошибку в .field__error, после успеха
-     добавляет форме .is-sent, показывает [data-form-success] и шлет событие form:sent. Ничего не отправляет.
+     Проверяет обязательные поля, телефон и почту, показывает ошибку в .field__error и отправляет форму на сервер магазина:
+     корзину (data-cart-form) на /api/orders, остальные на /api/leads. После ответа добавляет форме .is-sent, показывает
+     [data-form-success] и шлет событие form:sent (detail: поля формы и response, ответ сервера). Если отправить не вышло,
+     поля остаются заполненными, а под кнопкой появляется .form__error. На стенде без сервера (GitHub Pages, локальная
+     папка) форма ничего не отправляет и сразу показывает успех.
      Поле с data-contact принимает телефон или e-mail. */
   const digits = (v) => v.replace(/\D/g, '');
   const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
@@ -681,7 +685,7 @@
     else { el.removeAttribute('aria-invalid'); }
     return !msg;
   }
-  const formControls = (form) => $$('input, select, textarea', form).filter((el) => el.type !== 'hidden' && !el.disabled);
+  const formControls = (form) => $$('input, select, textarea', form).filter((el) => el.type !== 'hidden' && !el.disabled && el.name !== 'website');
 
   doc.addEventListener('input', (e) => {
     const el = e.target;
@@ -702,13 +706,124 @@
     const form = e.target;
     if (!(form instanceof HTMLFormElement) || !form.hasAttribute('data-form')) return;
     e.preventDefault();
+    if (form.getAttribute('aria-busy') === 'true') return;
     const bad = formControls(form).filter((el) => !validateField(el));
     if (bad.length) { bad[0].focus(); return; }
+    submitForm(form);
+  });
+
+  /* ---------- Отправка форм ---------- */
+  // Откуда пришел человек: метки рекламы и внешний реферер первой страницы визита, хранятся до закрытия вкладки.
+  const SOURCE_KEY = 'joim-source';
+  const UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'yclid', 'gclid'];
+  function visitSource() {
+    try { const saved = JSON.parse(sessionStorage.getItem(SOURCE_KEY)); if (saved && !UTM.some((k) => new URLSearchParams(location.search).has(k))) return saved; } catch { /* хранилище запрещено */ }
+    const query = new URLSearchParams(location.search);
+    const utm = {};
+    UTM.forEach((k) => { if (query.get(k)) utm[k] = query.get(k).slice(0, 200); });
+    let referrer = '';
+    try { if (doc.referrer && new URL(doc.referrer).host !== location.host) referrer = doc.referrer.slice(0, 300); } catch { /* странный реферер */ }
+    const source = { utm, referrer };
+    try { sessionStorage.setItem(SOURCE_KEY, JSON.stringify(source)); } catch { /* хранилище запрещено */ }
+    return source;
+  }
+  visitSource();
+  // Поле-ловушка: человек его не видит, боты заполняют. Сервер такие заявки откладывает в спам.
+  $$('form[data-form]').forEach((form) => {
+    const trap = doc.createElement('input');
+    Object.assign(trap, { type: 'text', name: 'website', tabIndex: -1, autocomplete: 'off' });
+    trap.setAttribute('aria-hidden', 'true');
+    Object.assign(trap.style, { position: 'absolute', left: '-9999px', width: '1px', height: '1px', opacity: '0' });
+    form.append(trap);
+  });
+  const isStand = /\.github\.io$/.test(location.hostname);
+  const isLocal = /^(localhost|127\.0\.0\.1|\[::1\]|)$/.test(location.hostname);
+  function formKind(form) {
+    if (form.matches('[data-chat-lead]')) return 'chat';
+    if (form.matches('.chat__call')) return 'call';
+    if (form.closest('#notify')) return 'notify';
+    if (form.closest('.home-opt') || form.elements.qty) return 'opt';
+    return 'question';
+  }
+  const newId = () => (crypto.randomUUID ? crypto.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`);
+  function formBody(form) {
+    const fields = Object.fromEntries(new FormData(form));
+    const order = form.hasAttribute('data-cart-form');
+    // Один ключ на все попытки отправить эту форму: повтор после обрыва связи не создаст вторую заявку.
+    if (!form.dataset.request) form.dataset.request = newId();
+    // Название формы для менеджера: ее заголовок. У чата и звонка заголовка нет, их сервер назовет по виду заявки.
+    const labelled = form.closest('[aria-labelledby]');
+    const kind = order ? '' : formKind(form);
+    const named = ['chat', 'call'].includes(kind) ? null : (form.hasAttribute('aria-labelledby') ? null : $('h2, h3', form)) || (labelled && doc.getElementById(labelled.getAttribute('aria-labelledby')));
+    const body = Object.assign(fields, visitSource(), {
+      form: named ? named.textContent.replace(/\s+/g, ' ').trim().slice(0, 120) : '',
+      page: location.pathname, title: doc.title, request_id: form.dataset.request,
+    });
+    // Цену считает сервер: из браузера уходят только товары и количество.
+    if (order) body.items = cart.items().map((it) => ({ id: it.id, qty: it.qty }));
+    else body.kind = kind;
+    return { url: order ? '/api/orders' : '/api/leads', body };
+  }
+  function formError(form, text) {
+    let box = $('.form__error', form);
+    if (!text) { if (box) box.remove(); return; }
+    if (!box) {
+      box = doc.createElement('p');
+      box.className = 'form__error';
+      box.setAttribute('role', 'alert');
+      const button = $('[type="submit"]', form);
+      if (button) button.after(box); else form.append(box);
+    }
+    box.textContent = `${text} `;
+    const tg = $('a[href^="https://t.me/joim_support"]');
+    if (tg) {
+      const link = Object.assign(doc.createElement('a'), { href: tg.href, target: '_blank', rel: 'noopener', textContent: 'Написать в Telegram' });
+      box.append(link);
+    }
+    box.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+  function formDone(form, response) {
+    const detail = Object.fromEntries(new FormData(form));
+    delete detail.website;
+    delete form.dataset.request;
     form.classList.add('is-sent');
     const ok = $('[data-form-success]', form);
     if (ok) { ok.hidden = false; ok.setAttribute('tabindex', '-1'); ok.focus(); }
-    form.dispatchEvent(new CustomEvent('form:sent', { bubbles: true, detail: Object.fromEntries(new FormData(form)) }));
-  });
+    form.dispatchEvent(new CustomEvent('form:sent', { bubbles: true, detail: Object.assign(detail, { response }) }));
+  }
+  async function submitForm(form) {
+    formError(form, '');
+    if (isStand) { formDone(form, null); return; }
+    const button = $('[type="submit"]', form);
+    const { url, body } = formBody(form);
+    form.setAttribute('aria-busy', 'true');
+    if (button) button.disabled = true;
+    let done = null;
+    try {
+      const abort = new AbortController();
+      const timer = setTimeout(() => abort.abort(), 20000);
+      const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: abort.signal }).finally(() => clearTimeout(timer));
+      const data = await res.json().catch(() => null);
+      if (res.ok) done = { response: data };
+      // Папку сайта открыли локально без сервера: формы работают как на стенде.
+      else if (isLocal && !data && [404, 405, 501].includes(res.status)) done = { response: null };
+      else {
+        const text = data && typeof data.error === 'string' && res.status < 500 ? data.error : '';
+        const el = data && data.field && form.elements[data.field];
+        if (text && el instanceof HTMLElement && !el.closest('[hidden]')) {
+          el.setAttribute('aria-invalid', 'true');
+          if (el.closest('.field')) el.closest('.field').classList.add('is-invalid');
+          el.focus();
+        }
+        formError(form, text ? `${text}.` : 'Не получилось отправить, данные на месте. Попробуйте еще раз.');
+      }
+    } catch {
+      formError(form, 'Нет связи с сервером, данные на месте. Попробуйте еще раз.');
+    }
+    form.removeAttribute('aria-busy');
+    if (button) button.disabled = false;
+    if (done) formDone(form, done.response);
+  }
   // форма в окне с data-form-reset при каждом открытии окна возвращается в исходное состояние
   doc.addEventListener('dialog:open', (e) => {
     $$('form[data-form][data-form-reset]', e.target).forEach(resetForm);
@@ -795,9 +910,9 @@
     const main = $('main');
     if (!main || !('IntersectionObserver' in window)) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const STICKY = '.pdp__side, .pdp-bar, .faq__side, .cart-sum, .dlv-nav, .pdp-nav';
+    const STICKY = '.pdp__side, .pdp-bar, .faq__side, .cart-sum, .secnav, .pdp-nav';
     const GROUPS = '.product-pairs, .product-grid, .product-rows, .mosaic, [class*="__grid"], .stats, .steps, .pdp-steps, '
-      + '.accordion, .service-strip__list, .home-docs, .home-action__list, .rev-wall__list, .rev-action__list, .hub-list, .cmp-fit__list';
+      + '.accordion, .service-strip__list, .home-docs, .home-action__list, .hub-list, .cmp-fit__list';
     const SKIP = 'dialog, .slider__track, .hero, .page-head, .pdp__head, .stub__head, [hidden], [data-no-reveal]';
     const fold = window.innerHeight * 0.92;
     const picked = [];
@@ -865,8 +980,49 @@
     picked.forEach((el) => io.observe(el));
   }
 
+  /* ---------- Телефон: разделы подвала складываются, длинный текст [data-clip] открывается кнопкой ----------
+     Вид задает main.css (до 767 px). На широком экране кнопки скрыты и ничего не меняется. */
+  function initFooter() {
+    const footer = $('.footer');
+    const cols = footer ? $$('.footer__col', footer) : [];
+    if (!cols.length) return;
+    cols.forEach((col, i) => {
+      const title = $('.footer__title', col);
+      const list = $('.footer__list', col);
+      if (!title || !list) return;
+      list.id = list.id || `footer-list-${i + 1}`;
+      const btn = doc.createElement('button');
+      btn.type = 'button';
+      btn.className = 'footer__toggle';
+      btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-controls', list.id);
+      btn.setAttribute('aria-label', `${title.textContent.trim()}: показать ссылки`);
+      btn.innerHTML = icon('chevron-down');
+      btn.addEventListener('click', () => btn.setAttribute('aria-expanded', String(col.classList.toggle('is-open'))));
+      title.append(btn);
+    });
+    footer.classList.add('footer--fold');
+  }
+  function initClips() {
+    $$('[data-clip]').forEach((box, i) => {
+      box.id = box.id || `clip-${i + 1}`;
+      const btn = doc.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn btn--outline clip-btn';
+      btn.textContent = 'Читать полностью';
+      btn.setAttribute('aria-controls', box.id);
+      const open = () => { box.classList.remove('clip'); btn.hidden = true; };
+      btn.addEventListener('click', () => { open(); box.setAttribute('tabindex', '-1'); box.focus({ preventScroll: true }); });
+      box.addEventListener('focusin', open, { once: true }); // переход по Tab к ссылке внутри открывает текст
+      box.classList.add('clip');
+      box.after(btn);
+    });
+  }
+
   /* ---------- Запуск ---------- */
   function init() {
+    initFooter();
+    initClips();
     initHeader();
     renderCart();
     fav.sync();

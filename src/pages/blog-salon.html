@@ -7,23 +7,27 @@
   "crumb": "Уборка салона",
   "parents": [{ "name": "Решения и советы", "path": "/blog/" }],
   "nav": "blog",
-  "css": ["pages/content.css"],
+  "css": ["pages/content.css", "pages/article.css"],
   "js": ["pages/content.js"],
   "ogType": "article",
+  "published": "2026-12-15",
+  "updated": "2026-12-22",
   "ogImage": "/assets/img/deck/pvc1-detail-4.jpg"
 }
 -->
 
 <!-- Постоянное руководство по сухой уборке салона: порядок, насадки, уход за пылесосом, ссылки на три инструкции под загрязнение -->
 
-<header class="c-hero">
+<header class="c-hero a-hero">
+  <span class="a-hero__mark" aria-hidden="true">{{icon mark}}</span>
   <div class="container c-hero__in">
     <p class="c-hero__kicker"><a href="/blog/">Решения и&nbsp;советы</a><span aria-hidden="true">·</span><span>Уборка салона</span></p>
     <h1 class="c-hero__title">Как почистить салон автомобиля</h1>
     <p class="c-hero__lead">Порядок сухой уборки от&nbsp;ковриков и&nbsp;сидений до&nbsp;щелей и&nbsp;багажника, насадки под&nbsp;каждую задачу и&nbsp;уход за&nbsp;пылесосом. Плюс отдельные инструкции под&nbsp;конкретное загрязнение.</p>
     <ul class="c-hero__meta">
       <li>{{icon clock}}7&nbsp;минут</li>
-      <li>Обновлено 15&nbsp;декабря 2026</li>
+      <li>Опубликовано <time datetime="2026-12-15">15&nbsp;декабря 2026</time></li>
+      <li>Обновлено {{updatedFmt}}</li>
     </ul>
     <div class="c-hero__actions">
       <a class="btn btn--accent btn--lg" href="#zagryazneniya">Инструкции под&nbsp;загрязнение</a>
@@ -34,10 +38,10 @@
 
 <div class="container">
   <figure class="c-cover">
-    <div class="c-cover__frame"><img src="/assets/img/deck/pvc1-detail-4.jpg" alt="Автопылесос JOIM PVC-1 с&nbsp;гибким шлангом для&nbsp;уборки салона" width="656" height="875" fetchpriority="high" decoding="async"></div>
+    <div class="c-cover__frame"><img src="/assets/img/blog/salon.jpg" alt="Уборка багажника пылесосом JOIM PVC-8" width="1920" height="1080" fetchpriority="high" decoding="async"></div>
   </figure>
 
-  <div class="c-layout">
+  <div class="c-layout a-layout">
     <nav class="c-toc" aria-label="Содержание">
       <p class="c-toc__title">Содержание</p>
       <ol>
@@ -53,7 +57,7 @@
 
     <div class="prose">
       <h2 id="podgotovka">Что подготовить</h2>
-      <p>Сухая уборка салона своими руками занимает 15–30&nbsp;минут и&nbsp;не&nbsp;требует мойки. Понадобятся:</p>
+      <p>Сухая уборка салона своими руками занимает <span class="nowrap">15–30&nbsp;минут</span> и&nbsp;не&nbsp;требует мойки. Понадобятся:</p>
       <ul>
         <li>автомобильный пылесос со&nbsp;щеткой для&nbsp;обивки, щелевой насадкой и, лучше всего, гибким шлангом;</li>
         <li>мягкая кисть для&nbsp;швов, кнопок и&nbsp;решеток;</li>
@@ -64,6 +68,7 @@
 
       <h2 id="poryadok">Порядок уборки</h2>
       <p>Убирайте сверху вниз и&nbsp;от&nbsp;чистого к&nbsp;грязному. Пыль с&nbsp;панели падает на&nbsp;сиденья, с&nbsp;сидений на&nbsp;пол, поэтому пол убирают последним.</p>
+      {{> flow-salon}}
       <ol class="c-steps">
         <li><b>Освободите салон</b><p>Достаньте мусор и&nbsp;вещи из&nbsp;карманов дверей и&nbsp;спинок, снимите детское кресло, если оно мешает. Выньте коврики.</p></li>
         <li><b>Почистите коврики</b><p>Резиновые выбейте и&nbsp;пропылесосьте, ворсовые пройдите щеткой с&nbsp;изнанки и&nbsp;лицевой стороны. Отложите их, пока убираете салон.</p></li>
@@ -137,10 +142,7 @@
       <p>Если пылесос еще не&nbsp;выбран, начните со&nbsp;статьи <a href="/blog/kak-vybrat-avtopylesos/">как выбрать автомобильный пылесос</a> или подборки <a href="/collections/kakoy-avtopylesos-joim/">какой автопылесос JOIM выбрать</a>. Что говорят о&nbsp;PVC-1 покупатели, можно прочитать на&nbsp;странице <a href="/reviews/">отзывов</a>.</p>
     </div>
 
-    <aside class="c-aside" aria-label="Еще одна модель">
-      <p class="c-aside__label">Скоро в&nbsp;продаже, компактный, с&nbsp;полным набором насадок</p>
-      {{> product-card pvc7}}
-    </aside>
+    {{> art-aside-clean}}
   </div>
 </div>
 
@@ -161,7 +163,7 @@
       </div>
       <div class="accordion__item">
         <h3 class="accordion__head"><button class="accordion__btn" type="button">Сколько времени занимает сухая уборка?</button></h3>
-        <div class="accordion__panel"><div class="accordion__body"><p>Быстрая уборка сидений и&nbsp;ковриков около 10&nbsp;минут, основательная со&nbsp;щелями и&nbsp;багажником 20–30&nbsp;минут.</p></div></div>
+        <div class="accordion__panel"><div class="accordion__body"><p>Быстрая уборка сидений и&nbsp;ковриков около 10&nbsp;минут, основательная со&nbsp;щелями и&nbsp;багажником <span class="nowrap">20–30&nbsp;минут</span>.</p></div></div>
       </div>
       <div class="accordion__item">
         <h3 class="accordion__head"><button class="accordion__btn" type="button">Можно ли обойтись без&nbsp;насадок?</button></h3>
@@ -182,9 +184,9 @@
       <a class="btn btn--soft btn--sm" href="/blog/">Все советы{{icon arrow-up-right icon--move}}</a>
     </div>
     <ul class="c-cards">
-      <li><a class="c-card" href="/blog/kak-ubrat-sherst-iz-salona/"><span class="c-card__art c-card__art--photo" aria-hidden="true"><img src="/assets/img/deck/pvc1-detail-1.jpg" alt="" width="656" height="875" loading="lazy" decoding="async"></span><p class="c-card__kicker">Шерсть</p><h3 class="c-card__title">Как убрать шерсть из&nbsp;салона</h3><p class="c-card__text">Сиденья, ковролин и&nbsp;багажник после поездки с&nbsp;питомцем.</p><span class="c-card__foot">6&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
-      <li><a class="c-card" href="/blog/kak-ubrat-pesok-iz-salona/"><span class="c-card__art c-card__art--photo" aria-hidden="true"><img src="/assets/img/deck/pvc1-detail-2.jpg" alt="" width="656" height="875" loading="lazy" decoding="async"></span><p class="c-card__kicker">Песок</p><h3 class="c-card__title">Как убрать песок с&nbsp;ковриков и&nbsp;ковролина</h3><p class="c-card__text">После пляжа, дачи и&nbsp;зимних дорог.</p><span class="c-card__foot">6&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
-      <li><a class="c-card" href="/blog/uborka-shcheley-salona/"><span class="c-card__art c-card__art--photo" aria-hidden="true"><img src="/assets/img/deck/pvc1-detail-3.jpg" alt="" width="656" height="875" loading="lazy" decoding="async"></span><p class="c-card__kicker">Щели и&nbsp;дефлекторы</p><h3 class="c-card__title">Крошки и&nbsp;пыль из&nbsp;щелей салона</h3><p class="c-card__text">Между сиденьями, у&nbsp;рычага и&nbsp;в&nbsp;дефлекторах.</p><span class="c-card__foot">6&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/kak-ubrat-sherst-iz-salona/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/blog/kak-ubrat-sherst-iz-salona-s.jpg" alt="" width="800" height="450" loading="lazy" decoding="async"></span><p class="c-card__kicker">Шерсть</p><h3 class="c-card__title">Как убрать шерсть из&nbsp;салона</h3><p class="c-card__text">Сиденья, ковролин и&nbsp;багажник после поездки с&nbsp;питомцем.</p><span class="c-card__foot">6&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/kak-ubrat-pesok-iz-salona/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/blog/kak-ubrat-pesok-iz-salona-s.jpg" alt="" width="800" height="450" loading="lazy" decoding="async"></span><p class="c-card__kicker">Песок</p><h3 class="c-card__title">Как убрать песок с&nbsp;ковриков и&nbsp;ковролина</h3><p class="c-card__text">После пляжа, дачи и&nbsp;зимних дорог.</p><span class="c-card__foot">6&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/uborka-shcheley-salona/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/blog/uborka-shcheley-salona-s.jpg" alt="" width="800" height="450" loading="lazy" decoding="async"></span><p class="c-card__kicker">Щели и&nbsp;дефлекторы</p><h3 class="c-card__title">Крошки и&nbsp;пыль из&nbsp;щелей салона</h3><p class="c-card__text">Между сиденьями, у&nbsp;рычага и&nbsp;в&nbsp;дефлекторах.</p><span class="c-card__foot">6&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
     </ul>
   </div>
 </section>

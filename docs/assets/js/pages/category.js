@@ -1,13 +1,34 @@
 /* category: каталог и категории (шаблон src/templates/category.html).
-   Плитки моделей (partials/model-tile.html): поиск по текущему списку, переключатель «В продаже», порядок из адреса
-   (?sort=asc|desc, товары без цены всегда в конце); после отбора плитки заново раскладываются шахматкой. Все работает на месте: строки переставляются в списке, лишние вынимаются из него.
-   Состояние хранится в адресе страницы. */
+   Ряд моделей на первом экране: стрелки, когда ряд длиннее окна. Карточки моделей (partials/model-card.html): поиск по списку,
+   переключатель «В продаже», порядок из адреса (?sort=asc|desc, товары без цены всегда в конце). На странице всех товаров две группы,
+   пустая группа скрывается. Плитка-ссылка (.mnext) остается последней. Состояние хранится в адресе страницы. */
 (() => {
   'use strict';
 
   const J = window.JOIM || {};
-  const grid = document.querySelector('[data-cat-grid]');
-  if (!grid) return;
+
+  /* ---------- Ряд моделей: стрелки ---------- */
+  document.querySelectorAll('[data-lineup]').forEach((box) => {
+    const row = box.querySelector('[data-lineup-scroll]');
+    const prev = box.querySelector('[data-lineup-prev]');
+    const next = box.querySelector('[data-lineup-next]');
+    if (!row || !prev || !next) return;
+    const update = () => {
+      const max = row.scrollWidth - row.clientWidth;
+      prev.hidden = max < 8 || row.scrollLeft < 8;
+      next.hidden = max < 8 || row.scrollLeft > max - 8;
+    };
+    const go = (dir) => row.scrollBy({ left: dir * row.clientWidth * 0.7, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    prev.addEventListener('click', () => go(-1));
+    next.addEventListener('click', () => go(1));
+    row.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+    window.addEventListener('load', update);
+    update();
+  });
+
+  const groups = Array.from(document.querySelectorAll('[data-cat-group]')).map((el) => ({ el, grid: el.querySelector('[data-cat-grid]') })).filter((g) => g.grid);
+  if (!groups.length) return;
 
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const norm = (s) => String(s).toLowerCase().replace(/ё/g, 'е').replace(/[\s\-–—.,]+/g, ' ').trim();
@@ -29,12 +50,13 @@
   const stockBtn = $('[data-cat-stock]');
   const emptyDefault = emptyText ? emptyText.textContent : '';
 
-  // плитки в исходном порядке каталога: цена (у товаров в продаже) лежит на строке списка, название в заголовке плитки
-  const items = Array.from(grid.querySelectorAll('[data-cat-item]')).map((li, index) => {
+  // карточки в исходном порядке каталога: цена (у товаров в продаже) лежит на строке списка, название в заголовке карточки
+  const items = groups.flatMap((group) => Array.from(group.grid.querySelectorAll('[data-cat-item]')).map((li) => ({ li, group }))).map(({ li, group }, index) => {
     const raw = li.getAttribute('data-price') || '';
-    const title = $('.model__title', li);
+    const title = $('.mcard__title', li);
     return {
       li,
+      group,
       index,
       id: li.getAttribute('data-cat-item'),
       price: raw ? Number(raw) : null,
@@ -87,31 +109,6 @@
     return list;
   }
 
-  /* ---------- Раскладка плиток: та же, что делает сборка (tileLayout в build.mjs) ----------
-     первая на всю ширину, дальше по две, последняя без пары тоже на всю ширину; светлые и темные шахматкой,
-     светлой бывает только плитка с вырезкой (data-has-light) */
-  function layout(list) {
-    const n = list.length;
-    const lay = list.map(() => ({ full: false, light: false }));
-    const has = (i) => !!$('.model', list[i].li)?.hasAttribute('data-has-light');
-    if (n) lay[0].full = true;
-    const rest = n - 1;
-    for (let k = 0; k < Math.floor(rest / 2); k++) {
-      const a = 1 + 2 * k, b = a + 1;
-      const pickIdx = (k % 2 === 0 ? [a, b] : [b, a]).find(has);
-      if (pickIdx != null) lay[pickIdx].light = true;
-    }
-    if (n > 1 && rest % 2 === 1) { lay[n - 1].full = true; lay[n - 1].light = has(n - 1); }
-    list.forEach((it, i) => {
-      const tile = $('.model', it.li);
-      it.li.classList.toggle('is-full', lay[i].full);
-      if (!tile) return;
-      tile.classList.toggle('model--full', lay[i].full);
-      tile.classList.toggle('model--half', !lay[i].full);
-      tile.classList.toggle('paper', lay[i].light);
-    });
-  }
-
   let shownKey = null;
   let swapTimer = 0;
 
@@ -120,22 +117,22 @@
     // если состав или порядок изменился, карточки коротко проявляются (длительность гасит prefers-reduced-motion в main.css)
     const key = list.map((it) => it.id).join(' ');
     if (shownKey !== null && key !== shownKey) {
-      grid.classList.remove('is-swap');
-      void grid.offsetWidth;
-      grid.classList.add('is-swap');
+      groups.forEach((g) => { g.el.classList.remove('is-swap'); void g.el.offsetWidth; g.el.classList.add('is-swap'); });
       clearTimeout(swapTimer);
-      swapTimer = setTimeout(() => grid.classList.remove('is-swap'), 400);
+      swapTimer = setTimeout(() => groups.forEach((g) => g.el.classList.remove('is-swap')), 400);
     }
     shownKey = key;
     const shown = new Set(list);
     items.forEach((it) => { if (!shown.has(it) && it.li.parentNode) it.li.remove(); });
-    const frag = document.createDocumentFragment();
-    list.forEach((it) => frag.appendChild(it.li));
-    grid.appendChild(frag);
-    layout(list);
+    groups.forEach((g) => {
+      const own = list.filter((it) => it.group === g);
+      const frag = document.createDocumentFragment();
+      own.forEach((it) => frag.appendChild(it.li));
+      g.grid.insertBefore(frag, $('.mnext', g.grid)); // плитка-ссылка остается последней
+      g.el.hidden = own.length === 0;
+    });
 
     const none = list.length === 0;
-    grid.hidden = none;
     if (empty) {
       empty.hidden = !none;
       if (none && emptyText) {

@@ -43,16 +43,19 @@
 .cmpx__cell::first-letter { text-transform: uppercase; }
 .cmpx__none { color: var(--text-3); }
 
-.cmpx__head { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; padding-bottom: clamp(20px, 2vw, 32px); }
+.cmpx__head { container-type: inline-size; position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; padding-bottom: clamp(20px, 2vw, 32px); }
 .cmpx__pic { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; max-height: clamp(200px, 20vw, 320px); margin-bottom: 14px; border-radius: 20px; background: var(--paper-2); overflow: hidden; }
 .cmpx__pic img { width: auto; height: auto; max-width: 78%; max-height: 78%; object-fit: contain; filter: drop-shadow(0 18px 22px rgba(0, 0, 0, .16)); transition: transform .6s var(--ease); }
 .cmpx__pic:hover img { transform: scale(1.04); }
 .cmpx__type { font-size: 14px; color: var(--text-2); }
 .cmpx__name { font-size: clamp(20px, 1.7vw, 28px); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; transition: color .2s; }
-.cmpx__name:hover { color: var(--accent-ink); }
+.cmpx__name:hover { color: var(--star); }
 .cmpx__price { margin-top: 4px; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .cmpx__price--soon { font-size: 15px; font-weight: 500; color: var(--text-2); }
-.cmpx__btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.cmpx__btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 4px; } /* кнопки соседних моделей на одной линии */
+.cmpx__long { display: none; } /* «Сообщить о поступлении» целиком только там, где помещается */
+@container (min-width: 330px) { .cmpx__long { display: inline; } }
+@container (max-width: 235px) { .cmpx__btns { flex-direction: column; align-self: stretch; } .cmpx__btns .btn { width: 100%; } }
 .cmpx__remove {
   position: absolute; top: 10px; right: 10px; z-index: 1; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
   background: #fff; color: var(--paper-ink); box-shadow: 0 1px 4px rgba(0, 0, 0, .14); transition: background-color .2s, transform .2s var(--ease);
@@ -90,7 +93,7 @@
   /* таблица: подпись над значениями; три-четыре модели листаются вбок внутри рамки, подпись остается у левого края */
   .cmpx__scroll { margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
   .cmpx__scroll::-webkit-scrollbar { display: none; }
-  .cmpx__grid { --cg: 12px; min-width: calc(var(--n, 2) * 148px + (var(--n, 2) - 1) * var(--cg)); }
+  .cmpx__grid { --cg: 12px; --col: 148px; min-width: calc(var(--n, 2) * var(--col) + (var(--n, 2) - 1) * var(--cg)); }
   .cmpx__row { grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); }
   .cmpx__label { grid-column: 1 / -1; justify-self: start; position: sticky; left: 0; padding: 14px 0 0; font-size: 13px; font-weight: 500; color: var(--text-2); }
   .cmpx__corner { display: none; }
@@ -103,6 +106,11 @@
   .cmpx__remove { top: 6px; right: 6px; width: 32px; height: 32px; }
   .cmpx-more__list { grid-template-columns: minmax(0, 1fr); }
   .cmpx-more__card { min-height: 132px; }
+}
+@media (max-width: 479px) { .cmpx__tools { margin-left: 0; } }
+@media (max-width: 359px) {
+  /* две модели ровно во всю ширину, от третьей виден край */
+  .cmpx__grid { --col: 128px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cmpx__pic img, .cmpx-more__arrow, .cmpx-pick__item { transition: none; }

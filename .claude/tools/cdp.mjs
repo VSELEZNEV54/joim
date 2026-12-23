@@ -90,6 +90,8 @@ export async function launch({ width, height, dpr, mobile, reduced }) {
     await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
     await send('Emulation.setUserAgentOverride', { userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1' });
   }
+  // уведомление о cookie закрывает часть экрана: по умолчанию выбор «Только нужные» уже сделан, JOIM_COOKIE=1 покажет уведомление
+  if (!process.env.JOIM_COOKIE) await send('Page.addScriptToEvaluateOnNewDocument', { source: "try { localStorage.setItem('joim.consent.v1', JSON.stringify({ version: '2026-12-22', date: Date.now(), analytics: false })); } catch {}" });
   if (reduced) await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
 
   const evaluate = async (expression, awaitPromise = true) => {

@@ -23,10 +23,10 @@
         <p class="product-card__price{{#if soon}} product-card__price--soon{{/if}}">{{{priceHtml}}}</p>
       </div>
       <div class="product-card__actions">
-        {{#if inStock}}<button class="btn btn--accent product-card__btn" type="button" data-add-to-cart="{{id}}" aria-label="В корзину: {{short}}">В&nbsp;корзину</button>{{else}}<button class="btn btn--outline product-card__btn" type="button" data-notify="{{id}}" aria-haspopup="dialog" aria-label="Сообщить о поступлении: {{short}}"><span>Сообщить<span class="product-card__btn-more"> о&nbsp;поступлении</span></span></button>{{/if}}
+        {{#if inStock}}<button class="btn btn--accent product-card__btn" type="button" data-add-to-cart="{{id}}" aria-label="Добавить в&nbsp;корзину: {{short}}">Добавить в&nbsp;корзину</button>{{else}}<button class="btn btn--outline product-card__btn" type="button" data-notify="{{id}}" aria-haspopup="dialog" aria-label="Сообщить о поступлении: {{short}}"><span>Сообщить<span class="product-card__btn-more"> о&nbsp;поступлении</span></span></button>{{/if}}
         <div class="product-card__mp">
-          <a class="btn btn--outline btn--xs" href="{{ozonUrl}}" target="_blank" rel="nofollow noopener" aria-label="Ozon: {{short}}, откроется в новой вкладке">Ozon{{icon arrow-up-right}}</a>
-          <a class="btn btn--outline btn--xs" href="{{wbUrl}}" target="_blank" rel="nofollow noopener" aria-label="Wildberries: {{short}}, откроется в новой вкладке">Wildberries{{icon arrow-up-right}}</a>
+          <a class="btn btn--xs mp-btn mp-btn--ozon" href="{{ozonUrl}}" target="_blank" rel="nofollow noopener" aria-label="Ozon: {{short}}, откроется в новой вкладке">{{> logo-ozon}}</a>
+          <a class="btn btn--xs mp-btn mp-btn--wb" href="{{wbUrl}}" target="_blank" rel="nofollow noopener" aria-label="Wildberries: {{short}}, откроется в новой вкладке">{{> logo-wb}}</a>
         </div>
       </div>
     </div>

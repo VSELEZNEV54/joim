@@ -1,0 +1,34 @@
+/* versus: таблица «JOIM и другие устройства». Карточка товара (templates/product.html) и «О бренде» (pages/about.html).
+   На телефоне строка складывается: признак сверху, под ним две ячейки. */
+.pdp-versus__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 16px clamp(24px, 4vw, 72px); margin-bottom: clamp(28px, 3vw, 48px); }
+.pdp-versus__sub { max-width: 46ch; justify-self: end; font-size: 17px; line-height: 1.5; color: var(--text-2); text-wrap: pretty; }
+.pdp-versus__table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; font-size: 17px; line-height: 1.4; }
+.pdp-versus__table th, .pdp-versus__table td { padding: clamp(16px, 1.5vw, 24px) clamp(14px, 1.7vw, 28px); vertical-align: middle; font-weight: 400; }
+.pdp-versus__table tr > :first-child { width: 22%; padding-left: 0; color: var(--text-2); }
+.pdp-versus__table tbody tr { border-top: 1px solid var(--line-strong); }
+.pdp-versus__table thead th { padding-block: clamp(18px, 1.6vw, 26px); font-size: clamp(18px, 1.5vw, 22px); font-weight: 600; letter-spacing: -.01em; color: var(--text-2); }
+.pdp-versus__table .pdp-versus__us { background: var(--surface); color: var(--text); }
+.pdp-versus__table thead .pdp-versus__us { border-radius: var(--r) var(--r) 0 0; }
+.pdp-versus__table tbody tr:last-child .pdp-versus__us { border-radius: 0 0 var(--r) var(--r); }
+.pdp-versus__table td { color: var(--text-2); }
+.pdp-versus__us .icon { float: left; width: 20px; height: 20px; margin: 2px 12px 0 0; color: var(--accent); stroke-width: 2; }
+.pdp-versus__us > span { display: block; overflow: hidden; font-weight: 500; }
+.pdp-versus__us > span::first-letter { text-transform: uppercase; }
+@media (max-width: 767px) {
+  .pdp-versus__head { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-bottom: 24px; }
+  .pdp-versus__sub { justify-self: start; font-size: 16px; }
+  .pdp-versus__table, .pdp-versus__table tbody { display: block; }
+  .pdp-versus__table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .pdp-versus__table tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 8px; padding: 16px 0; }
+  .pdp-versus__table tr > :first-child { grid-column: 1 / -1; width: auto; padding: 0 0 10px; font-size: 17px; font-weight: 600; color: var(--text); }
+  .pdp-versus__table td { padding: 12px; font-size: 15px; vertical-align: top; }
+  .pdp-versus__table td::before { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 400; color: var(--text-3); }
+  .pdp-versus__table td.pdp-versus__us::before { content: "JOIM"; color: var(--text-2); }
+  .pdp-versus__table td:last-child::before { content: "Другие"; }
+  .pdp-versus__table .pdp-versus__us, .pdp-versus__table tbody tr:last-child .pdp-versus__us { border-radius: var(--r); }
+  .pdp-versus__us .icon { display: none; }
+}
+@media (max-width: 359px) {
+  .pdp-versus__table tbody tr { grid-template-columns: minmax(0, 1fr); }
+  .pdp-versus__table td:last-child { padding-block: 12px 0; }
+}

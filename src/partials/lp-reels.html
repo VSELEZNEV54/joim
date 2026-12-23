@@ -1,0 +1,14 @@
+<!-- Лента «в деле» посадочных и «Подбора по машине»: заголовок и ролики приходят в l.reels (reels.css, reels.js) -->
+<section class="reels" aria-labelledby="reels-title" data-reels>
+  <div class="reels__head">
+    <h2 class="reels__title" id="reels-title">{{{l.reels.title}}}</h2>
+    <p class="reels__sub">{{{l.reels.sub}}}</p>
+    <button class="reels__toggle" type="button" data-reels-toggle aria-pressed="false"><span class="reels__ico-pause">{{icon pause}}</span><span class="reels__ico-play">{{icon play}}</span><span data-reels-label>Остановить ленту</span></button>
+  </div>
+  <div class="reels__track" data-reels-track>
+    <ul class="reels__list" data-reels-list aria-label="Ролики с&nbsp;JOIM">
+{{#each l.reels.items}}{{> reel-item start=}}
+{{/each}}    </ul>
+  </div>
+  <div class="reels__cursor" aria-hidden="true" data-reels-cursor><span data-reels-cursor-text>Смотреть полностью</span></div>
+</section>

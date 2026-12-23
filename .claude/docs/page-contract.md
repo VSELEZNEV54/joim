@@ -1,5 +1,7 @@
 # JOIM Store: договор по страницам (второй круг, тёмная тема)
 
+> Стек с 22.12.2026: Astro и Node.js 24, правила в `seo-stack.md`. Этот договор описывает прежнюю сборку `build.mjs`: она остаётся рабочей, пока перенос на Astro не завершён.
+
 Что уже сделано общей частью, где лежат файлы каждой страницы, какие данные доступны в шаблонах, как собирать и кто что правит. Вид и классы компонентов описаны в `component-guide.md`; правки заказчика в `round2-brief.md` (читать целиком, обязательно разделы 3, 4, 6, 7, 7а, 8).
 
 ## 1. Что готово и что это значит для вас
@@ -24,11 +26,13 @@
 | **Корзина** | `src/pages/cart.html` | `pages/cart.css`, `pages/cart.js` | `/cart/` |
 | **Сравнение** | `src/pages/compare.html` | `pages/compare.css`, `pages/compare.js` | `/compare/es19-vs-es29/` |
 | **Подбор** | `src/pages/podbor.html` | `pages/podbor.css`, `pages/podbor.js` | `/podbor/` |
-| **Доставка и оплата** | `src/pages/delivery.html` | `pages/delivery.css`, `pages/delivery.js` | `/delivery/` |
-| **Отзывы** | `src/pages/reviews.html` | `pages/reviews.css`, `pages/reviews.js` | `/reviews/` |
-| **Частые вопросы** | `src/pages/faq.html` | `pages/faq.css` (скрипта нет) | `/faq/` |
+| **Доставка, оплата и гарантия** | `src/pages/delivery.html` (разделы `#pay`, `#ship`, `#warranty`; отдельных страниц гарантии и оплаты частями нет) | `secnav.css`, `pages/delivery.css`, `secnav.js` | `/delivery/` |
+| **Отзывы** | `src/pages/reviews.html`, лента `src/reviews-feed.mjs`, выгрузка площадок `scripts/reviews-import.mjs` | `reels.css`, `secnav.css`, `pages/reviews.css`, `pages/reviews.js` | `/reviews/` |
+| **Инструкции** | `src/data/manuals.mjs` (тексты и точки схем), `src/templates/manual.html`, `src/partials/manual-*.html`, выбор модели `src/pages/instructions.html` | `manual.css`, `manual.js`, `secnav.css`, `secnav.js` | `/instructions/`, `/instructions/<модель>/` × 8 |
+| **О бренде** | `src/pages/about.html` из блоков главной (`reels-block`, `trust`, `cert-band`, `joim-stats`) | `pages/home.css`, `versus.css`, `pages/about.css` | `/about/` |
+| **Частые вопросы** | `src/pages/faq.html` | `secnav.css`, `pages/faq.css`, `secnav.js`, `pages/faq.js` (поиск) | `/faq/` |
 | **Избранное** | `src/pages/favorites.html` | `pages/favorites.css`, `pages/favorites.js` | `/favorites/` |
-| **Заглушки** | `src/partials/stub.html`, записи `stubs` в `src/routes.json` | `pages/stub.css` (подключает сборка, скрипта нет) | 20 адресов: `/about/`, `/contacts/`, `/warranty/`, `/gifts/`, `/corporate/`, `/zima/`, `/blog/…`, `/instructions/`, `/oplata-chastyami/`, `/catalog/aksessuary/`, `/compare/joim-vs-…/`, `/privacy/`, `/offer/`, `/404.html` |
+| **Заглушки** | `src/partials/stub.html`, записи `stubs` в `src/routes.json` | `pages/stub.css` (подключает сборка, скрипта нет) | адреса `/gifts/`, `/corporate/`, `/zima/`, `/blog/…`, `/instructions/`, `/catalog/aksessuary/`, `/compare/joim-vs-…/`, `/privacy/`, `/offer/`, `/404.html` |
 | Главная (готова) | `src/pages/home.html` | `pages/home.css`, `pages/home.js` | `/` |
 
 Три исполнителя: (1) каталог и категории; (2) страница товара; (3) корзина + сравнение + подбор + доставка + отзывы + вопросы + избранное + заглушки.
@@ -91,11 +95,20 @@ node build.mjs --list       показать адреса и их исходни
   "css": ["pages/cart.css"], "js": ["pages/cart.js"],
   "robots": "noindex, follow",      необязательно (корзина и избранное закрыты от индекса)
   "darkTop": true,                  страница начинается с экрана-сцены: шапка над ним прозрачная до первой прокрутки
-  "bodyClass": "…", "ogImage": "…", "ogType": "…", "preloadImage": "/assets/img/…"  (строка, список или { href, srcset, sizes })
+  "updated": "2026-12-15",          дата смысловой правки: в разметку статьи, lastmod и {{updatedFmt}} на странице
+  "bodyClass": "…", "ogImage": "…", "ogType": "article" (для статей), "preloadImage": "/assets/img/…"  (строка, список или { href, srcset, sizes })
 }
 -->
 ```
-Пустое тело страницы (после меты только комментарии) превращает её в заглушку. `title`, `description`, `h1`, `path`, JSON-LD существующих страниц не менять.
+Пустое тело страницы (после меты только комментарии) превращает её в заглушку. `title`, `description`, `h1`, `path` существующих страниц не менять без причины.
+
+**SEO делает сборка, руками не пишем:** JSON-LD (товар, крошки, статья, вопросы из аккордеона), canonical, теги обложки, sitemap, фид. Логика в `src/seo.mjs`. Цена в `title` и `description` только вставкой `{{price es19}}`.
+
+**Обложка ссылки** 1200×630: строка в `src/data/covers.mjs`, затем `node scripts/covers.mjs` и снова сборка. После смены `h1` запустить так же.
+
+**Новое или замененное фото .jpg:** `node scripts/webp.mjs`, затем сборка. В исходниках всегда пишем `.jpg`, легкую копию подставит сборка.
+
+**Перед публикацией:** `node scripts/check-seo.mjs`. С ошибкой не публикуем.
 
 Шаблоны `src/templates/category.html` и `product.html` начинаются с `<!--template { "css": […], "js": […] } -->`; остальную мету сборка берёт из справочника (у категории её поля, у товара `title`, `description`, `name`). Класс на `body`: `page-<имя>` у страниц, `page-category cat-<id>` у категорий, `page-product product-<id>` (+ `is-soon`) у товаров, `page-stub` (+ `bodyClass` из routes.json) у заглушек.
 
@@ -136,7 +149,10 @@ id товаров: `es19`, `es29`, `pvc1` (в продаже), `es2`, `es55`, `e
 | `tile`, `tileStyle`, `tileMod` | подгонка кадра в плитке: объект, готовая строка для `style`, модификатор маски |
 | `stage`, `stageStyle` | широкий кадр `*-stage.jpg`: `stage.src`, `stage.w`, `stage.h`; строка переменных для `style` |
 | `cutImg`, `cutW`, `cutH` | вырезка на прозрачном фоне; есть только у `es19`, `es29`, `pvc1` (адреса на сайте клиента) |
-| `gallery` | кадры галереи: `src`, `w`, `h`, `alt`, `bg` (`dark` или `light`), `dark`, `light`, `video`, `isVideo`, `n`, `first` |
+| `gallery` | кадры галереи: `src`, `w`, `h`, `alt`, `bg` (`dark` или `light`), `dark`, `light`, `video`, `isVideo`, `demo` (видео модели), `scheme` (слайд схемы), `n`, `first` |
+| `pros` | шесть плиток «Что умеет»: `img`, `t`, `d`, `alt`, `edge` или `big`, `t`, `list` |
+| `how` | принцип работы, текст |
+| `h1`, `h1Html` | главный заголовок карточки, у каждой модели свой: тип устройства, модель и отличие. У пусковых собирается из характеристик (`current`, `compressor`), у пылесосов пишется в `products.json` в поле `h1`. Он же название в JSON-LD и фиде |
 | `specsHtml` | строка ключевых цифр: «3 300 А · до 8 л бензин · 20+ запусков» |
 | `specs` | характеристики по ключу: `{{{specs.current}}}` |
 | `specList` | характеристики списком для таблицы: `key`, `name`, `value` (без служебных) |
@@ -236,7 +252,7 @@ id товаров: `es19`, `es29`, `pvc1` (в продаже), `es2`, `es55`, `e
 
 Структура блоков, тексты, JSON-LD и работа скриптов остаются; меняется оформление по брифу.
 
-**Каталог и категории** (бриф, разделы 4 и 7). Шаблон: заголовок, чипы категорий, панель (счётчик, «В продаже», поиск по списку, порядок), сетка, пустое состояние; на хабе пусковых «Какую модель выбрать» (таблица `.table`), светлая панель с чертежом (описание раздела), вопросы (аккордеон), блок с формой вопроса. Сейчас товары стоят плитками в `ul.product-grid.cat-grid`; нужно перейти на строки: `ul.product-rows` и `{{> product-card view=row …}}`. `category.js` переставляет и вынимает элементы `li[data-cat-item]` внутри `[data-cat-grid]` и держит последней плитку-ссылку `[data-cat-fill]`: при смене разметки сохраните эти атрибуты (и `data-cat-count`, `data-cat-stock`, `data-cat-find`, `data-cat-q`, `data-cat-clear`, `data-cat-sort`, `data-cat-empty`, `data-cat-empty-text`, `data-cat-reset`, `data-cat-chips`) или поправьте скрипт. Чередование сторон: класс `product-rows--alt` считает по порядку в DOM и переживает сортировку.
+**Каталог и категории.** Шаблон: светлый первый экран с рядом моделей (`.lineup`), чипы категорий, панель (счетчик, «В продаже», поиск), группы карточек `{{> model-card}}`, пустое состояние, описание раздела, вопросы, форма вопроса на зеленом. Скрипт `pages/category.js` фильтрует и сортирует внутри групп, пустую группу прячет. Правила вида в `design-rules.md`.
 
 **Страница товара** (бриф, раздел 6). Шаблон один на восемь товаров: галерея (`data-gallery…`), блок покупки (количество `data-qty-box`, `data-qty-dec`, `data-qty-inc`, `data-qty-val`; «В корзину» с `data-add-to-cart` и `data-qty`; сердце), характеристики, аккордеон, у ES-19 «Что умеет», отзывы (лента), вопросы, «Вам может быть интересно» (`{{#each related}}` + плитка), форма, липкая панель покупки на телефоне (`data-buy`, `data-buy-bar`). Добавить по брифу: две кнопки маркетплейсов под «В корзину» (`{{ozonUrl}}`, `{{wbUrl}}`, `target="_blank" rel="nofollow noopener"`, класс `btn btn--outline btn--xs`), полосу ключевых цифр (`.stats`), светлую «Комплектацию» (`.paper` + вырезка `*-kit.png`), таблицу характеристик на тёмном (`.specs`), шаги «Как пользоваться». У товаров «скоро» те же блоки только с имеющимися данными, без цены и отзывов.
 

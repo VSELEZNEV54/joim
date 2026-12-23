@@ -60,7 +60,8 @@
   .cart-item__name { font-size: 16.5px; line-height: 1.25; }
   .cart-item__specs { font-size: 13.5px; }
   .cart-item__unit { margin-top: 2px; font-size: 14px; }
-  .cart-item__buy { grid-area: buy; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .cart-item__buy { grid-area: buy; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 12px; }
+  .cart-item__sum { margin-left: auto; } /* большая сумма уходит под счетчик целиком */
   .cart-item__sum b { font-size: 20px; }
   .cart-item__remove { grid-area: remove; margin: -8px -10px 0 0; }
 }

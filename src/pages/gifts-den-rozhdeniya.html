@@ -5,134 +5,16 @@
   "description": "Что подарить автомобилисту на день рождения: идеи под привычки водителя, комплект и размеры устройств JOIM, доставка к дате и возврат в течение 14 дней.",
   "h1": "Что подарить автомобилисту на&nbsp;день рождения",
   "crumb": "На день рождения",
-  "parents": [{ "name": "Подарок автомобилисту", "path": "/gifts/" }],
+  "parents": [{"name": "Подарок автомобилисту", "path": "/gifts/"}],
   "nav": "gifts",
-  "css": ["pages/content.css"],
-  "ogImage": "/assets/img/deck/es19-kit.png"
+  "css": ["pages/content.css", "models.css", "reels.css", "pages/landing.css"],
+  "js": ["reels.js", "pages/landing.js"],
+  "bodyClass": "page-landing",
+  "ogImage": "/assets/img/studio/photo-es29-salon.jpg",
+  "preloadImage": ["/assets/img/studio/photo-es29-salon.jpg"],
+  "landing": "denrozhdeniya"
 }
 -->
 
-<!-- Подарки (см. .claude/docs/content-kit.md, раздел 5): первый экран по центру · идеи по привычкам водителя ·
-     комплект и размеры · почему это хороший подарок · доставка к дате и возврат · как выбрать без знания мотора ·
-     вопросы · связь · еще идеи. Размеры и комплекты из src/data/products.json. -->
-
-<header class="c-hero c-hero--center">
-  <div class="container c-hero__in">
-    <p class="c-hero__kicker"><a href="/gifts/">Подарок автомобилисту</a><span aria-hidden="true">·</span><span>День рождения</span></p>
-    <h1 class="c-hero__title">Что подарить автомобилисту на&nbsp;день рождения</h1>
-    <p class="c-hero__lead">Лучший подарок водителю решает задачу, с&nbsp;которой он сталкивается сам. Выбирайте по&nbsp;привычкам: кто-то много ездит, кто-то возит детей или&nbsp;собаку, а&nbsp;кто-то не&nbsp;выносит крошек в&nbsp;салоне.</p>
-    <div class="c-hero__actions">
-      <a class="btn btn--accent btn--lg" href="#idei">Смотреть идеи</a>
-      <a class="btn btn--soft btn--lg" href="/podbor/">Подобрать по&nbsp;машине</a>
-    </div>
-  </div>
-</header>
-
-<section class="c-section c-section--flush" id="idei" aria-labelledby="ideas-title">
-  <div class="container">
-    <div class="section-head"><h2 class="section-title" id="ideas-title">Идеи под&nbsp;привычки</h2></div>
-    <ul class="c-models">
-      <li><p class="c-pick__label">Много ездит и&nbsp;оставляет машину на&nbsp;улице</p>{{> product-card es19}}</li>
-      <li><p class="c-pick__label">Возит детей или&nbsp;питомцев</p>{{> product-card pvc1}}</li>
-      <li><p class="c-pick__label">Ездит на&nbsp;дизеле, внедорожнике или&nbsp;пикапе</p>{{> product-card es29}}</li>
-    </ul>
-  </div>
-</section>
-
-<div class="container">
-  <div class="c-layout c-layout--solo">
-    <div class="prose">
-      <h2 id="komplekt">Что в&nbsp;комплекте и&nbsp;сколько места займет</h2>
-      <p>Все три устройства приезжают в&nbsp;кейсе, так что подарку сразу есть где храниться. Вот что лежит внутри и&nbsp;сколько места они займут.</p>
-      <div class="c-table-wrap">
-        <table>
-          <thead><tr><th>Модель</th><th>Размер</th><th>В&nbsp;комплекте</th></tr></thead>
-          <tbody>
-            <tr><td><span class="nowrap">ES-19</span></td><td>190&nbsp;×&nbsp;95&nbsp;×&nbsp;40&nbsp;мм, кейс 220&nbsp;×&nbsp;120&nbsp;×&nbsp;90&nbsp;мм</td><td>клеммы с&nbsp;модулем защиты, адаптер, USB-кабель на&nbsp;три наконечника, кейс</td></tr>
-            <tr><td><span class="nowrap">ES-29</span></td><td>на&nbsp;<a href="/product/joim-easy-start-es29/">странице модели</a></td><td>клеммы со&nbsp;световым индикатором, адаптер с&nbsp;Type-C, Lightning и&nbsp;Micro-USB, провода, кейс</td></tr>
-            <tr><td><span class="nowrap">PVC-1</span></td><td>длина 352&nbsp;мм, шланг 445&nbsp;мм</td><td>шланг, щетка для&nbsp;обивки, щелевая насадка, три сопла, адаптер и&nbsp;кабель Type-C, кейс с&nbsp;ложементом</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <figure>
-        <img src="/assets/img/deck/es19-kit.png" alt="Комплект ES-19 в&nbsp;кейсе: устройство, клеммы, адаптер и&nbsp;кабель" width="1280" height="853" loading="lazy" decoding="async">
-        <figcaption>Комплект <span class="nowrap">ES-19</span>. Устройство заряжено с&nbsp;завода, инструкция на&nbsp;русском.</figcaption>
-      </figure>
-      <p>Кто возит собаку, оценит щетку для&nbsp;обивки и&nbsp;HEPA-фильтр <span class="nowrap">PVC-1</span>. Как убрать шерсть быстрее, рассказываем в&nbsp;статье <a href="/blog/kak-ubrat-sherst-iz-salona/">о&nbsp;шерсти в&nbsp;салоне</a>. Отличия пылесосов JOIM собраны в&nbsp;<a href="/compare/avtopylesosy/">сравнении автопылесосов</a>.</p>
-    </div>
-  </div>
-</div>
-
-<section class="c-section c-section--alt" aria-labelledby="why-title">
-  <div class="container">
-    <div class="section-head"><h2 class="section-title" id="why-title">Почему это хороший подарок</h2></div>
-    <ul class="c-terms">
-      <li class="c-term"><span class="c-term__icon">{{icon shield}}</span><h3 class="c-term__title">Жесткий кейс</h3><p class="c-term__text"><span class="nowrap">ES-19</span> лежит в&nbsp;кейсе на&nbsp;молнии, а&nbsp;в&nbsp;машине кейс держится на&nbsp;липучке на&nbsp;стенке багажника.</p></li>
-      <li class="c-term"><span class="c-term__icon">{{icon check}}</span><h3 class="c-term__title">Заряжено с&nbsp;завода</h3><p class="c-term__text">Пусковое готово к&nbsp;работе после вручения. Через USB оно еще и&nbsp;заряжает телефон.</p></li>
-      <li class="c-term"><span class="c-term__icon">{{icon return}}</span><h3 class="c-term__title">Гарантия 12&nbsp;месяцев</h3><p class="c-term__text">Чек не&nbsp;нужен, заказ находим по&nbsp;телефону. Брак меняем без&nbsp;экспертизы.</p></li>
-      <li class="c-term"><span class="c-term__icon">{{icon truck}}</span><h3 class="c-term__title">Доставка к&nbsp;дате</h3><p class="c-term__text">По&nbsp;Москве в&nbsp;день заказа, по&nbsp;России СДЭК за&nbsp;2–7&nbsp;дней.</p></li>
-    </ul>
-  </div>
-</section>
-
-<div class="container">
-  <div class="c-layout c-layout--solo">
-    <div class="prose">
-      <h2 id="dostavka">Доставка к&nbsp;дате и&nbsp;возврат</h2>
-      <ul class="c-facts">
-        <li><b>490&nbsp;₽</b><span>курьер по&nbsp;Москве в&nbsp;день заказа, если оформить его до&nbsp;15:00</span></li>
-        <li><b>2–7&nbsp;дней</b><span>СДЭК в&nbsp;другие города, от&nbsp;390&nbsp;₽</span></li>
-        <li><b>14&nbsp;дней</b><span>на&nbsp;возврат, если подарок не&nbsp;подошел</span></li>
-      </ul>
-      <p>Если дарите в&nbsp;другом городе, заказывайте хотя бы за&nbsp;неделю до&nbsp;дня рождения. От&nbsp;15&nbsp;000&nbsp;₽ курьер и&nbsp;СДЭК бесплатно. Условия на&nbsp;страницах <a href="/delivery/">доставки</a> и&nbsp;<a href="/warranty/">гарантии и&nbsp;возврата</a>.</p>
-
-      <h2 id="vybor">Как выбрать, если не&nbsp;знаете мотор</h2>
-      <p>Пылесос подойдет любой машине, мотор для&nbsp;него знать не&nbsp;нужно. Для&nbsp;пускового спросите марку и&nbsp;модель машины и&nbsp;пройдите <a href="/podbor/">подбор по&nbsp;машине</a>. Не&nbsp;получилось узнать? <span class="nowrap">ES-19</span> по&nbsp;паспорту заводит бензин до&nbsp;8&nbsp;л и&nbsp;дизель до&nbsp;7&nbsp;л, этого хватает почти любой легковой машине.</p>
-      <div class="c-pick">
-        <p class="c-pick__label">Подойдет любой машине, мотор знать не&nbsp;нужно</p>
-        {{> product-card pvc1 view=row}}
-      </div>
-    </div>
-  </div>
-</div>
-
-<section class="c-section c-section--alt" aria-labelledby="gift-faq-title">
-  <div class="container c-faq">
-    <div class="c-faq__head">
-      <h2 class="section-title" id="gift-faq-title">Частые вопросы</h2>
-      <p>Еще больше ответов в&nbsp;разделе <a href="/faq/">вопросов и&nbsp;ответов</a>.</p>
-    </div>
-    <div class="accordion">
-      <div class="accordion__item is-open">
-        <h3 class="accordion__head"><button class="accordion__btn" type="button">Что выбрать, если не&nbsp;знаю, на&nbsp;чем он ездит?</button></h3>
-        <div class="accordion__panel"><div class="accordion__body"><p>Пылесос <span class="nowrap">PVC-1</span> подойдет любой машине. Из&nbsp;пусковых проще всего выбрать <span class="nowrap">ES-19</span>, его хватает почти любой легковой машине.</p></div></div>
-      </div>
-      <div class="accordion__item">
-        <h3 class="accordion__head"><button class="accordion__btn" type="button">Можно ли оплатить при&nbsp;получении?</button></h3>
-        <div class="accordion__panel"><div class="accordion__body"><p>В&nbsp;Москве да, наличными или&nbsp;картой. В&nbsp;другие города заказ оплачивается картой на&nbsp;сайте при&nbsp;оформлении.</p></div></div>
-      </div>
-      <div class="accordion__item">
-        <h3 class="accordion__head"><button class="accordion__btn" type="button">Можно ли вернуть подарок?</button></h3>
-        <div class="accordion__panel"><div class="accordion__body"><p>Да, в&nbsp;течение 14&nbsp;дней. Брак по&nbsp;гарантии меняем без&nbsp;экспертизы и&nbsp;сами оплачиваем обратную отправку.</p></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="c-section" aria-label="Связаться с нами">
-  <div class="container">{{> c-ask}}</div>
-</section>
-
-<section class="c-section c-section--line" aria-labelledby="gift-more-title">
-  <div class="container">
-    <div class="section-head">
-      <h2 class="section-title" id="gift-more-title">Еще идеи</h2>
-      <a class="btn btn--soft btn--sm" href="/gifts/">Все подарки{{icon arrow-up-right icon--move}}</a>
-    </div>
-    <ul class="c-cards">
-      <li><a class="c-card" href="/gifts/voditelyu-so-stazhem/"><span class="c-card__art" aria-hidden="true">{{> bp-map}}</span><p class="c-card__kicker">Получатель</p><h3 class="c-card__title">Водителю со&nbsp;стажем</h3><p class="c-card__text">Что уточнить, чтобы подарок не&nbsp;повторил то, что уже есть.</p><span class="c-card__foot">Смотреть идеи<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
-      <li><a class="c-card" href="/gifts/nachinayushchemu-voditelyu/"><span class="c-card__art" aria-hidden="true">{{> bp-crate}}</span><p class="c-card__kicker">Получатель</p><h3 class="c-card__title">Начинающему водителю</h3><p class="c-card__text">Понятные устройства для&nbsp;первой машины.</p><span class="c-card__foot">Смотреть идеи<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
-      <li><a class="c-card" href="/compare/avtopylesosy/"><span class="c-card__art" aria-hidden="true">{{> bp-card}}</span><p class="c-card__kicker">Сравнение</p><h3 class="c-card__title">Сравнение автопылесосов JOIM</h3><p class="c-card__text">Насадки, фильтры и&nbsp;хранение в&nbsp;одной таблице.</p><span class="c-card__foot">Сравнить<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
-    </ul>
-  </div>
-</section>
+<!-- Посадочная. Тексты, ролики и модели: src/data/landings.mjs, ключ «denrozhdeniya». Разметка: src/partials/landing.html -->
+{{> landing}}

@@ -3,38 +3,42 @@
   "path": "/blog/puskovoe-ili-zaryadnoe/",
   "title": "Чем пусковое устройство отличается от зарядного",
   "description": "Чем пусковое устройство отличается от зарядного: срочный запуск мотора, зарядка аккумулятора и хранение машины. Таблица задач, примеры и модели JOIM.",
-  "h1": "Пусковое или зарядное устройство",
+  "h1": "Чем пусковое устройство отличается от зарядного",
   "crumb": "Пусковое или зарядное",
   "parents": [{ "name": "Решения и советы", "path": "/blog/" }],
   "nav": "blog",
-  "css": ["pages/content.css"],
+  "css": ["pages/content.css", "pages/article.css"],
   "js": ["pages/content.js"],
   "ogType": "article",
+  "published": "2026-12-15",
+  "updated": "2026-12-22",
   "ogImage": "/assets/img/deck/es19-stage.jpg"
 }
 -->
 
-<!-- Статья-сравнение по образцу blog-akkumulyator.html. Обложка чертежом bp-device.
+<!-- Статья-сравнение по образцу blog-akkumulyator.html.
      Факты о моделях из src/data/products.json. -->
 
-<header class="c-hero">
+<header class="c-hero a-hero">
+  <span class="a-hero__mark" aria-hidden="true">{{icon mark}}</span>
   <div class="container c-hero__in">
     <p class="c-hero__kicker"><a href="/blog/">Решения и&nbsp;советы</a><span aria-hidden="true">·</span><span>Выбор устройства</span></p>
-    <h1 class="c-hero__title">Пусковое или зарядное устройство</h1>
+    <h1 class="c-hero__title">Чем пусковое устройство отличается от&nbsp;зарядного</h1>
     <p class="c-hero__lead">Оба подключаются к&nbsp;аккумулятору, но&nbsp;решают разные задачи. Разберем, чем пусковое устройство отличается от&nbsp;зарядного, когда выручает каждое и&nbsp;что держать в&nbsp;машине.</p>
     <ul class="c-hero__meta">
       <li>{{icon clock}}7&nbsp;минут</li>
-      <li>Обновлено 15&nbsp;декабря 2026</li>
+      <li>Опубликовано <time datetime="2026-12-15">15&nbsp;декабря 2026</time></li>
+      <li>Обновлено {{updatedFmt}}</li>
     </ul>
   </div>
 </header>
 
 <div class="container">
   <figure class="c-cover">
-    <div class="c-cover__frame c-cover__frame--art">{{> bp-device}}</div>
+    <div class="c-cover__frame"><img src="/assets/img/blog/puskovoe-ili-zaryadnoe.jpg" alt="Пусковое устройство JOIM ES-19" width="1258" height="708" fetchpriority="high" decoding="async"></div>
   </figure>
 
-  <div class="c-layout">
+  <div class="c-layout a-layout">
     <nav class="c-toc" aria-label="Содержание">
       <p class="c-toc__title">Содержание</p>
       <ol>
@@ -51,6 +55,7 @@
     <div class="prose">
       <h2 id="raznica">Главное отличие</h2>
       <p>Пусковое устройство, или бустер, отдает большой ток прямо на&nbsp;стартер. Аккумулятор при&nbsp;этом не&nbsp;заряжается, бустер просто подменяет его на&nbsp;время запуска. Работает от&nbsp;собственной литиевой батареи, поэтому розетка не&nbsp;нужна.</p>
+      {{> flow-sravnenie}}
       <p>Зарядное устройство подключается к&nbsp;сети 220&nbsp;В и&nbsp;небольшим током восстанавливает заряд аккумулятора. Это занимает часы, зато батарея снова полная и&nbsp;держит заряд. Проще говоря, пусковое помогает уехать прямо сейчас, а&nbsp;зарядное готовит аккумулятор к&nbsp;следующим запускам.</p>
       <ul class="c-facts">
         <li><b>Минуты</b><span>занимает запуск от&nbsp;пускового устройства</span></li>
@@ -117,7 +122,7 @@
 
       <h2 id="oba">Нужны ли оба</h2>
       <p>Идеально иметь оба. Зарядное живет в&nbsp;гараже и&nbsp;следит за&nbsp;батареей, бустер лежит в&nbsp;машине на&nbsp;случай, когда розетки рядом нет.</p>
-      <p>Если выбирать одно, смотрите, где стоит машина. Без&nbsp;гаража с&nbsp;розеткой пусковое устройство практичнее, тем более&nbsp;что оно работает и&nbsp;как повербанк. У&nbsp;<span class="nowrap">ES-19</span> и&nbsp;<span class="nowrap">ES-29</span> по&nbsp;два USB и&nbsp;Type-C, а&nbsp;еще фонарь со&nbsp;стробоскопом и&nbsp;режимом SOS.</p>
+      <p>Если выбирать одно, смотрите, где стоит машина. Без&nbsp;гаража с&nbsp;розеткой пусковое устройство практичнее, тем более&nbsp;что от&nbsp;него можно экстренно подзарядить телефон. У&nbsp;<span class="nowrap">ES-19</span> и&nbsp;<span class="nowrap">ES-29</span> по&nbsp;два USB и&nbsp;Type-C, а&nbsp;еще фонарь со&nbsp;стробоскопом и&nbsp;режимом SOS.</p>
       <p>Если машина ездит каждый день и&nbsp;подолгу, а&nbsp;аккумулятор исправен, зарядное может и&nbsp;не&nbsp;понадобиться. Батарею подзаряжает генератор, а&nbsp;бустер страхует на&nbsp;случай мороза или забытых фар.</p>
 
       <h2 id="modeli">Модели JOIM для&nbsp;запуска</h2>
@@ -133,10 +138,7 @@
       <p>Как разобраться в&nbsp;токе и&nbsp;объеме, рассказали в&nbsp;руководстве <a href="/blog/vybor/">как выбрать пусковое устройство</a>. Все модели собраны в&nbsp;<a href="/compare/puskovye-ustroystva/">сравнении пусковых устройств</a>, а&nbsp;порядок запуска есть в&nbsp;статье <a href="/blog/akkumulyator/">как завести машину, если сел аккумулятор</a>.</p>
     </div>
 
-    <aside class="c-aside" aria-label="Модели для запуска">
-      <p class="c-aside__label">Для&nbsp;дизеля и&nbsp;больших моторов</p>
-      {{> product-card es29}}
-    </aside>
+    {{> art-aside-start}}
   </div>
 </div>
 
@@ -178,9 +180,9 @@
       <a class="btn btn--soft btn--sm" href="/blog/">Все советы{{icon arrow-up-right icon--move}}</a>
     </div>
     <ul class="c-cards">
-      <li><a class="c-card" href="/blog/vybor/"><span class="c-card__art" aria-hidden="true">{{> bp-gear}}</span><p class="c-card__kicker">Руководство</p><h3 class="c-card__title">Как выбрать пусковое устройство</h3><span class="c-card__foot">8&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
-      <li><a class="c-card" href="/blog/akkumulyator-posle-prostoya/"><span class="c-card__art" aria-hidden="true">{{> bp-battery}}</span><p class="c-card__kicker">Статья</p><h3 class="c-card__title">Сел аккумулятор после простоя</h3><span class="c-card__foot">7&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
-      <li><a class="c-card" href="/blog/akkumulyator/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/deck/photo-hood.jpg" alt="" width="1672" height="940" loading="lazy" decoding="async"></span><p class="c-card__kicker">Статья</p><h3 class="c-card__title">Как завести машину, если сел аккумулятор</h3><span class="c-card__foot">7&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/vybor/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/blog/vybor-s.jpg" alt="" width="800" height="450" loading="lazy" decoding="async"></span><p class="c-card__kicker">Руководство</p><h3 class="c-card__title">Как выбрать пусковое устройство</h3><span class="c-card__foot">8&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/akkumulyator-posle-prostoya/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/blog/akkumulyator-posle-prostoya-s.jpg" alt="" width="800" height="450" loading="lazy" decoding="async"></span><p class="c-card__kicker">Статья</p><h3 class="c-card__title">Сел аккумулятор после простоя</h3><span class="c-card__foot">7&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/akkumulyator/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/blog/akkumulyator-s.jpg" alt="" width="800" height="450" loading="lazy" decoding="async"></span><p class="c-card__kicker">Статья</p><h3 class="c-card__title">Как завести машину, если сел аккумулятор</h3><span class="c-card__foot">7&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
     </ul>
   </div>
 </section>

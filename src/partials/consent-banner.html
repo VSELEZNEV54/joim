@@ -1,0 +1,16 @@
+<!-- Уведомление о cookie (consent.css, consent.js). Кнопки «Принять» и «Только нужные» равны по размеру, аналитика выключена до согласия.
+     Открыть заново: любая кнопка с data-cookie-open (подвал, страница /cookies/). Выбор хранится в localStorage joim.consent.v1. -->
+<section class="cookie is-dark" data-cookie role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-text" tabindex="-1" hidden>
+  <h2 class="cookie__title" id="cookie-title">Мы используем cookie</h2>
+  <p class="cookie__text" id="cookie-text">Нужные хранят корзину и&nbsp;избранное. Аналитика Яндекс Метрики помогает улучшать сайт и&nbsp;включается только с&nbsp;вашего согласия. <a href="/cookies/">Подробнее</a></p>
+  <div class="cookie__set" data-cookie-set hidden>
+    <label class="cookie__row"><span><b>Нужные</b><small>Корзина, избранное, сравнение, чат. Без&nbsp;них сайт не&nbsp;работает</small></span><input class="cookie__switch" type="checkbox" checked disabled></label>
+    <label class="cookie__row"><span><b>Аналитика</b><small>Яндекс Метрика: какие страницы смотрят и&nbsp;откуда приходят</small></span><input class="cookie__switch" type="checkbox" data-cookie-analytics></label>
+  </div>
+  <div class="cookie__btns">
+    <button class="btn btn--solid cookie__btn" type="button" data-cookie-all>Принять все</button>
+    <button class="btn btn--solid cookie__btn" type="button" data-cookie-need>Только нужные</button>
+    <button class="cookie__more" type="button" data-cookie-more aria-expanded="false">Настроить</button>
+    <button class="btn btn--accent cookie__btn cookie__btn--save" type="button" data-cookie-save hidden>Сохранить выбор</button>
+  </div>
+</section>

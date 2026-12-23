@@ -1,9 +1,17 @@
-<!-- Подбор модели: темная карточка с глубоким зеленым градиентом. Стоит в конце статей и подборок (content.css, раздел 8) -->
+<!-- Подбор модели: карточка с зеленым градиентом и знаком JOIM на фоне (content.css, раздел 8). Стоит в конце статей и посадочных.
+     ask=1: вместо подбора по мотору вопрос консультанту (пылесосы: мотор знать не нужно) -->
 <div class="c-cta">
-  <h2 class="c-cta__title">Подберем модель под&nbsp;вашу машину</h2>
-  <p class="c-cta__text">Три вопроса про&nbsp;мотор и&nbsp;ответ с&nbsp;ценой. Если сомневаетесь, напишите консультанту: подскажем по&nbsp;марке и&nbsp;объему двигателя.</p>
+  <span class="c-cta__mark" aria-hidden="true">{{icon mark}}</span>
+{{#if ask}}  <h2 class="c-cta__title">Не&nbsp;знаете, что выбрать?</h2>
+  <p class="c-cta__text">Расскажите консультанту, что убираете чаще всего: песок, шерсть или крошки после детей. Подскажем модель и&nbsp;насадку.</p>
+  <div class="c-cta__actions">
+    <button class="btn btn--accent btn--lg" type="button" data-chat-open="выбор пылесоса">{{icon chat}}Спросить в&nbsp;чате</button>
+    <a class="btn btn--soft btn--lg" href="/compare/avtopylesosy/">Сравнить пылесосы</a>
+  </div>
+{{else}}  <h2 class="c-cta__title">Подберем модель под&nbsp;вашу машину</h2>
+  <p class="c-cta__text">Пять простых вопросов, и&nbsp;вы увидите модели, которые подходят. Если сомневаетесь, напишите консультанту.</p>
   <div class="c-cta__actions">
     <a class="btn btn--accent btn--lg" href="/podbor/">Подобрать по&nbsp;машине</a>
     <button class="btn btn--soft btn--lg" type="button" data-chat-open>{{icon chat}}Спросить в&nbsp;чате</button>
   </div>
-</div>
+{{/if}}</div>

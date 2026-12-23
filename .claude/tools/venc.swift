@@ -4,6 +4,8 @@
 //   venc poster  IN OUT.jpg T W H FX [Q]          — кадр в момент T, кадрирование cover с фокусом FX (0..1)
 //   venc preview IN OUT.mp4 START DUR W H FX KBPS — без звука, cover-кадрирование
 //   venc full    IN OUT.mp4 LONG KBPS [AKBPS]     — со звуком, длинная сторона LONG
+//   venc bg      IN OUT.mp4 START DUR Y0 Y1 W KBPS [CX CY RX RY] — фон без звука: оставить строки Y0..Y1 (доли сверху),
+//                ширина W; необязательно размыть овал CX CY RX RY (доли кадра), например вшитый логотип; SHARP=0.5 резкость
 import AVFoundation
 import CoreImage
 import ImageIO
@@ -44,6 +46,10 @@ func composition(_ t: CGAffineTransform, _ W: Int, _ H: Int) -> AVMutableVideoCo
   li.setTransform(t, at: .zero)
   ins.layerInstructions = [li]
   vc.instructions = [ins]
+  // цвет задан явно: у ролика с пометкой UseGamma кадры иначе уходят в зеленый
+  vc.colorPrimaries = AVVideoColorPrimaries_ITU_R_709_2
+  vc.colorTransferFunction = AVVideoTransferFunction_ITU_R_709_2
+  vc.colorYCbCrMatrix = AVVideoYCbCrMatrix_ITU_R_709_2
   return vc
 }
 
@@ -62,14 +68,14 @@ func shifted(_ sb: CMSampleBuffer, _ off: CMTime) -> CMSampleBuffer? {
   return out
 }
 
-func encode(out: URL, W: Int, H: Int, t: CGAffineTransform, start: Double, dur: Double?, kbps: Int, akbps: Int?) {
+func encode(out: URL, W: Int, H: Int, t: CGAffineTransform, start: Double, dur: Double?, kbps: Int, akbps: Int?, vc: AVVideoComposition? = nil) {
   try? FileManager.default.removeItem(at: out)
   let reader = try! AVAssetReader(asset: asset)
   let st = CMTime(seconds: start, preferredTimescale: 600)
   if let d = dur { reader.timeRange = CMTimeRange(start: st, duration: CMTime(seconds: d, preferredTimescale: 600)) }
   else if start > 0 { reader.timeRange = CMTimeRange(start: st, end: asset.duration) }
   let vout = AVAssetReaderVideoCompositionOutput(videoTracks: [vtrack], videoSettings: [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange])
-  vout.videoComposition = composition(t, W, H)
+  vout.videoComposition = vc ?? composition(t, W, H)
   vout.alwaysCopiesSampleData = false
   reader.add(vout)
   var aout: AVAssetReaderAudioMixOutput?
@@ -191,5 +197,36 @@ case "full":
   let W = even(osize.width * s), H = even(osize.height * s)
   let t = base.concatenating(CGAffineTransform(scaleX: Double(W) / osize.width, y: Double(H) / osize.height))
   encode(out: URL(fileURLWithPath: args[3]), W: W, H: H, t: t, start: 0, dur: nil, kbps: kb, akbps: ak)
+case "bg":
+  let start = Double(args[4])!, d = Double(args[5])!, y0 = Double(args[6])!, y1 = Double(args[7])!
+  let W = even(Double(args[8])!), kb = Int(args[9])!
+  let H = even(Double(W) * osize.height * (y1 - y0) / osize.width)
+  let spot: [Double]? = args.count > 13 ? [Double(args[10])!, Double(args[11])!, Double(args[12])!, Double(args[13])!] : nil
+  let vc = AVMutableVideoComposition(asset: asset) { req in
+    let srcImg = req.sourceImage
+    let ext = srcImg.extent
+    var img = srcImg
+    if let sp = spot {
+      // размытый и притемненный овал, края плавные: вшитый логотип не читается
+      let blurred = srcImg.clampedToExtent().applyingGaussianBlur(sigma: Double(ext.width) * 0.014)
+        .applyingFilter("CIExposureAdjust", parameters: ["inputEV": -1.0]).cropped(to: ext)
+      let c = CIVector(x: ext.width * sp[0], y: ext.height * (1 - sp[1]))
+      let r = ext.width * max(sp[2], sp[3] * ext.height / ext.width)
+      let mask = CIFilter(name: "CIRadialGradient", parameters: ["inputCenter": c, "inputRadius0": r * 0.75, "inputRadius1": r * 1.15,
+        "inputColor0": CIColor(red: 1, green: 1, blue: 1), "inputColor1": CIColor(red: 0, green: 0, blue: 0)])!.outputImage!.cropped(to: ext)
+      img = blurred.applyingFilter("CIBlendWithMask", parameters: [kCIInputBackgroundImageKey: srcImg, kCIInputMaskImageKey: mask])
+    }
+    // легкая резкость: исходники 720p на большом экране растягиваются и мылятся (SHARP=0 выключает)
+    let sharp = Double(ProcessInfo.processInfo.environment["SHARP"] ?? "0.5") ?? 0.5
+    if sharp > 0 { img = img.applyingFilter("CISharpenLuminance", parameters: ["inputSharpness": sharp, "inputRadius": 1.6]).cropped(to: ext) }
+    // CoreImage считает y снизу: строки Y0..Y1 сверху
+    let crop = CGRect(x: 0, y: ext.height * (1 - y1), width: ext.width, height: ext.height * (y1 - y0))
+    let k = Double(W) / ext.width
+    img = img.cropped(to: crop).transformed(by: CGAffineTransform(translationX: 0, y: -crop.minY)).transformed(by: CGAffineTransform(scaleX: k, y: k))
+    req.finish(with: img, context: nil)
+  }
+  vc.renderSize = CGSize(width: W, height: H)
+  vc.frameDuration = CMTime(value: 1, timescale: 25)
+  encode(out: URL(fileURLWithPath: args[3]), W: W, H: H, t: base, start: start, dur: min(d, dur - start), kbps: kb, akbps: nil, vc: vc)
 default: die("mode?")
 }

@@ -7,9 +7,11 @@
   "crumb": "Запуск в мороз",
   "parents": [{ "name": "Решения и советы", "path": "/blog/" }],
   "nav": "blog",
-  "css": ["pages/content.css"],
+  "css": ["pages/content.css", "pages/article.css"],
   "js": ["pages/content.js"],
   "ogType": "article",
+  "published": "2026-12-15",
+  "updated": "2026-12-22",
   "ogImage": "/assets/img/deck/es29-stage.jpg"
 }
 -->
@@ -18,24 +20,26 @@
      Температура работы −30 °C из src/data/products.json. Температуры зарядки и хранения и результаты испытаний
      в справочнике не указаны: отсылаем к инструкции модели, запуск ниже паспортного предела не обещаем. -->
 
-<header class="c-hero">
+<header class="c-hero a-hero">
+  <span class="a-hero__mark" aria-hidden="true">{{icon mark}}</span>
   <div class="container c-hero__in">
     <p class="c-hero__kicker"><a href="/blog/">Решения и&nbsp;советы</a><span aria-hidden="true">·</span><span>Зима</span></p>
     <h1 class="c-hero__title">Как завести машину в&nbsp;сильный мороз</h1>
     <p class="c-hero__lead">Аккумулятор сел на&nbsp;морозе, стартер еле крутит или молчит. Разберем, почему зимой машина не&nbsp;заводится, что проверить перед запуском и&nbsp;в&nbsp;каких условиях поможет пусковое устройство.</p>
     <ul class="c-hero__meta">
       <li>{{icon clock}}7&nbsp;минут</li>
-      <li>Обновлено 15&nbsp;декабря 2026</li>
+      <li>Опубликовано <time datetime="2026-12-15">15&nbsp;декабря 2026</time></li>
+      <li>Обновлено {{updatedFmt}}</li>
     </ul>
   </div>
 </header>
 
 <div class="container">
   <figure class="c-cover">
-    <div class="c-cover__frame"><img src="/assets/img/deck/es29-stage.jpg" alt="Пусковое устройство JOIM ES-29 для&nbsp;дизеля и&nbsp;больших моторов" width="1258" height="941" fetchpriority="high" decoding="async"></div>
+    <div class="c-cover__frame"><img src="/assets/img/blog/zapusk-v-moroz.jpg" alt="Пусковое устройство JOIM ES-29 подключено к аккумулятору большого мотора" width="1920" height="1080" style="object-position: 50% 38%" fetchpriority="high" decoding="async"></div>
   </figure>
 
-  <div class="c-layout">
+  <div class="c-layout a-layout">
     <nav class="c-toc" aria-label="Содержание">
       <p class="c-toc__title">Содержание</p>
       <ol>
@@ -84,6 +88,7 @@
 
       <h2 id="booster">Запуск от&nbsp;пускового устройства</h2>
       <p>Порядок тот же, что летом, но&nbsp;с&nbsp;одним важным условием. Бустер должен быть теплым.</p>
+      {{> flow-moroz}}
       <ol class="c-steps">
         <li><b>Принесите бустер из&nbsp;тепла</b><p>Из&nbsp;квартиры или салона, а&nbsp;не&nbsp;из&nbsp;промерзшего багажника.</p></li>
         <li><b>Подключите кабель и&nbsp;зажимы</b><p>Кабель с&nbsp;клеммами в&nbsp;устройство, красный зажим на&nbsp;плюс аккумулятора, черный на&nbsp;минус.</p></li>
@@ -130,17 +135,14 @@
       <h2 id="posle">После запуска</h2>
       <ul>
         <li>Дайте мотору поработать пару минут, затем трогайтесь плавно и&nbsp;без&nbsp;высоких оборотов, пока он не&nbsp;прогреется.</li>
-        <li>Проедьте 30–40&nbsp;минут, чтобы батарея частично зарядилась. Короткие поездки зимой ее не&nbsp;зарядят.</li>
+        <li>Проедьте <span class="nowrap">30–40&nbsp;минут</span>, чтобы батарея частично зарядилась. Короткие поездки зимой ее не&nbsp;зарядят.</li>
         <li>Зарядите бустер дома и&nbsp;верните его в&nbsp;салон.</li>
         <li>Если машина не&nbsp;заводится каждое утро, проверьте аккумулятор на&nbsp;СТО. Возможно, он выработал ресурс.</li>
       </ul>
       <p>Как подготовить машину к&nbsp;холодам целиком, собрали на&nbsp;странице <a href="/zima/">советов по&nbsp;подготовке к&nbsp;зиме</a>. Там же список того, что стоит возить в&nbsp;машине зимой.</p>
     </div>
 
-    <aside class="c-aside" aria-label="Модели для запуска">
-      <p class="c-aside__label">Для&nbsp;дизеля и&nbsp;больших моторов</p>
-      {{> product-card es29}}
-    </aside>
+    {{> art-aside-start}}
   </div>
 </div>
 
@@ -182,9 +184,9 @@
       <a class="btn btn--soft btn--sm" href="/blog/">Все советы{{icon arrow-up-right icon--move}}</a>
     </div>
     <ul class="c-cards">
-      <li><a class="c-card" href="/blog/akkumulyator/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/deck/photo-hood.jpg" alt="" width="1672" height="940" loading="lazy" decoding="async"></span><p class="c-card__kicker">Статья</p><h3 class="c-card__title">Как завести машину, если сел аккумулятор</h3><span class="c-card__foot">7&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
-      <li><a class="c-card" href="/blog/kak-zaryadit-puskovoe-ustroystvo/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/deck/es19-kit.png" alt="" width="1280" height="853" loading="lazy" decoding="async"></span><p class="c-card__kicker">Уход</p><h3 class="c-card__title">Как зарядить пусковое устройство</h3><span class="c-card__foot">6&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
-      <li><a class="c-card" href="/blog/akkumulyator-posle-prostoya/"><span class="c-card__art" aria-hidden="true">{{> bp-battery}}</span><p class="c-card__kicker">Статья</p><h3 class="c-card__title">Сел аккумулятор после простоя</h3><span class="c-card__foot">7&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/akkumulyator/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/blog/akkumulyator-s.jpg" alt="" width="800" height="450" loading="lazy" decoding="async"></span><p class="c-card__kicker">Статья</p><h3 class="c-card__title">Как завести машину, если сел аккумулятор</h3><span class="c-card__foot">7&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/kak-zaryadit-puskovoe-ustroystvo/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/blog/kak-zaryadit-puskovoe-ustroystvo-s.jpg" alt="" width="800" height="450" loading="lazy" decoding="async"></span><p class="c-card__kicker">Уход</p><h3 class="c-card__title">Как зарядить пусковое устройство</h3><span class="c-card__foot">6&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
+      <li><a class="c-card" href="/blog/akkumulyator-posle-prostoya/"><span class="c-card__art c-card__art--photo"><img src="/assets/img/blog/akkumulyator-posle-prostoya-s.jpg" alt="" width="800" height="450" loading="lazy" decoding="async"></span><p class="c-card__kicker">Статья</p><h3 class="c-card__title">Сел аккумулятор после простоя</h3><span class="c-card__foot">7&nbsp;минут<span class="c-card__go">{{icon arrow-up-right}}</span></span></a></li>
     </ul>
   </div>
 </section>

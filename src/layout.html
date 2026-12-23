@@ -13,20 +13,26 @@
 <meta property="og:title" content="{{title}}">
 <meta property="og:description" content="{{description}}">
 {{#if canonical}}<meta property="og:url" content="{{canonical}}">{{/if}}
-<meta property="og:image" content="{{ogImage}}">
+{{{seoHead}}}
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 <meta name="format-detection" content="telephone=no">
-<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="icon" href="/assets/img/icons/icon-120.png" type="image/png" sizes="120x120">
+<link rel="apple-touch-icon" href="/assets/img/icons/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/geist-cyrillic.woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/fonts.css">
 {{{preload}}}
 <link rel="stylesheet" href="/assets/css/main.css">
 <link rel="stylesheet" href="/assets/css/connect.css">
+<link rel="stylesheet" href="/assets/css/consent.css">
+<link rel="stylesheet" href="/assets/css/cert.css">
+<link rel="stylesheet" href="/assets/css/brands.css">
 {{{pageCss}}}
 <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
-{{{crumbsJsonLd}}}
+{{{seoLd}}}
 </head>
 <body class="{{bodyClass}}" data-nav="{{nav}}">
 <a class="skip-link" href="#main">К содержимому</a>
@@ -41,10 +47,12 @@
 {{> menu}}
 {{> dialogs}}
 {{> connect}}
+{{> consent-banner}}
 <div class="visually-hidden" aria-live="polite" data-live></div>
 <script src="/assets/js/data.js" defer></script>
 <script src="/assets/js/main.js" defer></script>
 <script src="/assets/js/connect.js" defer></script>
+<script src="/assets/js/consent.js" defer></script>
 {{{pageJs}}}
 </body>
 </html>
