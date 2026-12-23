@@ -1,0 +1,32 @@
+# Панель управления JOIM: страницы, товары, блог, заявки, заказы, публикация сайта.
+# Установка:
+#   sudo cp deploy/joim-admin.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now joim-admin
+# Пользователь joim должен владеть /opt/joim/admin/data, /opt/joim/server/data и /var/www/joim.
+# В /var/www/joim лежит папка сайта site и рядом временные сборки: публикация меняет их местами.
+[Unit]
+Description=JOIM admin panel
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=joim
+WorkingDirectory=/opt/joim
+ExecStart=/usr/bin/node admin/server.mjs
+Environment=NODE_ENV=production
+Environment=SITE_URL=https://joim-store.ru
+Environment=SITE_ROOT=/var/www/joim/site
+Environment=ADMIN_PORT=8790
+Restart=always
+RestartSec=3
+# Файлы сайта читает nginx, поэтому они доступны на чтение. База и секретный адрес закрыты правами самих файлов.
+UMask=0022
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/joim/admin/data /opt/joim/server/data /var/www/joim
+
+[Install]
+WantedBy=multi-user.target

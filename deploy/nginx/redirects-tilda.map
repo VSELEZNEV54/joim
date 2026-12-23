@@ -1,0 +1,33 @@
+# Адреса старого сайта на Тильде → новые. Проверено по sitemap и живому сайту 22.12.2026.
+# Подключение в nginx (блок map лежит на уровне http):
+#
+#   map $uri $joim_moved {
+#       default "";
+#       include /путь/к/deploy/nginx/redirects-tilda.map;
+#   }
+#   server {
+#       ...
+#       if ($joim_moved) { return 301 https://joim-store.ru$joim_moved$is_args$args; }
+#   }
+#
+# $is_args$args сохраняет рекламные метки. Главная "/" адрес не меняет.
+# Перед переключением домена добавить адреса с показами из Вебмастера, Search Console и Метрики: в sitemap могут быть не все.
+
+/es19              /product/joim-easy-start-es19/;
+/es19/             /product/joim-easy-start-es19/;
+/es29              /product/joim-easy-start-es29/;
+/es29/             /product/joim-easy-start-es29/;
+/vacuum-cleaner    /product/joim-pvc1/;
+/vacuum-cleaner/   /product/joim-pvc1/;
+/about_us          /about/;
+/about_us/         /about/;
+/support           /contacts/;
+/support/          /contacts/;
+/joim1             /catalog/;
+/joim1/            /catalog/;
+
+# Страницы, которые вошли в «Доставка, оплата и гарантия» (23.12.2026)
+/warranty              /delivery/;
+/warranty/             /delivery/;
+/oplata-chastyami      /delivery/;
+/oplata-chastyami/     /delivery/;

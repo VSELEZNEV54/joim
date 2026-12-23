@@ -1,0 +1,30 @@
+# Сервер магазина JOIM: заявки, корзина, заказы, оплата, доставка, CRM и уведомления.
+# Установка:
+#   sudo cp deploy/joim-server.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now joim-server
+# Пользователь joim должен владеть /opt/joim/server/data. Панель (joim-admin) работает от того же пользователя:
+# обе программы открывают одну базу server/data/shop.db.
+[Unit]
+Description=JOIM shop server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=joim
+WorkingDirectory=/opt/joim/server
+ExecStart=/usr/bin/node src/index.mjs
+Environment=NODE_ENV=production
+Environment=SITE_URL=https://joim-store.ru
+Restart=always
+RestartSec=3
+TimeoutStopSec=40
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/joim/server/data
+
+[Install]
+WantedBy=multi-user.target
